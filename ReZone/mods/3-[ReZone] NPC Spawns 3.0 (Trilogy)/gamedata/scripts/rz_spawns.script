@@ -1,0 +1,502 @@
+local D = rz_spawns_data
+local PORTS = {"SoC", "CS", "CoP"}
+
+local dbg
+local function log(fmt, ...)
+	if dbg == nil then dbg = (getFS and getFS():exist("$game_scripts$", "trilogy_diag.script")) and true or false end
+	if not dbg then return end
+	local ok, s = pcall(string.format, fmt, ...)
+	printf("[rz_spawns] %s", ok and s or tostring(fmt))
+end
+
+local function port_fn(mod, fn)
+	local ok, m = pcall(function() return _G[mod] end)
+	if not (ok and type(m) == "table" and type(m[fn]) == "function") then return false end
+	local ok2, r = pcall(m[fn])
+	return ok2 and r == true
+end
+local port_cache, port_cache_t
+function active_port()
+	local t = time_global and time_global() or 0
+	if port_cache_t and t - port_cache_t < 1000 then return port_cache end
+	port_cache_t = t
+	port_cache = nil
+	for _, p in ipairs(PORTS) do
+		if has_alife_info(D.story_info[p]) then port_cache = p; return p end
+	end
+	if port_fn("soc_port", "is_soc_game") then port_cache = "SoC"
+	elseif port_fn("cs_port", "is_cs_game") then port_cache = "CS" end
+	return port_cache
+end
+function reset_port_cache() port_cache_t = nil end
+
+local visited = {}
+local held_by_id = {}
+local held_names = {}
+local scene = nil
+
+local function level_name_of_smart(sm)
+	local n = sm and sm:name()
+	if n and D.level_of[n] then return D.level_of[n] end
+	local ok, ln = pcall(function() return alife():level_name(game_graph():vertex(sm.m_game_vertex_id):level_id()) end)
+	return ok and ln or nil
+end
+
+local own_cache = {}
+local function is_story_squad(se, p)
+	if not se then return false end
+	local sec = se:section_name()
+	local c = own_cache[se.id]
+	if c and c.sec == sec then return c.val end
+	local val = false
+	if get_object_story_id and get_object_story_id(se.id) then val = true
+	elseif p and D.port_squads[p] and D.port_squads[p][sec] then val = true
+	elseif se.scripted_target or se.action_condlist or se.random_targets then val = true end
+	own_cache[se.id] = {sec = sec, val = val}
+	return val
+end
+function story_squad(se) return is_story_squad(se, active_port()) end
+
+local function residents(sm, p)
+	local board = SIMBOARD and SIMBOARD.smarts and SIMBOARD.smarts[sm.id]
+	if not (board and board.squads) then return false end
+	for id, v in pairs(board.squads) do
+		local se = type(v) == "table" and v.id and v or alife_object(id)
+		if se and is_story_squad(se, p) then return true end
+	end
+	return false
+end
+
+local function open_task_levels(p)
+	local t = {}
+	local ok, tm = pcall(function() return task_manager.get_task_manager() end)
+	local info = ok and tm and tm.task_info
+	if type(info) ~= "table" then return t end
+	local tl = D.task_levels[p] or {}
+	for id in pairs(info) do
+		local lv = tl[id]
+		if lv then for _, l in ipairs(lv) do t[l] = true end end
+	end
+	return t
+end
+
+local function in_scene(sm, lvl)
+	if not scene then return false end
+	if time_global() > scene.till then scene = nil; return false end
+	if scene.level ~= lvl then return false end
+	return sm.position and sm.position:distance_to(scene.pos) < 150
+end
+
+local function compute_crit(sm, p, open_lv)
+	if residents(sm, p) then return true end
+	local lvl = level_name_of_smart(sm)
+	if lvl then
+		if not (visited[p] and visited[p][lvl]) then return true end
+		if open_lv[lvl] then return true end
+		if in_scene(sm, lvl) then return true end
+	end
+	return false
+end
+
+function update_held()
+	local p = active_port()
+	held_by_id, held_names = {}, {}
+	if not (p and SIMBOARD and SIMBOARD.smarts_by_names) then return end
+	local open_lv = open_task_levels(p)
+	for name in pairs(D.crit[p] or {}) do
+		local sm = SIMBOARD.smarts_by_names[name]
+		if sm and compute_crit(sm, p, open_lv) then
+			held_by_id[sm.id] = true; held_names[name] = true
+		end
+	end
+	for name, list in pairs(D.near[p] or {}) do
+		local sm = SIMBOARD.smarts_by_names[name]
+		if sm then
+			for _, c in ipairs(list) do
+				if held_names[c] then held_by_id[sm.id] = true; held_names[name] = true; break end
+			end
+		end
+	end
+	if scene and time_global() <= scene.till then
+		for name, sm in pairs(SIMBOARD.smarts_by_names) do
+			if not held_names[name] and sm.position and sm.position:distance_to(scene.pos) < 150 then
+				local lvl = level_name_of_smart(sm)
+				if lvl == scene.level then held_by_id[sm.id] = true; held_names[name] = true end
+			end
+		end
+	end
+end
+function is_held(name) return held_names[name] == true end
+function is_held_id(id) return held_by_id[id] == true end
+
+local function on_try_respawn(smart, flags)
+	if flags.disabled or not active_port() then return end
+	if held_by_id[smart.id] then flags.disabled = true end
+end
+
+local RANK = {novice = "novice", advanced = "advanced", veteran = "veteran", weak = "novice", normal = "advanced",
+	strong = "veteran", hard = "veteran", master = "veteran", expert = "veteran", experienced = "advanced", elite = "veteran"}
+local function squad_rank(sec)
+	for tok in string.gmatch(sec, "[%a]+") do
+		if RANK[tok] then return RANK[tok] end
+	end
+	return "advanced"
+end
+local function squad_faction(sec)
+	local ini = ini_sys or system_ini()
+	return ini and ini:section_exist(sec) and ini:r_string_ex(sec, "faction") or nil
+end
+function era_squad(p, smart, sec)
+	local e = p and D.era[p]
+	if not (e and sec) then return sec end
+	local fac = squad_faction(sec)
+	if not (fac and D.prefix[fac]) then return sec end
+	local lvl = level_name_of_smart(smart)
+	local allow = lvl and e.level[lvl]
+	local ok
+	if allow then
+		for _, f in ipairs(allow) do if f == fac then ok = true; break end end
+	else
+		ok = e.all[fac] == true and not (e.south_no and e.south and e.south[lvl] and e.south_no[fac])
+	end
+	if ok then return sec end
+	local new = e.map[fac]
+	local good = function(f)
+		if not f then return false end
+		if allow then for _, x in ipairs(allow) do if x == f then return true end end; return false end
+		return e.all[f] == true and not (e.south_no and e.south and e.south[lvl] and e.south_no[f])
+	end
+	if not good(new) then
+		new = nil
+		if allow then
+			for _, x in ipairs(allow) do if x == "stalker" then new = x end end
+			new = new or allow[1]
+		elseif fac == "monolith" then new = "zombied"
+		else new = "stalker" end
+	end
+	local out = D.prefix[new] .. "_sim_squad_" .. squad_rank(sec)
+	local ini = ini_sys or system_ini()
+	if ini and not ini:section_exist(out) then return sec end
+	return out
+end
+
+local checked = setmetatable({}, {__mode = "k"})
+local function clean_list(list)
+	if type(list) ~= "table" or checked[list] then return list end
+	local ini = ini_sys or system_ini()
+	local keep = {}
+	for i = 1, #list do
+		local sec = list[i]
+		if type(sec) == "string" and ini:section_exist(sec) then keep[#keep + 1] = sec
+		else log("respawn: sekce %s neexistuje", tostring(sec)) end
+	end
+	if #keep == 0 then return nil end
+	if #keep == #list then checked[list] = true; return list end
+	checked[keep] = true
+	return keep
+end
+function clean_respawn(smart)
+	local rp = smart and smart.respawn_params
+	if type(rp) ~= "table" then return end
+	for k, v in pairs(rp) do
+		if type(v) == "table" then
+			v.squads = clean_list(v.squads)
+			v.helicopter = clean_list(v.helicopter)
+			if not (v.squads or v.helicopter) then
+				rp[k] = nil
+				log("respawn %s: polozka %s nema co spawnovat", smart.name and smart:name() or "?", tostring(k))
+			end
+		end
+	end
+end
+
+local respawning_smart = nil
+local function hook_respawn()
+	local cls = smart_terrain and smart_terrain.se_smart_terrain
+	if cls and not rawget(_G, "__rz_spawns_respawn") then
+		rawset(_G, "__rz_spawns_respawn", true)
+		local orig = cls.try_respawn
+		cls.try_respawn = function(self, ...)
+			pcall(clean_respawn, self)
+			respawning_smart = self
+			local r = orig(self, ...)
+			respawning_smart = nil
+			return r
+		end
+		local orig_tp = cls.target_precondition
+		cls.target_precondition = function(self, squad, ...)
+			if held_by_id[self.id] and squad and not is_story_squad(squad, active_port()) then
+				return false
+			end
+			return orig_tp(self, squad, ...)
+		end
+	end
+	local board = sim_board and sim_board.simulation_board
+	if board and not rawget(_G, "__rz_spawns_board") then
+		rawset(_G, "__rz_spawns_board", true)
+		local orig_cs = board.create_squad
+		board.create_squad = function(self, smart, sq_id, ...)
+			if respawning_smart and smart == respawning_smart then
+				local p = active_port()
+				if p then
+					local new = era_squad(p, smart, tostring(sq_id))
+					if new ~= sq_id then sq_id = new end
+				end
+			end
+			local ini = ini_sys or system_ini()
+			if not (sq_id and ini:section_exist(tostring(sq_id))) then
+				log("squad %s neexistuje, spawn vynechan", tostring(sq_id))
+				return nil
+			end
+			return orig_cs(self, smart, sq_id, ...)
+		end
+	end
+end
+
+local function obj_id(obj)
+	local tp = type(obj)
+	if tp ~= "userdata" and tp ~= "table" then return end
+	local id = obj.id
+	if type(id) == "function" then id = obj:id() end
+	return type(id) == "number" and id or nil
+end
+local function obj_pos(obj)
+	local tp = type(obj)
+	if tp ~= "userdata" and tp ~= "table" then return end
+	local pos = obj.position
+	if type(pos) == "function" then pos = obj:position() end
+	return pos
+end
+local function ini_base(obj)
+	local id = obj_id(obj)
+	local st = id and db.storage[id]
+	local f = st and st.ini_filename
+	if type(f) ~= "string" then return end
+	return f:lower():gsub("\\", "/"):match("([^/]+)%.ltx$")
+end
+local function held_near(pos, radius)
+	if not (pos and SIMBOARD and SIMBOARD.smarts_by_names) then return false end
+	for name in pairs(held_names) do
+		local sm = SIMBOARD.smarts_by_names[name]
+		if sm and sm.position and sm.position:distance_to(pos) < radius then
+			if not (level and level.name) or level_name_of_smart(sm) == level.name() then return true end
+		end
+	end
+	return false
+end
+local function hook_effects()
+	if not (xr_effects and not rawget(xr_effects, "__rz_spawns")) then return end
+	rawset(xr_effects, "__rz_spawns", true)
+	local orig_cs = xr_effects.create_squad
+	if orig_cs then
+		xr_effects.create_squad = function(actor, obj, p, ...)
+			local b = ini_base(obj)
+			if b and D.mod_logic[b] and active_port() then
+				local smart = p and p[2]
+				if smart and held_names[smart] then
+					log("spawn %s na %s odlozen (pribeh)", tostring(p[1]), smart)
+					return
+				end
+			end
+			return orig_cs(actor, obj, p, ...)
+		end
+	end
+	local orig_so = xr_effects.spawn_object
+	if orig_so then
+		xr_effects.spawn_object = function(actor, obj, p, ...)
+			local b = ini_base(obj)
+			if b and D.mod_logic[b] and active_port() and held_near(obj_pos(obj), 80) then
+				return
+			end
+			return orig_so(actor, obj, p, ...)
+		end
+	end
+end
+local function hook_dynamic_objects()
+	local m = rawget(_G, "redone_xr_dynamic_object")
+	if not (type(m) == "table" and type(m.dynamic_object) == "function") or rawget(m, "__rz_spawns") then return end
+	rawset(m, "__rz_spawns", true)
+	local orig = m.dynamic_object
+	m.dynamic_object = function(actor, obj, p, ...)
+		if active_port() then
+			local ini = p and p[1] and ini_file(p[1])
+			local sn = ini and ini:r_string_ex("dynamic_object_configs", "smart")
+			if sn and (held_names[sn] or (D.crit[active_port()] or {})[sn]) then return end
+		end
+		return orig(actor, obj, p, ...)
+	end
+end
+
+local function hook_cutscene()
+	local cls = sr_cutscene and sr_cutscene.action_cutscene
+	if not cls or rawget(_G, "__rz_spawns_cutscene") then return end
+	rawset(_G, "__rz_spawns_cutscene", true)
+	local orig = cls.zone_enter
+	cls.zone_enter = function(self, ...)
+		if active_port() and db.actor then
+			scene = {pos = vector():set(db.actor:position()), level = level.name(), till = time_global() + 90000}
+			pcall(update_held)
+		end
+		return orig(self, ...)
+	end
+end
+function scene_start(pos, lvl, ms)
+	scene = {pos = pos, level = lvl, till = time_global() + (ms or 90000)}
+	pcall(update_held)
+end
+
+local JOB_PRIOR = 16
+local NIGHT_OK = {lookout = true}
+local DRINKERS = {stalker = true, bandit = true, freedom = true, csky = true, renegade = true, killer = true}
+
+local STAY = {240000, 480000}
+local COOLDOWN = {360000, 720000}
+local hold = {}
+local cooldown = {}
+local function rotation_on()
+	return not (gulag_general and rawget(gulag_general, "_rdnr_base_get_job_prior"))
+end
+local function rnd(r) return math.random(r[1], r[2]) end
+local function rotation_ok(se_obj, job, npc_info)
+	if not (se_obj and se_obj.id and time_global) or not rotation_on() then return true end
+	local id, now = se_obj.id, time_global()
+	local cd = cooldown[id]
+	if cd and cd[job.section] then
+		if now < cd[job.section] then return false end
+		cd[job.section] = nil
+	end
+	if npc_info and npc_info.job == job then
+		local h = hold[id]
+		if not h or h.sec ~= job.section then
+			hold[id] = {sec = job.section, till = now + rnd(STAY)}
+		elseif now >= h.till then
+			hold[id] = nil
+			cooldown[id] = cd or {}
+			cooldown[id][job.section] = now + rnd(COOLDOWN)
+			return false
+		end
+	end
+	return true
+end
+function rotation_reset() hold, cooldown = {}, {} end
+
+local function job_precond(se_obj, smart, job, npc_info)
+	local p = active_port()
+	if p and (held_by_id[smart.id] or (D.crit[p] and D.crit[p][smart:name()])) then return false end
+	if get_object_story_id and se_obj and get_object_story_id(se_obj.id) then return false end
+	local kind = job.precondition_params and job.precondition_params.kind
+	local comm = se_obj and se_obj.community and se_obj:community()
+	if comm == "zombied" then return false end
+	if comm == "monolith" and kind ~= "lookout" then return false end
+	if kind == "chill" and not DRINKERS[comm] then return false end
+	if not NIGHT_OK[kind] then
+		local h = level and level.get_time_hours and level.get_time_hours()
+		if h and (h >= 22 or h < 6) then return false end
+	end
+	return rotation_ok(se_obj, job, npc_info)
+end
+function add_jobs(smart)
+	local name = smart and smart:name()
+	local kinds = name and D.jobs[name]
+	if not (kinds and smart.stalker_jobs) then return 0 end
+	local path = "scripts\\rz_jobs\\" .. name .. ".ltx"
+	local fs = getFS and getFS()
+	if fs and fs:exist("$game_config$", path) == nil then return 0 end
+	local ini = ini_file(path)
+	local n = 0
+	for i, kind in ipairs(kinds) do
+		local sec = "logic@rz_" .. name .. "_" .. i
+		if ini:section_exist(sec) then
+			local job = {section = sec, ini_path = path, ltx = ini, job_type = "point_job", prior = JOB_PRIOR,
+				precondition_params = {kind = kind}, precondition_function = job_precond, exclusive = true}
+			smart.stalker_jobs[#smart.stalker_jobs + 1] = job
+			n = n + 1
+		end
+	end
+	if n > 0 then
+		table.sort(smart.stalker_jobs, function(a, b) return gulag_general.get_job_prior(a) > gulag_general.get_job_prior(b) end)
+	end
+	return n
+end
+local function hook_jobs()
+	if not (gulag_general and not rawget(gulag_general, "__rz_spawns")) then return end
+	rawset(gulag_general, "__rz_spawns", true)
+	local orig = gulag_general.load_job
+	gulag_general.load_job = function(smart, debug_save, ...)
+		local r = orig(smart, debug_save, ...)
+		if not debug_save then
+			local ok, e = pcall(add_jobs, smart)
+			if not ok then log("joby %s: %s", smart and smart:name() or "?", tostring(e)) end
+		end
+		return r
+	end
+end
+
+local next_upd = 0
+local function mark_visited()
+	local p = active_port()
+	if not (p and level and level.name) then return end
+	visited[p] = visited[p] or {}
+	visited[p][level.name()] = true
+end
+local function actor_on_update()
+	local t = time_global()
+	if t < next_upd then return end
+	next_upd = t + 3000
+	reset_port_cache()
+	pcall(update_held)
+end
+local function actor_on_first_update()
+	reset_port_cache()
+	mark_visited()
+	hook_effects(); pcall(hook_dynamic_objects); pcall(hook_cutscene)
+	pcall(update_held)
+	local p = active_port()
+	if p then
+		local n = 0
+		for _ in pairs(held_names) do n = n + 1 end
+		log("pribeh %s: drzenych smartu %d", p, n)
+	end
+end
+local function on_level_changing() own_cache = {}; rotation_reset() end
+local function save_state(m_data) m_data.rz_spawns = {visited = visited} end
+local function load_state(m_data)
+	local s = m_data.rz_spawns
+	visited = s and s.visited or {}
+end
+
+local function fix_animpoint_assoc()
+	local p = xr_animpoint_predicates
+	if not (p and p.associations) or p.associations.animpoint_stay_ohrana then return end
+	if state_lib and state_lib.states and state_lib.states.animpoint_stay_ohrana == nil then return end
+	p.associations.animpoint_stay_ohrana = {
+		{ name = "animpoint_stay_ohrana", predicate = p.const_predicate_true },
+	}
+end
+local function hook_offline_sound()
+	if not (xr_sound and sound_theme) or rawget(xr_sound, "__rz_offline") then return end
+	rawset(xr_sound, "__rz_offline", true)
+	local orig = xr_sound.set_sound_play
+	xr_sound.set_sound_play = function(npc_id, sound, ...)
+		local th = sound and sound_theme.theme and sound_theme.theme[sound]
+		if th and th.class_id == "npc_sound" and npc_id then
+			local st = db.storage[npc_id]
+			if not (st and st.object) then return nil end
+		end
+		return orig(npc_id, sound, ...)
+	end
+end
+
+function on_game_start()
+	pcall(fix_animpoint_assoc); pcall(hook_offline_sound)
+	hook_respawn(); hook_jobs(); hook_effects(); pcall(hook_dynamic_objects); pcall(hook_cutscene)
+	RegisterScriptCallback("on_try_respawn", on_try_respawn)
+	RegisterScriptCallback("actor_on_update", actor_on_update)
+	RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
+	RegisterScriptCallback("on_level_changing", on_level_changing)
+	RegisterScriptCallback("save_state", save_state)
+	RegisterScriptCallback("load_state", load_state)
+end
+
+function _state() return {visited = visited, held = held_names, scene = scene} end
+function _set_visited(t) visited = t end
