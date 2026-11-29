@@ -1876,7 +1876,7 @@
 		<text>Notifications and messages</text>
 	</string>
 	<string id="ui_mcm_rz_taskhud_info">
-		<text>New, updated, completed and failed tasks, and the active task shown with the "Current task" key (Tab by default), appear at the top centre of the screen: a diamond, the task name and below it what to do (same as in the PDA). Several notifications stack, newest on top. Below are the location discovery text position and the PDA message style.</text>
+		<text>New, updated, completed and failed tasks, and the active task shown with the "Current task" key (Tab by default), appear at the top centre of the screen: a diamond, the task name and below it what to do (same as in the PDA). Several notifications stack, newest on top. Below is the location discovery text position.</text>
 	</string>
 	<string id="ui_mcm_rz_taskhud_enabled">
 		<text>New task notifications</text>
@@ -1913,18 +1913,6 @@
 	</string>
 	<string id="ui_mcm_rz_taskhud_fade_y_desc">
 		<text>Vertical position of the text on a 1024x768 screen (0 = top edge, 768 = bottom). Default 625. Raise it if it overlaps the dynamic news, lower it if it covers the HUD.</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_news_style">
-		<text>New PDA message style</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_news_style_desc">
-		<text>PDA messages at the bottom left (dynamic news, NPC messages and others) get a dark panel like the PDA tooltip: framed portrait, prominent sender name, time and the text below. Needs modded exes (on_news_received callback), otherwise the Anomaly look stays. Off = Anomaly look. Applies to new messages.</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_news_scale">
-		<text>PDA message size</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_news_scale_desc">
-		<text>Shrinks or enlarges the PDA message panel at the bottom left - portrait, width and margins. 1 = full size, default 0.8, 0.5 = smallest. Below 0.9 the name uses a smaller font; the text stays in Letterica 16 so translated diacritics keep working. Applies to new messages.</text>
 	</string>
 	<string id="ui_mcm_rz_taskhud_note">
 		<text>The PDA task sound stays. Task messages are no longer added to the PDA message history; the tasks themselves remain in the tasks tab.</text>

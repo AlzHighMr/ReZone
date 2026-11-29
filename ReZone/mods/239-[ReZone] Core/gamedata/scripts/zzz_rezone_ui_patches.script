@@ -63,7 +63,7 @@ local function patch()
 end
 
 local TPAGE = rezone_mcm.path("rz_taskhud")
-local topt = { on = true, y = 60, time = 7, rows = 3, fade = true, fade_y = 625, news = true, news_scale = 0.8 }
+local topt = { on = true, y = 60, time = 7, rows = 3, fade = true, fade_y = 625 }
 local T_ICON = { new = "ui_rz_task_new", updated = "ui_rz_task_new", complete = "ui_rz_task_done", fail = "ui_rz_task_done", reversed = "ui_rz_task_done" }
 local T_CLR = { new = { 255, 255, 255 }, updated = { 255, 255, 255 }, complete = { 255, 255, 255 }, fail = { 235, 120, 110 }, reversed = { 190, 190, 190 } }
 local T_HEAD = { complete = "st_rz_task_complete", fail = "st_rz_task_fail", reversed = "st_rz_task_reversed" }
@@ -364,94 +364,6 @@ local function task_net_destroy()
 	end
 end
 
-local N_PAD, N_IW, N_IH, N_W = 6, 62, 42, 400
-
-local function n_static(view, tex, x1, y1, x2, y2)
-	if x2 - x1 <= 0 or y2 - y1 <= 0 then return end
-	local s = CUIStatic()
-	s:SetAutoDelete(true)
-	view:AttachChild(s)
-	s:InitTexture(tex)
-	s:SetStretchTexture(true)
-	s:SetWndRect(Frect():set(x1, y1, x2, y2))
-end
-
-local function n_text(view, font, clr, x, y, w, h, txt, complex)
-	local t = CUITextWnd()
-	t:SetAutoDelete(true)
-	view:AttachChild(t)
-	t:SetFont(font)
-	t:SetTextComplexMode(complex)
-	if not complex then t:SetEllipsis(true) end
-	t:SetWndRect(Frect():set(x, y, x + w, y + h))
-	t:SetTextColor(clr)
-	t:SetText(txt)
-end
-
-local function n_get(w)
-	local t
-	pcall(function() t = w:GetText() end)
-	return t or ""
-end
-
-local function on_news(view, time_w, cap_w, msg_w, icon)
-	if not (topt.news and view and time_w and cap_w and msg_w and icon) then return end
-	local cap, msg, tm = n_get(cap_w), n_get(msg_w), n_get(time_w)
-	local k = utils_xml.screen_ratio()
-	local s = math.max(0.5, math.min(1.2, topt.news_scale or 1))
-	local fn, fb, nh, bh
-	if s >= 0.9 then
-		fn, fb, nh, bh = GetFontLetterica18Russian(), GetFontLetterica16Russian(), 20, 16
-	else
-		fn, fb, nh, bh = GetFontLetterica16Russian(), GetFontLetterica16Russian(), 17, 16
-	end
-	local pad = math.max(3, N_PAD * s)
-	local W, p = N_W * s * k, pad * k
-	local ix, iy, iw, ih = p, pad, N_IW * s * k, N_IH * s
-	local tx = ix + iw + 8 * s * k
-	local mx, mw = p + 2 * k, W - 2 * p - 4 * k
-	local my = math.max(iy + ih, iy + nh + bh + 4) + 4
-	local mh = 0
-	if msg ~= "" then
-		msg_w:SetFont(fb)
-		msg_w:SetWndSize(vector2():set(mw, bh))
-		msg_w:AdjustHeightToText()
-		mh = math.max(bh, msg_w:GetHeight())
-	end
-	local H = (mh > 0 and (my + mh) or math.max(iy + ih, iy + nh + bh + 2)) + pad
-	time_w:Show(false)
-	cap_w:Show(false)
-	msg_w:Show(false)
-	icon:SetWndRect(Frect():set(ix, iy, ix + iw, iy + ih))
-	local B, L = "ui_rz_news_bg", "ui_rz_news_line"
-	n_static(view, B, 0, 0, ix, H)
-	n_static(view, B, ix + iw, 0, W, H)
-	n_static(view, B, ix, 0, ix + iw, iy)
-	n_static(view, B, ix, iy + ih, ix + iw, H)
-	n_static(view, L, 0, 0, W, 1)
-	n_static(view, L, 0, H - 1, W, H)
-	n_static(view, L, 0, 1, k, H - 1)
-	n_static(view, L, W - k, 1, W, H - 1)
-	n_static(view, "ui_rz_news_frame", ix - 2 * k, iy - 2, ix + iw + 2 * k, iy + ih + 2)
-	n_text(view, fn, GetARGB(255, 255, 255, 255), tx, iy + 1, W - tx - p, nh, cap, false)
-	n_text(view, fb, GetARGB(255, 150, 150, 145), tx, iy + nh + 2, W - tx - p, bh, tm, false)
-	if mh > 0 then
-		n_text(view, fb, GetARGB(255, 215, 215, 210), mx, my, mw, mh, msg, true)
-	end
-	view:SetWndSize(vector2():set(view:GetWidth(), H + 3))
-end
-
-local function news_cb(view, time_w, cap_w, msg_w, icon)
-	local ok, err = pcall(on_news, view, time_w, cap_w, msg_w, icon)
-	if not ok then core.warn("ui: news %s", tostring(err)) end
-end
-
-local function news_hook()
-	pcall(function() return callbacks_gameobject end)
-	if type(rawget(_G, "CUIMessagesWindow__AddIconedPdaMessage")) ~= "function" then return end
-	RegisterScriptCallback("on_news_received", news_cb)
-end
-
 function load()
 	local g = core.page(PAGE)
 	opt.msv = g("enabled") ~= false
@@ -462,14 +374,11 @@ function load()
 	topt.rows = math.max(1, math.floor(tonumber(t("rows")) or 3))
 	topt.fade = t("fade_bottom") ~= false
 	topt.fade_y = tonumber(t("fade_y")) or 625
-	topt.news = t("news_style") ~= false
-	topt.news_scale = tonumber(t("news_scale")) or 0.8
 end
 
 function on_game_start()
 	patch()
 	patch_tasks()
-	news_hook()
 	RegisterScriptCallback("actor_on_net_destroy", task_net_destroy)
 	RegisterScriptCallback("actor_on_first_update", task_first_update)
 	core.on_change(load)

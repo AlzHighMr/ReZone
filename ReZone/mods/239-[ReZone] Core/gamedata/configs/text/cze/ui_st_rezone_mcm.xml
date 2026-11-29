@@ -1876,7 +1876,7 @@
 		<text>Oznámení a zprávy</text>
 	</string>
 	<string id="ui_mcm_rz_taskhud_info">
-		<text>Nové, aktualizované, splnìné a nesplnìné úkoly a aktivní úkol po stisku klávesy „Aktuální úkol“ (výchozí Tab) se ukazují nahoøe uprostøed obrazovky: kosoètverec, název úkolu a pod ním, co dìlat (stejnì jako v PDA). Nìkolik oznámení najednou se skládá pod sebe, nejnovìjší nahoøe. Níž je poloha textu pøi objevení místa a vzhled zpráv PDA.</text>
+		<text>Nové, aktualizované, splnìné a nesplnìné úkoly a aktivní úkol po stisku klávesy „Aktuální úkol“ (výchozí Tab) se ukazují nahoøe uprostøed obrazovky: kosoètverec, název úkolu a pod ním, co dìlat (stejnì jako v PDA). Nìkolik oznámení najednou se skládá pod sebe, nejnovìjší nahoøe. Níž je poloha textu pøi objevení místa.</text>
 	</string>
 	<string id="ui_mcm_rz_taskhud_enabled">
 		<text>Nová oznámení úkolù</text>
@@ -1913,18 +1913,6 @@
 	</string>
 	<string id="ui_mcm_rz_taskhud_fade_y_desc">
 		<text>Svislá poloha textu v obrazovce 1024×768 (0 = horní okraj, 768 = spodní). Výchozí 625. Zvyš, když se kryje s dynamickými zprávami, sniž, když zasahuje do HUD.</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_news_style">
-		<text>Nový vzhled zpráv PDA</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_news_style_desc">
-		<text>Zprávy PDA vlevo dole (dynamické zprávy, zprávy od NPC a další) mají tmavý panel jako nápovìda v PDA: fotka v rámeèku, výrazné jméno odesílatele, èas a pod tím text. Potøebuje modded exes (callback on_news_received), jinak zùstane vzhled Anomaly. Vypnuto = vzhled Anomaly. Platí pro nové zprávy.</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_news_scale">
-		<text>Velikost zpráv PDA</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_news_scale_desc">
-		<text>Zmenší nebo zvìtší panel zpráv PDA vlevo dole – fotku, šíøku a okraje. 1 = plná velikost, výchozí 0.8, 0.5 = nejmenší. Pod 0.9 je jméno menším písmem; text zùstává písmem Letterica 16, aby fungovala èeská diakritika. Platí pro nové zprávy.</text>
 	</string>
 	<string id="ui_mcm_rz_taskhud_note">
 		<text>Zvuk PDA u úkolu zùstává. Zprávy o úkolech se už nepøidávají do historie zpráv v PDA, úkoly samotné jsou dál v záložce úkolù.</text>
