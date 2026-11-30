@@ -59,6 +59,9 @@ for i = 36, 45 do BONE[i] = "bip01_r_hand" end
 HEAD = { [14] = true, [15] = true, [16] = true, [17] = true, [18] = true, [19] = true }
 SKULL = { [15] = true, [16] = true, [17] = true, [18] = true, [19] = true }
 NO_HELMET = 0.05
+FACE = { [16] = true, [17] = true, [18] = true, [19] = true }
+FACE_ARMOR = 0.6
+EXO_FROM, EXO_FULL, EXO_BONUS = 0.40, 0.50, 0.30
 TORSO = { [1] = true, [2] = true, [11] = true, [12] = true, [13] = true, [20] = true, [33] = true, [46] = true }
 function is_limb(id) return not HEAD[id] and not TORSO[id] end
 
@@ -134,6 +137,23 @@ function mutant_skin(npc)
 	local sec = npc:section()
 	local p = SYS_GetParam(0, sec, "protections_sect")
 	return SYS_GetParam(2, sec, "skin_armor") or (p and SYS_GetParam(2, p, "skin_armor")) or 0
+end
+
+function face_hit(npc, s_hit, bone_id)
+	if FACE[bone_id] then return true end
+	if bone_id ~= 15 then return false end
+	local d, f = s_hit.direction, npc:direction()
+	if not (d and f) then return false end
+	local dl = math.sqrt(d.x * d.x + d.z * d.z)
+	local fl = math.sqrt(f.x * f.x + f.z * f.z)
+	if dl < 0.01 or fl < 0.01 then return false end
+	return (d.x * f.x + d.z * f.z) / (dl * fl) < -0.5
+end
+
+function exo_mult(npc, bone_id)
+	if HEAD[bone_id] then return 1 end
+	local body = npc_armor(npc, 11)
+	return 1 + EXO_BONUS * clamp((body - EXO_FROM) / (EXO_FULL - EXO_FROM), 0, 1)
 end
 
 function curve_cop(ap, armor, blunt)
@@ -235,8 +255,13 @@ function compute(npc, s_hit, bone_id, human)
 
 	local skull = human and SKULL[bone_id]
 	local head_rules = skull and cfg("head_kill") ~= false
-	if head_rules and ctx.armor >= 0.15 then
-		ctx.mult = ctx.mult * (1 - clamp((ctx.armor - 0.15) / 0.3, 0, 1) * 0.6)
+	local armor = ctx.armor
+	if head_rules and armor >= NO_HELMET and face_hit(npc, s_hit, bone_id) then
+		armor = armor * FACE_ARMOR
+		ctx.face = true
+	end
+	if head_rules and armor >= 0.15 then
+		ctx.mult = ctx.mult * (1 - clamp((armor - 0.15) / 0.3, 0, 1) * 0.6)
 	end
 
 	local pm
@@ -244,16 +269,16 @@ function compute(npc, s_hit, bone_id, human)
 		local blunt = max(p.blunt_min, ctx.frac) + 0.1 * (ctx.impact - 0.3)
 		blunt = clamp(blunt, 0.05, 0.6)
 		if p.curve == "smooth" then
-			pm = curve_smooth(ctx.ap, ctx.armor, blunt, ctx.impact, a.pen)
+			pm = curve_smooth(ctx.ap, armor, blunt, ctx.impact, a.pen)
 		else
-			pm = curve_cop(ctx.ap, ctx.armor, blunt)
+			pm = curve_cop(ctx.ap, armor, blunt)
 		end
 	else
 
 		pm = clamp(1 - max(ctx.armor - 2 * ctx.ap, 0) * 1.5, 0.4, 1)
 	end
 	ctx.pen_mult = pm
-	ctx.penetrated = ctx.ap >= ctx.armor
+	ctx.penetrated = ctx.ap >= (human and armor or ctx.armor)
 
 	local hp = a.hp or 1
 	if hp > 1 then
@@ -262,7 +287,8 @@ function compute(npc, s_hit, bone_id, human)
 
 	local tough = human and p.tough or 1
 	if ctx.force_full then pm = 1 end
-	s_hit.power = base * a.hit * (ctx.no_falloff and 1 or dm) * vel * ctx.mult * pm * hp * ctx.extra / max(tough, 0.1)
+	local exo = human and exo_mult(npc, bone_id) or 1
+	s_hit.power = base * a.hit * (ctx.no_falloff and 1 or dm) * vel * ctx.mult * pm * hp * exo * ctx.extra / max(tough, 0.1)
 	ctx.power = s_hit.power
 
 	if human and p.degrade and not ctx.penetrated and ctx.armor > 0 then

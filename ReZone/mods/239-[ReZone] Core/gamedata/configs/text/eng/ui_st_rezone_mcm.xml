@@ -652,7 +652,7 @@
 		<text>ReZone ballistics and toughness</text>
 	</string>
 	<string id="ui_mcm_rz_ball_info">
-		<text>How NPCs and mutants take your bullets (ballistics preset) and how much stalkers can take overall (toughness by rank). Ammo data: configs\rezone\ammo.ltx. NPC vs NPC fights are calculated by the game as before.</text>
+		<text>How NPCs and mutants take your bullets (ballistics preset) and how much stalkers can take overall (toughness by rank). Ammo data: configs\rezone\ammo.ltx. NPC vs NPC fights are calculated by the game as before. Stalkers in exoskeletons take a bit more damage from you (exo about 10-20 %, heavy exo up to 30 %, head hits unchanged).</text>
 	</string>
 	<string id="ui_mcm_rz_ball_preset">
 		<text>Damage preset</text>
@@ -1804,7 +1804,7 @@
 		<text>Realistic head hits</text>
 	</string>
 	<string id="ui_mcm_rz_ball_head_kill_desc">
-		<text>A hit to the head, eyes or jaw of an NPC without a helmet kills in one shot (a bandana, respirator or gas mask does not protect). Helmets reduce head hits by protection: science suit barely, tactical helmet by about a third, exo and heavier by half or more, so you need more shots. Does not apply to your companions.</text>
+		<text>A hit to the head, eyes or jaw of an NPC without a helmet kills in one shot (a bandana, respirator or gas mask does not protect). Helmets reduce head hits by protection: science suit barely, tactical helmet by about a third, exo and heavier by half or more, so you need more shots. Does not apply to your companions. A hit to the face (eyes, jaw or forehead from the front) gets through a helmet more easily than a hit from the side or the back: the visor and face part protect only about 60 %.</text>
 	</string>
 	<string id="ui_mcm_rz_ball_ricochet">
 		<text>Metal ricochet off your armor</text>
