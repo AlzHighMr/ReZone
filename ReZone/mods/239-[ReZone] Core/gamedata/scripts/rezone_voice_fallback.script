@@ -1,0 +1,72 @@
+SAMPLES = { "fight\\attack\\attack_", "fight\\enemy\\enemy_", "states\\idle\\idle_", "fight\\searching_enemy\\search_" }
+MAX_VARIANT = 6
+
+local has_cache = {}
+local alt_cache = {}
+local swapped = {}
+
+local function log(fmt, ...)
+	if rezone_core and rezone_core.log then rezone_core.log(fmt, ...) end
+end
+
+local function has_voice(prefix)
+	local v = has_cache[prefix]
+	if v ~= nil then return v end
+	v = false
+	local fs = getFS()
+	for _, s in ipairs(SAMPLES) do
+		if fs:exist("$game_sounds$", prefix .. s .. "1.ogg") or fs:exist("$game_sounds$", prefix .. s .. ".ogg") then
+			v = true
+			break
+		end
+	end
+	has_cache[prefix] = v
+	return v
+end
+
+function fallback(prefix)
+	if type(prefix) ~= "string" then return end
+	local alt = alt_cache[prefix]
+	if alt ~= nil then return alt or nil end
+	alt = false
+	local head, fac, num = prefix:match("^(characters_voice\\human\\)([%a]+)_(%d+)\\$")
+	if head and not has_voice(prefix) then
+		for i = 1, MAX_VARIANT do
+			if tostring(i) ~= num then
+				local cand = head .. fac .. "_" .. i .. "\\"
+				if has_voice(cand) then alt = cand break end
+			end
+		end
+	end
+	alt_cache[prefix] = alt
+	if alt then log("hlasy NPC: %s chybi - pouzije se %s", prefix, alt) end
+	return alt or nil
+end
+
+local function hook()
+	local _, S = pcall(function() return sound_theme end)
+	if not (S and type(S.init_npc_sound) == "function") or rawget(S, "__rz_voice_fb") then return end
+	rawset(S, "__rz_voice_fb", true)
+	local orig = S.init_npc_sound
+	S.init_npc_sound = function(npc, ...)
+		if npc and npc.sound_prefix then
+			local ok, cur = pcall(npc.sound_prefix, npc)
+			local alt = ok and fallback(cur)
+			if alt then
+				pcall(npc.sound_prefix, npc, alt)
+				swapped[alt] = (swapped[alt] or 0) + 1
+			end
+		end
+		return orig(npc, ...)
+	end
+end
+
+function diag_state()
+	local t = {}
+	for p, a in pairs(alt_cache) do if a then t[#t + 1] = p .. " -> " .. a end end
+	return { swaps = t, count = swapped }
+end
+
+function on_game_start()
+	pcall(hook)
+end
