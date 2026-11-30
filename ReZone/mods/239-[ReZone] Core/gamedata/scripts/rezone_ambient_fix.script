@@ -6,6 +6,18 @@ local function part_of_day()
 	return "night"
 end
 
+local function dbg_on()
+	return rezone_core and rezone_core.debug_on()
+end
+
+local said = {}
+
+local function once(key, fmt, ...)
+	if not dbg_on() or said[key] then return end
+	said[key] = true
+	printf(fmt, ...)
+end
+
 local snd_ok = {}
 
 local function sound_exists(f)
@@ -29,12 +41,20 @@ local function clean_parse_list(ini, sec, key, ...)
 		local f = tostring(t[i] or ""):gsub("^%s+", ""):gsub("%s+$", "")
 		if sound_exists(f) then
 			out[#out + 1] = f
-		elseif rezone_core and rezone_core.debug_on() then
-			printf("! [ReZone] ambient: [%s] zvuk '%s' neexistuje, vynechan", tostring(sec), f)
+		else
+			once("miss:" .. tostring(sec) .. ":" .. f, "! [ReZone] ambient: [%s] zvuk '%s' neexistuje, vynechan", tostring(sec), f)
 		end
 	end
 	if #out == 0 then out[1] = "$no_sound" end
 	return out
+end
+
+local last_state = nil
+
+local function state(key, fmt, ...)
+	if key == last_state then return end
+	last_state = key
+	if dbg_on() then printf("[ReZone] ambient: " .. fmt, ...) end
 end
 
 local function patch()
@@ -43,26 +63,23 @@ local function patch()
 	sa.__rz_ambient_fix = true
 	sa.parse_list = clean_parse_list
 	local orig = sa.reset_settings
-	local function dbg(fmt, ...)
-		if rezone_core and rezone_core.debug_on() then printf("[ReZone] ambient: " .. fmt, ...) end
-	end
 	sa.reset_settings = function(level_name, ambient)
+		local lv, am = tostring(level_name), tostring(ambient)
 		if orig(level_name, ambient) then
-			dbg("%s / %s ok", tostring(level_name), tostring(ambient))
+			state(lv .. "|" .. am .. "|ok", "%s / %s ok", lv, am)
 			return true
 		end
-		dbg("%s / %s has no sound channels", tostring(level_name), tostring(ambient))
 		if not level_name then return false end
 		local alt = part_of_day()
 		if alt ~= ambient and orig(level_name, alt) then
-			dbg("%s / using %s instead", level_name, alt)
+			state(lv .. "|" .. am .. "|" .. alt, "%s / %s nema zvukove kanaly, pouzito %s", lv, am, alt)
 			return true
 		end
 		if alt ~= "day" and ambient ~= "day" and orig(level_name, "day") then
-			dbg("%s / using day instead", level_name)
+			state(lv .. "|" .. am .. "|day", "%s / %s nema zvukove kanaly, pouzito day", lv, am)
 			return true
 		end
-		dbg("%s / ambient sounds off", level_name)
+		state(lv .. "|" .. am .. "|off", "%s / %s nema zvukove kanaly, ambient vypnut", lv, am)
 		return false
 	end
 end
@@ -75,45 +92,32 @@ local function hook_dbg()
 	if not sa or sa.__rz_ambient_dbg then return end
 	sa.__rz_ambient_dbg = true
 	local orig_upd = sa.update_ambient
-	local last_report = 0
 	wrapper = function(...)
 		calls = calls + 1
 		local ok, res = pcall(orig_upd, ...)
-		local on = rezone_core and rezone_core.debug_on()
 		if not ok then
-			if on then printf("! [ReZone] sound_ambient | update error: %s", tostring(res)) end
+			once("err:" .. tostring(res), "! [ReZone] sound_ambient | chyba update: %s", tostring(res))
 			return false
-		end
-		if on then
-			local t = time_global()
-			if t - last_report > 15000 then
-				last_report = t
-				printf("[ReZone] sound_ambient | timer alive, %s ticks", tostring(calls))
-			end
-			if res == true then printf("! [ReZone] sound_ambient | timer stopped (no sound channels for this level/ambient)") end
 		end
 		return res
 	end
 	sa.update_ambient = wrapper
-	sa.print_dbg = function(fmt, ...)
-		if rezone_core and rezone_core.debug_on() then printf("[ReZone] sound_ambient | " .. fmt, ...) end
-	end
+	sa.print_dbg = function() end
 end
 
 local function watchdog()
 	if calls == 0 and wrapper then
 		local sa = sound_ambient
-		if rezone_core and rezone_core.debug_on() then
-			printf("! [ReZone] ambient: timer never ran, update_ambient replaced by another mod = %s, restarting", tostring(sa and sa.update_ambient ~= wrapper))
-		end
+		once("watchdog", "! [ReZone] ambient: casovac nebezel, update_ambient nahrazen jinym modem = %s, restart", tostring(sa and sa.update_ambient ~= wrapper))
 		CreateTimeEvent("sound_channels", "update_ambient", 1, wrapper)
 	end
 	return true
 end
 
 local function actor_on_first_update()
+	last_state = nil
 	CreateTimeEvent("rz_ambient_fix", "watchdog", 10, watchdog)
-	if not (rezone_core and rezone_core.debug_on()) then return end
+	if not dbg_on() then return end
 	local ok, v = pcall(ui_options.get, "sound/environment/ambient_volume")
 	printf("[ReZone] ambient: ambient_volume = %s, wind = %s", tostring(ok and v), tostring(ui_options.get("sound/environment/wind_sound")))
 end
