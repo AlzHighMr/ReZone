@@ -4,8 +4,8 @@ KNOWN = {
 	cs  = { series = "trilogy", order = 2 },
 	cop = { series = "trilogy", order = 3 },
 	bor = { series = "trilogy", order = 4 },
-	inc = { series = "vivient", order = 1 },
-	dc  = { series = "vivient", order = 2 },
+	dc  = { series = "vivient", order = 1 },
+	inc = { series = "vivient", order = 2 },
 	at  = { series = "vivient", order = 3 },
 }
 
@@ -23,11 +23,11 @@ function get(id) return REG[id] end
 
 local function series_of(s)
 	local k = KNOWN[s.id]
-	return s.series or (k and k.series) or "other"
+	return (k and k.series) or s.series or "other"
 end
 local function order_of(s)
 	local k = KNOWN[s.id]
-	return tonumber(s.order or (k and k.order)) or 99
+	return tonumber((k and k.order) or s.order) or 99
 end
 local function series_rank(name)
 	for i, n in ipairs(SERIES) do if n == name then return i end end

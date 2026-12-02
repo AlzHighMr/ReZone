@@ -1,0 +1,152 @@
+local TICK = 150
+local next_t = 0
+local in_scene = false
+local info_off, fid_off = false, false
+
+local function dbg(fmt, ...)
+	if rezone_core and rezone_core.dbg then rezone_core.dbg("[rezone_scene_ui] " .. fmt, ...) end
+end
+
+local function cfg_get()
+	local ok, v = pcall(function() return axr_main.config:r_value("rezone_scene", "hud_info_off", 0) end)
+	return ok and (v == "1" or v == 1 or v == true)
+end
+local function cfg_set(on)
+	pcall(function()
+		axr_main.config:w_value("rezone_scene", "hud_info_off", on and "1" or "0")
+		axr_main.config:save()
+	end)
+end
+
+local function console_on(name)
+	local ok, v = pcall(get_console_cmd, 1, name)
+	return ok and v == true
+end
+
+local function dialog_open()
+	local f = level.top_input_receiver
+	if f then
+		local ok, v = pcall(f)
+		if ok then return v == true end
+	end
+	local ok, v = pcall(Check_UI)
+	return ok and v == true
+end
+
+local function scene_now()
+	if not (db.actor and db.actor:alive()) then return false end
+	local f = level.is_input_captured
+	if not f then return false end
+	local ok, captured = pcall(f)
+	return ok and captured == true and not dialog_open()
+end
+
+local function fid_mod()
+	local ok, ex = pcall(function() return getFS():exist("$game_scripts$", "factionID_hud_mcm.script") end)
+	if not (ok and ex) then return nil end
+	local m = rawget(_G, "factionID_hud_mcm")
+	if m == nil then pcall(function() m = factionID_hud_mcm end) end
+	return m
+end
+
+local icp = false
+local function registered(name, f)
+	if icp == false then
+		icp = nil
+		local cs = axr_main and axr_main.callback_set
+		if cs and debug and debug.getupvalue then
+			for i = 1, 30 do
+				local n, v = debug.getupvalue(cs, i)
+				if not n then break end
+				if n == "intercepts" and type(v) == "table" then icp = v break end
+			end
+		end
+	end
+	if not icp then return nil end
+	return icp[name] ~= nil and icp[name][f] == true
+end
+
+local function enter()
+	in_scene = true
+	rawset(_G, "__rz_scene_ui", true)
+	if console_on("hud_info") then
+		exec_console_cmd("hud_info off")
+		info_off = true
+		cfg_set(true)
+	end
+	local m = fid_mod()
+	if m and m.actor_on_update and registered("actor_on_update", m.actor_on_update) == true then
+		pcall(UnregisterScriptCallback, "actor_on_update", m.actor_on_update)
+		if m.deactivate_hud then pcall(m.deactivate_hud) end
+		fid_off = true
+	end
+	dbg("scena: skryto hud_info=%s faction_id=%s", tostring(info_off), tostring(fid_off))
+end
+
+local function leave()
+	in_scene = false
+	rawset(_G, "__rz_scene_ui", false)
+	if info_off then
+		info_off = false
+		exec_console_cmd("hud_info on")
+		cfg_set(false)
+	end
+	if fid_off then
+		fid_off = false
+		local m = fid_mod()
+		if m and m.actor_on_update then
+			pcall(RegisterScriptCallback, "actor_on_update", m.actor_on_update)
+			if m.activate_hud then pcall(m.activate_hud) end
+		end
+	end
+	dbg("scena skoncila: hud obnoven")
+end
+
+local function update()
+	local t = time_global()
+	if t < next_t then return end
+	next_t = t + TICK
+	local s = scene_now()
+	if s and not in_scene then enter()
+	elseif not s and in_scene then leave() end
+	if in_scene and GetCursorVisible and SetCursorVisible then
+		local ok, vis = pcall(GetCursorVisible)
+		if ok and vis then pcall(SetCursorVisible, false) end
+	end
+end
+
+local function first_update()
+	if cfg_get() and not in_scene then
+		exec_console_cmd("hud_info on")
+		cfg_set(false)
+		dbg("hud_info obnoven po predchozi scene")
+	end
+end
+
+local function guard_squads()
+	local cls = sim_squad_scripted and sim_squad_scripted.sim_squad_scripted
+	if not cls or rawget(sim_squad_scripted, "__rz_smart_guard") then return end
+	rawset(sim_squad_scripted, "__rz_smart_guard", true)
+	local orig = cls.assign_smart
+	cls.assign_smart = function(self, smart, old_smart_id, ...)
+		if old_smart_id and old_smart_id ~= 65535 then
+			local old = alife_object(old_smart_id)
+			if old and not old.unregister_npc then
+				dbg("squad %s: stary smart %s neni smart (%s), preskoceno", tostring(self:name()), tostring(old_smart_id), tostring(old:section_name()))
+				old_smart_id = nil
+			end
+		end
+		if smart and not smart.register_npc then
+			dbg("squad %s: cil %s neni smart, preskoceno", tostring(self:name()), tostring(smart.id))
+			return
+		end
+		return orig(self, smart, old_smart_id, ...)
+	end
+end
+
+function on_game_start()
+	pcall(guard_squads)
+	RegisterScriptCallback("actor_on_first_update", function() pcall(first_update) end)
+	RegisterScriptCallback("actor_on_update", function() pcall(update) end)
+	RegisterScriptCallback("actor_on_net_destroy", function() if in_scene then pcall(leave) end end)
+end
