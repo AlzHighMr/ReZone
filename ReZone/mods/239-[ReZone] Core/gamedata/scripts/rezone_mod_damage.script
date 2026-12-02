@@ -15,14 +15,42 @@ for _, k in ipairs(rezone_presets.HIT_TYPES) do
 	if hit[k] then HIT_ID[k] = hit[k]; HIT_NAME[hit[k]] = k end
 end
 
+local BLEED = {}
+if hit.fire_wound then BLEED[hit.fire_wound] = true end
+if hit.wound then BLEED[hit.wound] = true end
+local pend = nil
+
 local function actor_on_before_hit(shit, bone_id, flags)
 	if not (shit and shit.power > 0) then return end
 	local m = by_type[shit.type]
 	if not m then return end
 	local p = shit.power
+	if m > 1 and BLEED[shit.type] and db.actor then
+		pend = { h = db.actor.health, m = m, t = time_global(), ty = shit.type }
+		if core.debug_on() then
+			core.log("poskozeni hrace: %s %.3f, zdravi x %.2f po zasahu, krvaceni beze zmeny (kost %s)", HIT_NAME[shit.type] or tostring(shit.type), p, m, tostring(bone_id))
+		end
+		return
+	end
 	shit.power = p * m
 	if core.debug_on() then
 		core.log("poskozeni hrace: %s %.3f x %.2f = %.3f (kost %s)", HIT_NAME[shit.type] or tostring(shit.type), p, m, shit.power, tostring(bone_id))
+	end
+end
+
+local function actor_on_hit(obj, amount, dir, who, bone)
+	local q = pend
+	pend = nil
+	if not q or time_global() - q.t > 300 then return end
+	local a = db.actor
+	if not (a and a:alive()) then return end
+	if get_console_cmd(1, "g_god") then return end
+	local lost = q.h - a.health
+	if lost <= 0 then return end
+	local extra = lost * (q.m - 1)
+	a:change_health(-extra)
+	if core.debug_on() then
+		core.log("poskozeni hrace: %s ztrata %.3f + %.3f (x %.2f)", HIT_NAME[q.ty] or tostring(q.ty), lost, extra, q.m)
 	end
 end
 
@@ -61,8 +89,11 @@ local function set_registered(on)
 	registered = on
 	if on then
 		RegisterScriptCallback("actor_on_before_hit", actor_on_before_hit)
+		RegisterScriptCallback("actor_on_hit_callback", actor_on_hit)
 	else
 		UnregisterScriptCallback("actor_on_before_hit", actor_on_before_hit)
+		UnregisterScriptCallback("actor_on_hit_callback", actor_on_hit)
+		pend = nil
 	end
 	core.log("poskozeni hrace: %s", on and "zapnuto" or "vse x1, vypnuto")
 end

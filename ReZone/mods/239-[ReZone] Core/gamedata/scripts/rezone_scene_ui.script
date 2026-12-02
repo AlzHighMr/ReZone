@@ -23,22 +23,48 @@ local function console_on(name)
 	return ok and v == true
 end
 
+local function menu_open()
+	local ok, v = pcall(function()
+		local am = ActorMenu
+		if not am then return false end
+		local pda = am.get_pda_menu and am.get_pda_menu()
+		if pda and pda:IsShown() then return true end
+		local inv = am.get_actor_menu and am.get_actor_menu()
+		if inv and inv:IsShown() then return true end
+		if am.get_menu_mode and (am.get_menu_mode() or 0) ~= 0 then return true end
+		return false
+	end)
+	return ok and v == true
+end
+
 local function dialog_open()
-	local f = level.top_input_receiver
-	if f then
-		local ok, v = pcall(f)
-		if ok then return v == true end
+	if menu_open() then return true end
+	for _, t in ipairs({ rawget(_G, "game"), rawget(_G, "level") }) do
+		local f = t and t.top_input_receiver
+		if f then
+			local ok, v = pcall(f)
+			if ok and v then return true end
+			if ok then break end
+		end
 	end
 	local ok, v = pcall(Check_UI)
 	return ok and v == true
 end
 
+local function captured()
+	for _, t in ipairs({ rawget(_G, "level"), rawget(_G, "game") }) do
+		local f = t and t.is_input_captured
+		if f then
+			local ok, v = pcall(f)
+			if ok then return v == true end
+		end
+	end
+	return false
+end
+
 local function scene_now()
 	if not (db.actor and db.actor:alive()) then return false end
-	local f = level.is_input_captured
-	if not f then return false end
-	local ok, captured = pcall(f)
-	return ok and captured == true and not dialog_open()
+	return captured() and not dialog_open()
 end
 
 local function fid_mod()
