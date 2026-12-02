@@ -1,4 +1,4 @@
-VERSION = "2.6.53"
+VERSION = "2.6.55"
 
 ROOT = "rezone"
 TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_SURV, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_survival", "rz_other"
@@ -555,6 +555,7 @@ local function ot_menu()
 		line("l1"),
 		{ id = "mm_bg_video", type = "list", val = 0, def = "default", content = content, no_str = true, hint = "rz_menu_mm_bg_video" },
 		check("story_menu", true, "rz_menu_story_menu"),
+		check("story_stash", true, "rz_menu_story_stash"),
 		desc("n", "ui_mcm_rz_menu_note", CLR_NOTE),
 	})
 end

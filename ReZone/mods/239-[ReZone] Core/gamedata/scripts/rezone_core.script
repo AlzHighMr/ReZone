@@ -101,7 +101,39 @@ local function mcm_ready()
 	return m and m.get and not (m.is_gathering and m.is_gathering())
 end
 
+function in_game()
+	local d = rawget(_G, "db")
+	return d ~= nil and d.actor ~= nil
+end
+
+function mcm_raw(path, def, as_string)
+	local v
+	pcall(function()
+		local c = axr_main and axr_main.config
+		if c then v = c:r_value("mcm", path, 0) end
+	end)
+	if v == nil or v == "" then return def end
+	if as_string then return tostring(v) end
+	if v == "true" or v == true then return true end
+	if v == "false" or v == false then return false end
+	local n = tonumber(v)
+	if n then return n end
+	return v
+end
+
+function mcm_value(path, def, as_string)
+	if in_game() and mcm_ready() then
+		local ok, v = pcall(ui_mcm.get, path)
+		if ok and v ~= nil then return v end
+		return def
+	end
+	return mcm_raw(path, def, as_string)
+end
+
 function debug_on()
+	if not in_game() then
+		return mcm_raw(ROOT .. "/rz_other/rz_debug/debug", false) == true
+	end
 	if not debug_known then
 		local p = ROOT .. "/rz_other/rz_debug/debug"
 		local v
@@ -121,6 +153,11 @@ function get(path)
 		return v
 	end
 
+	if not in_game() then
+		v = mcm_raw(path, nil)
+		if v == nil then v = default(path) end
+		return v
+	end
 	if mcm_ready() then
 		v = ui_mcm.get(path)
 	end
@@ -147,6 +184,7 @@ function mcm_has(path)
 end
 
 function foreign_get(path)
+	if not in_game() then return mcm_raw(path, nil) end
 	if mcm_ready() and mcm_has(path) then
 		return ui_mcm.get(path)
 	end

@@ -60,7 +60,7 @@ function mcm_content()
 end
 
 local function chosen()
-	local v = ui_mcm and ui_mcm.get(PATH) or "default"
+	local v = rezone_core.mcm_value(PATH, "default", true) or "default"
 	if v == "random" then
 		local l = list_videos()
 		if #l == 0 then return nil end
@@ -101,7 +101,7 @@ local setting
 local video, vw, vh
 
 local function refresh()
-	local v = ui_mcm and ui_mcm.get(PATH) or "default"
+	local v = rezone_core.mcm_value(PATH, "default", true) or "default"
 	if v == setting then return false end
 	local old = video
 	setting = v

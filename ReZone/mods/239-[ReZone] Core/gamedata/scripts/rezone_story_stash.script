@@ -1,0 +1,196 @@
+local INI = "misc\\rezone_story_stashes.ltx"
+local MCM_PATH = "rezone/rz_other/rz_menu/story_stash"
+local SPOT = "treasure_searched"
+
+local defs = nil
+local by_info = {}
+local pending = {}
+
+local function dbg(fmt, ...)
+	if rezone_core and rezone_core.dbg then rezone_core.dbg("[rezone_story_stash] " .. fmt, ...) end
+end
+
+local function enabled()
+	local v = true
+	pcall(function() if rezone_core.mcm_value(MCM_PATH, true) == false then v = false end end)
+	return v
+end
+
+local function trim(s) return (string.gsub(s or "", "^%s*(.-)%s*$", "%1")) end
+
+local function parse_items(str)
+	local out = {}
+	for part in string.gmatch(str or "", "[^,]+") do
+		local sec, cnt, ch = string.match(trim(part), "^([^:%s]+)%s*:?%s*(%d*)%s*:?%s*(%d*)$")
+		if sec then
+			out[#out + 1] = { sec = sec, cnt = tonumber(cnt) or 1, ch = tonumber(ch) or 100 }
+		end
+	end
+	return out
+end
+
+local function load_defs()
+	if defs then return defs end
+	defs = {}
+	local ok, ini = pcall(ini_file, INI)
+	if not (ok and ini) then return defs end
+	local n = 0
+	pcall(function()
+		ini:section_for_each(function(sec)
+			local info = ini:r_string_ex(sec, "info")
+			local lvl = ini:r_string_ex(sec, "level")
+			if info and lvl then
+				local d = {
+					id = sec,
+					info = info,
+					story_info = ini:r_string_ex(sec, "story_info"),
+					level = lvl,
+					box = ini:r_string_ex(sec, "box"),
+					items = parse_items(ini:r_string_ex(sec, "items")),
+				}
+				defs[sec] = d
+				by_info[info] = by_info[info] or {}
+				table.insert(by_info[info], d)
+				n = n + 1
+			end
+		end)
+	end)
+	dbg("nacteno %s skrysi", n)
+	return defs
+end
+
+local function given(d)
+	return load_var(db.actor, "rz_sstash_" .. d.id, nil) ~= nil
+end
+
+local function mark(d, v)
+	save_var(db.actor, "rz_sstash_" .. d.id, v)
+end
+
+local function level_of(se)
+	local ok, l = pcall(function() return alife():level_name(game_graph():vertex(se.m_game_vertex_id):level_id()) end)
+	return ok and l or nil
+end
+
+local function pick_box(d)
+	local tm = treasure_manager
+	local caches = tm and tm.caches
+	if type(caches) ~= "table" then return nil end
+	local function free(id)
+		if caches[id] ~= false then return false end
+		local ok, has = pcall(level.map_has_object_spot, id, SPOT)
+		if ok and has and has ~= 0 then return false end
+		local ok2, has2 = pcall(level.map_has_object_spot, id, "treasure")
+		if ok2 and has2 and has2 ~= 0 then return false end
+		return true
+	end
+	if d.box then
+		for id in pairs(caches) do
+			local se = alife_object(id)
+			if se and se:name() == d.box and free(id) then return id end
+		end
+	end
+	local pref, rest = {}, {}
+	for id in pairs(caches) do
+		if free(id) then
+			local se = alife_object(id)
+			if se and level_of(se) == d.level then
+				local nm = se:name()
+				if string.find(nm, "inventory_box", 1, true) then pref[#pref + 1] = id
+				elseif not (string.find(nm, "^soc_") or string.find(nm, "^cs_") or string.find(nm, "^cop_") or string.find(nm, "^rz_")) then rest[#rest + 1] = id end
+			end
+		end
+	end
+	local t = #pref > 0 and pref or rest
+	if #t == 0 then return nil end
+	return t[math.random(#t)]
+end
+
+local function roll(d)
+	local content = {}
+	for _, it in ipairs(d.items) do
+		if ini_sys:section_exist(it.sec) then
+			if math.random(100) <= it.ch then
+				for i = 1, it.cnt do content[#content + 1] = it.sec end
+			end
+		else
+			dbg("%s: sekce %s neexistuje, preskoceno", d.id, it.sec)
+		end
+	end
+	return content
+end
+
+local function tr_or(id, def)
+	local s = game.translate_string(id)
+	return s ~= id and s or def
+end
+
+local function give(d)
+	if not (db.actor and enabled()) then return false end
+	if given(d) then return true end
+	if d.story_info and not has_alife_info(d.story_info) then return false end
+	local id = pick_box(d)
+	if not id then
+		dbg("%s: na %s neni volna bedna", d.id, d.level)
+		return false
+	end
+	local content = roll(d)
+	if #content == 0 then
+		for _, it in ipairs(d.items) do
+			if ini_sys:section_exist(it.sec) then content[1] = it.sec break end
+		end
+		if #content == 0 then
+			mark(d, 0)
+			return true
+		end
+	end
+	treasure_manager.caches[id] = table.concat(content, ",")
+	local name = tr_or("st_rz_sstash_" .. d.id .. "_name", tr_or("st_rz_sstash_name", ""))
+	local desc = tr_or("st_rz_sstash_" .. d.id .. "_descr", "")
+	local hint = "%c[255,255,160,0]" .. name .. (desc ~= "" and ("\\n%c[default]" .. desc) or "")
+	if level.map_has_object_spot(id, SPOT) == 0 then
+		level.map_add_object_spot_ser(id, SPOT, hint)
+	end
+	pcall(news_manager.send_treasure, 0)
+	mark(d, id)
+	dbg("%s: bedna %s, obsah %s", d.id, id, treasure_manager.caches[id])
+	return true
+end
+
+local function try(list)
+	for _, d in ipairs(list or {}) do
+		if not given(d) and not give(d) then pending[d.id] = d end
+	end
+end
+
+local function on_info(obj, info_id)
+	if not by_info[info_id] then return end
+	try(by_info[info_id])
+end
+
+local next_t = 0
+local function on_update()
+	if not next(pending) then return end
+	local t = time_global()
+	if t < next_t then return end
+	next_t = t + 10000
+	for k, d in pairs(pending) do
+		if given(d) or give(d) then pending[k] = nil end
+	end
+end
+
+local function first_update()
+	load_defs()
+	for _, d in pairs(defs) do
+		if not given(d) and has_alife_info(d.info) then
+			if not give(d) then pending[d.id] = d end
+		end
+	end
+end
+
+function on_game_start()
+	load_defs()
+	RegisterScriptCallback("actor_on_info_callback", function(obj, info_id) pcall(on_info, obj, info_id) end)
+	RegisterScriptCallback("actor_on_first_update", function() pcall(first_update) end)
+	RegisterScriptCallback("actor_on_update", function() pcall(on_update) end)
+end

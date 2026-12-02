@@ -30,11 +30,15 @@ end
 
 function enabled()
 	local v = true
-	pcall(function() if ui_mcm then local x = ui_mcm.get(MCM_PATH) if x == false then v = false end end end)
-	local m = rawget(_G, "trilogy_mcm")
-	if m and m.get then
-		local ok, x = pcall(m.get, "general", "start_menu", true)
-		if ok and x == false then v = false end
+	if rezone_core.mcm_value(MCM_PATH, true) == false then v = false end
+	if rezone_core.in_game() then
+		local m = rawget(_G, "trilogy_mcm")
+		if m and m.get then
+			local ok, x = pcall(m.get, "general", "start_menu", true)
+			if ok and x == false then v = false end
+		end
+	elseif rezone_core.mcm_raw("trilogy_story/tri_general/start_menu", true) == false then
+		v = false
 	end
 	return v
 end

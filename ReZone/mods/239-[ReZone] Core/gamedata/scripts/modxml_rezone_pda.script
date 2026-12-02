@@ -5,8 +5,7 @@ local FILES = {
 }
 
 local function get(key, def)
-	if not ui_mcm then return def end
-	local ok, v = pcall(ui_mcm.get, PATH .. key)
+	local ok, v = pcall(rezone_core.mcm_value, PATH .. key, def)
 	if not ok or v == nil then return def end
 	return v
 end
