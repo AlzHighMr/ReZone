@@ -1,0 +1,62 @@
+SERIES = { "trilogy", "vivient" }
+KNOWN = {
+	soc = { series = "trilogy", order = 1 },
+	cs  = { series = "trilogy", order = 2 },
+	cop = { series = "trilogy", order = 3 },
+	bor = { series = "trilogy", order = 4 },
+	inc = { series = "vivient", order = 1 },
+	dc  = { series = "vivient", order = 2 },
+	at  = { series = "vivient", order = 3 },
+}
+
+local REG, ORDER = {}, {}
+
+function register(t)
+	if type(t) ~= "table" or type(t.id) ~= "string" or type(t.map) ~= "string" or t.id == "anomaly" then return false end
+	if not REG[t.id] then ORDER[#ORDER + 1] = t.id end
+	REG[t.id] = t
+	if rezone_core and rezone_core.dbg then rezone_core.dbg("[rezone_stories] pribeh %s (%s)", t.id, t.map) end
+	return true
+end
+
+function get(id) return REG[id] end
+
+local function series_of(s)
+	local k = KNOWN[s.id]
+	return s.series or (k and k.series) or "other"
+end
+local function order_of(s)
+	local k = KNOWN[s.id]
+	return tonumber(s.order or (k and k.order)) or 99
+end
+local function series_rank(name)
+	for i, n in ipairs(SERIES) do if n == name then return i end end
+	return #SERIES + 1
+end
+
+function list()
+	local seen, all = {}, {}
+	local function add(s)
+		if type(s) ~= "table" or type(s.id) ~= "string" or seen[s.id] or s.id == "anomaly" then return end
+		if type(s.map) ~= "string" or type(s.faction) ~= "string" then return end
+		seen[s.id] = true
+		all[#all + 1] = { id = s.id, map = s.map, faction = s.faction, pic = s.pic,
+			panel = s.panel or { h = 1536, fx = 0.5 }, series = series_of(s), order = order_of(s), n = #all }
+	end
+	for _, id in ipairs(ORDER) do add(REG[id]) end
+	local ok, l = pcall(function() return trilogy_dlc and trilogy_dlc.list() end)
+	if ok and type(l) == "table" then for _, s in ipairs(l) do add(s) end end
+	table.sort(all, function(a, b)
+		local ra, rb = series_rank(a.series), series_rank(b.series)
+		if ra ~= rb then return ra < rb end
+		if a.series ~= b.series then return a.series < b.series end
+		if a.order ~= b.order then return a.order < b.order end
+		return a.n < b.n
+	end)
+	return all
+end
+
+function by_map(map)
+	for _, s in ipairs(list()) do if s.map == map then return s end end
+	return nil
+end

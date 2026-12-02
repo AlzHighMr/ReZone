@@ -1,0 +1,546 @@
+local function log(fmt, ...)
+	if rezone_core and rezone_core.dbg then rezone_core.dbg("[rezone_story_menu] " .. fmt, ...) end
+end
+
+local MCM_PATH = "rezone/rz_other/rz_menu/story_menu"
+local STORY_TEX = "ui\\trilogy\\menu_"
+local OWN_TEX = "ui\\rezone\\story_menu\\menu_"
+local ANOMALY = { id = "anomaly", h = 1365, fx = 0.55 }
+local TOP, BOT = 70, 48
+local PH = 768 - TOP - BOT
+local TEXT_MIN = 120
+local DIM = 115
+local GROUP_FROM = 5
+local AW = 180
+
+local ORIG, WRAP = nil, nil
+
+local function vec(x, y) return vector2():set(x, y) end
+local function rgb(a, r, g, b) return GetARGB(a, r, g, b) end
+local function tr(id) return game.translate_string(id) end
+local function tid(p, suf)
+	if p.id == "anomaly" then return "st_rz_story_menu_anomaly_" .. suf end
+	return "st_trilogy_menu_" .. p.id .. "_" .. suf
+end
+local function tr_or(id, fb)
+	local s = game.translate_string(id)
+	if s == id then return fb end
+	return s
+end
+
+function enabled()
+	local v = true
+	pcall(function() if ui_mcm then local x = ui_mcm.get(MCM_PATH) if x == false then v = false end end end)
+	local m = rawget(_G, "trilogy_mcm")
+	if m and m.get then
+		local ok, x = pcall(m.get, "general", "start_menu", true)
+		if ok and x == false then v = false end
+	end
+	return v
+end
+
+local function trilogy_own_menu()
+	local sm = rawget(_G, "trilogy_start_menu")
+	if sm == nil then
+		local ok = pcall(function() sm = trilogy_start_menu end)
+		if not ok then sm = nil end
+	end
+	return sm ~= nil and sm.hook_main_menu ~= nil and sm.core_menu ~= true
+end
+
+local function stories()
+	local ok, l = pcall(function() return rezone_stories.list() end)
+	return ok and type(l) == "table" and l or {}
+end
+
+local function last_choice(list)
+	local c = axr_main and axr_main.config
+	local v = c and c:r_value("rezone_story_menu", "last", 0)
+	if not v and c then v = c:r_value("trilogy_menu", "last", 0) end
+	for i, p in ipairs(list) do if p.id == v then return i end end
+	return 1
+end
+local function save_choice(id)
+	local c = axr_main and axr_main.config
+	if not c then return end
+	pcall(function() c:w_value("rezone_story_menu", "last", id); c:save() end)
+end
+
+local function tex(p, g)
+	return (p.id == "anomaly" and OWN_TEX or STORY_TEX) .. p.id .. (g and "_g" or "")
+end
+
+local function scale()
+	local kx, ky = 1920 / 1024, 1080 / 768
+	pcall(function() kx, ky = device().width / 1024, device().height / 768 end)
+	return kx, ky
+end
+
+function fit(p, x, y, w, h, kx, ky)
+	local a = 1024 / (p.h or 1536)
+	local ph = h * ky
+	local pw = ph * a
+	if pw > w * kx then pw = w * kx; ph = pw / a end
+	local ww, hh = pw / kx, ph / ky
+	return x + (w - ww) / 2, y + h - hh, ww, hh
+end
+
+function fill_rect(p, w, h, kx, ky)
+	local th = p.h or 1536
+	local A = (w * kx) / (h * ky)
+	local rw, rh = th * A, th
+	if rw > 1024 then rw = 1024; rh = 1024 / A end
+	local cx = (p.fx or 0.5) * 1024
+	local x0 = math.max(0, math.min(1024 - rw, cx - rw / 2))
+	local y0 = math.max(0, th - rh)
+	return x0, y0, rw, rh
+end
+
+function columns_layout(list, kx, ky)
+	local pw = 1024 / #list
+	local amax = 0
+	for _, p in ipairs(list) do amax = math.max(amax, 1024 / (p.h or 1536)) end
+	local ih = math.min(pw * kx / amax, (PH - TEXT_MIN) * ky)
+	local out = {}
+	for i, p in ipairs(list) do
+		local a = 1024 / (p.h or 1536)
+		local iw, h2 = ih * a, ih
+		if iw > pw * kx then iw = pw * kx; h2 = iw / a end
+		local w, h = iw / kx, h2 / ky
+		out[i] = { col = { x = (i - 1) * pw, y = TOP, w = pw, h = PH }, img = { x = (i - 1) * pw + (pw - w) / 2, y = TOP + PH - h, w = w, h = h } }
+	end
+	return out, TOP + PH - ih / ky, pw
+end
+
+function group_rows(list)
+	local rows, idx = {}, {}
+	for _, p in ipairs(list) do
+		if p.id ~= "anomaly" then
+			local r = idx[p.series or "other"]
+			if not r then
+				r = { series = p.series or "other", items = {} }
+				rows[#rows + 1] = r
+				idx[r.series] = r
+			end
+			r.items[#r.items + 1] = p
+		end
+	end
+	return rows
+end
+
+function grouped_layout(list, kx, ky)
+	local rows = group_rows(list)
+	local cols = 3
+	for _, r in ipairs(rows) do cols = math.max(cols, #r.items) end
+	local lw = 1024 - AW
+	local cw = lw / cols
+	local rh = PH / math.max(1, #rows)
+	local cells, order = {}, {}
+	for ri, r in ipairs(rows) do
+		local y0 = TOP + (ri - 1) * rh
+		r.y, r.h = y0, rh
+		for ci, p in ipairs(r.items) do
+			local x0 = (ci - 1) * cw
+			local ix, iy, iw, ih = fit(p, x0 + 6, y0 + 62, cw - 12, rh - 68, kx, ky)
+			cells[#cells + 1] = { p = p, row = ri, colx = ci, col = { x = x0, y = y0, w = cw, h = rh }, img = { x = ix, y = iy, w = iw, h = ih } }
+		end
+	end
+	local an = { p = ANOMALY, row = 0, colx = cols + 1, col = { x = lw, y = TOP, w = AW, h = PH }, img = { x = lw, y = TOP, w = AW, h = PH }, fill = true }
+	cells[#cells + 1] = an
+	return cells, rows, cw, cols
+end
+
+class "UIRezoneStoryMenu" (CUIScriptWnd)
+
+function UIRezoneStoryMenu:__init(owner) super()
+	self.owner = owner
+	self:SetWndRect(Frect():set(0, 0, 1024, 768))
+	self:InitControls()
+end
+
+function UIRezoneStoryMenu:__finalize() end
+
+function UIRezoneStoryMenu:Line(x, y, w, h, c)
+	local ln = self.xml:InitStatic("pic", self)
+	ln:InitTexture(OWN_TEX .. "white"); ln:SetStretchTexture(true)
+	ln:SetTextureColor(c)
+	ln:SetWndPos(vec(x, y)); ln:SetWndSize(vec(w, h))
+	return ln
+end
+
+function UIRezoneStoryMenu:Image(p, r, crop)
+	local it = {}
+	for _, k in ipairs({ "g", "c" }) do
+		local s = self.xml:InitStatic("pic", self)
+		s:InitTexture(tex(p, k == "g"))
+		s:SetStretchTexture(true)
+		local rect = crop or Frect():set(0, 0, 1024, p.h or 1536)
+		pcall(function() s:SetTextureRect(rect) end)
+		s:SetWndPos(vec(r.x, r.y)); s:SetWndSize(vec(r.w, r.h))
+		it[k] = s
+	end
+	it.g:SetTextureColor(rgb(255, DIM, DIM, DIM))
+	return it
+end
+
+function UIRezoneStoryMenu:Button(i, r)
+	local b = self.xml:Init3tButton("btn", self)
+	b:SetWndPos(vec(r.x, r.y)); b:SetWndSize(vec(r.w, r.h))
+	local name = "rz_story_menu_" .. i
+	self:Register(b, name)
+	self:AddCallback(name, ui_events.BUTTON_CLICKED, function() self:Choose(i) end, self)
+	return b
+end
+
+function UIRezoneStoryMenu:InitControls()
+	local xml = CScriptXmlInit()
+	xml:ParseFile("ui_rz_story_menu.xml")
+	self.xml = xml
+	self:Line(0, 0, 1024, 768, rgb(255, 10, 10, 10))
+
+	local list = stories()
+	self.grouped = #list >= GROUP_FROM
+	local panels = {}
+	for _, p in ipairs(list) do panels[#panels + 1] = { id = p.id, h = p.panel and p.panel.h or 1536, fx = p.panel and p.panel.fx or 0.5, series = p.series } end
+	local kx, ky = scale()
+	self.items = {}
+	if self.grouped then
+		local cells, rows = grouped_layout(panels, kx, ky)
+		for ri, r in ipairs(rows) do
+			if ri > 1 then self:Line(0, r.y, 1024 - AW, 1, rgb(255, 72, 68, 60)) end
+			local lb = xml:InitTextWnd("series", self)
+			lb:SetWndPos(vec(10, r.y + 4)); lb:SetWndSize(vec(400, 18))
+			lb:SetText(tr_or("st_rz_story_menu_series_" .. r.series, ""))
+		end
+		for i, c in ipairs(cells) do
+			local it = { p = c.p, row = c.row, colx = c.colx }
+			if c.fill then
+				local x0, y0, rw, rh = fill_rect(c.p, c.img.w, c.img.h, kx, ky)
+				local img = self:Image(c.p, c.img, Frect():set(x0, y0, x0 + rw, y0 + rh))
+				it.g, it.c = img.g, img.c
+				local band = self:Line(c.col.x, c.col.y, c.col.w, 64, rgb(150, 0, 0, 0))
+				it.band = band
+				it.title = xml:InitTextWnd("ctitle", self)
+				it.title:SetWndPos(vec(c.col.x + 4, c.col.y + 12)); it.title:SetWndSize(vec(c.col.w - 8, 40))
+			else
+				local img = self:Image(c.p, c.img)
+				it.g, it.c = img.g, img.c
+				if c.colx > 1 then self:Line(c.col.x - 1, c.col.y + 4, 2, c.col.h - 8, rgb(255, 0, 0, 0)) end
+				it.title = xml:InitTextWnd("ctitle", self)
+				it.title:SetWndPos(vec(c.col.x + 4, c.col.y + 20)); it.title:SetWndSize(vec(c.col.w - 8, 40))
+			end
+			it.title:SetText(tr(tid(c.p, "title")))
+			it.btn = self:Button(i, c.col)
+			self.items[i] = it
+		end
+		self:Line(1024 - AW - 1, TOP, 2, PH, rgb(255, 72, 68, 60))
+		self.bdesc = xml:InitTextWnd("bdesc", self)
+		self.bdesc:SetWndPos(vec(230, TOP + PH + 2)); self.bdesc:SetWndSize(vec(1024 - 230 - 24, BOT - 4))
+	else
+		panels[#panels + 1] = ANOMALY
+		local L, img_top, pw = columns_layout(panels, kx, ky)
+		local mid = (TOP + img_top) / 2 + 4
+		for i, p in ipairs(panels) do
+			local x = (i - 1) * pw
+			local it = { p = p, row = 1, colx = i }
+			local img = self:Image(p, L[i].img)
+			it.g, it.c = img.g, img.c
+			if i > 1 then self:Line(x - 1, TOP, 2, PH, rgb(255, 0, 0, 0)) end
+			it.title = xml:InitTextWnd("title", self)
+			it.title:SetWndPos(vec(x + 8, mid - 72)); it.title:SetWndSize(vec(pw - 16, 70))
+			it.title:SetText(tr(tid(p, "title")))
+			it.text = xml:InitTextWnd("desc", self)
+			it.text:SetWndPos(vec(x + 10, mid + 2)); it.text:SetWndSize(vec(pw - 20, 40))
+			it.text:SetText(tr(tid(p, "text")))
+			it.btn = self:Button(i, L[i].col)
+			self.items[i] = it
+		end
+	end
+
+	for _, y in ipairs({ TOP - 1, TOP + PH }) do self:Line(0, y, 1024, 1, rgb(255, 72, 68, 60)) end
+	local hd = xml:InitTextWnd("header", self)
+	hd:SetWndPos(vec(38, 6)); hd:SetWndSize(vec(500, 58))
+	hd:SetText(tr("st_rz_story_menu_header"))
+	local hint = xml:InitTextWnd("hint", self)
+	hint:SetWndPos(vec(500, 22)); hint:SetWndSize(vec(486, 30))
+	hint:SetText(tr("st_rz_story_menu_hint"))
+
+	self.back_txt = xml:InitTextWnd("back", self)
+	self.back_txt:SetWndPos(vec(38, TOP + PH + 5)); self.back_txt:SetWndSize(vec(200, 40))
+	self.back_txt:SetText(tr("st_rz_story_menu_back"))
+	self.back = xml:Init3tButton("btn", self)
+	self.back:SetWndPos(vec(30, TOP + PH + 2)); self.back:SetWndSize(vec(160, 44))
+	self:Register(self.back, "rz_story_menu_back")
+	self:AddCallback("rz_story_menu_back", ui_events.BUTTON_CLICKED, self.OnBack, self)
+
+	local pl = {}
+	for i, it in ipairs(self.items) do pl[i] = it.p end
+	self:SetActive(last_choice(pl))
+	log("nabidka: %d pribehu, %s", #list, self.grouped and "rady podle serie" or "sloupce")
+end
+
+function UIRezoneStoryMenu:SetActive(i)
+	if self.active == i or not self.items[i] then return end
+	self.active = i
+	for k, it in ipairs(self.items) do
+		local on = k == i
+		it.c:Show(on)
+		it.g:Show(not on)
+		it.title:SetTextColor(on and rgb(255, 245, 243, 235) or rgb(255, 160, 158, 150))
+		if it.text then it.text:SetTextColor(on and rgb(255, 225, 222, 210) or rgb(255, 130, 128, 122)) end
+	end
+	if self.bdesc then
+		local p = self.items[i].p
+		self.bdesc:SetText((string.gsub(tr(tid(p, "text")), "\\n", " ")))
+	end
+end
+
+function UIRezoneStoryMenu:Update()
+	CUIScriptWnd.Update(self)
+	for i, it in ipairs(self.items or {}) do
+		if it.btn:IsCursorOverWindow() then self:SetActive(i) break end
+	end
+	if self.back and self.back_txt then
+		self.back_txt:SetTextColor(self.back:IsCursorOverWindow() and rgb(255, 240, 200, 90) or rgb(255, 225, 222, 212))
+	end
+end
+
+function UIRezoneStoryMenu:Vertical(dir)
+	local cur = self.items[self.active or 1]
+	if not cur or not self.grouped or cur.row == 0 then return end
+	local want, best, bd = cur.row + dir, nil, 1e9
+	for i, it in ipairs(self.items) do
+		if it.row == want then
+			local d = math.abs(it.colx - cur.colx)
+			if d < bd then best, bd = i, d end
+		end
+	end
+	if best then self:SetActive(best) end
+end
+
+function UIRezoneStoryMenu:OnKeyboard(dik, action)
+	local res = CUIScriptWnd.OnKeyboard(self, dik, action)
+	if res == false and action == ui_events.WINDOW_KEY_PRESSED then
+		if dik == DIK_keys.DIK_ESCAPE then self:OnBack()
+		elseif dik == DIK_keys.DIK_LEFT then self:SetActive(math.max(1, (self.active or 1) - 1))
+		elseif dik == DIK_keys.DIK_RIGHT then self:SetActive(math.min(#self.items, (self.active or 1) + 1))
+		elseif dik == DIK_keys.DIK_UP then self:Vertical(-1)
+		elseif dik == DIK_keys.DIK_DOWN then self:Vertical(1)
+		elseif dik == DIK_keys.DIK_RETURN or dik == DIK_keys.DIK_NUMPADENTER then self:Choose(self.active or 1) end
+	end
+	return res
+end
+
+function UIRezoneStoryMenu:OnBack()
+	self.owner:ShowDialog(true)
+	self.owner:Show(true)
+	if self:IsShown() then self:HideDialog() end
+	self:Show(false)
+end
+
+function UIRezoneStoryMenu:Choose(i)
+	local it = self.items[i]
+	if not it then return end
+	local id = it.p.id
+	save_choice(id)
+	local ok, dlg = pcall(ui_mm_faction_select.UINewGame, self)
+	if not (ok and dlg) then
+		log("! nabidka nove hry: %s", tostring(dlg))
+		return
+	end
+	local ok2, err = pcall(apply, dlg, id)
+	if not ok2 then log("! vyber pribehu %s: %s", id, tostring(err)) end
+	self.ng = dlg
+	dlg:ShowDialog(true)
+	if self:IsShown() then self:HideDialog() end
+	self:Show(false)
+end
+
+local LOCK_MODES = { "ck_blackroad_mode", "ck_azazel_mode", "ck_warfare", "ck_survival", "ck_conditions", "ck_agony_mode",
+	"ck_agony", "ck_soulslike_mode", "ck_soulslike", "ck_souls_mode", "ck_souls", "ck_treasurehunt_mode", "ck_routes" }
+
+local function story_map(map)
+	for _, s in ipairs(stories()) do if s.map == map then return s end end
+	return nil
+end
+
+local function keep_map(self, map)
+	for i, m in ipairs(self.table_map or {}) do
+		if m == map then
+			self.selected_map = map
+			if self.list_map then
+				pcall(function() self.list_map:SetCurrentIdx(i - 1) end)
+				self.list_map:SetText(game.translate_string("ui_st_" .. map))
+			end
+			if self.UpdateMap then self:UpdateMap() end
+			return true
+		end
+	end
+	return false
+end
+
+local function lock_modes(self, on)
+	for _, n in ipairs(LOCK_MODES) do
+		local ck = self[n]
+		if ck then
+			if on then pcall(function() ck:SetCheck(false) end) end
+			pcall(function() ck:Enable(not on) end)
+		end
+	end
+end
+
+local function cut_story_maps(self)
+	if not self.list_map then return end
+	local t, cut = {}, false
+	for _, map in ipairs(self.table_map or {}) do
+		if story_map(map) then cut = true else t[#t + 1] = map end
+	end
+	if not cut then return end
+	self.table_map = t
+	self.list_map:ClearList()
+	for i = 1, #t do self.list_map:AddItem(game.translate_string("ui_st_" .. t[i]), i) end
+	local idx = 1
+	for i = 1, #t do if t[i] == self.selected_map then idx = i end end
+	self.selected_map = t[idx]
+	pcall(function() self.list_map:SetCurrentIdx(idx - 1) end)
+	self.list_map:SetText(game.translate_string("ui_st_" .. (t[idx] or "random_location")))
+	if self.UpdateMap then self:UpdateMap() end
+end
+
+local function mode_story(self)
+	local id = self and self.__rz_story
+	if not id or id == "anomaly" then return nil end
+	for _, s in ipairs(stories()) do if s.id == id then return s end end
+	return nil
+end
+
+local function select_story(self, s)
+	if self.selected_faction ~= s.faction and self.OnFactionSelect then
+		self.__rz_story_pass = true
+		self:OnFactionSelect(s.faction)
+		self.__rz_story_pass = nil
+	end
+	if not keep_map(self, s.map) then
+		log("! startovni lokace %s neni v nabidce frakce %s", s.map, tostring(self.selected_faction))
+		return false
+	end
+	if self.list_map then self.list_map:Enable(false) end
+	pcall(lock_modes, self, true)
+	return true
+end
+
+function hook_newgame()
+	local m = ui_mm_faction_select
+	local cls = m and m.UINewGame
+	if not cls or rawget(m, "__rz_story_menu") then return end
+	rawset(m, "__rz_story_menu", true)
+	local orig_fs = cls.OnFactionSelect
+	if orig_fs then
+		cls.OnFactionSelect = function(self, faction, ...)
+			local s = mode_story(self)
+			if s and faction ~= s.faction and not self.__rz_story_pass then return end
+			return orig_fs(self, faction, ...)
+		end
+	end
+	local orig_load = cls.LoadMap
+	if orig_load then
+		cls.LoadMap = function(self, ...)
+			local r = orig_load(self, ...)
+			if self.__rz_story == "anomaly" then pcall(cut_story_maps, self)
+			else
+				local s = mode_story(self)
+				if s and self.selected_map ~= s.map then pcall(keep_map, self, s.map) end
+			end
+			return r
+		end
+	end
+	local orig_rnd = cls.OnRandomize
+	if orig_rnd then
+		cls.OnRandomize = function(self, ...)
+			local r = orig_rnd(self, ...)
+			local s = mode_story(self)
+			if s then pcall(select_story, self, s) end
+			return r
+		end
+	end
+	local orig_pf = cls.PopupFaction_Show
+	if orig_pf then
+		cls.PopupFaction_Show = function(self, state, ...)
+			if state and mode_story(self) then return end
+			return orig_pf(self, state, ...)
+		end
+	end
+	local orig_start = cls.OnStartGame
+	if orig_start then
+		cls.OnStartGame = function(self, ...)
+			local s = mode_story(self)
+			if s then pcall(keep_map, self, s.map); pcall(lock_modes, self, true) end
+			local r = orig_start(self, ...)
+			local c = axr_main and axr_main.config
+			if c and s then
+				local got = c:r_value("character_creation", "new_game_map", 3)
+				local fac = c:r_value("character_creation", "new_game_faction", 3)
+				if fac and fac ~= "" and got ~= s.map then
+					c:w_value("character_creation", "new_game_map", s.map)
+					pcall(function() c:save() end)
+					log("start: lokace opravena na %s", s.map)
+				end
+			end
+			return r
+		end
+	end
+end
+
+local function trilogy_apply()
+	local ui = rawget(_G, "modxml_zzz_trilogy_ui")
+	if ui == nil then pcall(function() ui = modxml_zzz_trilogy_ui end) end
+	return ui and ui.apply_mode
+end
+
+function apply(dlg, id)
+	local tri = trilogy_apply()
+	if tri then
+		local known = id == "anomaly" or id == "soc" or id == "cs" or id == "cop"
+		if not known then
+			local ok, t = pcall(function() return trilogy_dlc and trilogy_dlc.get(id) end)
+			known = ok and t ~= nil
+		end
+		if known then return tri(dlg, id) end
+	end
+	hook_newgame()
+	dlg.__rz_story = id
+	if id == "anomaly" then
+		if dlg.list_map then dlg.list_map:Enable(true) end
+		pcall(cut_story_maps, dlg)
+		return
+	end
+	local s = mode_story(dlg)
+	if s then select_story(dlg, s) end
+	log("nova hra: pribeh %s (%s)", id, tostring(dlg.selected_map))
+end
+
+local function open_menu(mm)
+	local dlg = UIRezoneStoryMenu(mm)
+	mm.__rz_story_menu = dlg
+	dlg:ShowDialog(true)
+	mm:HideDialog()
+	mm:Show(false)
+end
+
+function hook_main_menu()
+	if trilogy_own_menu() then return end
+	local cls = ui_main_menu and ui_main_menu.main_menu
+	if not cls then return end
+	local cur = cls.OnButton_new_game
+	if cur == nil or cur == WRAP then return end
+	ORIG = cur
+	WRAP = function(self, ...)
+		if not enabled() or #stories() == 0 then return ORIG(self, ...) end
+		local ok, err = pcall(open_menu, self)
+		if not ok then
+			log("! uvodni nabidka: %s", tostring(err))
+			return ORIG(self, ...)
+		end
+	end
+	cls.OnButton_new_game = WRAP
+end
