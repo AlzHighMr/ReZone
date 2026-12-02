@@ -71,6 +71,7 @@ local function save_choice(id)
 end
 
 local function tex(p, g)
+	if p.tex then return p.tex .. (g and "_g" or "") end
 	return (p.id == "anomaly" and OWN_TEX or STORY_TEX) .. p.id .. (g and "_g" or "")
 end
 
@@ -87,17 +88,6 @@ function fit(p, x, y, w, h, kx, ky)
 	if pw > w * kx then pw = w * kx; ph = pw / a end
 	local ww, hh = pw / kx, ph / ky
 	return x + (w - ww) / 2, y + h - hh, ww, hh
-end
-
-function fill_rect(p, w, h, kx, ky)
-	local th = p.h or 1536
-	local A = (w * kx) / (h * ky)
-	local rw, rh = th * A, th
-	if rw > 1024 then rw = 1024; rh = 1024 / A end
-	local cx = (p.fx or 0.5) * 1024
-	local x0 = math.max(0, math.min(1024 - rw, cx - rw / 2))
-	local y0 = math.max(0, th - rh)
-	return x0, y0, rw, rh
 end
 
 function columns_layout(list, kx, ky)
@@ -219,8 +209,11 @@ function UIRezoneStoryMenu:InitControls()
 		for i, c in ipairs(cells) do
 			local it = { p = c.p, row = c.row, colx = c.colx }
 			if c.fill then
-				local x0, y0, rw, rh = fill_rect(c.p, c.img.w, c.img.h, kx, ky)
-				local img = self:Image(c.p, c.img, Frect():set(x0, y0, x0 + rw, y0 + rh))
+				local A = (c.img.w * kx) / (c.img.h * ky)
+				local rw, rh = 2048 * A, 2048
+				if rw > 756 then rw = 756; rh = 756 / A end
+				local x0 = (756 - rw) / 2
+				local img = self:Image({ id = c.p.id, tex = OWN_TEX .. "anomaly_tall" }, c.img, Frect():set(x0, 0, x0 + rw, rh))
 				it.g, it.c = img.g, img.c
 				local band = self:Line(c.col.x, c.col.y, c.col.w, 64, rgb(150, 0, 0, 0))
 				it.band = band
