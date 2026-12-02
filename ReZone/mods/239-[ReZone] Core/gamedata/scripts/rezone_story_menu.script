@@ -338,6 +338,14 @@ function UIRezoneStoryMenu:OnBack()
 	self:Show(false)
 end
 
+function UIRezoneStoryMenu:StartGame()
+	if self.owner and self.owner.StartGame then return self.owner:StartGame() end
+	if alife() ~= nil then exec_console_cmd("disconnect") end
+	device():pause(false)
+	exec_console_cmd("start server(all/single/alife/new) client(localhost)")
+	exec_console_cmd("main_menu off")
+end
+
 function UIRezoneStoryMenu:Choose(i)
 	local it = self.items[i]
 	if not it then return end
