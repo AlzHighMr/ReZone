@@ -208,7 +208,7 @@ details.adv > .in { padding: 0 14px 14px; }
 <nav class="subtabs" id="subtabs" hidden>
     <button data-tab="news" data-g="obsah">Novinky</button>
     <button data-tab="chlog" data-g="obsah" title="Changelog oprav trilogie na stránce pro testery">Changelog</button>
-    <button data-tab="web" data-g="obsah" title="Úprava a mazání textů na webu (česky i anglicky)">Texty webu</button>
+    <button data-tab="web" data-g="obsah" title="Úprava a mazání textů na webu">Texty webu</button>
     <button data-tab="opt" data-g="mody">Volitelné mody</button>
     <button data-tab="patch" data-g="mody">Patche</button>
     <button data-tab="moddb" data-g="mody">ModDB addony</button>
@@ -269,12 +269,12 @@ details.adv > .in { padding: 0 14px 14px; }
   </section>
 
   <section class="card" id="tab-web" hidden>
-    <div class="eb">// docs/index.html · docs/i18n-en.js</div>
+    <div class="eb">// docs/index.html</div>
     <h2>Texty webu</h2>
-    <p class="hint">Všechny texty na webu – Informace, Instalace, Příručka, přehledy i Časté otázky. Vlevo vyber část webu nebo hledej. <b>Česky</b> = text na webu, <b>English</b> = překlad pro přepínač EN. Značky jako <code>&lt;b&gt;tučně&lt;/b&gt;</code> nebo <code>&lt;a href="…"&gt;</code> nech, jak jsou. <b>Smazat</b> odstraní text z webu (u tabulky celý řádek). Předměty a recepty v Databázi se generují z dat modpacku, ty se tu neupravují.</p>
+    <p class="hint">Všechny texty na webu – Informace, Instalace, Příručka, přehledy i Časté otázky. Vlevo vyber část webu nebo hledej. Značky jako <code>&lt;b&gt;tučně&lt;/b&gt;</code> nebo <code>&lt;a href="…"&gt;</code> nech, jak jsou. <b>Smazat</b> odstraní text z webu (u tabulky celý řádek). Předměty a recepty v Databázi se generují z dat modpacku, ty se tu neupravují.</p>
     <div class="split" style="margin-top:14px">
       <div class="wx-side">
-        <input type="search" id="webSearch" placeholder="Hledat v textech (CZ i EN)…" style="margin-bottom:8px">
+        <input type="search" id="webSearch" placeholder="Hledat v textech…" style="margin-bottom:8px">
         <label class="check" style="margin:0 0 6px"><input type="checkbox" id="webOnlyCh"> <span>Jen změněné a smazané</span></label>
         <div class="count" id="webCount"></div>
         <div class="list" id="webList"></div>
@@ -364,7 +364,7 @@ details.adv > .in { padding: 0 14px 14px; }
   <section class="card" id="tab-ml" hidden>
     <div class="eb">// ReZone/modlist.json</div>
     <h2>Modlist profilů</h2>
-    <p class="hint">Které mody mají být v profilech <b>Rookie</b> a <b>Veteran</b> zapnuté. Launcher to hráčům při kontrole aktualizací nastaví – každou změnu jen jednou, potom si to hráč může přepnout sám. Volitelné mody z launcheru (addony, textury, vegetace) se nemění, ty si hráč zapíná sám. Pořadí je jako v Mod Organizeru (nahoře = nejnižší priorita). Po změnách v Mod Organizeru klikni na <b>Aktualizovat z modlist.txt</b> – doplní nové mody, odebere smazané a převezme pořadí. Nový mod se hráčům zařadí na stejné místo jako tady.</p>
+    <p class="hint">Které mody mají být v profilu <b>ReZone</b> (hlavní profil) zapnuté. Launcher to hráčům při kontrole aktualizací nastaví – každou změnu jen jednou, potom si to hráč může přepnout sám. Volitelné mody z launcheru (addony, textury, vegetace) se nemění, ty si hráč zapíná sám. Pořadí je jako v Mod Organizeru (nahoře = nejnižší priorita). Po změnách v Mod Organizeru klikni na <b>Aktualizovat z modlist.txt</b> – doplní nové mody, odebere smazané a převezme pořadí. Nový mod se hráčům zařadí na stejné místo jako tady.</p>
     <div id="mlBody"></div>
     <div class="bar" data-save="ml"></div>
   </section>
@@ -423,8 +423,7 @@ details.adv > .in { padding: 0 14px 14px; }
     src: { path: 'ReZone/sources.json', sha: null, orig: '', dirty: false },
     ml: { path: 'ReZone/modlist.json', sha: null, orig: '', dirty: false },
     gl: { path: 'docs/tr/glossary.json', sha: null, orig: '', dirty: false },
-    web: { path: 'docs/index.html', sha: null, orig: '', dirty: false, big: true },
-    webEn: { path: 'docs/i18n-en.js', sha: null, orig: '', dirty: false }
+    web: { path: 'docs/index.html', sha: null, orig: '', dirty: false, big: true }
   };
   var TAB_FILE = { news: 'news', chlog: 'chlog', opt: 'opt', patch: 'opt', moddb: 'moddb', src: 'src', ml: 'ml', hrac: 'src', gl: 'gl', web: 'web' };
   function api(path, opts) {
@@ -1194,7 +1193,7 @@ function clPage(md) {
     { k: 'weapons', label: 'Zbraně', type: 'list' },
     { k: 'update_note', label: 'Poznámka k aktualizaci', type: 'area', tip: 'Hráč ji uvidí v okně před aktualizací modpacku. Prázdné = nic.' },
     { k: 'new_save', label: 'Tahle verze potřebuje novou hru', type: 'bool', tip: 'Launcher hráče před aktualizací upozorní, že rozehrané hry nemusí fungovat.' },
-    { k: 'modlist_fixes', label: 'Opravit load order u hráčů', type: 'list', plain: true, hrac: true, rows: 5, tip: 'Jedna oprava na řádek, zápis jako v modlist.txt: +Název modu = zapnout, -Název modu = vypnout. Jen pro jeden profil: Veteran: -Název modu. Číslo a autor můžou chybět. Launcher to u hráčů provede jednou po kontrole aktualizací (pak si to hráč může změnit).' },
+    { k: 'modlist_fixes', label: 'Opravit load order u hráčů', type: 'list', plain: true, hrac: true, rows: 5, tip: 'Jedna oprava na řádek, zápis jako v modlist.txt: +Název modu = zapnout, -Název modu = vypnout. Jen pro jeden profil: ReZone: -Název modu. Číslo a autor můžou chybět. Launcher to u hráčů provede jednou po kontrole aktualizací (pak si to hráč může změnit).' },
     { k: 'remove_mods', label: 'Smazat staré mody u hráčů', type: 'list', plain: true, hrac: true, rows: 5, tip: 'Jeden mod na řádek (název složky v MO2). Bez čísla (např. [Autor] Mod) se smaže mod s tímto názvem pod jakýmkoli číslem; s číslem (např. 261-[ReZone] Mod) jen přesně tahle složka – hodí se na starou kopii, vedle které je aktuální verze s jiným číslem. Launcher je hráčům při kontrole aktualizací přesune do zálohy (složka _Odstranene mody v modpacku) a vyřadí z load orderu všech profilů. Každý jen jednou – když si ho hráč později nainstaluje znovu, zůstane.' },
     { k: 'other', label: 'Ostatní volitelné mody', type: 'list', adv: true },
     { k: 'rezone_alt', label: 'Záložní složky modpacku', type: 'list', adv: true, tip: 'Použijí se, když hlavní nejde stáhnout. Složka Google Drive, GitHub release nebo seznam na Pixeldrainu (pixeldrain.com/l/…); soubory se musí jmenovat stejně jako na hlavním Drive (ReZone.7z.001 …).' },
@@ -1394,7 +1393,7 @@ function clPage(md) {
   function mlRender() {
     var box = $('mlBody'); box.innerHTML = '';
     var profs = Object.keys(ML.obj.profiles);
-    ['Rookie', 'Veteran'].forEach(function (p) { if (profs.indexOf(p) < 0) profs.push(p); });
+    if (!profs.length) profs.push('ReZone');
     if (!ML.prof || profs.indexOf(ML.prof) < 0) ML.prof = profs[0];
     var pills = el('div', { class: 'mlp' });
     profs.forEach(function (p) {
@@ -1617,7 +1616,7 @@ function clPage(md) {
         b.appendChild(el('div', { class: 'mlnew' }, [
           el('div', { html: 'V repozitáři (ReZone/mods) je mod <b>' + esc(n) + '</b>, který v profilu <b>' + esc(ML.prof) + '</b> chybí. Přidej ho, nebo načti aktualizovaný modlist.txt.' }),
           el('div', { class: 'mlt' }, [el('span', { text: 'Pod mod (vyšší priorita než):' }), sel, add]),
-          el('label', {}, [all, el('span', { text: 'Do všech profilů (Rookie i Veteran)' })])
+          el('label', {}, [all, el('span', { text: 'Do všech profilů' })])
         ]));
       });
     });
@@ -1692,7 +1691,7 @@ function clPage(md) {
     var m = new RegExp('(?:^|\\s)' + name + '\\s*=\\s*("([^"]*)"|\'([^\']*)\'|([^\\s>]+))', 'i').exec(attrs || '');
     return m ? (m[2] != null ? m[2] : m[3] != null ? m[3] : m[4]) : null;
   }
-  // jednotky textu stejne jako je bere preklad (i18n-en.js): "listove" prvky a volny text
+  // jednotky textu: "listove" prvky a volny text
   function wxUnits(src, root) {
     var body = null;
     (function find(nd) { if (body) return; if (nd.tag === 'body') { body = nd; return; } (nd.kids || []).forEach(function (c) { if (!c.t) find(c); }); })(root);
@@ -1722,8 +1721,8 @@ function clPage(md) {
     return out;
   }
 
-  // ---------- TEXTY WEBU (docs/index.html + anglicky preklad docs/i18n-en.js) ----------
-  var WX = { src: '', en: '', U: null, uA: -1, uB: -1, units: [], groups: [], gsel: null, q: '', onlyCh: false, focus: null, after: null };
+  // ---------- TEXTY WEBU (docs/index.html) ----------
+  var WX = { src: '', units: [], groups: [], gsel: null, q: '', onlyCh: false, focus: null, after: null };
   var wxTpl = document.createElement('template');
   function wxNorm(s) { return String(s).replace(/\s+/g, ' ').trim(); }
   function wxText(html) { wxTpl.innerHTML = html; return wxNorm(wxTpl.content.textContent); }
@@ -1754,7 +1753,7 @@ function clPage(md) {
     return null;
   }
   function wxGone(u) { return u.del || !!wxCovered(u); }
-  function wxChanged(u) { return u.del || u.cz !== u.cz0 || u.en !== u.en0; }
+  function wxChanged(u) { return u.del || u.cz !== u.cz0; }
   function wxCheck(html, plain) {
     if (plain) return /[<>]/.test(html) ? 'Tady nejdou značky – jen čistý text.' : null;
     var st = [], re = /<\/?([a-zA-Z][a-zA-Z0-9]*)\b[^>]*>/g, m;
@@ -1780,25 +1779,14 @@ function clPage(md) {
     for (var i = 0; i < WX.units.length; i++) { var u = WX.units[i]; if (u.g === g && /^h[12]$/.test(u.tag)) return wxText(u.cz0).replace(/^\d+\s*/, '') || g; }
     return g;
   }
-  function wxParseEn(text) {
-    WX.U = null; WX.uA = WX.uB = -1;
-    var a = text.indexOf('var U = ');
-    if (a < 0) return;
-    var b = text.indexOf('\n};', a);
-    if (b < 0) return;
-    try { WX.U = JSON.parse(text.slice(a + 8, b + 2)); WX.uA = a + 8; WX.uB = b + 2; } catch (e) { WX.U = null; }
-  }
-  function wxLoad(src, en) {
-    WX.src = src; WX.en = en; wxParseEn(en);
+  function wxLoad(src) {
+    WX.src = src;
     var root = wxScan(src);
     WX.units = wxUnits(src, root).map(function (u, i) {
       var cz = src.slice(u.s, u.e);
       u.id = i; u.cz0 = u.cz = cz;
       u.key0 = u.kind === 'text' ? wxNorm(cz.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')) : wxText(cz);
       if (u.kind === 'text') u.key0 = wxText(cz);
-      var en0 = WX.U && WX.U[u.key0];
-      if (u.kind === 'text' && en0 && en0.indexOf('<') >= 0) en0 = '';
-      u.en0 = u.en = en0 || '';
       u.del = false;
       var dt = wxDelTarget(u); u.dr = dt.r; u.delWhat = dt.what;
       return u;
@@ -1811,7 +1799,7 @@ function clPage(md) {
     WX.names = {}; WX.groups.forEach(function (g) { WX.names[g] = wxGroupName(g); });
     if (!WX.gsel || WX.groups.indexOf(WX.gsel) < 0) WX.gsel = WX.groups[0];
   }
-  function wxDirty() { setDirty('web'); if (WX.U) setDirty('webEn'); }
+  function wxDirty() { setDirty('web'); }
   function wxSnip(s, n) { s = wxNorm(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
   function wxRenderList() {
     var L = $('webList'); L.innerHTML = '';
@@ -1820,7 +1808,7 @@ function clPage(md) {
       var hits = WX.units.filter(function (u) {
         if (WX.onlyCh && !wxChanged(u)) return false;
         if (!q) return true;
-        return (wxText(u.cz) + ' ' + u.en).toLowerCase().indexOf(q) >= 0;
+        return wxText(u.cz).toLowerCase().indexOf(q) >= 0;
       });
       cnt = hits.length;
       hits.slice(0, 300).forEach(function (u) {
@@ -1850,54 +1838,39 @@ function clPage(md) {
     var err = el('p', { class: 'msg err' });
     var prev = el('div', { class: 'wx-prev' });
     var cz = el('textarea', { class: 'mono', spellcheck: 'true' }); cz.value = u.cz;
-    var en = el('textarea', { class: 'mono', spellcheck: 'false', placeholder: WX.U ? 'Chybí překlad – na EN se ukáže česky' : 'i18n-en.js na GitHubu chybí' }); en.value = u.en;
-    if (!WX.U) en.disabled = true;
     var del = el('button', { class: 'btn small ' + (u.del ? '' : 'danger'), text: u.del ? 'Vrátit' : 'Smazat' });
-    var undo = el('button', { class: 'btn small', text: 'Vrátit změnu', title: 'Vrátí původní text (CZ i EN)' });
+    var undo = el('button', { class: 'btn small', text: 'Vrátit změnu', title: 'Vrátí původní text' });
     function paint() {
       flags.innerHTML = '';
       var dup = WX.units.filter(function (o) { return o !== u && !wxGone(o) && wxKey(o) === wxKey(u); }).length;
       if (u.del) flags.appendChild(el('span', { class: 'tag del', text: 'smaže se' }));
       else if (cov) flags.appendChild(el('span', { class: 'tag del', text: 'smaže se s řádkem' }));
       else {
-        if (u.cz !== u.cz0) flags.appendChild(el('span', { class: 'tag ch', text: 'CZ upraveno' }));
-        if (u.en !== u.en0) flags.appendChild(el('span', { class: 'tag ch', text: 'EN upraveno' }));
-        if (u.cz !== u.cz0 && u.en === u.en0 && u.en) flags.appendChild(el('span', { class: 'tag warn', text: 'zkontroluj EN', title: 'Český text se změnil – uprav i anglický překlad' }));
-        if (WX.U && !u.en) flags.appendChild(el('span', { class: 'tag', text: 'bez EN' }));
-        if (dup) flags.appendChild(el('span', { class: 'tag', text: 'stejný text ještě ' + dup + '×', title: 'Stejný text je na webu víckrát (např. v obsahu a v nadpisu). Anglický překlad je pro všechny společný.' }));
+        if (u.cz !== u.cz0) flags.appendChild(el('span', { class: 'tag ch', text: 'upraveno' }));
+        if (dup) flags.appendChild(el('span', { class: 'tag', text: 'stejný text ještě ' + dup + '×', title: 'Stejný text je na webu víckrát (např. v obsahu a v nadpisu).' }));
       }
       card.className = 'wx-u' + (wxChanged(u) ? ' ch' : '') + (u.del || cov ? ' del' : '');
-      undo.hidden = !(u.cz !== u.cz0 || u.en !== u.en0) || u.del;
+      undo.hidden = u.cz === u.cz0 || u.del;
       var e1 = u.cz.trim() ? wxCheck(u.cz, u.kind === 'text') : 'Prázdný text – na smazání použij tlačítko Smazat.';
-      var e2 = u.en ? wxCheck(u.en, u.kind === 'text') : null;
-      err.textContent = u.del || cov ? '' : (e1 ? 'Česky: ' + e1 : e2 ? 'English: ' + e2 : '');
+      err.textContent = u.del || cov ? '' : (e1 || '');
       // nahled jen u textu se znackami nebo entitami (u obycejneho textu by se jen opakoval)
       if (!e1 && u.kind !== 'text' && /[<&]/.test(u.cz)) prev.innerHTML = u.cz; else prev.textContent = '';
-      cz.disabled = !!(u.del || cov); en.disabled = !WX.U || !!(u.del || cov);
+      cz.disabled = !!(u.del || cov);
       del.textContent = u.del ? 'Vrátit' : 'Smazat'; del.className = 'btn small ' + (u.del ? '' : 'danger'); del.disabled = !!cov;
     }
     cz.addEventListener('input', function () { u.cz = cz.value; wxAutoRows(cz); paint(); wxDirty(); wxRenderList(); });
-    en.addEventListener('input', function () {
-      u.en = en.value; wxAutoRows(en);
-      var k = wxKey(u);
-      WX.units.forEach(function (o) { if (o !== u && wxKey(o) === k) o.en = u.en; });
-      paint(); wxDirty(); wxRenderList();
-    });
     del.addEventListener('click', function () {
       if (u.del) { u.del = false; wxDirty(); wxRenderBody(); wxRenderList(); return; }
       var t = wxSnip(u.kind === 'text' ? u.cz0 : wxText(u.cz0), 140);
       confirmBox('Smazat text?', '<p>Z webu zmizí: <b>' + esc(t) + '</b>' + (u.delWhat ? '<br><span class="hint">Smaže se ' + esc(u.delWhat) + '.</span>' : '') + '</p><p class="hint">Projeví se až po uložení na GitHub. Do té doby jde vrátit.</p>', 'Smazat')
         .then(function (ok) { if (!ok) return; u.del = true; wxDirty(); wxRenderBody(); wxRenderList(); });
     });
-    undo.addEventListener('click', function () { u.cz = u.cz0; u.en = u.en0; wxDirty(); wxRenderBody(); wxRenderList(); });
+    undo.addEventListener('click', function () { u.cz = u.cz0; wxDirty(); wxRenderBody(); wxRenderList(); });
     card.appendChild(el('div', { class: 'wx-h' }, [el('span', { class: 'tag', text: WX_KIND[u.tag] || u.tag }), flags, el('span', { class: 'grow' }), undo, del]));
-    card.appendChild(el('div', { class: 'grid2 wx-tx' }, [
-      el('label', { class: 'f' }, [el('span', { text: 'Česky' }), cz]),
-      el('label', { class: 'f' }, [el('span', { text: 'English' }), en])
-    ]));
+    card.appendChild(el('div', { class: 'wx-tx' }, [el('label', { class: 'f' }, [cz])]));
     card.appendChild(prev); card.appendChild(err);
     paint();
-    setTimeout(function () { wxAutoRows(cz); wxAutoRows(en); }, 0);
+    setTimeout(function () { wxAutoRows(cz); }, 0);
     return card;
   }
   function wxRenderBody() {
@@ -1907,7 +1880,6 @@ function clPage(md) {
     var head = el('div', { class: 'wx-gh' }, [el('h3', { text: WX.names[g] || g })]);
     if (g.charAt(0) !== '@') head.appendChild(el('a', { class: 'btn small', href: 'index.html#' + g, target: '_blank', rel: 'noopener', text: 'Otevřít na webu ›', style: 'text-decoration:none' }));
     B.appendChild(head);
-    if (!WX.U) B.appendChild(el('p', { class: 'msg warn', text: 'Soubor docs/i18n-en.js na GitHubu není – anglické texty teď nejdou upravit. Nahraj nejdřív web s přepínačem CZ/EN.' }));
     if (!us.length) B.appendChild(el('p', { class: 'hint', text: 'Žádné texty.' }));
     us.forEach(function (u) { B.appendChild(wxCard(u)); });
     if (WX.focus != null) {
@@ -1921,7 +1893,6 @@ function clPage(md) {
       if (wxGone(u)) return;
       var where = WX.names[u.g] + ': „' + wxSnip(u.kind === 'text' ? u.cz0 : wxText(u.cz0), 40) + '“ – ';
       if (u.cz !== u.cz0) { var e1 = u.cz.trim() ? wxCheck(u.cz, u.kind === 'text') : 'prázdný text (na smazání použij Smazat)'; if (e1) errors.push(where + e1); }
-      if (u.en !== u.en0 && u.en) { var e2 = wxCheck(u.en, u.kind === 'text'); if (e2) errors.push(where + 'EN: ' + e2); }
     });
     var ops = [];
     WX.units.forEach(function (u) {
@@ -1936,41 +1907,22 @@ function clPage(md) {
     });
     parts.push(WX.src.slice(pos));
     var html = parts.join('');
-    var enText = WX.en;
-    if (WX.U) {
-      var U2 = {}; Object.keys(WX.U).forEach(function (k) { U2[k] = WX.U[k]; });
-      var live = {};
-      WX.units.forEach(function (u) { if (!wxGone(u)) live[wxKey(u)] = true; });
-      WX.units.forEach(function (u) {
-        if (wxGone(u)) return;
-        var k = wxKey(u);
-        if (u.en === u.en0 && k === u.key0) return;
-        var v = u.en.trim();
-        if (v) U2[k] = v; else delete U2[k];
-      });
-      WX.units.forEach(function (u) { if ((wxGone(u) || wxKey(u) !== u.key0) && !live[u.key0]) delete U2[u.key0]; });
-      var dump = '{\n' + Object.keys(U2).map(function (k) { return JSON.stringify(k) + ': ' + JSON.stringify(U2[k]); }).join(',\n') + '\n}';
-      dump = dump.replace(/<\//g, '<\\/');
-      var same = JSON.stringify(U2) === JSON.stringify(WX.U);
-      if (!same) enText = WX.en.slice(0, WX.uA) + dump + WX.en.slice(WX.uB);
-    }
-    return { html: html, en: enText, errors: errors };
+    return { html: html, errors: errors };
   }
   function wxAfter() {
     clearTimeout(WX.after);
     WX.after = setTimeout(function () {
       var keepG = WX.gsel;
-      wxLoad(FILES.web.orig, FILES.webEn.orig || WX.en);
+      wxLoad(FILES.web.orig);
       WX.gsel = keepG; WX.focus = null;
-      FILES.web.dirty = false; FILES.webEn.dirty = false; markTabs();
+      FILES.web.dirty = false; markTabs();
       wxRenderList(); wxRenderBody();
     }, 300);
   }
   builders.web = function (text) {
     $('webList').innerHTML = ''; $('webBody').innerHTML = '';
-    return getFile('webEn').then(function (en) {
-      loaded.webEn = true; FILES.webEn.dirty = false;
-      wxLoad(text, en);
+    return Promise.resolve().then(function () {
+      wxLoad(text);
       $('webSearch').value = WX.q;
       $('webSearch').oninput = function () { WX.q = this.value.trim(); WX.focus = null; wxRenderList(); };
       $('webOnlyCh').onchange = function () { WX.onlyCh = this.checked; wxRenderList(); wxRenderBody(); };
@@ -1984,10 +1936,10 @@ function clPage(md) {
   function wxSave(save, msg, status) {
     save.disabled = true;
     Promise.resolve().then(function () {
-      var a = validators.web(), b = validators.webEn();
+      var a = validators.web();
       if (a.errors.length) { status.className = 'msg err'; status.textContent = a.errors[0] + (a.errors.length > 1 ? ' (a další: ' + (a.errors.length - 1) + ')' : ''); return; }
-      var ch = [{ fk: 'web', r: a }, { fk: 'webEn', r: b }].filter(function (x) { return !(x.r.same || x.r.text === FILES[x.fk].orig); });
-      if (!ch.length) { FILES.web.dirty = FILES.webEn.dirty = false; markTabs(); status.className = 'msg warn'; status.textContent = 'Nic se nezměnilo.'; return; }
+      var ch = [{ fk: 'web', r: a }].filter(function (x) { return !(x.r.same || x.r.text === FILES[x.fk].orig); });
+      if (!ch.length) { FILES.web.dirty = false; markTabs(); status.className = 'msg warn'; status.textContent = 'Nic se nezměnilo.'; return; }
       status.className = 'msg'; status.textContent = 'Ukládám…';
       return commitMany(ch, (msg.value.trim() || 'Editor: texty webu') + ' (editor, ' + S.user + ')').then(function () {
         msg.value = ''; status.className = 'msg ok'; status.textContent = 'Uloženo. Web se obnoví za pár minut (GitHub Pages).';
@@ -1995,11 +1947,6 @@ function clPage(md) {
     }).catch(function (e) { status.className = 'msg err'; status.textContent = e && e.status ? friendly(e) : (e && e.message) || String(e); })
       .then(function () { save.disabled = false; });
   }
-  validators.webEn = function () {
-    var r = wxBuild();
-    return { text: r.en, errors: [], same: r.en === FILES.webEn.orig, after: wxAfter };
-  };
-
   // ---------- prihlaseni ----------
   function enter() {
     $('login').hidden = true; $('tabs').hidden = false; $('logout').hidden = false; markTabs();

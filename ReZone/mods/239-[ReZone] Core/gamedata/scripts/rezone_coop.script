@@ -1,0 +1,512 @@
+local EV_FX = "rezone:fx"
+local GATED, ALWAYS, MOVES = 1, 2, 3
+local MODES = { gated = GATED, always = ALWAYS, moves = MOVES }
+
+local FX = {}
+local VANILLA_FX = {
+	disable_ui = GATED, disable_ui_only = GATED, enable_ui = ALWAYS, enable_imput = ALWAYS,
+	run_cam_effector = GATED, run_cam_effector_global = GATED, stop_cam_effector = ALWAYS,
+	run_postprocess = GATED, stop_postprocess = ALWAYS, run_tutorial = GATED, stop_tutorial = ALWAYS,
+	teleport_actor = MOVES, play_sound_by_story = GATED,
+}
+local STORIES = {}
+local registered = {}
+local wrapped = {}
+local relay_in = false
+local last_sent = {}
+local handlers = {}
+
+local function dbg(fmt, ...)
+	local c = rawget(_G, "rezone_core")
+	if c and c.dbg then c.dbg("[rezone_coop] " .. fmt, ...) end
+end
+
+local function g(n) return rawget(_G, n) end
+
+local function call_bool(n)
+	local f = g(n)
+	if type(f) ~= "function" then return nil end
+	local ok, r = pcall(f)
+	return ok and r == true
+end
+
+function present()
+	return g("XrrNet") ~= nil or g("XrrIsConnected") ~= nil
+end
+
+function hosting()
+	local v = g("XrrHosting")
+	if v ~= nil then return v == true end
+	return call_bool("XrrIsHosted") == true
+end
+
+function peer()
+	local v = g("XrrPeering")
+	if v ~= nil then return v == true end
+	if hosting() then return false end
+	return call_bool("XrrIsClient") == true
+end
+
+function peer_count()
+	local n = g("XrrPeerCount")
+	if type(n) == "number" then return n end
+	local p = g("XrrPlayers")
+	if type(p) == "function" then
+		local ok, c = pcall(function() return p():GetPeerCount() end)
+		if ok and type(c) == "number" then return c end
+	end
+	return 0
+end
+
+function session()
+	return hosting() or peer()
+end
+
+function add_story(id, fn)
+	if type(id) == "string" and type(fn) == "function" then STORIES[id] = fn end
+end
+
+function story_active()
+	for _, fn in pairs(STORIES) do
+		local ok, r = pcall(fn)
+		if ok and r then return true end
+	end
+	return false
+end
+
+local function restrictor_logic()
+	if not (getFS and getFS():exist("$game_scripts$", "xrr_patch_restrictor_logic.script")) then return nil end
+	local ok, R = pcall(function() return xrr_patch_restrictor_logic end)
+	if ok and type(R) == "table" and type(R.register_effect) == "function" and R.GATED then return R end
+	return nil
+end
+
+function add_effects(list)
+	if type(list) ~= "table" then return end
+	local R = restrictor_logic()
+	for name, mode in pairs(list) do
+		local m = MODES[mode]
+		if m and not FX[name] then
+			FX[name] = m
+			if R and not registered[name] then
+				local rm = m == GATED and R.GATED or m == ALWAYS and R.ALWAYS or R.MOVES
+				local ok = pcall(R.register_effect, name, rm)
+				if ok then registered[name] = true end
+			end
+		end
+	end
+end
+
+local function events()
+	local ok, ev = pcall(function() return xrr_script_event end)
+	if ok and type(ev) == "table" and type(ev.register) == "function" and type(ev.send) == "function" then return ev end
+	return nil
+end
+
+local function is_dummy(id)
+	local p = g("XrrPlayers")
+	if type(p) ~= "function" then return false end
+	local ok, r = pcall(function() return p():IsPlayerDummy(id) end)
+	return ok and r == true
+end
+
+local function logic_origin(npc)
+	if type(npc) ~= "userdata" and type(npc) ~= "table" then return nil end
+	local ok, id = pcall(npc.id, npc)
+	if not ok or type(id) ~= "number" or id == 0 then return nil end
+	if db.actor and id == db.actor:id() then return nil end
+	local st = db.storage[id]
+	if not st or st.xrr_local ~= nil then return nil end
+	if is_dummy(id) then return nil end
+	return id
+end
+
+local function args_of(p)
+	if type(p) ~= "table" then return "" end
+	local t = {}
+	for i = 1, #p do t[#t + 1] = tostring(p[i]) end
+	return table.concat(t, ":")
+end
+
+local function relay(name, npc, p)
+	if relay_in or not hosting() or peer_count() <= 0 then return end
+	local custom = FX[name] ~= nil
+	if not custom and not story_active() then return end
+	local id = logic_origin(npc)
+	if not id then return end
+	local ev = events()
+	if not ev then return end
+	local args = args_of(p)
+	local key = name .. "|" .. id .. "|" .. args
+	local now = time_global()
+	if last_sent[key] and now - last_sent[key] < 500 then return end
+	last_sent[key] = now
+	local ok = pcall(ev.send, EV_FX, "", key)
+	dbg("efekt %s z logiky %s poslan hracum (%s)", name, tostring(id), ok and "ok" or "chyba")
+end
+
+local function wrap(name)
+	local cur = xr_effects and xr_effects[name]
+	if type(cur) ~= "function" or wrapped[name] == cur then return end
+	local w = function(actor, npc, p)
+		local r = cur(actor, npc, p)
+		pcall(relay, name, npc, p)
+		return r
+	end
+	wrapped[name] = w
+	xr_effects[name] = w
+end
+
+local function on_fx(args, sender)
+	if sender ~= "host" or not peer() then return end
+	if type(args) == "table" then args = args[1] end
+	if type(args) ~= "string" then return end
+	local name, id, rest = string.match(args, "^([%w_%.]+)|(%d+)|(.*)$")
+	if not name then return end
+	local f = xr_effects and xr_effects[name]
+	if type(f) ~= "function" then
+		dbg("! efekt %s od hostitele tu neni", name)
+		return
+	end
+	local npc = level.object_by_id(tonumber(id))
+	local p = rest ~= "" and xr_logic.parse_func_params(rest) or nil
+	relay_in = true
+	local ok, err = pcall(f, db.actor, npc, p)
+	relay_in = false
+	if not ok then dbg("! efekt %s: %s", name, tostring(err)) end
+end
+
+function on_host(pseudo, fn)
+	if type(pseudo) ~= "string" or type(fn) ~= "function" then return end
+	handlers[pseudo] = fn
+	_G.xrr_story_quest_handlers = _G.xrr_story_quest_handlers or {}
+	rawset(_G.xrr_story_quest_handlers, pseudo, function(npc_host_id)
+		local ok, err = pcall(fn, npc_host_id)
+		if not ok then dbg("! %s na hostiteli: %s", pseudo, tostring(err)) end
+	end)
+end
+
+function npc_host_id(npc)
+	local f = g("xrr_pending_npc_lock_host_id")
+	if type(f) == "function" then
+		local ok, id = pcall(f)
+		if ok and type(id) == "number" and id > 0 and id < 65535 then return id end
+	end
+	if type(npc) == "userdata" or type(npc) == "table" then
+		local ok, id = pcall(npc.id, npc)
+		if ok and type(id) == "number" then return id end
+	end
+	return 0
+end
+
+function to_host(pseudo, npc)
+	if not peer() then return false end
+	local a = g("XrrAlife")
+	if type(a) ~= "function" then return false end
+	local ok = pcall(function() a():SendQuestAccept(pseudo, npc_host_id(npc)) end)
+	dbg("%s -> hostitel (%s)", pseudo, ok and "ok" or "chyba")
+	return ok
+end
+
+local GROUPS = {}
+local ALL = {}
+local tracked = {}
+local scanned = false
+local held = {}
+local cooldown = {}
+local COOLDOWN = 10000
+
+function add_mirror(group, list, active_fn)
+	if type(group) ~= "string" or type(list) ~= "table" then return end
+	local set = {}
+	for _, s in ipairs(list) do set[s] = true; ALL[s] = true end
+	GROUPS[group] = { set = set, active = active_fn }
+	scanned = false
+end
+
+local function active_set()
+	local out, any = {}, false
+	for _, gr in pairs(GROUPS) do
+		local ok, on = true, true
+		if gr.active then ok, on = pcall(gr.active) end
+		if ok and on then
+			for s in pairs(gr.set) do out[s] = true end
+			any = true
+		end
+	end
+	return any and out or nil
+end
+
+local function on_register(se)
+	if se and ALL[se:section_name()] then tracked[se.id] = se:section_name() end
+end
+
+local function full_scan()
+	scanned = true
+	local sim = alife()
+	for id = 1, 65534 do
+		local se = sim:object(id)
+		if se and ALL[se:section_name()] then tracked[id] = se:section_name() end
+	end
+end
+
+local function player_ids()
+	local ids = { [db.actor:id()] = true }
+	local p = g("XrrPlayers")
+	if type(p) == "function" then
+		pcall(function()
+			local pl = p()
+			for i = 1, pl:GetPeerCount() do
+				local cid = pl:GetPeerLocalIdAt(i)
+				if cid and cid > 0 and cid ~= 65535 then ids[cid] = true end
+			end
+		end)
+	end
+	return ids
+end
+
+local function give_self(sec)
+	if not (db.actor and ini_sys:section_exist(sec)) or db.actor:object(sec) then return end
+	alife_create_item(sec, db.actor)
+	pcall(news_manager.relocate_item, db.actor, "in", sec)
+end
+
+local function mirror_update()
+	if not hosting() or peer_count() <= 0 then return end
+	local set = active_set()
+	if not set then return end
+	if not scanned then full_scan() end
+	local sim = alife()
+	local players = player_ids()
+	local np = 0
+	for _ in pairs(players) do np = np + 1 end
+	local by_sec = {}
+	for id, sec in pairs(tracked) do
+		local se = sim:object(id)
+		if not se or se:section_name() ~= sec then
+			tracked[id] = nil
+		elseif set[sec] and se.parent_id and players[se.parent_id] then
+			by_sec[sec] = by_sec[sec] or {}
+			by_sec[sec][se.parent_id] = by_sec[sec][se.parent_id] or {}
+			table.insert(by_sec[sec][se.parent_id], id)
+		end
+	end
+	local now = time_global()
+	local send = {}
+	for sec in pairs(set) do
+		if not (cooldown[sec] and now < cooldown[sec]) then
+			local h = by_sec[sec]
+			local st = held[sec]
+			if not h then
+				held[sec] = nil
+			else
+				local nh = 0
+				for _ in pairs(h) do nh = nh + 1 end
+				local lost = false
+				if st then
+					for pid in pairs(st) do
+						if players[pid] and not h[pid] then lost = true break end
+					end
+				end
+				if lost then
+					for _, ids in pairs(h) do
+						for _, id in ipairs(ids) do alife_release_id(id) end
+					end
+					held[sec] = nil
+					cooldown[sec] = now + COOLDOWN
+					dbg("%s: jeden hrac predmet odevzdal, kopie ostatnim odebrany", sec)
+				else
+					local had = st or {}
+					for pid in pairs(h) do had[pid] = true end
+					held[sec] = had
+					if nh < np then
+						give_self(sec)
+						send[#send + 1] = "@rezone_coop_mirror:" .. sec
+						cooldown[sec] = now + COOLDOWN
+						dbg("%s: kopie pro ostatni hrace", sec)
+					end
+				end
+			end
+		end
+	end
+	if #send > 0 then
+		local a = g("XrrAlife")
+		if type(a) == "function" then pcall(function() a():SendQuestReward("__rezone_mirror", 0, table.concat(send, ",")) end) end
+	end
+end
+
+local t_next = 0
+local function actor_on_update()
+	local now = time_global()
+	if now < t_next then return end
+	t_next = now + 2000
+	if next(GROUPS) == nil or not present() then return end
+	local ok, err = pcall(mirror_update)
+	if not ok then dbg("! spolecne predmety: %s", tostring(err)) end
+end
+
+local SHARES = {}
+local sharing = false
+local self_skip = {}
+
+function add_share(group, patterns, active_fn)
+	if type(group) == "string" and type(patterns) == "table" then SHARES[group] = { pats = patterns, active = active_fn } end
+end
+
+local function skip(key)
+	local n = self_skip[key]
+	if n and n > 0 then
+		self_skip[key] = n > 1 and n - 1 or nil
+		return true
+	end
+	return false
+end
+
+local function share_source()
+	if not (debug and debug.getinfo) then return false end
+	for _, sh in pairs(SHARES) do
+		local ok, on = true, true
+		if sh.active then ok, on = pcall(sh.active) end
+		if ok and on then
+			for lvl = 3, 9 do
+				local info = debug.getinfo(lvl, "S")
+				if not info then break end
+				local src = info.source or ""
+				for _, pat in ipairs(sh.pats) do
+					if src:find(pat, 1, true) then return true end
+				end
+			end
+		end
+	end
+	return false
+end
+
+local function share(money, items)
+	money = tonumber(money) or 0
+	if money <= 0 and #items == 0 then return end
+	local a = g("XrrAlife")
+	if type(a) ~= "function" then return end
+	if hosting() then
+		local blob = {}
+		for _, sec in ipairs(items) do blob[#blob + 1] = "@rezone_coop_give:" .. sec end
+		if money > 0 then blob[#blob + 1] = "@rezone_coop_money:" .. money end
+		pcall(function() a():SendQuestReward("__rezone_share", 0, table.concat(blob, ",")) end)
+	elseif peer() then
+		for _, sec in ipairs(items) do self_skip["i:" .. sec] = (self_skip["i:" .. sec] or 0) + 1 end
+		if money > 0 then self_skip["m:" .. money] = (self_skip["m:" .. money] or 0) + 1 end
+		pcall(function() a():SendQuestAccept("__rezone_share|" .. money .. "|" .. table.concat(items, ","), 0) end)
+	end
+	dbg("odmena sdilena: %s RU, %s", tostring(money), table.concat(items, ","))
+end
+
+local function host_share(key)
+	local money, list = key:match("^__rezone_share|(%d+)|(.*)$")
+	money = tonumber(money) or 0
+	local blob = {}
+	sharing = true
+	for sec in (list or ""):gmatch("[^,]+") do
+		if ini_sys:section_exist(sec) then
+			alife_create_item(sec, db.actor)
+			pcall(news_manager.relocate_item, db.actor, "in", sec)
+			blob[#blob + 1] = "@rezone_coop_give:" .. sec
+		end
+	end
+	if money > 0 then
+		db.actor:give_money(money)
+		pcall(news_manager.relocate_money, db.actor, "in", money)
+		blob[#blob + 1] = "@rezone_coop_money:" .. money
+	end
+	sharing = false
+	local a = g("XrrAlife")
+	if #blob > 0 and type(a) == "function" then pcall(function() a():SendQuestReward("__rezone_share", 0, table.concat(blob, ",")) end) end
+end
+
+local function after_reward(section, amount, money)
+	if sharing or relay_in or not session() or peer_count() <= 0 and hosting() then return end
+	if not share_source() then return end
+	local items = {}
+	if section and ini_sys:section_exist(section) and not ALL[section] then
+		for i = 1, math.max(1, tonumber(amount) or 1) do items[#items + 1] = section end
+	end
+	pcall(share, money or 0, items)
+end
+
+local function wrap_rewards()
+	local d = rawget(_G, "dialogs")
+	if not d or rawget(d, "__rezone_coop_share") then return end
+	rawset(d, "__rezone_coop_share", true)
+	local oi = d.relocate_item_section_to_actor
+	if type(oi) == "function" then
+		d.relocate_item_section_to_actor = function(fs, ss, sec, amount, ...)
+			local r = oi(fs, ss, sec, amount, ...)
+			if next(SHARES) then pcall(after_reward, sec, amount, nil) end
+			return r
+		end
+	end
+	local om = d.relocate_money_to_actor
+	if type(om) == "function" then
+		d.relocate_money_to_actor = function(fs, ss, num, ...)
+			local r = om(fs, ss, num, ...)
+			if next(SHARES) then pcall(after_reward, nil, nil, tonumber(num)) end
+			return r
+		end
+	end
+end
+
+local function hook_share_handlers()
+	_G.xrr_story_quest_handlers = _G.xrr_story_quest_handlers or {}
+	local t = _G.xrr_story_quest_handlers
+	local mt = getmetatable(t)
+	if mt and mt.__rezone_coop then return end
+	local prev = mt and mt.__index
+	local nmt = {}
+	if mt then for k, v in pairs(mt) do nmt[k] = v end end
+	nmt.__rezone_coop = true
+	nmt.__index = function(tbl, k)
+		if type(k) == "string" and k:find("^__rezone_share|") then
+			return function() host_share(k) end
+		end
+		if type(prev) == "function" then return prev(tbl, k) end
+		if type(prev) == "table" then return prev[k] end
+	end
+	setmetatable(t, nmt)
+end
+
+local function install()
+	if not (present() and xr_effects) then return end
+	if next(SHARES) then
+		pcall(wrap_rewards)
+		pcall(hook_share_handlers)
+	end
+	for name in pairs(FX) do wrap(name) end
+	for name in pairs(VANILLA_FX) do wrap(name) end
+end
+
+function on_game_start()
+	local ev = events()
+	if ev and not rawget(_G, "__rezone_coop_ev") then
+		rawset(_G, "__rezone_coop_ev", true)
+		pcall(ev.register, EV_FX, on_fx)
+	end
+	RegisterScriptCallback("actor_on_first_update", function() scanned = false pcall(install) end)
+	RegisterScriptCallback("server_entity_on_register", function(se) pcall(on_register, se) end)
+	RegisterScriptCallback("actor_on_update", actor_on_update)
+	if xr_effects then
+		xr_effects.rezone_coop_give = function(actor, npc, p)
+			local sec = p and p[1]
+			if not (sec and ini_sys:section_exist(sec)) or skip("i:" .. sec) then return end
+			alife_create_item(sec, db.actor)
+			pcall(news_manager.relocate_item, db.actor, "in", sec)
+		end
+		xr_effects.rezone_coop_money = function(actor, npc, p)
+			local m = tonumber(p and p[1])
+			if not m or skip("m:" .. m) then return end
+			db.actor:give_money(m)
+			pcall(news_manager.relocate_money, db.actor, "in", m)
+		end
+		xr_effects.rezone_coop_mirror = function(actor, npc, p)
+			local sec = p and p[1]
+			if sec then give_self(sec) end
+		end
+	end
+end

@@ -31,7 +31,7 @@ jde hned pod ni (přepíše ji).
 ## Opravy u hráčů (sources.json, editor → Hráči › Opravy u hráčů)
 
 - **Opravit load order u hráčů** (`modlist_fixes`): řádky jako v `modlist.txt` – `+Mod` zapnout, `-Mod` vypnout,
-  `Veteran: -Mod` jen v profilu Veteran. Launcher je provede jednou ve všech profilech a hráči napíše, co změnil.
+  `ReZone: -Mod` jen v profilu ReZone. Launcher je provede jednou ve všech profilech a hráči napíše, co změnil.
 - **Smazat staré mody u hráčů** (`remove_mods`): názvy modů, které launcher hráčům jednou odstraní. Bez čísla se smaže mod s tím názvem pod jakýmkoli číslem; s číslem (`261-[ReZone] Mod`) jen přesně tahle složka.
 
 ## Kategorie
@@ -139,7 +139,7 @@ v `optional.json` nemá popis ani `priority`, se po stažení dá pod separátor
 
 ## Modlist profilů (modlist.json, editor → Hráči › Modlist profilů)
 
-Které mody mají být v profilech Rookie a Veteran zapnuté. Launcher každou změnu provede hráči jen jednou.
+Které mody mají být v profilu ReZone (hlavní profil) zapnuté. Launcher každou změnu provede hráči jen jednou.
 
 ## Slovník překladu (docs/tr/glossary.json, editor → Překlad › Slovník)
 

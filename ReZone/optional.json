@@ -31,7 +31,7 @@
       "name": "Audio"
     },
     {
-      "name": "Zasobníky (Mags Redux)"
+      "name": "Hardcore mody"
     },
     {
       "name": "Alpha verze"
@@ -60,11 +60,56 @@
       "after": "211-[Lizzardman] 3D Mask Overlay"
     },
     {
+      "name": "10-[Lassie,Lizzardman] EFT Medical - Animations Pack",
+      "title": "EFT Medical - Animations Pack",
+      "author": "Lassie, Lizzardman",
+      "category": "Hardcore mody",
+      "bundle": "Body Health System",
+      "priority": 10,
+      "description": "Zdraví po částech těla jako v Escape from Tarkov. Zranění hlavy, trupu, rukou a nohou má vlastní následky: zlomeniny, krvácení, pomalejší pohyb nebo horší míření. Léčí se cíleně – obvazy, dlahy, chirurgická sada – s animacemi léčení.\n\nBalíček zapne Body Health System Reworked, EFT Medical - Animations Pack a Activated Charcoal. Zver HUD se při zapnutí vypne (Body Health System má vlastní ukazatel zdraví).\n\nPozor: nejlépe zapnout na začátku nové hry."
+    },
+    {
+      "name": "187-[xcvb] Body Health System Reworked",
+      "title": "Body Health System Reworked",
+      "author": "xcvb",
+      "category": "Hardcore mody",
+      "bundle": "Body Health System",
+      "priority": 187,
+      "disables": [
+        "183-[Asametar] Zver Hud Compact"
+      ]
+    },
+    {
+      "name": "189-[Tosox] Activated Charcoal",
+      "title": "Activated Charcoal",
+      "author": "Tosox",
+      "category": "Hardcore mody",
+      "bundle": "Body Health System",
+      "priority": 189
+    },
+    {
+      "name": "69-[Ravenascendant & Artifax] Magazines Redux",
+      "title": "Magazines Redux",
+      "author": "Ravenascendant & Artifax",
+      "category": "Hardcore mody",
+      "bundle": "Magazines Redux",
+      "priority": 69,
+      "description": "Skutečné zásobníky: munici musíš do zásobníků nabít, nosíš je ve vestě a nabíjíš zásobník, ne volné náboje. Prázdné zásobníky se plní v inventáři.\n\nBalíček zapne Magazines Redux a AmmoCheck Redux (kontrola, kolik nábojů zbývá v zásobníku).\n\nPozor: zapnout nebo vypnout jen na začátku nové hry – rozehraný save se může rozbít."
+    },
+    {
+      "name": "70-[Priler] AmmoCheck Redux",
+      "title": "AmmoCheck Redux",
+      "author": "Priler",
+      "category": "Hardcore mody",
+      "bundle": "Magazines Redux",
+      "priority": 70
+    },
+    {
       "name": "213-[Priler] Looting takes time REDUX",
       "title": "Looting Takes Time Redux",
       "author": "Priler",
       "link": "https://www.moddb.com/mods/stalker-anomaly/addons/looting-takes-time-redux-tarkov-like-looting",
-      "category": "Gameplay",
+      "category": "Hardcore mody",
       "priority": 213,
       "description": "Realističtější systém prohledávání těl inspirovaný hrou Escape from Tarkov. Předměty se při prohledávání odhalují postupně pomocí animovaných ikon a siluet. Doba hledání závisí také na hodnosti nepřítele, takže zkušenější stalkery prohledáš déle.\n\nAddon nabízí rozsáhlé možnosti nastavení a experimentální podporu skrýší a kontejnerů.",
       "image": "https://media.moddb.com/images/downloads/1/302/301472/Sequence01-Copy02-ezgif-com-crop.gif",
@@ -112,9 +157,9 @@
       "title": "Animated Magazine Loading",
       "author": "SkyKi a Bert",
       "link": "https://www.moddb.com/mods/stalker-anomaly/addons/animated-magazine-loading-beta",
-      "category": "Zasobníky (Mags Redux)",
+      "category": "Hardcore mody",
       "priority": 217,
-      "description": "Přidává animace nabíjení a vyprazdňování zásobníků mimo inventář, díky čemuž je manipulace s municí realističtější. Zásobníky lze plnit ručně v inventáři nebo pomocí klávesové zkratky, přičemž lze vybrat i konkrétní typ munice.\n\nAddon je stále ve vývoji a některé modely a animace zatím chybí.\n\nPoznámka: Hra může občas spadnout.",
+      "description": "Přidává animace nabíjení a vyprazdňování zásobníků mimo inventář, díky čemuž je manipulace s municí realističtější. Zásobníky lze plnit ručně v inventáři nebo pomocí klávesové zkratky, přičemž lze vybrat i konkrétní typ munice.\n\nAddon je stále ve vývoji a některé modely a animace zatím chybí.\n\nPoznámka: Hra může občas spadnout.\n\nVyžaduje Magazines Redux (zapni ho taky).",
       "image": "https://media.moddb.com/images/downloads/1/313/312140/AML.gif",
       "after": "216-[xcvb] Stealth 2.31"
     },
