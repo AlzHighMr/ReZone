@@ -430,7 +430,7 @@
 		<text>Populace Zóny</text>
 	</string>
 	<string id="ui_mcm_rz_pop_info">
-		<text>Kolik stalkerù a mutantù žije v Zónì, jak rychle se doplòují a jak velké jsou skupiny a smeèky. Vlastní øešení ReZone, nepotøebuje žádný další mod. Mìní jen bìžné skupiny z respawnu a ze zaèátku hry, pøíbìhové postavy a úkoly zùstanou beze zmìny.</text>
+		<text>Kolik stalkerù a mutantù žije v Zónì a jak velké jsou skupiny a smeèky. Doba respawnu zùstává jako v Anomaly. Vlastní øešení ReZone, nepotøebuje žádný další mod. Mìní jen bìžné skupiny z respawnu a ze zaèátku hry, pøíbìhové postavy a úkoly zùstanou beze zmìny.</text>
 	</string>
 	<string id="ui_mcm_rz_pop_enabled">
 		<text>Zapnout populaci ReZone</text>
@@ -479,12 +479,6 @@
 	</string>
 	<string id="ui_mcm_rz_pop_mu_pop_desc">
 		<text>Kolik smeèek mutantù se objevuje (1 = vanilla Anomaly, tj. 0,75 v Možnostech > ALife; 0 = žádné). Když je Populace zapnutá, volby hustoty v Možnostech > ALife se schovají a platí tato.</text>
-	</string>
-	<string id="ui_mcm_rz_pop_respawn">
-		<text>Doba respawnu</text>
-	</string>
-	<string id="ui_mcm_rz_pop_respawn_desc">
-		<text>Násobiè èasu, za který místo znovu doplní obyvatele (1 = vanilla, obvykle 12 herních hodin; 2 = dvakrát déle, 0.5 = dvakrát rychleji).</text>
 	</string>
 	<string id="ui_mcm_rz_pop_st_size">
 		<text>Velikost skupin</text>
@@ -805,16 +799,16 @@
 		<text>Tìžká (Hardcore)</text>
 	</string>
 	<string id="ui_mcm_rz_master_cop_info">
-		<text>Lehká (Call of Pripyat): balistika a brnìní CoP, uzavøené obleky s vlastní maskou bez samostatné helmy, realistické zásahy do hlavy, opotøebení oblekù 0.9, poškození hráèe CoP (kulky x0.45, anomálie x0.75, radiace x1.25 roste s dávkou), artefakty v polích jako v CoP, NPC tì hùø vidí pøes vegetaci (stalkeøi 0.5, mutanti 0.15), známé recepty zùstávají, použitelné vìci z mrtvol, EFTH obtížnost Call of Pripyat. Ceny, obchod a mutanty nemìní.</text>
+		<text>Lehká (Call of Pripyat): balistika a brnìní CoP, uzavøené obleky s vlastní maskou bez samostatné helmy, realistické zásahy do hlavy, opotøebení oblekù 0.9, poškození hráèe CoP (kulky x0.45, anomálie x0.75, radiace x1.25 roste s dávkou), artefakty v polích jako v CoP, NPC tì hùø vidí pøes vegetaci (stalkeøi 0.5, mutanti 0.15), známé recepty zùstávají, použitelné vìci z mrtvol, EFTH obtížnost Call of Pripyat. Ceny, obchod a mutanty nemìní. Populace Zóny: Klidná zóna.</text>
 	</string>
 	<string id="ui_mcm_rz_master_trilogy_info">
-		<text>Støední (Anomaly): balistika a brnìní Anomaly, kulky x0.7, opotøebení oblekù 0.5, ceny a obchod jako vanilla Anomaly bez omezení zásob, mutanti a postih artefaktù vanilla, artefakty v polích Anomaly, použitelné vìci z mrtvol, EFTH obtížnost Normální.</text>
+		<text>Støední (Anomaly): balistika a brnìní Anomaly, kulky x0.7, opotøebení oblekù 0.5, ceny a obchod jako vanilla Anomaly bez omezení zásob, mutanti a postih artefaktù vanilla, artefakty v polích Anomaly, použitelné vìci z mrtvol, EFTH obtížnost Normální. Populace Zóny: Živá zóna.</text>
 	</string>
 	<string id="ui_mcm_rz_master_hardcore_info">
-		<text>Tìžká (Hardcore): kulky x1.5 a všechno silnìjší, stalkeøi o 20 % a mutanti o 30 % odolnìjší, smrtící zásahy do hlavy a rozbíjení brnìní, plné opotøebení oblekù, silnìjší postih artefaktù, ekonomika jako GAMMA (výbava se prodává levnì, omezené zásoby), málo použitelné koøisti, artefakty v polích Hardcore, EFTH obtížnost Hardcore.</text>
+		<text>Tìžká (Hardcore): kulky x1.5 a všechno silnìjší, stalkeøi o 20 % a mutanti o 30 % odolnìjší, smrtící zásahy do hlavy a rozbíjení brnìní, plné opotøebení oblekù, silnìjší postih artefaktù, ekonomika jako GAMMA (výbava se prodává levnì, omezené zásoby), málo použitelné koøisti, artefakty v polích Hardcore, EFTH obtížnost Hardcore. Populace Zóny: Nebezpeèná zóna.</text>
 	</string>
 	<string id="ui_mcm_rz_master_note">
-		<text>Po výbìru se hned oznaèí všechny volby, které pøedvolba zmìní (poèet zmìn dole), a uloží se po Použít. Potom si mùžeš cokoliv doladit ruènì – pøedvolba to nepøepíše, dokud ji znovu nezmìníš. Støední a Tìžká vypnou toulavé stalkery. Hrát jako GAMMA, zákaz helem, efekty, HUD a populaci Zóny pøedvolba nezapíná ani nemìní – populaci si nastavíš na její stránce.</text>
+		<text>Po výbìru se hned oznaèí všechny volby, které pøedvolba zmìní (poèet zmìn dole), a uloží se po Použít. Potom si mùžeš cokoliv doladit ruènì – pøedvolba to nepøepíše, dokud ji znovu nezmìníš. Støední a Tìžká vypnou toulavé stalkery. Hrát jako GAMMA, zákaz helem, efekty a HUD pøedvolba nezapíná ani nemìní. Populaci Zóny zapne a nastaví: Lehká = Klidná zóna, Støední = Živá zóna, Tìžká = Nebezpeèná zóna.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_fx">
 		<text>Efekty</text>

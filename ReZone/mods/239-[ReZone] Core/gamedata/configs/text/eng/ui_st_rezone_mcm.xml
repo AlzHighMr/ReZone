@@ -430,7 +430,7 @@
 		<text>Zone population</text>
 	</string>
 	<string id="ui_mcm_rz_pop_info">
-		<text>How many stalkers and mutants live in the Zone, how fast they come back and how big squads and packs are. ReZone's own system, no other mod needed. Only common squads from respawn and game start are changed; story characters and task spawns stay untouched.</text>
+		<text>How many stalkers and mutants live in the Zone and how big squads and packs are. Respawn time stays as in Anomaly. ReZone's own system, no other mod needed. Only common squads from respawn and game start are changed; story characters and task spawns stay untouched.</text>
 	</string>
 	<string id="ui_mcm_rz_pop_enabled">
 		<text>Enable ReZone population</text>
@@ -479,12 +479,6 @@
 	</string>
 	<string id="ui_mcm_rz_pop_mu_pop_desc">
 		<text>How many mutant packs appear (1 = vanilla Anomaly, i.e. 0.75 in Options > ALife; 0 = none). While Population is enabled, the density options in Options > ALife are hidden and this one applies.</text>
-	</string>
-	<string id="ui_mcm_rz_pop_respawn">
-		<text>Respawn time</text>
-	</string>
-	<string id="ui_mcm_rz_pop_respawn_desc">
-		<text>Multiplier of the time before a smart terrain respawns (1 = vanilla, usually 12 game hours; 2 = twice as long, 0.5 = twice as fast).</text>
 	</string>
 	<string id="ui_mcm_rz_pop_st_size">
 		<text>Squad size</text>
@@ -805,16 +799,16 @@
 		<text>Hard (Hardcore)</text>
 	</string>
 	<string id="ui_mcm_rz_master_cop_info">
-		<text>Easy (Call of Pripyat): CoP ballistics and armor, closed suits keep their own mask without a separate helmet, realistic head hits, suit wear 0.9, CoP player damage (bullets x0.45, anomalies x0.75, radiation x1.25 escalating with dose), CoP field artefacts, NPCs see you worse through vegetation (stalkers 0.5, mutants 0.15), known recipes kept, usable gear from bodies, EFTH difficulty Call of Pripyat. Prices, trade and mutants are not changed.</text>
+		<text>Easy (Call of Pripyat): CoP ballistics and armor, closed suits keep their own mask without a separate helmet, realistic head hits, suit wear 0.9, CoP player damage (bullets x0.45, anomalies x0.75, radiation x1.25 escalating with dose), CoP field artefacts, NPCs see you worse through vegetation (stalkers 0.5, mutants 0.15), known recipes kept, usable gear from bodies, EFTH difficulty Call of Pripyat. Prices, trade and mutants are not changed. Zone population: Calm Zone.</text>
 	</string>
 	<string id="ui_mcm_rz_master_trilogy_info">
-		<text>Medium (Anomaly): Anomaly ballistics and armor, bullets x0.7, suit wear 0.5, prices and trade like vanilla Anomaly without stock limits, vanilla mutants and artefact penalties, Anomaly field artefacts, usable gear from bodies, EFTH difficulty Normal.</text>
+		<text>Medium (Anomaly): Anomaly ballistics and armor, bullets x0.7, suit wear 0.5, prices and trade like vanilla Anomaly without stock limits, vanilla mutants and artefact penalties, Anomaly field artefacts, usable gear from bodies, EFTH difficulty Normal. Zone population: Living Zone.</text>
 	</string>
 	<string id="ui_mcm_rz_master_hardcore_info">
-		<text>Hard (Hardcore): bullets x1.5 and everything stronger, stalkers 20 % and mutants 30 % tougher, lethal headshots and armor breaking, full suit wear, stronger artefact penalties, GAMMA-like economy (gear sells cheap, limited stock), little usable loot, Hardcore field artefacts, EFTH difficulty Hardcore.</text>
+		<text>Hard (Hardcore): bullets x1.5 and everything stronger, stalkers 20 % and mutants 30 % tougher, lethal headshots and armor breaking, full suit wear, stronger artefact penalties, GAMMA-like economy (gear sells cheap, limited stock), little usable loot, Hardcore field artefacts, EFTH difficulty Hardcore. Zone population: Dangerous Zone.</text>
 	</string>
 	<string id="ui_mcm_rz_master_note">
-		<text>All options the preset changes are marked right after you pick it (change count at the bottom) and saved on Apply. Afterwards you can fine-tune anything by hand - the preset won't overwrite it until you change it again. Medium and Hard turn wandering stalkers off. Play like GAMMA, helmet bans, effects, HUD and Zone population are never turned on or changed by a preset - set population on its own page.</text>
+		<text>All options the preset changes are marked right after you pick it (change count at the bottom) and saved on Apply. Afterwards you can fine-tune anything by hand - the preset won't overwrite it until you change it again. Medium and Hard turn wandering stalkers off. Play like GAMMA, helmet bans, effects and HUD are never turned on or changed by a preset. Zone population is turned on and set: Easy = Calm Zone, Medium = Living Zone, Hard = Dangerous Zone.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_fx">
 		<text>Effects</text>

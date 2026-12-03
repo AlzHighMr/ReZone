@@ -12,16 +12,16 @@ DEFAULT = 1
 
 PRESETS = {
 
-	[1] = { st_pop = 1,   mu_pop = 1,   respawn = 1,    st_size = 1,   st_var = 0,   mu_size = 1,   mu_var = 0,
+	[1] = { st_pop = 1,   mu_pop = 1,   st_size = 1,   st_var = 0,   mu_size = 1,   mu_var = 0,
 	        st_random = false, st_random_ch = 10, mu_random = false, mu_random_ch = 10 },
 
-	[2] = { st_pop = 0.6, mu_pop = 0.5, respawn = 2,    st_size = 0.8, st_var = 0.2, mu_size = 0.8, mu_var = 0.2,
+	[2] = { st_pop = 0.85, mu_pop = 0.85, st_size = 0.8, st_var = 0, mu_size = 0.8, mu_var = 0,
 	        st_random = false, st_random_ch = 10, mu_random = false, mu_random_ch = 10 },
 
-	[3] = { st_pop = 1.3, mu_pop = 1,   respawn = 0.75, st_size = 1.2, st_var = 0.3, mu_size = 1.1, mu_var = 0.3,
+	[3] = { st_pop = 0.95, mu_pop = 0.95, st_size = 1.2, st_var = 0, mu_size = 1.1, mu_var = 0,
 	        st_random = true,  st_random_ch = 15, mu_random = true,  mu_random_ch = 10 },
 
-	[4] = { st_pop = 1.2, mu_pop = 1.6, respawn = 0.5,  st_size = 1.3, st_var = 0.4, mu_size = 1.5, mu_var = 0.5,
+	[4] = { st_pop = 1.1, mu_pop = 1.1, st_size = 1.3, st_var = 0, mu_size = 1.5, mu_var = 0,
 	        st_random = true,  st_random_ch = 20, mu_random = true,  mu_random_ch = 25 },
 }
 
@@ -250,8 +250,6 @@ local function patch()
 	local orig_respawn = st.try_respawn
 	st.try_respawn = function(self, ...)
 		if not cfg.on then return orig_respawn(self, ...) end
-		local idle = self.respawn_idle
-		if idle and idle > 0 then self.respawn_idle = idle * cfg.respawn end
 		active = active + 1
 		created = {}
 		local ok, err = pcall(orig_respawn, self, ...)
@@ -260,7 +258,6 @@ local function patch()
 		end
 		active = active - 1
 		created = nil
-		self.respawn_idle = idle
 		if not ok then core.warn("populace: %s", tostring(err)) end
 	end
 
@@ -369,12 +366,11 @@ function load()
 	local g = core.page(PAGE)
 	cfg.on = g("enabled") == true
 	local d = PRESETS[DEFAULT]
-	for _, k in ipairs({ "st_pop", "mu_pop", "respawn", "st_size", "st_var", "mu_size", "mu_var", "st_random_ch", "mu_random_ch" }) do
+	for _, k in ipairs({ "st_pop", "mu_pop", "st_size", "st_var", "mu_size", "mu_var", "st_random_ch", "mu_random_ch" }) do
 		cfg[k] = tonumber(g(k)) or d[k]
 	end
 	cfg.st_random = g("st_random") == true
 	cfg.mu_random = g("mu_random") == true
-	if cfg.respawn < 0.05 then cfg.respawn = 0.05 end
 
 	cfg.rl = g("rl_enabled") == true
 	cfg.rl_max = tonumber(g("rl_max")) or 2

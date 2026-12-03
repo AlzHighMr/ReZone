@@ -1,4 +1,4 @@
-VERSION = "2.6.57"
+VERSION = "2.6.60"
 
 ROOT = "rezone"
 TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_SURV, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_survival", "rz_other"
@@ -330,7 +330,6 @@ local function gp_population()
 		desc("dz", "ui_mcm_rz_pop_zone"),
 		tr("st_pop", 0, 3, 0.05),
 		tr("mu_pop", 0, 3, 0.05),
-		tr("respawn", 0.25, 4, 0.05),
 		line("l3"),
 		desc("ds", "ui_mcm_rz_pop_stalkers"),
 		tr("st_size", 0.5, 3, 0.05),
