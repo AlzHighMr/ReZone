@@ -18,10 +18,10 @@ PRESETS = {
 	[2] = { st_pop = 0.85, mu_pop = 0.85, st_size = 0.8, st_var = 0, mu_size = 0.8, mu_var = 0,
 	        st_random = false, st_random_ch = 10, mu_random = false, mu_random_ch = 10 },
 
-	[3] = { st_pop = 0.95, mu_pop = 0.95, st_size = 1.2, st_var = 0, mu_size = 1.1, mu_var = 0,
+	[3] = { st_pop = 0.95, mu_pop = 0.95, st_size = 1.0, st_var = 0, mu_size = 1.0, mu_var = 0,
 	        st_random = true,  st_random_ch = 15, mu_random = true,  mu_random_ch = 10 },
 
-	[4] = { st_pop = 1.1, mu_pop = 1.1, st_size = 1.3, st_var = 0, mu_size = 1.5, mu_var = 0,
+	[4] = { st_pop = 1.1, mu_pop = 1.1, st_size = 1.1, st_var = 0, mu_size = 1.1, mu_var = 0,
 	        st_random = true,  st_random_ch = 20, mu_random = true,  mu_random_ch = 25 },
 }
 
