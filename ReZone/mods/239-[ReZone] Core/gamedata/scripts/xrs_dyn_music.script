@@ -1,6 +1,7 @@
 TRACK_SWITCH_DELTA = 3000
-MAX_DIST = 100
-MIN_DIST = 75
+MAX_DIST = 200
+MIN_DIST = 150
+SCAN_DELTA = 500
 THEME_FADE_UPDATE_DELTA = 100
 AMBIENT_FADE_UPDATE_DELTA = 100
 LOOP_DELTA = 100
@@ -27,6 +28,14 @@ local force_fade = false
 local was_in_silence = false
 local vol_changed = false
 local _tmr
+local _scan_tmr = 0
+local _scan_hit = false
+local themes_checked = false
+local valid_themes = {}
+
+local function dbg(fmt, ...)
+	if rezone_core and rezone_core.dbg then rezone_core.dbg("[dyn_music] " .. fmt, ...) end
+end
 
 local combat_themes ={
 	{
@@ -50,6 +59,22 @@ local combat_themes ={
 		"music\\combat\\theme4_part_3"
 	}
 }
+
+local function check_themes()
+	if themes_checked then return #valid_themes > 0 end
+	themes_checked = true
+	valid_themes = {}
+	local fs = getFS()
+	for _, list in ipairs(combat_themes) do
+		local ok = {}
+		for _, snd in ipairs(list) do
+			if fs:exist("$game_sounds$", snd .. ".ogg") then ok[#ok + 1] = snd end
+		end
+		if #ok > 0 then valid_themes[#valid_themes + 1] = ok end
+	end
+	dbg("bojove motivy: %s", #valid_themes)
+	return #valid_themes > 0
+end
 
 local function set_music_vol(v)
 	vol_changed = math.abs(v - ambient_vol) > 0.0001
@@ -81,7 +106,7 @@ local function main_loop()
 	end
 
 	if (init_failed) then
-		return true
+		return false
 	end
 
 	local surge = surge_manager.sound_started()
@@ -134,6 +159,8 @@ function activate_feature()
 		return
 	end
 	feature_is_active = true
+	init_failed = not check_themes()
+	RemoveUniqueCall(main_loop)
 	AddUniqueCall(main_loop)
 	RegisterScriptCallback("actor_on_net_destroy",on_actor_destroy)
 	RegisterScriptCallback("on_before_level_changing",on_actor_destroy)
@@ -203,13 +230,30 @@ local function has_enemy(actor)
 	local apos = actor:position()
 	local d = theme and MAX_DIST or MIN_DIST
 	d = d * d
-	for id,v in pairs(xr_combat_ignore.fighting_with_actor_npcs) do
+	local t = xr_combat_ignore and xr_combat_ignore.fighting_with_actor_npcs or {}
+	for id,v in pairs(t) do
 		local npc = db.storage[id] and db.storage[id].object
 		if (npc and IsStalker(npc) and npc:alive() and npc:position():distance_to_sqr(apos) <= d) then
 			return true
 		end
 	end
-	return false
+	local tg = time_global()
+	if tg < _scan_tmr then
+		return _scan_hit
+	end
+	_scan_tmr = tg + SCAN_DELTA
+	_scan_hit = false
+	for _, id in ipairs(db.OnlineStalkers or {}) do
+		local npc = db.storage[id] and db.storage[id].object
+		if (npc and npc:alive() and IsStalker(npc) and npc:position():distance_to_sqr(apos) <= d) then
+			local ok, be = pcall(npc.best_enemy, npc)
+			if (ok and be and be:id() == AC_ID) then
+				_scan_hit = true
+				break
+			end
+		end
+	end
+	return _scan_hit
 end
 
 function get_theme_state()
@@ -305,15 +349,18 @@ function actor_in_silence_zone()
 end
 
 function start_theme()
-	cur_theme_number = math.random(1, #combat_themes)
-	cur_track_number = math.random(1, #combat_themes[cur_theme_number])
+	if not check_themes() then
+		init_failed = true
+		return
+	end
+	cur_theme_number = math.random(1, #valid_themes)
+	cur_track_number = math.random(1, #valid_themes[cur_theme_number])
 	if(theme==nil) then
 		theme = this.stereo_sound()
 	end
 	m_theme_volume = ambient_vol
-	if not theme:initialize(combat_themes[cur_theme_number][cur_track_number], m_theme_volume) then
+	if not theme:initialize(valid_themes[cur_theme_number][cur_track_number], m_theme_volume) then
 		theme = nil
-		init_failed = true
 		return
 	end
 	local t = theme:play()
@@ -384,7 +431,7 @@ function fade_ambient()
 end
 
 function select_next_track()
-	local list = combat_themes[cur_theme_number]
+	local list = valid_themes[cur_theme_number]
 	if not (list and theme) then
 		finish_theme()
 		return
