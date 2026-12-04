@@ -734,6 +734,7 @@ function clPage(md) {
     // pokrocile
     { k: 'version', label: 'Verze', type: 'text', adv: true, tip: 'Změna verze = launcher hráčům nabídne aktualizaci.' },
     { k: 'requires', label: 'Vyžaduje patche', type: 'list', adv: true, tip: 'Jeden na řádek. Stáhnou a zapnou se spolu s tímto modem. Patche jde nastavit i v záložce Patche.' },
+    { k: 'needs', label: 'Vyžaduje zapnutý mod', type: 'list', tip: 'Jeden na řádek: název modu nebo balíčku (např. „Magazines Redux“). Launcher hráče při zapnutí upozorní a nabídne zapnout i tyhle mody; při jejich vypnutí nabídne vypnout i tento.' },
     { k: 'disables', label: 'Při zapnutí vypnout', type: 'list', adv: true, tip: 'Jeden mod na řádek (název nebo číslo v load orderu).' },
     { k: 'bundle', label: 'Balíček', type: 'text', adv: true, tip: 'Mody se stejným balíčkem se ukazují jako jeden a zapínají se spolu.' },
     { k: 'after', label: 'Umístit hned pod mod', type: 'text', adv: true, tip: 'Např. „[Isthar] Old Dog Sleeves Hand Pack“.' },
@@ -1069,7 +1070,9 @@ function clPage(md) {
       var tt = function (n) { var f = OPT.items.filter(function (x) { return key(x.name) === key(n); })[0]; return f ? (f.title || f.name) : n; };
       var pat = [];
       mem.forEach(function (x) { (x.requires || []).forEach(function (r) { r = String(r).trim(); if (!r || mem.some(function (y) { return key(y.name) === key(r); })) return; var t = tt(r); if (pat.indexOf(t) < 0) pat.push(t); }); });
-      var out = [];
+      var out = [], nd = [];
+      mem.forEach(function (x) { (x.needs || []).forEach(function (n) { n = String(n).trim(); if (n && nd.indexOf(n) < 0) nd.push(n); }); });
+      if (nd.length) out.push('Vyžaduje ' + nd.join(', ') + ' – launcher ho při zapnutí nabídne zapnout taky.');
       if (mem.length > 1) out.push((mem.length <= 4 ? 'Stáhnou se ' + mem.length + ' mody' : 'Stáhne se ' + mem.length + ' modů') + ': ' + mem.map(function (x) { return x.title || x.name; }).join(', ') + '.');
       if (pat.length) out.push((mem.length > 1 ? 'Spolu s nimi ' : 'Spolu s ním ') + (pat.length === 1 ? 'se stáhne patch' : pat.length <= 4 ? 'se stáhnou ' + pat.length + ' patche' : 'se stáhne ' + pat.length + ' patchů') + ': ' + pat.join(', ') + '.');
       return out.join(' ');
@@ -1183,19 +1186,25 @@ function clPage(md) {
     }
     return out;
   }
-  OPT.mlLists = null;
-  function optAutoLoad() {
-    if (loaded.ml && ML.obj) return Promise.resolve(ML.obj.profiles);
-    if (OPT.mlLists) return Promise.resolve(OPT.mlLists);
-    return api('/repos/' + S.repo + '/contents/' + FILES.ml.path + '?ref=' + encodeURIComponent(S.branch) + '&t=' + Date.now())
-      .then(function (j) { var o = JSON.parse(b64decode(j.content || '') || '{}'); OPT.mlLists = (o && o.profiles) || {}; return OPT.mlLists; })
+  OPT.mlLists = null; OPT.removed = null;
+  function rawJson(fk) {
+    return api('/repos/' + S.repo + '/contents/' + FILES[fk].path + '?ref=' + encodeURIComponent(S.branch) + '&t=' + Date.now())
+      .then(function (j) { return JSON.parse(b64decode(j.content || '') || '{}') || {}; })
       .catch(function () { return {}; });
+  }
+  function optAutoLoad() {
+    var rm = OPT.removed ? Promise.resolve(OPT.removed) : rawJson('src').then(function (o) { OPT.removed = Array.isArray(o.remove_mods) ? o.remove_mods : []; return OPT.removed; });
+    var ml = (loaded.ml && ML.obj) ? Promise.resolve(ML.obj.profiles)
+      : OPT.mlLists ? Promise.resolve(OPT.mlLists)
+      : rawJson('ml').then(function (o) { OPT.mlLists = o.profiles || {}; return OPT.mlLists; });
+    return Promise.all([ml, rm]).then(function (r) { return { profiles: r[0] || {}, removed: r[1] || [] }; });
   }
   function optAutoRender() {
     if (!OPT.items) return;
-    optAutoLoad().then(function (profiles) {
-      var prof = profiles.ReZone || profiles[Object.keys(profiles)[0]] || [];
+    optAutoLoad().then(function (r) {
+      var profiles = r.profiles, prof = profiles.ReZone || profiles[Object.keys(profiles)[0]] || [];
       var have = {}; OPT.items.forEach(function (m) { have[modKey(m.name)] = 1; have[key(m.name)] = 1; });
+      r.removed.forEach(function (n) { if (/^\d+\s*-/.test(String(n).trim())) have[key(n)] = 1; else have[modKey(n)] = 1; });
       var miss = optionalsOf(prof).filter(function (n) { return !have[key(n)] && !have[modKey(n)]; });
       var box = $('optAuto'), L = $('optAutoList');
       box.hidden = !miss.length; L.innerHTML = '';
