@@ -721,7 +721,7 @@
 		<text>Nastaví všechny typy zásahu najednou, pak je mùeš doladit.</text>
 	</string>
 	<string id="ui_mcm_rz_pdmg_cop_note">
-		<text>Všechno poškození, které dostáváš, se nastavuje jen tady. Lehká (Call of Pripyat): kulky x0.45, mutanti x1 (jako v CoP), pády a údery x0.75, vıbuchy x0.3, oheò x0.65, anomálie a psí x0.75, radiace x1.25 (roste s dávkou). Støední (Anomaly): kulky x0.7. Tìká (Hardcore): všechno silnìjší. Všechno na 1 = vanilla.</text>
+		<text>Všechno poškození, které dostáváš, se nastavuje jen tady. Lehká (Call of Pripyat): kulky x0.45, mutanti x1 (jako v CoP), pády a údery x0.75, vıbuchy x0.3, oheò x0.65, anomálie a psí x0.75, radiace x0.75 (ubírá zdraví pomaleji). Støední (Anomaly): kulky x0.7. Tìká (Hardcore): všechno silnìjší. Všechno na 1 = vanilla.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_craft">
 		<text>Crafting</text>
@@ -799,16 +799,16 @@
 		<text>Tìká (Hardcore)</text>
 	</string>
 	<string id="ui_mcm_rz_master_cop_info">
-		<text>Lehká (Call of Pripyat): balistika a brnìní CoP, uzavøené obleky s vlastní maskou bez samostatné helmy, realistické zásahy do hlavy, opotøebení oblekù 0.9, poškození hráèe CoP (kulky x0.45, anomálie x0.75, radiace x1.25 roste s dávkou), artefakty v polích jako v CoP, NPC tì hùø vidí pøes vegetaci (stalkeøi 0.5, mutanti 0.15), známé recepty zùstávají, pouitelné vìci z mrtvol, EFTH obtínost Call of Pripyat. Ceny, obchod a mutanty nemìní. Populace Zóny: Klidná zóna.</text>
+		<text>Lehká (Call of Pripyat): balistika a brnìní CoP, realistické zásahy do hlavy, nízké opotøebení oblekù (0.25), zbraní a souèástek (0.5) i plátù (0.6), poškození hráèe CoP (kulky x0.45, anomálie x0.75, radiace x0.75), mutanti zraòují o 15 % ménì, NPC tì hùø vidí pøes vegetaci (stalkeøi 0.5, mutanti 0.15), slabší postih artefaktù, víc surovin na munici, vıkup od 40 % stavu, artefakty v polích jako v CoP, bez silnıch stalkerù na zaèátku, EFTH obtínost Call of Pripyat. Populace Zóny: Klidná zóna.</text>
 	</string>
 	<string id="ui_mcm_rz_master_trilogy_info">
-		<text>Støední (Anomaly): balistika a brnìní Anomaly, kulky x0.7, opotøebení oblekù 0.5, ceny a obchod jako vanilla Anomaly bez omezení zásob, mutanti a postih artefaktù vanilla, artefakty v polích Anomaly, pouitelné vìci z mrtvol, EFTH obtínost Normální. Populace Zóny: ivá zóna.</text>
+		<text>Støední (Anomaly): balistika a brnìní Anomaly, kulky x0.7, opotøebení oblekù 0.5, zbranì a souèástky beze zmìny, ceny a obchod jako vanilla Anomaly bez omezení zásob, vıkup od 60 % stavu, mutanti a postih artefaktù vanilla, NPC tì o nìco hùø vidí pøes vegetaci, artefakty v polích Anomaly, bez silnıch stalkerù na zaèátku, EFTH obtínost Normální. Populace Zóny: ivá zóna.</text>
 	</string>
 	<string id="ui_mcm_rz_master_hardcore_info">
-		<text>Tìká (Hardcore): kulky x1.5 a všechno silnìjší, stalkeøi o 20 % a mutanti o 30 % odolnìjší, smrtící zásahy do hlavy a rozbíjení brnìní, plné opotøebení oblekù, silnìjší postih artefaktù, ekonomika jako GAMMA (vıbava se prodává levnì, omezené zásoby), málo pouitelné koøisti, artefakty v polích Hardcore, EFTH obtínost Hardcore. Populace Zóny: Nebezpeèná zóna.</text>
+		<text>Tìká (Hardcore): kulky x1.5 a všechno silnìjší, stalkeøi o 20 % a mutanti o 30 % odolnìjší, mutanti zraòují o 25 % víc, smrtící zásahy do hlavy a rozbíjení brnìní, plné opotøebení oblekù, rychlejší opotøebení zbraní (1.3) a plátù (1.2), silnìjší postih artefaktù, ekonomika jako GAMMA (vıbava se prodává levnì, omezené zásoby, vıkup od 75 % stavu), málo pouitelné koøisti a surovin, NPC tì vidí jako v Anomaly, artefakty v polích Hardcore, EFTH obtínost Hardcore. Populace Zóny: Nebezpeèná zóna.</text>
 	</string>
 	<string id="ui_mcm_rz_master_note">
-		<text>Po vıbìru se hned oznaèí všechny volby, které pøedvolba zmìní (poèet zmìn dole), a uloí se po Pouít. Potom si mùeš cokoliv doladit ruènì – pøedvolba to nepøepíše, dokud ji znovu nezmìníš. Støední a Tìká vypnou toulavé stalkery. Hrát jako GAMMA, zákaz helem, efekty a HUD pøedvolba nezapíná ani nemìní. Populaci Zóny zapne a nastaví: Lehká = Klidná zóna, Støední = ivá zóna, Tìká = Nebezpeèná zóna.</text>
+		<text>Po vıbìru se hned oznaèí všechny volby, které pøedvolba zmìní, a uloí se po Pouít. Potom si mùeš cokoliv doladit ruènì. Na kadé stránce, kterou pøedvolba øídí, je dole tlaèítko Obnovit podle obtínosti – vrátí jen tu stránku. Toulavé stalkery, helmy, potøeby (hlad, ízeò, spánek), efekty, HUD a skrıše pøedvolba nemìní. Populaci Zóny zapne a nastaví: Lehká = Klidná zóna, Støední = ivá zóna, Tìká = Nebezpeèná zóna.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_fx">
 		<text>Efekty</text>
@@ -1630,7 +1630,7 @@
 		<text>level_vertex_id neplatnı (mimo AI sí) – pro world a corpse posuò ukazatel na zem</text>
 	</string>
 	<string id="ui_mcm_rz_hit_radiation_desc">
-		<text>Jak silnì ti nasbíraná radiace ubírá zdraví. Nad 1 roste úbytek s dávkou: malé ozáøení skoro nevadí, vysoká dávka zabíjí rychle jako v CoP. 1 = vanilla, 1,25 = pøedvolba Lehká (Call of Pripyat) – plná radiace zabije zhruba za 5 minut, 3 = velmi nebezpeèná. Nemìní, jak rychle radiaci nabíráš.</text>
+		<text>Jak silnì ti nasbíraná radiace ubírá zdraví. Nad 1 roste úbytek s dávkou: malé ozáøení skoro nevadí, vysoká dávka zabíjí rychle jako v CoP. 1 = vanilla, 0,75 = pøedvolba Lehká (Call of Pripyat) – radiace ubírá zdraví pomaleji, 3 = velmi nebezpeèná. Nemìní, jak rychle radiaci nabíráš.</text>
 	</string>
 	<string id="ui_mcm_rz_hit_rad_gain">
 		<text>Radiace – nabírání</text>
@@ -1940,5 +1940,26 @@
 	</string>
 	<string id="st_rz_sstash_name">
 		<text>Vzácná skrıš</text>
+	</string>
+	<string id="ui_mcm_rz_master_keep">
+		<text>Zachovat ruèní úpravy</text>
+	</string>
+	<string id="ui_mcm_rz_master_keep_desc">
+		<text>Zapnuto = pøi zmìnì pøedvolby se pøepíšou jen volby, které jsi ruènì nezmìnil. Vypnuto = pøedvolba pøepíše všechno.</text>
+	</string>
+	<string id="ui_mcm_rz_master_modified">
+		<text>Nìkteré volby jsou ruènì upravené a liší se od obtínosti. Vrátíš je tlaèítkem Obnovit podle obtínosti na dané stránce.</text>
+	</string>
+	<string id="ui_mcm_rz_master_reset">
+		<text>Obnovit podle obtínosti</text>
+	</string>
+	<string id="ui_mcm_rz_master_reset_desc">
+		<text>Vrátí volby na této stránce na hodnoty zvolené obtínosti. Uloí se po Pouít.</text>
+	</string>
+	<string id="ui_mcm_rz_pop_sleep">
+		<text>Po spánku pøizpùsobit populaci</text>
+	</string>
+	<string id="ui_mcm_rz_pop_sleep_desc">
+		<text>Kdy zmìníš hustotu populace (tady nebo v nastavení Anomaly), projeví se po dalším spánku aspoò na 2 hodiny: pøi zvıšení se lokace hned doplní novımi skupinami (a 30 najednou), pøi sníení odejdou pøebyteèné bìné skupiny, které jsou daleko od tebe a mimo dohled (a 40 najednou). Pøíbìhové postavy, spoleèníci, cíle úkolù a základny zùstanou. Velikost u existujících skupin se nemìní. Vypnuto = zmìna se projevuje jen postupnì u novì vzniklıch skupin.</text>
 	</string>
 </string_table>

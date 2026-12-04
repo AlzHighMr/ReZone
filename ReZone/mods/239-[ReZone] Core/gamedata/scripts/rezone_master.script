@@ -1,9 +1,19 @@
 local ROOT = "rezone/"
 MASTER = ROOT .. "rz_main/rz_master/master"
 LINK = ROOT .. "rz_main/rz_master/link"
+KEEP = ROOT .. "rz_main/rz_master/keep"
 local APPLIED = "rz_master_applied"
+local BASE_G = "rz_master_base_g"
+local BASE_E = "rz_master_base_e"
 
 NAMES = { [0] = "custom", [1] = "cop", [2] = "trilogy", [3] = "hardcore" }
+
+PAGES = {
+	"rz_trade", "rz_prices", "rz_loot",
+	"rz_ball", "rz_wpnwear", "rz_pdmg", "rz_muthp", "rz_mutdmg", "rz_vision",
+	"rz_pop", "rz_walk", "rz_afsp", "rz_hunt",
+	"rz_af",
+}
 
 local function copy_into(set, prefix, t)
 	for k, v in pairs(t) do set[prefix .. k] = v end
@@ -11,57 +21,65 @@ end
 
 local MAP = {
 
-	[1] = { classic = true, ball = 0, pdmg = 1, loot = 2, efth = 5, pop = 2 },
+	[1] = { ball = 0, pdmg = 1, loot = 2, efth = 5, afsp = 2, pop = 2, rl = true,
+	        tough = 1.0, mut = 1.0, mutdmg = 0.85, vis = { 0.5, 0.5, 0.15 },
+	        wear = 0.25, pl_wear = 0.6, parts_loot = 1.25, dis_yield = 0.6, wpn = 0.5,
+	        prices = 1, prices_on = false, stock = false, buy = 40, punish = 0.75, risk = 0.75 },
 
-	[2] = { ball = 1, pdmg = 3, loot = 2, efth = 2, afsp = 3, tough = 1.0, wear = 0.5,
-	        prices = 1, prices_on = false, stock = false, mut = 1.0, punish = 1.0, walk = 0, pop = 3 },
+	[2] = { ball = 1, pdmg = 3, loot = 2, efth = 2, afsp = 3, pop = 3, rl = true,
+	        tough = 1.0, mut = 1.0, mutdmg = 1.0, vis = { 0.25, 0.25, 0.1 },
+	        wear = 0.5, pl_wear = 1.0, parts_loot = 1.0, dis_yield = 0.5, wpn = 1.0,
+	        prices = 1, prices_on = false, stock = false, buy = 60, punish = 1.0, risk = 1.0 },
 
-	[3] = { ball = 2, pdmg = 4, loot = 3, efth = 4, afsp = 4, tough = 1.2, wear = 1.0,
-	        prices = 6, prices_on = true, stock = true, mut = 1.3, punish = 1.5, walk = 0, pop = 4 },
+	[3] = { ball = 2, pdmg = 4, loot = 3, efth = 4, afsp = 4, pop = 4, rl = false,
+	        tough = 1.2, mut = 1.3, mutdmg = 1.25, vis = { 0, 0, 0 },
+	        wear = 1.0, pl_wear = 1.2, parts_loot = 0.75, dis_yield = 0.4, wpn = 1.3,
+	        prices = 6, prices_on = true, stock = true, buy = 75, punish = 1.5, risk = 1.25 },
 }
 
-local function add_pop(s, m)
-	local P = rezone_mod_population
-	if not (m.pop and P and P.PRESETS and P.PRESETS[m.pop]) then return end
-	s["rz_world/rz_pop/enabled"] = true
-	s["rz_world/rz_pop/preset"] = m.pop
-	copy_into(s, "rz_world/rz_pop/", P.PRESETS[m.pop])
+local function differs(a)
+	return math.abs(a - 1) > 0.001
 end
 
 local function build(id)
 	local m = MAP[id]
 	if not m then return {} end
 	local s = {}
-	add_pop(s, m)
-	if m.classic then
-		s["rz_combat/rz_ball/enabled"] = true
-		s["rz_combat/rz_ball/preset"] = m.ball
-		s["rz_combat/rz_ball/st_all"] = 1
-		s["rz_combat/rz_pdmg/enabled"] = true
-		s["rz_combat/rz_pdmg/preset"] = m.pdmg
-		copy_into(s, "rz_combat/rz_pdmg/", rezone_presets.PRESETS[m.pdmg])
-		s["rz_econ/rz_loot/enabled"] = true
-		s["rz_econ/rz_loot/preset"] = m.loot
-		copy_into(s, "rz_econ/rz_loot/", rezone_loot_presets.PRESETS[m.loot])
-		s["rz_combat/rz_ball/wear"] = 0.9
-		s["rz_combat/rz_ball/helmets"] = false
-		s["rz_combat/rz_ball/head_kill"] = true
-		s["rz_combat/rz_vision/mutant"] = 0.15
-		s["rz_combat/rz_vision/st_danger"] = 0.5
-		s["rz_combat/rz_vision/st_free"] = 0.5
-		if rezone_mod_afspawn then
-			s["rz_world/rz_afsp/enabled"] = true
-			s["rz_world/rz_afsp/preset"] = 2
-			copy_into(s, "rz_world/rz_afsp/", rezone_mod_afspawn.PRESETS[2])
-		end
-		s["!efth/efth_gen/difficulty"] = m.efth
-		return s
+
+	local P = rezone_mod_population
+	if P and P.PRESETS and P.PRESETS[m.pop] then
+		s["rz_world/rz_pop/enabled"] = true
+		s["rz_world/rz_pop/preset"] = m.pop
+		copy_into(s, "rz_world/rz_pop/", P.PRESETS[m.pop])
 	end
+	s["rz_world/rz_pop/rl_enabled"] = m.rl
+
 	s["rz_combat/rz_ball/enabled"] = true
 	s["rz_combat/rz_ball/preset"] = m.ball
 	s["rz_combat/rz_ball/st_all"] = m.tough
-	if math.abs(m.tough - 1) > 0.001 then s["rz_combat/rz_ball/st_enabled"] = true end
+	s["rz_combat/rz_ball/st_enabled"] = differs(m.tough)
+	s["rz_combat/rz_ball/head_kill"] = true
 	s["rz_combat/rz_ball/wear"] = m.wear
+	s["rz_combat/rz_ball/pl_wear"] = m.pl_wear
+	s["rz_combat/rz_ball/parts_loot"] = m.parts_loot
+	s["rz_combat/rz_ball/dis_yield"] = m.dis_yield
+
+	s["rz_combat/rz_wpnwear/wpn"] = m.wpn
+	s["rz_combat/rz_wpnwear/parts"] = m.wpn
+
+	s["rz_combat/rz_pdmg/enabled"] = true
+	s["rz_combat/rz_pdmg/preset"] = m.pdmg
+	copy_into(s, "rz_combat/rz_pdmg/", rezone_presets.PRESETS[m.pdmg])
+
+	s["rz_combat/rz_muthp/enabled"] = differs(m.mut)
+	s["rz_combat/rz_muthp/all"] = m.mut
+	s["rz_combat/rz_mutdmg/enabled"] = differs(m.mutdmg)
+	s["rz_combat/rz_mutdmg/all"] = m.mutdmg
+
+	s["rz_combat/rz_vision/enabled"] = true
+	s["rz_combat/rz_vision/st_free"] = m.vis[1]
+	s["rz_combat/rz_vision/st_danger"] = m.vis[2]
+	s["rz_combat/rz_vision/mutant"] = m.vis[3]
 
 	s["rz_econ/rz_prices/enabled"] = m.prices_on
 	s["rz_econ/rz_prices/preset"] = m.prices
@@ -70,101 +88,203 @@ local function build(id)
 	end
 	s["rz_econ/rz_trade/enabled"] = true
 	s["rz_econ/rz_trade/stock"] = m.stock
-
+	s["rz_econ/rz_trade/buy_cond"] = m.buy
 	s["rz_econ/rz_trade/helm_no_sell"] = false
 	s["rz_econ/rz_trade/helm_no_buy"] = false
 
-	s["rz_combat/rz_muthp/enabled"] = math.abs(m.mut - 1) > 0.001
-	s["rz_combat/rz_muthp/all"] = m.mut
-	s["rz_survival/rz_af/punish_chance"] = m.punish
-	s["rz_survival/rz_af/punish_strength"] = m.punish
-
-	if rezone_mod_wander then
-		s["rz_world/rz_walk/enabled"] = m.walk > 0
-		if m.walk > 0 then s["rz_world/rz_walk/max_squads"] = m.walk end
-	end
-
-	s["rz_combat/rz_pdmg/enabled"] = true
-	s["rz_combat/rz_pdmg/preset"] = m.pdmg
-	copy_into(s, "rz_combat/rz_pdmg/", rezone_presets.PRESETS[m.pdmg])
 	s["rz_econ/rz_loot/enabled"] = true
 	s["rz_econ/rz_loot/preset"] = m.loot
 	copy_into(s, "rz_econ/rz_loot/", rezone_loot_presets.PRESETS[m.loot])
+
 	if rezone_mod_afspawn then
 		s["rz_world/rz_afsp/enabled"] = true
 		s["rz_world/rz_afsp/preset"] = m.afsp
 		copy_into(s, "rz_world/rz_afsp/", rezone_mod_afspawn.PRESETS[m.afsp])
 	end
+
+	s["rz_survival/rz_af/punish_chance"] = m.punish
+	s["rz_survival/rz_af/punish_strength"] = m.punish
+
+	s["rz_world/rz_walk/enabled"] = false
+	s["rz_world/rz_hunt/risk"] = m.risk
+
 	s["!efth/efth_gen/difficulty"] = m.efth
 	return s
 end
 
+local ECO_BALL = { wear = true, pl_wear = true, parts_loot = true, dis_yield = true }
+
+local function is_eco(k)
+	if k:find("^rz_econ/") or k:find("^rz_world/rz_afsp/") or k:find("^rz_combat/rz_wpnwear/") then return true end
+	local b = k:match("^rz_combat/rz_ball/(.+)$")
+	return b and ECO_BALL[b] or false
+end
+
+local function build_split(g, e)
+	if g == e then return build(g) end
+	local set = {}
+	for k, v in pairs(build(g)) do
+		if not is_eco(k) then set[k] = v end
+	end
+	for k, v in pairs(build(e)) do
+		if is_eco(k) then set[k] = v end
+	end
+	return set
+end
+
+local function full_path(k)
+	return (k:sub(1, 1) == "!") and k:sub(2) or (ROOT .. k)
+end
+
 local function log(fmt, ...) if rezone_core then rezone_core.dbg("[ReZone predvolba] " .. fmt, ...) end end
 
+local function cfg()
+	return axr_main and axr_main.config
+end
+
 local function applied_get()
-	local c = axr_main and axr_main.config
+	local c = cfg()
 	return c and tonumber(c:r_value("rezone_internal", APPLIED, 2, 0)) or 0
 end
 
 local function applied_set(id)
-	local c = axr_main and axr_main.config
+	local c = cfg()
 	if not c then return end
 	c:w_value("rezone_internal", APPLIED, id)
 	c:save()
 end
 
-function apply(id)
-	local set = build(id)
+local function base_get()
+	local c = cfg()
+	if not c then return nil end
+	local g = tonumber(c:r_value("rezone_internal", BASE_G, 2, 0)) or 0
+	local e = tonumber(c:r_value("rezone_internal", BASE_E, 2, 0)) or 0
+	if MAP[g] and MAP[e] then return g, e end
+	return nil
+end
+
+local function base_set(g, e)
+	local c = cfg()
+	if not c then return end
+	c:w_value("rezone_internal", BASE_G, g or 0)
+	c:w_value("rezone_internal", BASE_E, e or 0)
+	c:save()
+end
+
+function profile()
+	local g, e = base_get()
+	if not g then return nil end
+	return build_split(g, e)
+end
+
+local function same(a, b)
+	if type(a) == "number" and type(b) == "number" then return math.abs(a - b) < 0.001 end
+	return a == b
+end
+
+local function current(full)
+	if not (ui_mcm and ui_mcm.get) then return nil end
+	local ok, v = pcall(ui_mcm.get, full)
+	if ok then return v end
+end
+
+local function has(full)
+	local ok, h = pcall(rezone_core.mcm_has, full)
+	return ok and h
+end
+
+function modified_count()
+	local p = profile()
+	if not p then return 0 end
+	local n = 0
+	for k, v in pairs(p) do
+		local full = full_path(k)
+		if has(full) then
+			local cur = current(full)
+			if cur ~= nil and not same(cur, v) then n = n + 1 end
+		end
+	end
+	return n
+end
+
+function has_base()
+	return base_get() ~= nil
+end
+
+function is_modified()
+	return modified_count() > 0
+end
+
+local function keep_edits()
+	local v = rezone_core.get(KEEP)
+	return v ~= false
+end
+
+local function filter_kept(set)
+	local old = keep_edits() and profile()
+	if not old then return set end
+	local out = {}
+	for k, v in pairs(set) do
+		local full = full_path(k)
+		local cur = current(full)
+		if old[k] == nil or cur == nil or same(cur, old[k]) then out[k] = v end
+	end
+	return out
+end
+
+local function write(set)
 	local n = 0
 	for k, v in pairs(set) do
-		local path = (k:sub(1, 1) == "!") and k:sub(2) or (ROOT .. k)
-		local okh, has = pcall(rezone_core.mcm_has, path)
-		if okh and has and pcall(ui_mcm.set, path, v) then n = n + 1 end
+		local full = full_path(k)
+		if has(full) and pcall(ui_mcm.set, full, v) then n = n + 1 end
 	end
+	return n
+end
+
+function apply(id)
+	local n = write(filter_kept(build(id)))
+	base_set(id, id)
 	log("%s: nastaveno %d voleb", NAMES[id] or tostring(id), n)
 	return n
 end
 
-local function is_eco(k)
-	return k:find("^rz_econ/") ~= nil or k:find("^rz_world/rz_afsp/") ~= nil or k == "rz_combat/rz_ball/wear"
-end
-
 function apply_split(game_id, eco_id)
-	local set = {}
-	for k, v in pairs(build(game_id)) do
-		if not is_eco(k) then set[k] = v end
-	end
-	for k, v in pairs(build(eco_id)) do
-		if is_eco(k) then set[k] = v end
-	end
-	local n = 0
-	for k, v in pairs(set) do
-		local path = (k:sub(1, 1) == "!") and k:sub(2) or (ROOT .. k)
-		local okh, has = pcall(rezone_core.mcm_has, path)
-		if okh and has and pcall(ui_mcm.set, path, v) then n = n + 1 end
-	end
+	local n = write(build_split(game_id, eco_id))
+	base_set(game_id, eco_id)
 	log("obtiznost %s, progrese %s: nastaveno %d voleb", NAMES[game_id] or tostring(game_id), NAMES[eco_id] or tostring(eco_id), n)
 	return n
 end
 
-function on_select(path, opt, value, v)
-	local id = tonumber(value) or 0
-	if id == 0 then return end
-	local gui = ui_mcm and ui_mcm.get_gui and ui_mcm.get_gui()
-	if not (gui and gui.CacheValue and gui.GetOption) then return end
+local function mark(gui, set, orig, prefix)
 	local n = 0
-	for k, val in pairs(build(id)) do
-		local full = (k:sub(1, 1) == "!") and k:sub(2) or (ROOT .. k)
-		if rezone_core.mcm_has(full) then
+	for k, val in pairs(set) do
+		local full = full_path(k)
+		if (not prefix or full:sub(1, #prefix) == prefix) and has(full) then
 			local p, o = full:match("^(.*)/([^/]+)$")
-			local ov = p and gui:GetOption(full)
-			if ov and ov.type then
-				local ok = pcall(gui.CacheValue, gui, p, o, val, ov)
+			local okg, ov = pcall(gui.GetOption, gui, full)
+			if p and okg and type(ov) == "table" and ov.type then
+				local ok = pcall(orig or gui.CacheValue, gui, p, o, val, ov)
 				if ok then n = n + 1 end
 			end
 		end
 	end
-	if rezone_core.DEBUG then log("%s: oznaceno %d voleb", NAMES[id] or tostring(id), n) end
+	return n
+end
+
+local function redraw(gui)
+	if gui and gui.Reset_opt and gui.last_curr_tree and gui.last_path then
+		pcall(gui.Reset_opt, gui, gui.last_curr_tree, gui.last_path)
+	end
+end
+
+function reset_fn(pg)
+	return function(gui)
+		local p = profile()
+		if not (p and gui and gui.CacheValue and gui.GetOption) then return end
+		local n = mark(gui, p, nil, rezone_mcm.path(pg) .. "/")
+		redraw(gui)
+		log("%s: obnoveno %d voleb podle obtiznosti", pg, n)
+	end
 end
 
 local busy = false
@@ -191,16 +311,7 @@ function hook_gui()
 		if path and opt and (path .. "/" .. opt) == MASTER then
 			local id = tonumber(value) or 0
 			if id == 0 then return end
-			local n = 0
-			for k, val in pairs(build(id)) do
-				local full = (k:sub(1, 1) == "!") and k:sub(2) or (ROOT .. k)
-				local p, o = full:match("^(.*)/([^/]+)$")
-				local okh, has = pcall(rezone_core.mcm_has, full)
-				if p and okh and has then
-					local okg, ov = pcall(self.GetOption, self, full)
-					if okg and type(ov) == "table" and ov.type and pcall(orig, self, p, o, val, ov) then n = n + 1 end
-				end
-			end
+			local n = mark(self, filter_kept(build(id)), orig)
 			log("%s: oznaceno %d voleb", NAMES[id] or tostring(id), n)
 		end
 	end

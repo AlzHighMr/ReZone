@@ -1,4 +1,4 @@
-VERSION = "2.6.65"
+VERSION = "2.6.67"
 
 ROOT = "rezone"
 TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_SURV, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_survival", "rz_other"
@@ -131,7 +131,7 @@ local function gp_ballistics()
 		track("pl_wear", 1, 0, 3, 0.05, "rz_ball_pl_wear"),
 		desc("dh", "ui_mcm_rz_ball_helm_info"),
 		check("head_kill", true, "rz_ball_head_kill"),
-		check("helmets", true, "rz_ball_helmets"),
+		check("helmets", false, "rz_ball_helmets"),
 	}
 	local out = {}
 	for _, v in ipairs(gr) do
@@ -330,6 +330,7 @@ local function gp_population()
 		desc("dz", "ui_mcm_rz_pop_zone"),
 		tr("st_pop", 0, 3, 0.05),
 		tr("mu_pop", 0, 3, 0.05),
+		check("sleep", true, "rz_pop_sleep"),
 		line("l3"),
 		desc("ds", "ui_mcm_rz_pop_stalkers"),
 		tr("st_size", 0.5, 3, 0.05),
@@ -592,6 +593,8 @@ local function main_master()
 		{ id = "master", type = "list", val = 2, def = 1, content = content, hint = "rz_master" },
 		check("link", true, "rz_master_link"),
 		desc("dl", "ui_mcm_rz_master_link_info", CLR_NOTE),
+		check("keep", true, "rz_master_keep"),
+		{ id = "mod", type = "desc", text = "ui_mcm_rz_master_modified", clr = CLR_EXP, precondition = { rezone_master.is_modified } },
 		line("l2"),
 		desc("d1", "ui_mcm_rz_master_cop_info"),
 		desc("d2", "ui_mcm_rz_master_trilogy_info"),
@@ -685,6 +688,28 @@ local function add(t, cond, fn)
 	if cond then t[#t + 1] = fn() end
 end
 
+local function add_reset(tabs)
+	local want = {}
+	for _, id in ipairs(rezone_master.PAGES or {}) do want[id] = true end
+	for _, tab in ipairs(tabs) do
+		for _, pg in ipairs(tab.gr) do
+			if want[pg.id] and pg.gr then
+				pg.gr[#pg.gr + 1] = line("rl")
+				pg.gr[#pg.gr + 1] = { id = "rz_reset", type = "button", hint = "rz_master_reset",
+				                      functor_ui = { rezone_master.reset_fn(pg.id) }, precondition = { rezone_master.has_base } }
+			end
+		end
+	end
+end
+
+local function migrate_helm()
+	local c = axr_main and axr_main.config
+	if not c or c:r_value("rezone_internal", "helm_v2666", 1, false) then return end
+	c:w_value("mcm", path("rz_ball") .. "/helmets", false)
+	c:w_value("rezone_internal", "helm_v2666", true)
+	c:save()
+end
+
 function build_tree()
 	local eco, combat, world, surv = {}, {}, {}, {}
 	add(eco, true, gp_trade)
@@ -720,6 +745,8 @@ function build_tree()
 	}
 	pcall(migrate_tabs, tabs)
 	pcall(migrate_sthp)
+	pcall(migrate_helm)
+	if rezone_master and rezone_master.reset_fn then pcall(add_reset, tabs) end
 
 	if db and db.actor then pcall(clean_old, tabs) end
 	return { id = ROOT, gr = tabs }

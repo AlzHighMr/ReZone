@@ -28,7 +28,7 @@ local function patch()
 	local orig = dm.get_outfit_by_visual
 	dm.get_outfit_by_visual = function(visual, ...)
 		local tbl = orig(visual, ...)
-		if tbl and tbl[1] and (not tbl[2] or tbl[2] == "") and core.get(PATH_ON) ~= false then
+		if tbl and tbl[1] and (not tbl[2] or tbl[2] == "") and core.get(PATH_ON) == true then
 			local h = helmet_for(tbl[1])
 			if h then
 				local t = { tbl[1], h }

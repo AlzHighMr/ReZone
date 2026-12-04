@@ -65,7 +65,7 @@ end
 
 function load()
 	local v = tonumber(core.get(PATH)) or 0
-	apply(NAMES[v] or "cop", core.get(PATH_HELM) ~= false)
+	apply(NAMES[v] or "cop", core.get(PATH_HELM) == true)
 end
 
 function on_game_start()

@@ -721,7 +721,7 @@
 		<text>Sets all hit types at once, fine-tune afterwards.</text>
 	</string>
 	<string id="ui_mcm_rz_pdmg_cop_note">
-		<text>All damage you take is set only here. Easy (Call of Pripyat): bullets x0.45, mutants x1 (as in CoP), falls and blows x0.75, explosions x0.3, fire x0.65, anomalies and psi x0.75, radiation x1.25 (escalates with dose). Medium (Anomaly): bullets x0.7. Hard (Hardcore): everything stronger. Everything at 1 = vanilla.</text>
+		<text>All damage you take is set only here. Easy (Call of Pripyat): bullets x0.45, mutants x1 (as in CoP), falls and blows x0.75, explosions x0.3, fire x0.65, anomalies and psi x0.75, radiation x0.75 (drains health slower). Medium (Anomaly): bullets x0.7. Hard (Hardcore): everything stronger. Everything at 1 = vanilla.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_craft">
 		<text>Crafting</text>
@@ -799,16 +799,16 @@
 		<text>Hard (Hardcore)</text>
 	</string>
 	<string id="ui_mcm_rz_master_cop_info">
-		<text>Easy (Call of Pripyat): CoP ballistics and armor, closed suits keep their own mask without a separate helmet, realistic head hits, suit wear 0.9, CoP player damage (bullets x0.45, anomalies x0.75, radiation x1.25 escalating with dose), CoP field artefacts, NPCs see you worse through vegetation (stalkers 0.5, mutants 0.15), known recipes kept, usable gear from bodies, EFTH difficulty Call of Pripyat. Prices, trade and mutants are not changed. Zone population: Calm Zone.</text>
+		<text>Easy (Call of Pripyat): CoP ballistics and armor, realistic head hits, low wear of suits (0.25), weapons and parts (0.5) and plates (0.6), CoP player damage (bullets x0.45, anomalies x0.75, radiation x0.75), mutants hit 15 % softer, NPCs see you worse through vegetation (stalkers 0.5, mutants 0.15), weaker artefact penalties, more ammo materials, traders buy from 40 % condition, CoP field artefacts, no strong stalkers early on, EFTH difficulty Call of Pripyat. Zone population: Calm Zone.</text>
 	</string>
 	<string id="ui_mcm_rz_master_trilogy_info">
-		<text>Medium (Anomaly): Anomaly ballistics and armor, bullets x0.7, suit wear 0.5, prices and trade like vanilla Anomaly without stock limits, vanilla mutants and artefact penalties, Anomaly field artefacts, usable gear from bodies, EFTH difficulty Normal. Zone population: Living Zone.</text>
+		<text>Medium (Anomaly): Anomaly ballistics and armor, bullets x0.7, suit wear 0.5, weapons and parts unchanged, prices and trade like vanilla Anomaly without stock limits, traders buy from 60 % condition, vanilla mutants and artefact penalties, NPCs see you a bit worse through vegetation, Anomaly field artefacts, no strong stalkers early on, EFTH difficulty Normal. Zone population: Living Zone.</text>
 	</string>
 	<string id="ui_mcm_rz_master_hardcore_info">
-		<text>Hard (Hardcore): bullets x1.5 and everything stronger, stalkers 20 % and mutants 30 % tougher, lethal headshots and armor breaking, full suit wear, stronger artefact penalties, GAMMA-like economy (gear sells cheap, limited stock), little usable loot, Hardcore field artefacts, EFTH difficulty Hardcore. Zone population: Dangerous Zone.</text>
+		<text>Hard (Hardcore): bullets x1.5 and everything stronger, stalkers 20 % and mutants 30 % tougher, mutants hit 25 % harder, lethal headshots and armor breaking, full suit wear, faster weapon (1.3) and plate (1.2) wear, stronger artefact penalties, GAMMA-like economy (gear sells cheap, limited stock, traders buy from 75 % condition), little usable loot and materials, NPCs see you like in Anomaly, Hardcore field artefacts, EFTH difficulty Hardcore. Zone population: Dangerous Zone.</text>
 	</string>
 	<string id="ui_mcm_rz_master_note">
-		<text>All options the preset changes are marked right after you pick it (change count at the bottom) and saved on Apply. Afterwards you can fine-tune anything by hand - the preset won't overwrite it until you change it again. Medium and Hard turn wandering stalkers off. Play like GAMMA, helmet bans, effects and HUD are never turned on or changed by a preset. Zone population is turned on and set: Easy = Calm Zone, Medium = Living Zone, Hard = Dangerous Zone.</text>
+		<text>All options the preset changes are marked right after you pick it and saved on Apply. Afterwards you can fine-tune anything by hand. Every page the preset controls has a Restore from difficulty button at the bottom - it restores just that page. Wandering stalkers, helmets, needs (hunger, thirst, sleep), effects, HUD and stashes are never changed by a preset. Zone population is turned on and set: Easy = Calm Zone, Medium = Living Zone, Hard = Dangerous Zone.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_fx">
 		<text>Effects</text>
@@ -1630,7 +1630,7 @@
 		<text>level_vertex_id invalid (outside AI mesh) – for world and corpse move the marker to the ground</text>
 	</string>
 	<string id="ui_mcm_rz_hit_radiation_desc">
-		<text>How strongly accumulated radiation drains your health. Above 1 the drain escalates with the dose: light exposure barely matters, a high dose kills fast like in CoP. 1 = vanilla, 1.25 = Easy (Call of Pripyat) preset - full radiation kills in about 5 minutes, 3 = very dangerous. Does not change how fast you gain radiation.</text>
+		<text>How strongly accumulated radiation drains your health. Above 1 the drain escalates with the dose: light exposure barely matters, a high dose kills fast like in CoP. 1 = vanilla, 0.75 = Easy (Call of Pripyat) preset - radiation drains health slower, 3 = very dangerous. Does not change how fast you gain radiation.</text>
 	</string>
 	<string id="ui_mcm_rz_hit_rad_gain">
 		<text>Radiation – gain</text>
@@ -1858,7 +1858,7 @@
 		<text>Follow new game difficulty</text>
 	</string>
 	<string id="ui_mcm_rz_master_link_desc">
-		<text>When a new game starts, ReZone is set up from what the player picks on the faction select screen. Difficulty controls combat, health and the world, Economy controls prices, loot, artefacts and suit wear.</text>
+		<text>When a new game starts, ReZone is set up from what the player picks on the faction select screen. Difficulty controls combat, health and the world, Economy controls prices, loot, artefacts, ammo materials and suit, weapon and plate wear.</text>
 	</string>
 	<string id="ui_mcm_rz_master_link_info">
 		<text>Easy = Easy (Call of Pripyat), Medium = Medium (Anomaly), Hard and Hardcore = Hard (Hardcore). Difficulty and Economy can be combined (e.g. Hard difficulty with Easy economy) - the preset then shows Custom. Applies only when a new game starts, an ongoing game is not changed; afterwards you can adjust anything by hand.</text>
@@ -1940,5 +1940,26 @@
 	</string>
 	<string id="st_rz_sstash_name">
 		<text>Rare stash</text>
+	</string>
+	<string id="ui_mcm_rz_master_keep">
+		<text>Keep manual changes</text>
+	</string>
+	<string id="ui_mcm_rz_master_keep_desc">
+		<text>On = changing the preset only overwrites options you have not changed by hand. Off = the preset overwrites everything.</text>
+	</string>
+	<string id="ui_mcm_rz_master_modified">
+		<text>Some options were changed by hand and differ from the difficulty. Use Restore from difficulty on that page to bring them back.</text>
+	</string>
+	<string id="ui_mcm_rz_master_reset">
+		<text>Restore from difficulty</text>
+	</string>
+	<string id="ui_mcm_rz_master_reset_desc">
+		<text>Sets the options on this page back to the chosen difficulty. Saved on Apply.</text>
+	</string>
+	<string id="ui_mcm_rz_pop_sleep">
+		<text>Adjust population after sleep</text>
+	</string>
+	<string id="ui_mcm_rz_pop_sleep_desc">
+		<text>When you change population density (here or in Anomaly settings), it takes effect after your next sleep of at least 2 hours: an increase fills the levels with new squads right away (up to 30 at once), a decrease removes surplus common squads that are far away and out of sight (up to 40 at once). Story characters, companions, task targets and bases stay. Existing squads keep their size. Off = the change only applies gradually to newly spawned squads.</text>
 	</string>
 </string_table>

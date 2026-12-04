@@ -361,6 +361,151 @@ local function install_hide()
 	hide_in_tree()
 end
 
+SLEEP_MIN_HOURS = 2
+SLEEP_MAX_SPAWN = 30
+SLEEP_MAX_REMOVE = 40
+SLEEP_SAFE_DIST = 200
+
+local function pop_factor(sq)
+	if not (sq and ini_sys:section_exist(sq) and ini_sys:r_bool_ex(sq, "common")) then return nil end
+	local get = ui_options and ui_options.get
+	if not get then return nil end
+	if sq:find("simulation") or sq:find("zombied") then return tonumber(get(POP_MUTANT)) end
+	if sq:find("sim_squad") then return tonumber(get(POP_STALKER)) end
+end
+
+local function wanted(smart, k)
+	local v = smart.respawn_params and smart.respawn_params[k]
+	if not (v and v.num and v.squads and v.squads[1]) then return nil end
+	local f = pop_factor(v.squads[1])
+	if not f then return nil end
+	local n = tonumber(xr_logic.pick_section_from_condlist(db.actor, smart, v.num) or 0) or 0
+	return math.floor(n * f + 0.5)
+end
+
+local function protected_ids()
+	local ids = {}
+	local function walk(t, d)
+		if d > 4 or type(t) ~= "table" then return end
+		for _, v in pairs(t) do
+			if type(v) == "number" then ids[v] = true elseif type(v) == "table" then walk(v, d + 1) end
+		end
+	end
+	local ok, tm = pcall(function() return task_manager.get_task_manager() end)
+	if ok and tm then walk(tm.task_info, 0) end
+	local cs = axr_companions and axr_companions.companion_squads
+	if cs then for id in pairs(cs) do ids[id] = true end end
+	return ids
+end
+
+local function squad_safe(squad, prot, apos, alvl)
+	if not squad or squad.online then return false end
+	if prot[squad.id] then return false end
+	if get_object_story_id and get_object_story_id(squad.id) then return false end
+	if squad.player_id == "actor" then return false end
+	for m in squad:squad_members() do
+		if prot[m.id] then return false end
+		local se = m.object or alife_object(m.id)
+		if se and se.online then return false end
+	end
+	if alvl and level_of(squad) == alvl and squad.position and squad.position:distance_to(apos) < SLEEP_SAFE_DIST then return false end
+	return true
+end
+
+local function trim()
+	local prot = protected_ids()
+	local apos = db.actor:position()
+	local alvl = level_of(alife():actor())
+	local groups = {}
+	for id, squad in pairs(SIMBOARD and SIMBOARD.squads or {}) do
+		local sid, k = squad.respawn_point_id, squad.respawn_point_prop_section
+		if sid and k then
+			local key = sid .. "|" .. k
+			local g = groups[key]
+			if not g then g = { sid = sid, k = k, list = {} }; groups[key] = g end
+			g.list[#g.list + 1] = squad
+		end
+	end
+	local removed = 0
+	for _, g in pairs(groups) do
+		if removed >= SLEEP_MAX_REMOVE then break end
+		local smart = alife_object(g.sid)
+		local want = smart and not (smart.props and (smart.props.base or 0) > 0) and wanted(smart, g.k)
+		local have = smart and smart.already_spawned and smart.already_spawned[g.k] and smart.already_spawned[g.k].num
+		if want and have and have > want then
+			local extra = have - want
+			for _, squad in ipairs(g.list) do
+				if extra <= 0 or removed >= SLEEP_MAX_REMOVE then break end
+				if squad_safe(squad, prot, apos, alvl) and pcall(squad.remove_squad, squad) then
+					extra = extra - 1
+					removed = removed + 1
+				end
+			end
+		end
+	end
+	return removed
+end
+
+local function fill()
+	local spawned = 0
+	local before = 0
+	for _ in pairs(SIMBOARD.squads) do before = before + 1 end
+	for pass = 1, 5 do
+		for _, s in pairs(SIMBOARD.smarts or {}) do
+			local smart = s.smrt
+			if smart and smart.respawn_params and smart.already_spawned and smart.try_respawn then
+				smart.last_respawn_update = nil
+				pcall(smart.try_respawn, smart)
+			end
+			local now = 0
+			for _ in pairs(SIMBOARD.squads) do now = now + 1 end
+			spawned = now - before
+			if spawned >= SLEEP_MAX_SPAWN then return spawned end
+		end
+	end
+	return spawned
+end
+
+local function factors()
+	local get = ui_options and ui_options.get
+	if not get then return nil end
+	return tonumber(get(POP_STALKER)) or 1, tonumber(get(POP_MUTANT)) or 1
+end
+
+local function remember()
+	local st = alife_storage_manager and alife_storage_manager.get_state()
+	local fs, fm = factors()
+	if st and fs then st.rz_pop_last = { fs, fm } end
+	return st
+end
+
+local function on_first_update()
+	local st = alife_storage_manager and alife_storage_manager.get_state()
+	if st and st.rz_pop_last == nil then remember() end
+end
+
+local function actor_on_sleep(hours)
+	if not cfg.sleep then return end
+	if (tonumber(hours) or 0) < SLEEP_MIN_HOURS then return end
+	if not (db.actor and SIMBOARD and SIMBOARD.squads) then return end
+	local st = alife_storage_manager and alife_storage_manager.get_state()
+	local last = st and st.rz_pop_last
+	local fs, fm = factors()
+	if not (st and fs) then return end
+	if type(last) ~= "table" then remember() return end
+	local ls, lm = tonumber(last[1]) or fs, tonumber(last[2]) or fm
+	local down = fs < ls - 0.001 or fm < lm - 0.001
+	local up = fs > ls + 0.001 or fm > lm + 0.001
+	remember()
+	if not (down or up) then return end
+	local ok1, r, ok2, a = true, 0, true, 0
+	if down then ok1, r = pcall(trim) end
+	if up then ok2, a = pcall(fill) end
+	if not ok1 then core.warn("populace po spanku: %s", tostring(r)) end
+	if not ok2 then core.warn("populace po spanku: %s", tostring(a)) end
+	if core.DEBUG then core.log("populace po spanku: odebrano %s, pribylo %s skupin", tostring(r), tostring(a)) end
+end
+
 local zcp_warned = false
 function load()
 	local g = core.page(PAGE)
@@ -371,6 +516,7 @@ function load()
 	end
 	cfg.st_random = g("st_random") == true
 	cfg.mu_random = g("mu_random") == true
+	cfg.sleep = g("sleep") ~= false
 
 	cfg.rl = g("rl_enabled") == true
 	cfg.rl_max = tonumber(g("rl_max")) or 2
@@ -394,4 +540,6 @@ function on_game_start()
 	install_hide()
 	core.on_change(load)
 	load()
+	RegisterScriptCallback("actor_on_sleep", actor_on_sleep)
+	RegisterScriptCallback("actor_on_first_update", on_first_update)
 end
