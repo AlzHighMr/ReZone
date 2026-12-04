@@ -10,6 +10,8 @@ ZONE_PP = { "postprocess_rad" }
 PSI_AURA = "rz_psi_aura"
 PSI_PPE = "rz_psi\\psi_dog.ppe"
 PSI_CLS = { SM_BURER = true, SM_POLTR = true, SM_CONTR = true }
+PDOG_FRIENDLY = { zat_b18_dog = true, zat_b18_dog_noah = true, zat_b18_dog_little = true, zat_b18_dog_little_m = true,
+	zat_b18_dog_little_two = true, zat_b18_dog_little_two_m = true, mar_smart_terrain_base_dog_doctor = true, mar_smart_terrain_doc_dog = true }
 PDOG_ON = { psy_max_distance = "12", psy_max_power = "0.5", psy_linear_factor = "0.08", psy_quadratic_factor = "0" }
 
 local opt = { psi = true, voices = true }
@@ -31,9 +33,10 @@ local function scan()
 		if psy or rad or det then
 			local cls = ini_sys:r_string_ex(sec, "class")
 			local kind = ini_sys:r_string_ex(sec, "kind")
-			local pdog = cls == "SM_P_DOG" and psy and (ini_sys:r_float_ex(sec, "psy_max_distance") or 0) == 0
+			local friendly = cls == "SM_P_DOG" and (PDOG_FRIENDLY[sec] or string.find(ini_sys:r_string_ex(sec, "visual") or "", "pseudodog_noah", 1, true) ~= nil)
+			local pdog = cls == "SM_P_DOG" and psy and not friendly and (ini_sys:r_float_ex(sec, "psy_max_distance") or 0) == 0
 			monsters[#monsters + 1] = { sec = sec, cls = cls, psy = psy, rad = rad, det = det,
-				psi = PSI_CLS[cls] or kind == "SM_KARLIK", pdog = pdog }
+				psi = PSI_CLS[cls] or kind == "SM_KARLIK", pdog = pdog, friendly = friendly }
 		end
 		return false
 	end)
@@ -98,13 +101,13 @@ local function apply(cfg)
 				local off = own or (not is_p and not is_c and cfg.psy_other)
 				if off then
 					set_v(m.sec, KEY_PSY, "")
-				elseif cfg.psi and (m.psi or m.pdog) then
+				elseif cfg.psi and (m.psi or m.pdog) and not m.friendly then
 					set_v(m.sec, KEY_PSY, PSI_AURA)
 				else
 					set_v(m.sec, KEY_PSY, nil)
 				end
-				if m.pdog then
-					local on = cfg.psi and not cfg.psy_other
+				if m.pdog or m.friendly then
+					local on = cfg.psi and not cfg.psy_other and not m.friendly
 					for k, v in pairs(PDOG_ON) do set_v(m.sec, k, on and v or nil) end
 				end
 			end
