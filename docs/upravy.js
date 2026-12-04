@@ -126,7 +126,7 @@
         if (INLINE[c.tag] && !c.leaf) { walk(c); return; }
         if (c.leaf && c.tag !== 'br' && c.tag !== 'img') {
           var inner = src.slice(c.cs, c.ce);
-          if (LETTERS.test(inner.replace(/<[^>]*>/g, ''))) out.push({ tag: c.tag, s: c.cs, e: c.ce, os: c.os, oe: c.oe, text: htmlText(inner) });
+          if (LETTERS.test(inner.replace(/<[^>]*>/g, ''))) out.push({ tag: c.tag, s: c.cs, e: c.ce, os: c.os, oe: c.oe, node: c, text: htmlText(inner) });
         } else walk(c);
       });
     })(sec || { kids: [] });
@@ -190,6 +190,7 @@
     'section.rzed-on [data-rzu]:focus{outline:2px solid var(--amber,#e0a43a);background:#1f1b12}' +
     'section.rzed-on [data-rzu].rzed-ch{outline-color:var(--green,#7fb069)}' +
     'section.rzed-on [data-rzu].rzed-del{opacity:.35;text-decoration:line-through}' +
+    'section.rzed-on .rzed-delblk{opacity:.35}' +
     '.rzed-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100% - 32px);background:#101314;border:1px solid var(--amber,#e0a43a);border-radius:8px;padding:8px 10px;box-shadow:0 8px 30px #000a}' +
     '.rzed-bar button{font:600 14px/1 var(--body,sans-serif);background:#232829;color:#d9dcd6;border:1px solid #2f3539;border-radius:5px;padding:8px 11px;cursor:pointer}' +
     '.rzed-bar button:hover{border-color:var(--amber,#e0a43a)}' +
@@ -338,12 +339,15 @@
   }
   function toggleDel(el) {
     if (el.getAttribute('data-rznew') === '1') { ED.added = ED.added.filter(function (a) { return a.el !== el; }); el.remove(); count(); return; }
-    el.classList.toggle('rzed-del'); count();
+    el.classList.toggle('rzed-del');
+    var blk = domDelTarget(el); if (blk !== el) blk.classList.toggle('rzed-delblk', el.classList.contains('rzed-del'));
+    count();
   }
   function stop() {
     ED.pairs.forEach(function (p) {
       p.el.removeAttribute('contenteditable'); p.el.removeAttribute('data-rzu');
       p.el.classList.remove('rzed-ch', 'rzed-del');
+      var blk = domDelTarget(p.el); if (blk !== p.el) blk.classList.remove('rzed-delblk');
       p.el.removeEventListener('input', onInput); p.el.removeEventListener('keydown', onKey); p.el.removeEventListener('paste', onPaste);
     });
     ED.added.forEach(function (a) { a.el.remove(); });
@@ -372,13 +376,42 @@
     }
     return [a, b];
   }
+  // co se smaze: nadpis rozbalovaciho bloku -> cely blok, bunka -> cely radek tabulky
+  function delTarget(u) {
+    var nd = u.node, t = nd;
+    if (nd && nd.tag === 'summary' && nd.parent && nd.parent.tag === 'details') t = nd.parent;
+    else if (nd && (nd.tag === 'td' || nd.tag === 'th')) { for (var a = nd.parent; a; a = a.parent) if (a.tag === 'tr') { t = a; break; } }
+    return t ? lineRange(ED.src, t.os, t.oe) : lineRange(ED.src, u.os, u.oe);
+  }
+  function domDelTarget(el) {
+    var t = el.tagName.toLowerCase();
+    if (t === 'summary' && el.parentElement && el.parentElement.tagName === 'DETAILS') return el.parentElement;
+    if ((t === 'td' || t === 'th') && el.closest('tr')) return el.closest('tr');
+    return el;
+  }
+  // prazdne seznamy a rozbalovaci bloky po smazani vsech polozek pryc
+  function tidy(html, id) {
+    var a = html.indexOf('<section id="' + id + '"');
+    if (a < 0) return html;
+    var b = html.indexOf('</section>', a);
+    if (b < 0) return html;
+    var part = html.slice(a, b), prev = null;
+    var res = [
+      /\n?[ \t]*<(ul|ol)\b[^>]*>\s*<\/\1>/g,
+      /\n?[ \t]*<div class="(?:more-in|qa-list|qa-a)">\s*<\/div>/g,
+      /\n?[ \t]*<details\b[^>]*>\s*(?:<summary>(?:(?!<\/?summary)[\s\S])*<\/summary>)?\s*<\/details>/g,
+      /\n?[ \t]*<details\b[^>]*>(?:(?!<summary)[\s\S])*?<\/details>/g
+    ];
+    while (part !== prev) { prev = part; res.forEach(function (re) { part = part.replace(re, ''); }); }
+    return html.slice(0, a) + part + html.slice(b);
+  }
   function save() {
     var ops = [], tr = [];
     ED.pairs.forEach(function (p) {
-      if (p.el.classList.contains('rzed-del')) { var r = lineRange(ED.src, p.u.os, p.u.oe); ops.push({ a: r[0], b: r[1], t: '' }); tr.push({ old: p.u.text, gone: true }); return; }
+      if (p.el.classList.contains('rzed-del')) { var r = delTarget(p.u); ops.push({ a: r[0], b: r[1], t: '' }); tr.push({ old: p.u.text, gone: true }); return; }
       var h = clean(p.el);
       if (h === clean({ innerHTML: p.orig })) return;
-      if (!htmlText(h)) { ops.push({ a: lineRange(ED.src, p.u.os, p.u.oe)[0], b: lineRange(ED.src, p.u.os, p.u.oe)[1], t: '' }); tr.push({ old: p.u.text, gone: true }); return; }
+      if (!htmlText(h)) { var r2 = delTarget(p.u); ops.push({ a: r2[0], b: r2[1], t: '' }); tr.push({ old: p.u.text, gone: true }); return; }
       ops.push({ a: p.u.s, b: p.u.e, t: h });
       tr.push({ old: p.u.text, cz: h, text: htmlText(h) });
     });
@@ -402,11 +435,11 @@
       return { msg: (box.querySelector('#rzedCm').value || '').trim() };
     } }]).then(function (r) {
       if (!r) return;
-      ops.sort(function (x, y) { return x.a - y.a; });
+      ops.sort(function (x, y) { return x.a - y.a || (y.b - y.a) - (x.b - x.a); });
       var parts = [], pos = 0;
       ops.forEach(function (o) { if (o.a < pos) return; parts.push(ED.src.slice(pos, o.a), o.t); pos = o.b; });
       parts.push(ED.src.slice(pos));
-      var files = [{ path: PATH, text: parts.join('') }];
+      var files = [{ path: PATH, text: tidy(parts.join(''), ED.id) }];
       var m = document.getElementById('rzedMsg'); if (m) m.textContent = 'Ukládám…';
       return shaOf(PATH).then(function (sha) {
         if (sha !== ED.sha) { var e = new Error('x'); e.status = 409; throw e; }
@@ -414,7 +447,7 @@
           return commit(files, (r.msg || 'Web: úprava kapitoly ' + ED.id) + ' (web, ' + who + ')');
         });
       }).then(function () {
-        ED.pairs.forEach(function (p) { if (p.el.classList.contains('rzed-del')) p.el.remove(); });
+        ED.pairs.forEach(function (p) { if (p.el.classList.contains('rzed-del') || !htmlText(clean(p.el))) { var t = domDelTarget(p.el); if (t.isConnected) t.remove(); } });
         ED.added.forEach(function (a) { a.el.removeAttribute('contenteditable'); a.el.removeAttribute('data-rzu'); a.el.removeAttribute('data-rznew'); });
         ED.added = [];
         ED.pairs = ED.pairs.filter(function (p) { return p.el.isConnected; });

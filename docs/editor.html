@@ -301,6 +301,11 @@ details.adv > .in { padding: 0 14px 14px; }
           <select id="optCat"><option value="">Všechny kategorie</option></select>
         </div>
         <button class="btn small" id="optAdd" style="width:100%">+ Nový mod</button>
+        <details class="catbox" id="optAuto" hidden style="margin:10px 0 0">
+          <summary>Z Optionals v MO2 bez záznamu <span class="hint" id="optAutoSum"></span></summary>
+          <p class="hint">Mody ze sekce Optionals (profil ReZone v Modlistu), které launcher ukazuje sám v kategorii Addony. Klikni na <b>Zařadit</b> – přidá se záznam a můžeš mu dát kategorii, popis a obrázek.</p>
+          <div id="optAutoList"></div>
+        </details>
         <div class="count" id="optCount"></div>
         <div class="list" id="optList"></div>
       </div>
@@ -713,6 +718,7 @@ function clPage(md) {
     { k: 'author', label: 'Autor', type: 'text', half: true, w: '40%' },
     { k: 'category', label: 'Kategorie', type: 'cat', half: true, w: '28%', tip: 'Záložka ve Volitelných modech. Vegetace, Terén a Textury = stránka Textury a vegetace.' },
     { k: 'priority', label: 'Priorita', type: 'number', half: true, w: '28%', tip: 'Jako číslo v MO2: větší = níž = vyšší priorita (vyhraje konflikty). Prázdné = podle čísla v názvu složky.' },
+    { k: 'size_text', label: 'Velikost (MB / GB)', type: 'size', half: true, w: '28%', tip: 'Kolik má mod ke stažení, např. „850 MB“ nebo „1,2 GB“ (samotné číslo = MB). Ukáže se u modu v launcheru. Prázdné = launcher velikost spočítá sám.' },
     { k: 'season', label: 'Sezóna (už se nepoužívá)', type: 'select', opts: SEASONS, half: true, w: '28%', show: hasSeason, tip: 'Sezóny nahradila kategorie Vegetace – nastav „— žádná —“ a kategorii Vegetace.' },
     { k: 'description', label: 'Popis', type: 'area', tip: 'Prázdný řádek = nový odstavec. Které mody balíčku a patche se stáhnou, připíše launcher pod popis sám.' },
     { k: 'image', label: 'Obrázek', type: 'url', tip: 'Přímý odkaz na obrázek (ModDB, Discord, GitHub…).' },
@@ -724,7 +730,7 @@ function clPage(md) {
     { k: 'group', label: 'Skupina (zapnutý jen jeden)', type: 'text', half: true, w: '40%', tip: 'Ze stejné skupiny může mít hráč zapnutý jen jeden mod – např. „Vegetace“ u trávy a stromů nebo „NPC Models“.' },
     // ModDB
     { k: 'file', label: 'Název archivu na ModDB', type: 'text', show: isModdb, adv: true, tip: 'Když ModDB nepovolí automatické stažení, hráč archiv stáhne ručně a launcher ho najde podle tohoto názvu.' },
-    { k: 'size', label: 'Velikost archivu (bajty)', type: 'number', show: isModdb, adv: true, tip: 'Jen pro zobrazení, když ModDB nejde načíst.' },
+    { k: 'size', label: 'Přesná velikost archivu (bajty)', type: 'number', show: isModdb, adv: true, tip: 'Technický údaj pro ModDB (kontrola staženého souboru). Pro zobrazení hráčům vyplň radši pole Velikost nahoře.' },
     // pokrocile
     { k: 'version', label: 'Verze', type: 'text', adv: true, tip: 'Změna verze = launcher hráčům nabídne aktualizaci.' },
     { k: 'requires', label: 'Vyžaduje patche', type: 'list', adv: true, tip: 'Jeden na řádek. Stáhnou a zapnou se spolu s tímto modem. Patche jde nastavit i v záložce Patche.' },
@@ -758,6 +764,21 @@ function clPage(md) {
     { k: 'below', label: 'Musí vyhrát load order', type: 'list', adv: true, tip: 'Jeden mod na řádek – addon se zařadí pod ně (nižší priorita).' },
     { k: 'fomod', label: 'Volby instalátoru FOMOD', type: 'list', adv: true }
   ];
+  function sizeText(b) {
+    b = Number(b) || 0; if (b <= 0) return '';
+    var G = 1073741824, M = 1048576;
+    if (b >= G) return String(Math.round(b / G * 10) / 10).replace('.', ',') + ' GB';
+    if (b >= M) return Math.round(b / M) + ' MB';
+    return Math.max(1, Math.round(b / 1024)) + ' KB';
+  }
+  function sizeParse(s) {
+    var t = String(s || '').toLowerCase().replace(/\s+/g, '').replace(',', '.').replace(/\.$/, '');
+    if (!t) return '';
+    var m = /^(\d+(?:\.\d+)?)(gb|g|gib|mb|m|mib|kb|k|kib|b|tb|t)?$/.exec(t);
+    if (!m) return null;
+    var mult = { gb: 1073741824, g: 1073741824, gib: 1073741824, mb: 1048576, m: 1048576, mib: 1048576, kb: 1024, k: 1024, kib: 1024, b: 1, tb: 1099511627776, t: 1099511627776 }[m[2] || 'mb'];
+    return Math.round(parseFloat(m[1]) * mult);
+  }
   function typesOf(fields) { var t = { name: 'text' }; fields.forEach(function (f) { t[f.k] = f.type; }); return t; }
   var ALL_MOD_TYPES = typesOf(MOD_FIELDS.concat(PATCH_FIELDS));
   function clean(obj, types) {
@@ -784,9 +805,11 @@ function clPage(md) {
     else input = el('input', { type: type === 'number' ? 'number' : 'text', class: type === 'url' ? 'mono' : null });
     if (type === 'bool') input.checked = v === true;
     else if (type === 'list') input.value = Array.isArray(v) ? v.join('\n') : (v || '');
+    else if (type === 'size') { input.value = v == null ? '' : v; input.placeholder = it.size ? sizeText(it.size) : 'např. 850 MB'; }
     else input.value = v == null ? '' : v;
     var warn = el('p', { class: 'hint', style: 'color:var(--err)' });
     var check = function () {
+      if (type === 'size') { warn.textContent = sizeParse(input.value) === null ? 'Napiš velikost, např. 850 MB nebo 1,2 GB.' : ''; return; }
       if (type !== 'url') return;
       var s = String(input.value || '').trim();
       warn.textContent = s && !isUrl(s) ? 'Tohle není odkaz – musí začínat https://' : '';
@@ -795,6 +818,7 @@ function clPage(md) {
       if (type === 'bool') it[k] = input.checked;
       else if (type === 'list') it[k] = lines(input.value);
       else if (type === 'number') it[k] = input.value === '' ? '' : Number(input.value);
+      else if (type === 'size') it[k] = input.value.trim();
       else it[k] = input.value;
       check(); onChange(k);
     });
@@ -1128,10 +1152,68 @@ function clPage(md) {
     };
     $('catNew').onkeydown = function (e) { if (e.key === 'Enter') $('catAddBtn').click(); };
     $('patchSearch').oninput = function () { OPT.ped.render(); };
+    optAutoRender();
     $('optAdd').onclick = function () { newItemDialog(false).then(function (r) { if (r) { $('optSearch').value = ''; $('optCat').value = ''; OPT.ed.add({ name: r.name, title: '', category: r.category, description: '' }); } }); };
     $('patchAdd').onclick = function () { newItemDialog(true).then(function (r) { if (r) { $('patchSearch').value = ''; OPT.ped.add({ name: r.name, title: '', hidden: true, description: '', __patch: true }); } }); };
   };
-  onShow.opt = function () { if (OPT.ed) OPT.ed.render(); };
+  onShow.opt = function () { if (OPT.ed) OPT.ed.render(); optAutoRender(); };
+
+  // ---------- mody ze sekce Optionals v MO2 bez zaznamu v optional.json ----------
+  function modKey(n) { return String(n || '').trim().replace(/^\d+\s*-\s*/, '').replace(/^\[[^\]]*\]\s*/, '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, ''); }
+  function modSplit(n) {
+    var t = String(n || '').trim(), m = /^(\d+)\s*-\s*/.exec(t), prio = null, author = '';
+    if (m) { prio = Number(m[1]); t = t.slice(m[0].length); }
+    var a = /^\[([^\]]*)\]\s*/.exec(t);
+    if (a) { author = a[1].trim(); t = t.slice(a[0].length); }
+    return { title: t.trim(), author: author, priority: prio };
+  }
+  function optionalsOf(list) {
+    var sepName = function (l) { return /_separator$/.test(l) ? l.slice(1).replace(/_separator$/, '') : null; };
+    var opt = -1, i;
+    for (i = 0; i < list.length; i++) { var sn = sepName(list[i]); if (sn && /optionals/i.test(sn)) { opt = i; break; } }
+    if (opt < 0) return [];
+    var start = 0;
+    for (i = opt - 1; i >= 0; i--) { var n2 = sepName(list[i]); if (n2 && /custom addons/i.test(n2)) { start = i + 1; break; } }
+    if (!start) for (i = opt - 1; i >= 0; i--) if (sepName(list[i])) { start = i + 1; break; }
+    var season = false, out = [];
+    for (i = opt - 1; i >= start; i--) {
+      var sp = sepName(list[i]);
+      if (sp) { season = /^(jaro|l[eé]to|podzim|zima|spring|summer|autumn|fall|winter)$/i.test(sp.replace(/[^\p{L}]/gu, '')); continue; }
+      if (!season) out.push(list[i].slice(1));
+    }
+    return out;
+  }
+  OPT.mlLists = null;
+  function optAutoLoad() {
+    if (loaded.ml && ML.obj) return Promise.resolve(ML.obj.profiles);
+    if (OPT.mlLists) return Promise.resolve(OPT.mlLists);
+    return api('/repos/' + S.repo + '/contents/' + FILES.ml.path + '?ref=' + encodeURIComponent(S.branch) + '&t=' + Date.now())
+      .then(function (j) { var o = JSON.parse(b64decode(j.content || '') || '{}'); OPT.mlLists = (o && o.profiles) || {}; return OPT.mlLists; })
+      .catch(function () { return {}; });
+  }
+  function optAutoRender() {
+    if (!OPT.items) return;
+    optAutoLoad().then(function (profiles) {
+      var prof = profiles.ReZone || profiles[Object.keys(profiles)[0]] || [];
+      var have = {}; OPT.items.forEach(function (m) { have[modKey(m.name)] = 1; have[key(m.name)] = 1; });
+      var miss = optionalsOf(prof).filter(function (n) { return !have[key(n)] && !have[modKey(n)]; });
+      var box = $('optAuto'), L = $('optAutoList');
+      box.hidden = !miss.length; L.innerHTML = '';
+      $('optAutoSum').textContent = '(' + miss.length + ')';
+      miss.forEach(function (n) {
+        var sp = modSplit(n);
+        L.appendChild(el('div', { class: 'item', style: 'display:flex;align-items:center;gap:8px;cursor:default' }, [
+          el('span', { class: 't', style: 'flex:1;min-width:0' }, [el('span', { text: sp.title }), el('span', { class: 's', style: 'display:block', text: n })]),
+          el('button', { class: 'btn small', text: 'Zařadit', onclick: function () {
+            $('optSearch').value = ''; $('optCat').value = '';
+            var o = { name: n, title: sp.title, author: sp.author, category: '', description: '' };
+            if (sp.priority != null) o.priority = sp.priority;
+            OPT.ed.add(o); optAutoRender();
+          } })
+        ]));
+      });
+    });
+  }
   onShow.patch = function () { if (OPT.ped) OPT.ped.render(); };
   validators.opt = function () {
     var errs = [], seen = {};
