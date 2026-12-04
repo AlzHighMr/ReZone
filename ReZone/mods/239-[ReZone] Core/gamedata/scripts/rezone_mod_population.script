@@ -15,18 +15,19 @@ PRESETS = {
 	[1] = { st_pop = 1,   mu_pop = 1,   st_size = 1,   st_var = 0,   mu_size = 1,   mu_var = 0,
 	        st_random = false, st_random_ch = 10, mu_random = false, mu_random_ch = 10 },
 
-	[2] = { st_pop = 0.95, mu_pop = 0.95, st_size = 0.8, st_var = 0, mu_size = 0.8, mu_var = 0,
+	[2] = { st_pop = 1.3, mu_pop = 1.2, st_size = 0.8, st_var = 0, mu_size = 0.8, mu_var = 0,
 	        st_random = false, st_random_ch = 10, mu_random = false, mu_random_ch = 10 },
 
-	[3] = { st_pop = 1.05, mu_pop = 1.05, st_size = 1.0, st_var = 0, mu_size = 1.0, mu_var = 0,
+	[3] = { st_pop = 1.5, mu_pop = 1.35, st_size = 1.0, st_var = 0, mu_size = 1.0, mu_var = 0,
 	        st_random = true,  st_random_ch = 15, mu_random = true,  mu_random_ch = 10 },
 
-	[4] = { st_pop = 1.2, mu_pop = 1.2, st_size = 1.1, st_var = 0, mu_size = 1.1, mu_var = 0,
+	[4] = { st_pop = 1.85, mu_pop = 1.6, st_size = 1.1, st_var = 0, mu_size = 1.1, mu_var = 0,
 	        st_random = true,  st_random_ch = 20, mu_random = true,  mu_random_ch = 25 },
 }
 
 local active = 0
 local created = nil
+local fill_mode, dither = false, false
 
 local function is_mutant_faction(f)
 	return f and is_squad_monster and is_squad_monster[f] and true or false
@@ -252,7 +253,9 @@ local function patch()
 		if not cfg.on then return orig_respawn(self, ...) end
 		active = active + 1
 		created = {}
+		dither = true
 		local ok, err = pcall(orig_respawn, self, ...)
+		dither = false
 		if ok then
 			ok, err = pcall(random_extra, self)
 		end
@@ -265,13 +268,25 @@ local function patch()
 	sb.fill_start_position = function(self, ...)
 		if not cfg.on then return orig_fill(self, ...) end
 		active = active + 1
+		fill_mode = true
 		local ok, err = pcall(orig_fill, self, ...)
+		fill_mode = false
 		active = active - 1
 		if not ok then core.warn("populace: %s", tostring(err)) end
 	end
 
 	local orig_create = sb.create_squad
 	sb.create_squad = function(self, smart, sq_id, ...)
+		if fill_mode and cfg.on and type(sq_id) == "string" and ini_sys:section_exist(sq_id) and is_common(sq_id) then
+			local mu = is_mutant_faction(ini_sys:r_string_ex(sq_id, "faction"))
+			local f = mu and VANILLA_POP[POP_MUTANT] * cfg.mu_pop or VANILLA_POP[POP_STALKER] * cfg.st_pop
+			local n = math.floor(f)
+			if math.random() < f - n then n = n + 1 end
+			if n <= 0 then return nil end
+			local squad = orig_create(self, smart, sq_id, ...)
+			for i = 2, n do orig_create(self, smart, sq_id, ...) end
+			return squad
+		end
 		local squad = orig_create(self, smart, sq_id, ...)
 		if squad and created then created[#created + 1] = squad end
 		return squad
@@ -320,9 +335,11 @@ local function install_get()
 	get_installed = true
 	local orig_get = ui_options.get
 	ui_options.get = function(path, ...)
-		if cfg.on then
-			if path == POP_STALKER then return VANILLA_POP[path] * cfg.st_pop end
-			if path == POP_MUTANT then return VANILLA_POP[path] * cfg.mu_pop end
+		if cfg.on and (path == POP_STALKER or path == POP_MUTANT) then
+			if fill_mode then return 1 end
+			local v = VANILLA_POP[path] * (path == POP_STALKER and cfg.st_pop or cfg.mu_pop)
+			if dither then v = math.max(0, v + math.random() - 0.5) end
+			return v
 		end
 		return orig_get(path, ...)
 	end
