@@ -1,0 +1,25 @@
+local errs = 0
+
+local function dbg()
+	local ok, ex = pcall(function() return getFS():exist("$game_scripts$", "trilogy_diag.script") end)
+	return ok and ex
+end
+
+function on_game_start()
+	local ok, m = pcall(function() return demonized_ledge_grabbing end)
+	if not (ok and type(m) == "table") or rawget(m, "__rz_guard") then return end
+	local f = m.checkLedgeGrabbing
+	if type(f) ~= "function" then return end
+	rawset(m, "__rz_guard", true)
+	m.checkLedgeGrabbing = function(...)
+		local ok2, err = pcall(f, ...)
+		if not ok2 then
+			errs = errs + 1
+			if m.invalidateCheck then pcall(m.invalidateCheck) end
+			if m.reset then pcall(m.reset) end
+			if errs <= 3 and dbg() then
+				printf("[rz_ledge_guard] checkLedgeGrabbing chyba %s: %s", errs, tostring(err))
+			end
+		end
+	end
+end
