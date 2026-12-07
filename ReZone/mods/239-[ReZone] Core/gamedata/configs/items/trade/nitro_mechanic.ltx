@@ -1,5 +1,6 @@
 #include "presets\trade_discounts.ltx"
 #include "presets\trade_presets.ltx"
+#include "presets\trade_presets_mechanic.ltx"
 
 [trader]
 buy_condition = trade_generic_buy
@@ -17,64 +18,12 @@ itm_pda_rare
 itm_pda_uncommon
 pri_a25_explosive_charge_item
 
-[trade_generic_sell]:
+[trade_generic_sell]
 
-[supplies_1]:common_stock
-sharpening_stones	    = 1, 0.70
-swiss_knife             = 4, 0.70
-ball_hammer             = 3, 0.70
-duct_tape               = 5, 0.70
-grease                  = 5, 0.70
-grooming		        = 4, 0.70
-steel_wool		        = 6, 0.70
-batteries_dead		    = 8, 0.70
+[supplies_1]:common_stock,rz_mechanic_t1
 
-kerosene	            = 1, 0.70
-charcoal	            = 2, 0.70
-explo_balon_gas	        = 1, 0.70
-explo_jerrycan_fuel	    = 1, 0.70
+[supplies_2]:supplies_1,rz_mechanic_t2
 
-[supplies_2]:supplies_1
-sharpening_stones	    = 1, 0.70
-swiss_knife             = 4, 0.70
-ball_hammer             = 3, 0.70
-duct_tape               = 5, 0.70
-grease                  = 5, 0.70
-grooming		        = 4, 0.70
-steel_wool		        = 6, 0.70
-batteries_dead		    = 8, 0.70
+[supplies_3]:supplies_2,rz_mechanic_t3
 
-kerosene	            = 1, 0.70
-charcoal	            = 2, 0.70
-explo_balon_gas	        = 1, 0.70
-explo_jerrycan_fuel	    = 1, 0.70
-
-[supplies_3]:supplies_2
-sharpening_stones	    = 1, 0.70
-swiss_knife             = 4, 0.70
-ball_hammer             = 3, 0.70
-duct_tape               = 5, 0.70
-grease                  = 5, 0.70
-grooming		        = 4, 0.70
-steel_wool		        = 6, 0.70
-batteries_dead		    = 8, 0.70
-
-kerosene	            = 1, 0.70
-charcoal	            = 2, 0.70
-explo_balon_gas	        = 1, 0.70
-explo_jerrycan_fuel	    = 1, 0.70
-
-[supplies_4]:supplies_3
-sharpening_stones	    = 1, 0.70
-swiss_knife             = 4, 0.70
-ball_hammer             = 3, 0.70
-duct_tape               = 5, 0.70
-grease                  = 5, 0.70
-grooming		        = 4, 0.70
-steel_wool		        = 6, 0.70
-batteries_dead		    = 8, 0.70
-
-kerosene	            = 1, 0.70
-charcoal	            = 2, 0.70
-explo_balon_gas	        = 1, 0.70
-explo_jerrycan_fuel	    = 1, 0.70
+[supplies_4]:supplies_3,rz_mechanic_t4

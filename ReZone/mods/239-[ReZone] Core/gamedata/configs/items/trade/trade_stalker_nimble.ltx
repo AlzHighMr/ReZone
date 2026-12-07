@@ -1,10 +1,20 @@
 #include "presets\trade_discounts.ltx"
 #include "presets\trade_presets.ltx"
+#include "presets\trade_presets_nato_t1.ltx"
+#include "presets\trade_presets_nato_t2.ltx"
+#include "presets\trade_presets_nato_t3.ltx"
+#include "presets\trade_presets_nato_t4.ltx"
+#include "presets\trade_presets_nato_t5.ltx"
+#include "presets\trade_presets_wp_t1.ltx"
+#include "presets\trade_presets_wp_t2.ltx"
+#include "presets\trade_presets_wp_t3.ltx"
+#include "presets\trade_presets_wp_t4.ltx"
+#include "presets\trade_presets_wp_t5.ltx"
 
 [trader]
 buy_condition = trade_generic_buy
 sell_condition = trade_generic_sell
-buy_supplies = supplies_1
+buy_supplies = {=actor_goodwill_ge(stalker:2000)} supplies_5, {=heavy_pockets_functor()} supplies_5, {=actor_goodwill_ge(stalker:1500)} supplies_4, {=actor_goodwill_ge(stalker:1000)} supplies_3, {=actor_goodwill_ge(stalker:500)} supplies_2, supplies_1
 buy_item_condition_factor = 1.00
 buy_item_exponent = 2.25
 sell_item_exponent = 0.75
@@ -144,129 +154,13 @@ wpn_sil_timberwolf         = 1, 0.50
 wpn_sil_veresk             = 1, 0.50
 wpn_sil_vihr               = 1, 0.50
 
-[supplies_1]:common_stock
-wpn_ak74u_snag  			= 1,1
-cs_light_outfit				= 1,1
-cs_medium_outfit			= 1,1
-cs_heavy_outfit				= 1,1
-cs_light_novice_outfit			= 1,1
-novice_outfit_tourist			= 1,1
-ghillie_outfit				= 1,1
+[supplies_1]:common_stock,rz_nato_t1,rz_wp_t1
+novice_outfit_tourist             = 1,1
 
-wpn_bm16                    = 1, 0.17
-wpn_colt1911                = 1, 0.17
-wpn_colt1911_new            = 1, 0.17
-wpn_cz52                    = 1, 0.17
-wpn_fort                    = 1, 0.17
-wpn_gsh18                   = 1, 0.17
-wpn_kiparis_m1              = 1, 0.17
-wpn_kiparis_m2              = 1, 0.17
-wpn_mp43                    = 1, 0.17
-wpn_oc33                    = 1, 0.17
-wpn_pb                      = 1, 0.17
-wpn_pm                      = 1, 0.17
-wpn_toz106                  = 1, 0.17
-wpn_toz106_m1               = 1, 0.17
-wpn_toz34_obrez             = 1, 0.17
-wpn_toz34_obrez_decor       = 1, 0.17
-wpn_abakan_n                = 1, 0.17
-wpn_ak                      = 1, 0.17
-wpn_ak105                   = 1, 0.17
-wpn_ak74_old                = 1, 0.17
-wpn_ak74m_beard             = 1, 0.17
-wpn_ak74u                   = 1, 0.17
-wpn_ak74u_custom            = 1, 0.17
-wpn_ak74u_old               = 1, 0.17
-wpn_aps_bas                 = 1, 0.17
-wpn_bizon                   = 1, 0.17
-wpn_bm16_full               = 1, 0.17
-wpn_bm16_full_alt           = 1, 0.17
-wpn_colt1911_alt            = 1, 0.17
-wpn_colt1911_custom         = 1, 0.17
-wpn_fort500                 = 1, 0.17
-wpn_k98                     = 1, 0.17
-wpn_kiparis_m3              = 1, 0.17
-wpn_kiparis_s               = 1, 0.17
-wpn_mosin                   = 1, 0.17
-wpn_mp412                   = 1, 0.17
-wpn_mp43_long               = 1, 0.17
-wpn_mp443                   = 1, 0.17
-wpn_ppsh_bas                = 1, 0.17
-wpn_sks                     = 1, 0.17
-wpn_sks_molot               = 1, 0.17
-wpn_sr1m                    = 1, 0.17
-wpn_sr1m_gurza_up           = 1, 0.17
-wpn_sr1m_sr1upgr1           = 1, 0.17
-wpn_sr2_m1                  = 1, 0.17
-wpn_sr2_m2                  = 1, 0.17
-wpn_toz34                   = 1, 0.17
-wpn_toz34_custom            = 1, 0.17
-wpn_toz34_decor             = 1, 0.17
-wpn_type56_cw               = 1, 0.17
-wpn_type63                  = 1, 0.17
-wpn_vityaz                  = 1, 0.17
-wpn_vz61_scorpion           = 1, 0.17
-wpn_ak102                   = 1, 0.17
-wpn_ak104                   = 1, 0.17
-wpn_ak12_bas                = 1, 0.17
-wpn_ak74                    = 1, 0.17
-wpn_ak74_alt                = 1, 0.17
-wpn_ak74_custom             = 1, 0.17
-wpn_ak74m                   = 1, 0.17
-wpn_ak74m_alt               = 1, 0.17
-wpn_akm                     = 1, 0.17
-wpn_akms                    = 1, 0.17
-wpn_aks74                   = 1, 0.17
-wpn_aks74_new               = 1, 0.17
-wpn_dvl10                   = 1, 0.17
-wpn_dvl10_m1                = 1, 0.17
-wpn_k98_mod                 = 1, 0.17
-wpn_k98_mod_silen98         = 1, 0.17
-wpn_mosin_k                 = 1, 0.17
-wpn_mossberg590             = 1, 0.17
-wpn_mp133                   = 1, 0.17
-wpn_mp153_m1                = 1, 0.17
-wpn_pk_siber                = 1, 0.17
-wpn_pkp_siber               = 1, 0.17
-wpn_pp2000_operator         = 1, 0.17
-wpn_ppsh_bas_uptacppsh      = 1, 0.17
-wpn_protecta                = 1, 0.17
-wpn_protecta_custom         = 1, 0.17
-wpn_rpk74_16                = 1, 0.17
-wpn_saiga12s_m1             = 1, 0.17
-wpn_sks_modern              = 1, 0.17
-wpn_svt40                   = 1, 0.17
-wpn_svt40_modern            = 1, 0.17
-wpn_vintorez_m1             = 1, 0.17
-wpn_vz61_scorpion_m1        = 1, 0.17
-wpn_vz61_scorpion_m2        = 1, 0.17
-wpn_wincheaster1300         = 1, 0.17
-wpn_abakan                  = 1, 0.17
-wpn_aek                     = 1, 0.17
-wpn_ak103                   = 1, 0.17
-wpn_ak74m_camo              = 1, 0.17
-wpn_groza                   = 1, 0.17
-wpn_mp155                   = 1, 0.17
-wpn_pkm                     = 1, 0.17
-wpn_protecta_aim            = 1, 0.17
-wpn_protecta_camo           = 1, 0.17
-wpn_rpk                     = 1, 0.17
-wpn_rpk74                   = 1, 0.17
-wpn_saiga12s                = 1, 0.17
-wpn_saiga12s_m2             = 1, 0.17
-wpn_sks_tac                 = 1, 0.17
-wpn_sr2_veresk              = 1, 0.17
-wpn_sr2_veresk_sr2_upkit    = 1, 0.17
-wpn_svd                     = 1, 0.17
-wpn_svd_custom              = 1, 0.17
-wpn_svd_cyclops             = 1, 0.17
-wpn_svu                     = 1, 0.17
-wpn_svu_alt                 = 1, 0.17
-wpn_val                     = 1, 0.17
-wpn_vintorez_n1             = 1, 0.17
-wpn_vssk                    = 1, 0.17
+[supplies_2]:supplies_1,rz_nato_t2,rz_wp_t2
 
-[supplies_2]:supplies_1
-[supplies_3]:supplies_1
-[supplies_4]:supplies_1
-[supplies_5]:supplies_1
+[supplies_3]:supplies_2,rz_nato_t3,rz_wp_t3
+
+[supplies_4]:supplies_3,rz_nato_t4,rz_wp_t4
+
+[supplies_5]:supplies_4,rz_nato_t5,rz_wp_t5
