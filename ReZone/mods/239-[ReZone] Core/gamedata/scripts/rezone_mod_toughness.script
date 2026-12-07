@@ -26,6 +26,7 @@ local function set_registered(on)
 end
 
 function load()
+	if rezone_mcm.migrate_resist then pcall(rezone_mcm.migrate_resist) end
 	local g = core.page(PAGE)
 	local all = g("all") or 1
 	local changed = false

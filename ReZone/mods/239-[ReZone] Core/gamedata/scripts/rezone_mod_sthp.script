@@ -1,5 +1,5 @@
 local core = rezone_core
-local PAGE = rezone_mcm.path("rz_ball")
+local PAGE = rezone_mcm.path("rz_sthp")
 local EPS = 0.0001
 local LETHAL = 50
 
@@ -31,6 +31,7 @@ local function set_registered(on)
 end
 
 function load()
+	if rezone_mcm.migrate_resist then pcall(rezone_mcm.migrate_resist) end
 	local g = core.page(PAGE)
 	local all = tonumber(g("st_all")) or 1
 	local changed = false

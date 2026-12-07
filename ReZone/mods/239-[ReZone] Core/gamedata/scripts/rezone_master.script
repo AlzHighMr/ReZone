@@ -10,7 +10,7 @@ NAMES = { [0] = "custom", [1] = "cop", [2] = "trilogy", [3] = "hardcore" }
 
 PAGES = {
 	"rz_trade", "rz_prices", "rz_loot",
-	"rz_ball", "rz_wpnwear", "rz_pdmg", "rz_muthp", "rz_mutdmg", "rz_vision",
+	"rz_ball", "rz_wpnwear", "rz_pdmg", "rz_sthp", "rz_muthp", "rz_mutdmg", "rz_vision",
 	"rz_pop", "rz_walk", "rz_afsp", "rz_hunt",
 	"rz_af",
 }
@@ -56,8 +56,8 @@ local function build(id)
 
 	s["rz_combat/rz_ball/enabled"] = true
 	s["rz_combat/rz_ball/preset"] = m.ball
-	s["rz_combat/rz_ball/st_all"] = m.tough
-	s["rz_combat/rz_ball/st_enabled"] = differs(m.tough)
+	s["rz_resist/rz_sthp/st_all"] = m.tough
+	s["rz_resist/rz_sthp/st_enabled"] = differs(m.tough)
 	s["rz_combat/rz_ball/head_kill"] = true
 	s["rz_combat/rz_ball/wear"] = m.wear
 	s["rz_combat/rz_ball/pl_wear"] = m.pl_wear
@@ -67,12 +67,12 @@ local function build(id)
 	s["rz_combat/rz_wpnwear/wpn"] = m.wpn
 	s["rz_combat/rz_wpnwear/parts"] = m.wpn
 
-	s["rz_combat/rz_pdmg/enabled"] = true
-	s["rz_combat/rz_pdmg/preset"] = m.pdmg
-	copy_into(s, "rz_combat/rz_pdmg/", rezone_presets.PRESETS[m.pdmg])
+	s["rz_resist/rz_pdmg/enabled"] = true
+	s["rz_resist/rz_pdmg/preset"] = m.pdmg
+	copy_into(s, "rz_resist/rz_pdmg/", rezone_presets.PRESETS[m.pdmg])
 
-	s["rz_combat/rz_muthp/enabled"] = differs(m.mut)
-	s["rz_combat/rz_muthp/all"] = m.mut
+	s["rz_resist/rz_muthp/enabled"] = differs(m.mut)
+	s["rz_resist/rz_muthp/all"] = m.mut
 	s["rz_combat/rz_mutdmg/enabled"] = differs(m.mutdmg)
 	s["rz_combat/rz_mutdmg/all"] = m.mutdmg
 

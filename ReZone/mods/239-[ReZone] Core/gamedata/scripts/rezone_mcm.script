@@ -1,13 +1,14 @@
-VERSION = "2.6.69"
+VERSION = "2.6.71"
 
 ROOT = "rezone"
 TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_SURV, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_survival", "rz_other"
+TAB_RES = "rz_resist"
 
 PAGE_TAB = {
 	rz_master = TAB_MAIN, rz_links = TAB_MAIN,
 	rz_trade = TAB_ECO, rz_prices = TAB_ECO, rz_loot = TAB_ECO, rz_craft = TAB_ECO,
-	rz_ball = TAB_COMBAT, rz_wpnwear = TAB_COMBAT, rz_pdmg = TAB_COMBAT, rz_muthp = TAB_COMBAT,
-	rz_mutdmg = TAB_COMBAT, rz_vision = TAB_COMBAT,
+	rz_ball = TAB_COMBAT, rz_wpnwear = TAB_COMBAT, rz_mutdmg = TAB_COMBAT, rz_vision = TAB_COMBAT,
+	rz_pdmg = TAB_RES, rz_sthp = TAB_RES, rz_muthp = TAB_RES,
 	rz_pop = TAB_WORLD, rz_walk = TAB_WORLD, rz_afsp = TAB_WORLD, rz_hunt = TAB_WORLD, rz_ranks = TAB_WORLD, rz_secrets = TAB_WORLD,
 	rz_meds = TAB_SURV, rz_needs = TAB_SURV, rz_af = TAB_SURV,
 	rz_fx = TAB_OT, rz_hud = TAB_OT, rz_taskhud = TAB_OT, rz_binoc = TAB_OT, rz_pda = TAB_OT, rz_menu = TAB_OT, rz_debug = TAB_OT,
@@ -100,9 +101,6 @@ local function gp_craft()
 end
 
 local function gp_ballistics()
-	local R = rezone_mod_sthp and rezone_mod_sthp.RANKS or { "novice", "trainee", "experienced", "professional", "veteran", "expert", "master", "legend" }
-	local STHP_RANKS = {}
-	for i = 1, #R do STHP_RANKS[i] = track("st_" .. R[i], 1, 0.25, 4, 0.05, "rz_sthp_" .. R[i]) end
 	local gr = {
 		slide("ui_mcm_rz_ball_title"),
 		desc("d", "ui_mcm_rz_ball_info"),
@@ -111,14 +109,6 @@ local function gp_ballistics()
 		{ id = "preset", type = "list", val = 2, def = 0, hint = "rz_ball_preset",
 		  content = { { 0, "rz_ball_cop" }, { 1, "rz_ball_trilogy" }, { 2, "rz_ball_hardcore" } } },
 		desc("pn", "ui_mcm_rz_ball_preset_note", CLR_NOTE),
-		line("l_st"),
-		slide("ui_mcm_rz_sthp_title"),
-		desc("dst", "ui_mcm_rz_sthp_info"),
-		check("st_enabled", false, "rz_sthp_enabled"),
-		track("st_all", 1, 0.25, 3, 0.05, "rz_sthp_all"),
-		STHP_RANKS,
-		desc("nst", "ui_mcm_rz_sthp_note", CLR_NOTE),
-		desc("dmut", "ui_mcm_rz_ball_mut_link", CLR_NOTE),
 		line("l2"),
 		desc("dc", "ui_mcm_rz_ball_craft"),
 		track("parts_loot", 1, 0, 3, 0.1, "rz_ball_parts_loot"),
@@ -133,15 +123,21 @@ local function gp_ballistics()
 		check("head_kill", true, "rz_ball_head_kill"),
 		check("helmets", false, "rz_ball_helmets"),
 	}
-	local out = {}
-	for _, v in ipairs(gr) do
-		if v == STHP_RANKS then
-			for _, r in ipairs(STHP_RANKS) do out[#out + 1] = r end
-		else
-			out[#out + 1] = v
-		end
-	end
-	return page("rz_ball", out)
+	return page("rz_ball", gr)
+end
+
+local function hp_sthp()
+	local R = rezone_mod_sthp and rezone_mod_sthp.RANKS or { "novice", "trainee", "experienced", "professional", "veteran", "expert", "master", "legend" }
+	local gr = {
+		slide("ui_mcm_rz_sthp_title"),
+		desc("dst", "ui_mcm_rz_sthp_info"),
+		line("l1"),
+		check("st_enabled", false, "rz_sthp_enabled"),
+		track("st_all", 1, 0.25, 3, 0.05, "rz_sthp_all"),
+	}
+	for i = 1, #R do gr[#gr + 1] = track("st_" .. R[i], 1, 0.25, 4, 0.05, "rz_sthp_" .. R[i]) end
+	gr[#gr + 1] = desc("nst", "ui_mcm_rz_sthp_note", CLR_NOTE)
+	return page("rz_sthp", gr)
 end
 
 local function gp_wpnwear()
@@ -710,6 +706,36 @@ local function migrate_helm()
 	c:save()
 end
 
+local RES_MOVE = { { "rz_pdmg", "rz_pdmg", nil }, { "rz_muthp", "rz_muthp", nil }, { "rz_ball", "rz_sthp", "^st_" } }
+function migrate_resist()
+	local c = axr_main and axr_main.config
+	if not (c and c.collect_section and c.remove_line) or c:r_value("rezone_internal", "resist_v2671", 1, false) then return end
+	local all = c:collect_section("mcm") or {}
+	local n = 0
+	for k, v in pairs(all) do
+		if type(k) == "string" then
+			for _, mv in ipairs(RES_MOVE) do
+				local old = ROOT .. "/" .. TAB_COMBAT .. "/" .. mv[1] .. "/"
+				if k:sub(1, #old) == old then
+					local id = k:sub(#old + 1)
+					if not mv[3] or id:find(mv[3]) then
+						local new = path(mv[2]) .. "/" .. id
+						if not c:line_exist("mcm", new) then
+							c:w_value("mcm", new, v)
+							n = n + 1
+						end
+						c:remove_line("mcm", k)
+					end
+				end
+			end
+		end
+	end
+	if c:line_exist("rezone_internal", "resist_v2670") then c:remove_line("rezone_internal", "resist_v2670") end
+	c:w_value("rezone_internal", "resist_v2671", true)
+	c:save()
+	if n > 0 and rezone_core then rezone_core.dbg("[ReZone] MCM: %d voleb presunuto do zalozky Odolnosti", n) end
+end
+
 function build_tree()
 	local eco, combat, world, surv = {}, {}, {}, {}
 	add(eco, true, gp_trade)
@@ -719,8 +745,6 @@ function build_tree()
 
 	add(combat, true, gp_ballistics)
 	add(combat, rezone_mod_wpnwear, gp_wpnwear)
-	add(combat, true, hp_mutants)
-	add(combat, true, hp_damage)
 	add(combat, true, hp_mutdmg)
 	add(combat, true, gp_vision)
 
@@ -732,6 +756,11 @@ function build_tree()
 	add(world, rezone_mod_ranks, gp_ranks)
 	add(world, rezone_secrets, gp_secrets)
 
+	local res = {}
+	add(res, true, hp_damage)
+	add(res, true, hp_sthp)
+	add(res, true, hp_mutants)
+
 	add(surv, true, gp_needs)
 	add(surv, true, hp_artefacts)
 
@@ -739,6 +768,7 @@ function build_tree()
 		{ id = TAB_MAIN, gr = { main_master(), rezone_links.build_page() } },
 		{ id = TAB_ECO, gr = eco },
 		{ id = TAB_COMBAT, gr = combat },
+		{ id = TAB_RES, gr = res },
 		{ id = TAB_WORLD, gr = world },
 		{ id = TAB_SURV, gr = surv },
 		{ id = TAB_OT, gr = { ot_fx(), ot_hud(), ot_taskhud(), ot_binoc(), ot_pda(), ot_menu(), ot_debug() } },
@@ -746,6 +776,7 @@ function build_tree()
 	pcall(migrate_tabs, tabs)
 	pcall(migrate_sthp)
 	pcall(migrate_helm)
+	pcall(migrate_resist)
 	if rezone_master and rezone_master.reset_fn then pcall(add_reset, tabs) end
 
 	if db and db.actor then pcall(clean_old, tabs) end
@@ -759,4 +790,8 @@ function on_mcm_load()
 
 	if modxml_rezone_mm_video and modxml_rezone_mm_video.ensure_live then pcall(modxml_rezone_mm_video.ensure_live) end
 	return build_tree()
+end
+
+function on_game_start()
+	pcall(migrate_resist)
 end
