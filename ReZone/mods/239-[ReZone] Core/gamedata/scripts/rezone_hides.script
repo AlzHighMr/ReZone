@@ -1,0 +1,120 @@
+local HIDES = {
+	hide_flesh = true, hide_boar = true, hide_pseudodog = true, hide_lurker = true,
+	hide_psy_dog = true, hide_bloodsucker = true, hide_psysucker = true, hide_burer = true,
+	hide_controller = true, hide_chimera = true, hide_pseudogiant = true,
+}
+
+local WIN = 1000
+local MIN_POWER = 0.03
+local MAX_POWER = 1.5
+local BASE = 0.12
+
+local wear = {}
+local win = {}
+local hit_key
+
+local function build_keys()
+	hit_key = {
+		[hit.light_burn] = "light_burn_immunity",
+		[hit.burn] = "burn_immunity",
+		[hit.strike] = "strike_immunity",
+		[hit.shock] = "shock_immunity",
+		[hit.wound] = "wound_immunity",
+		[hit.radiation] = "radiation_immunity",
+		[hit.telepatic] = "telepatic_immunity",
+		[hit.chemical_burn] = "chemical_burn_immunity",
+		[hit.explosion] = "explosion_immunity",
+		[hit.fire_wound] = "fire_wound_immunity",
+	}
+end
+
+local function mult()
+	local v
+	pcall(function() v = rezone_core.get(rezone_mcm.path("rz_af") .. "/hide_wear") end)
+	v = tonumber(v)
+	if not v then v = 1 end
+	return math.max(0, math.min(3, v))
+end
+
+local function shown(w)
+	local c = w * 2
+	if c > 1 then c = 1 end
+	if c < 0.01 then c = 0.01 end
+	return c
+end
+
+local function from_cond(c)
+	if c >= 0.999 then return 1 end
+	return c / 2
+end
+
+local function get_wear(obj)
+	local id = obj:id()
+	local c = obj:condition()
+	local w = wear[id]
+	if w == nil or math.abs(c - shown(w)) > 0.02 then
+		w = from_cond(c)
+		wear[id] = w
+	end
+	return w
+end
+
+local function set_wear(obj, w)
+	if w < 0 then w = 0 end
+	wear[obj:id()] = w
+	obj:set_condition(shown(w))
+end
+
+local function actor_on_before_hit(s_hit)
+	if not s_hit then return end
+	local p = s_hit.power or 0
+	if p < MIN_POWER then return end
+	if not hit_key then build_keys() end
+	local key = hit_key[s_hit.type]
+	if not key then return end
+	local m = mult()
+	if m <= 0 then return end
+	if p > MAX_POWER then p = MAX_POWER end
+	local loss = p * BASE * m
+	local now = time_global()
+	db.actor:iterate_belt(function(owner, obj)
+		local sec = obj and obj:section()
+		if not (sec and HIDES[sec]) then return end
+		local abs = ini_sys:r_string_ex(sec, "hit_absorbation_sect")
+		local imm = abs and ini_sys:r_float_ex(abs, key) or 0
+		if not (imm and imm > 0) then return end
+		local id = obj:id()
+		local wnd = win[id]
+		local d = loss
+		if wnd and now - wnd.t < WIN then
+			if loss <= wnd.l then return end
+			d = loss - wnd.l
+			wnd.l = loss
+		else
+			win[id] = { t = now, l = loss }
+		end
+		local w = get_wear(obj)
+		set_wear(obj, w - d)
+		rezone_core.dbg("ReZone kuze: %s opotrebeni %.3f -> %.3f", sec, w, w - d)
+	end)
+end
+
+local function save_state(m_data)
+	local out = {}
+	local sim = alife()
+	for id, w in pairs(wear) do
+		if sim and sim:object(id) then out[id] = w end
+	end
+	m_data.rz_hides = out
+end
+
+local function load_state(m_data)
+	wear = m_data.rz_hides or {}
+	win = {}
+end
+
+function on_game_start()
+	RegisterScriptCallback("actor_on_before_hit", actor_on_before_hit)
+	RegisterScriptCallback("save_state", save_state)
+	RegisterScriptCallback("load_state", load_state)
+end

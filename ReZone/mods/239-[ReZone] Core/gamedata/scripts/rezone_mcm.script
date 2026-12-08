@@ -1,4 +1,4 @@
-VERSION = "2.6.82"
+VERSION = "2.6.83"
 
 ROOT = "rezone"
 TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_SURV, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_survival", "rz_other"
@@ -400,6 +400,9 @@ local function hp_artefacts()
 		desc("dh", "ui_mcm_rzaf_heal_info"),
 		check("efth_heal", true, "rzaf_efth_heal"),
 		track("efth_heal_mult", 1, 0, 3, 0.05, "rzaf_efth_heal_mult"),
+		line("l4"),
+		desc("dhide", "ui_mcm_rzaf_hide_info"),
+		track("hide_wear", 1, 0, 3, 0.05, "rzaf_hide_wear"),
 	})
 end
 
