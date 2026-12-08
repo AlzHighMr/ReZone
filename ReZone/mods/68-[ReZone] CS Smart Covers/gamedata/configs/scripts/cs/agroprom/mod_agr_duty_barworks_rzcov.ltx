@@ -1,0 +1,39 @@
+![walker@cs_sc_3]
+on_info99 = {=cs_cover_ok(agr_duty_bar_anim_cover_1)} smartcover@cs_cov_3
+
+![walker@cs_sc_4]
+on_info99 = {=cs_cover_ok(agr_duty_bar_anim_cover_2)} smartcover@cs_cov_4
+
+![walker@cs_sc_5]
+on_info99 = {=cs_cover_ok(agr_duty_bar_anim_cover_3)} smartcover@cs_cov_5
+
+![walker@cs_sc_6]
+on_info99 = {=cs_cover_ok(agr_duty_bar_anim_cover_4)} smartcover@cs_cov_6
+
+[smartcover@cs_cov_3]
+cover_name = agr_duty_bar_anim_cover_1
+loophole_name = lead_stand_lean_on_bar
+cover_state = idle_fire
+meet = meet@3
+on_info = {=actor_enemy} walker@cs_sc_3 %+agr_bar_actor_enemy%
+
+[smartcover@cs_cov_4]
+cover_name = agr_duty_bar_anim_cover_2
+loophole_name = lead_stand_lean_on_bar
+cover_state = fire_no_lookout_fire
+meet = meet@4
+on_info = {=actor_enemy} walker@cs_sc_3 %+agr_bar_actor_enemy%
+
+[smartcover@cs_cov_5]
+cover_name = agr_duty_bar_anim_cover_3
+loophole_name = lead_stand_lean_on_bar
+cover_state = idle_fire_no_lookout
+meet = meet@5
+on_info = {=actor_enemy} walker@cs_sc_3 %+agr_bar_actor_enemy%
+
+[smartcover@cs_cov_6]
+cover_name = agr_duty_bar_anim_cover_4
+loophole_name = lead_stand_lean_on_bar
+cover_state = idle_fire_no_lookout
+meet = meet@6
+on_info = {=actor_enemy} walker@cs_sc_3 %+agr_bar_actor_enemy%

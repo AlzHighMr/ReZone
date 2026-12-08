@@ -1,0 +1,23 @@
+local function has(name)
+	local ok, r = pcall(function() return getFS():exist("$game_scripts$", name .. ".script") and true or false end)
+	return ok and r
+end
+
+local function item(id, script)
+	local o = { id = id, type = "desc", text = "ui_mcm_rezone_modpack_" .. id }
+	if script then o.precondition = { function() return has(script) end } end
+	return o
+end
+
+function on_mcm_load()
+	return { id = "rezone_modpack", sh = true, gr = {
+		{ id = "banner", type = "slide", link = "ui_options_slider_disguise", text = "ui_mcm_rezone_modpack_title", size = { 512, 50 }, spacing = 20 },
+		{ id = "info", type = "desc", text = "ui_mcm_rezone_modpack_info", clr = { 255, 160, 160, 160 } },
+		{ id = "l1", type = "line" },
+		item("core"),
+		item("trilogy", "trilogy_mcm"),
+		item("borov", "bor_dlc_mcm"),
+		item("covers", "rz_cs_covers_mcm"),
+		{ id = "l2", type = "line" },
+	} }
+end

@@ -1,0 +1,179 @@
+![walker@cs_sc_order_work1]
+on_info99 = {=cs_cover_ok(lim_final_allyes_cover_2)} smartcover@cs_cov_order_work1
+
+![walker@cs_sc_hide_work1]
+on_info99 = {=cs_cover_ok(lim_final_allyes_cover_2)} smartcover@cs_cov_hide_work1
+
+![walker@cs_sc_fire_work1]
+on_info99 = {=cs_cover_ok(lim_final_allyes_cover_2)} smartcover@cs_cov_fire_work1
+
+![walker@cs_sc_wait2_work1]
+on_info99 = {=cs_cover_ok(lim_final_allyes_cover_2)} smartcover@cs_cov_wait2_work1
+
+![walker@cs_sc_talk_work1]
+on_info99 = {=cs_cover_ok(lim_final_allyes_cover_2)} smartcover@cs_cov_talk_work1
+
+![walker@cs_sc_talk2_work1]
+on_info99 = {=cs_cover_ok(lim_final_allyes_cover_2)} smartcover@cs_cov_talk2_work1
+
+![walker@cs_sc_talk3_work1]
+on_info99 = {=cs_cover_ok(lim_final_allyes_cover_2)} smartcover@cs_cov_talk3_work1
+
+![walker@cs_sc_hide2_work1]
+on_info99 = {=cs_cover_ok(lim_final_allyes_cover_2)} smartcover@cs_cov_hide2_work1
+
+![walker@cs_sc_fire2_work1]
+on_info99 = {=cs_cover_ok(lim_final_allyes_cover_2)} smartcover@cs_cov_fire2_work1
+
+![walker@cs_sc_hide_work2]
+on_info99 = {=cs_cover_ok(lim_final_allyes_cover_1)} smartcover@cs_cov_hide_work2
+
+![walker@cs_sc_fire_work2]
+on_info99 = {=cs_cover_ok(lim_final_allyes_cover_1)} smartcover@cs_cov_fire_work2
+
+![walker@cs_sc_hide_1_work3]
+on_info99 = {=cs_cover_ok(lim_final_allyes_cover_3_1)} smartcover@cs_cov_hide_1_work3
+
+![walker@cs_sc_hide_work3]
+on_info99 = {=cs_cover_ok(lim_final_allyes_cover_3)} smartcover@cs_cov_hide_work3
+
+![walker@cs_sc_hide_2_work3]
+on_info99 = {=cs_cover_ok(lim_final_allyes_cover_3_1)} smartcover@cs_cov_hide_2_work3
+
+![walker@cs_sc_hide_work4]
+on_info99 = {=cs_cover_ok(lim_final_allyes_cover_4)} smartcover@cs_cov_hide_work4
+
+![walker@cs_sc_hide_work5]
+on_info99 = {=cs_cover_ok(lim_final_allyes_cover_5)} smartcover@cs_cov_hide_work5
+
+[smartcover@cs_cov_fire2_work1]
+use_in_combat = true
+cover_name = lim_final_allyes_cover_2
+cover_state = default_behaviour
+target_path = lim_smart_terrain_10_fire_target
+invulnerable = true
+on_game_timer = 70 | smartcover@cs_cov_hide2_work1 %-lim_final_allyes_cover_fire%
+meet = no_meet
+
+[smartcover@cs_cov_fire_work1]
+cover_name = lim_final_allyes_cover_2
+cover_state = fire_target
+target_path = lim_smart_terrain_10_fire_target
+combat_ignore_cond = true
+invulnerable = true
+on_info = {-lim_final_allyes_cover_fire} walker@cs_sc_hide_work1, {+lim_final_sniper_off} walker@cs_sc_hide_work1
+on_info2 = {+lim_final_sniper_fire_actor} walker@cs_sc_wait2_work1
+meet = no_meet
+
+[smartcover@cs_cov_fire_work2]
+use_in_combat = true
+cover_name = lim_final_allyes_cover_1
+cover_state = default_behaviour
+target_path = lim_smart_terrain_10_fire_target
+invulnerable = true
+on_info = {-lim_final_allyes_cover_fire} walker@cs_sc_hide_work2
+meet = no_meet
+
+[smartcover@cs_cov_hide2_work1]
+cover_name = lim_final_allyes_cover_2
+invulnerable = true
+combat_ignore_cond = true
+on_game_timer = 70 | smartcover@cs_cov_fire2_work1 %+lim_final_allyes_cover_fire%
+meet = no_meet
+
+[smartcover@cs_cov_hide_1_work3]
+use_in_combat = true
+cover_name = lim_final_allyes_cover_3_1
+cover_state = default_behaviour
+invulnerable = true
+combat_ignore_cond = true
+on_game_timer = 30 | {+lim_recon_squad_order_1} walker@runner2_work3 %+lim_final_allyes_cover_fire%
+on_info = {=dist_to_actor_le(5) +lim_recon_squad_order_1} walker@runner2_work3 %+lim_final_allyes_cover_fire%
+meet = no_meet
+
+[smartcover@cs_cov_hide_2_work3]
+use_in_combat = true
+cover_name = lim_final_allyes_cover_3_1
+cover_state = default_behaviour
+danger = danger_condition
+invulnerable = true
+
+[smartcover@cs_cov_hide_work1]
+cover_name = lim_final_allyes_cover_2
+invulnerable = true
+combat_ignore_cond = {=enemy_in_zone(lim_final_sniper_restr)}
+on_info = {+lim_final_allyes_cover_fire -lim_final_sniper_off} walker@cs_sc_fire_work1
+on_info2 = {+lim_final_sniper_fire_actor} walker@cs_sc_wait2_work1
+meet = no_meet
+
+[smartcover@cs_cov_hide_work2]
+use_in_combat = true
+cover_name = lim_final_allyes_cover_1
+invulnerable = true
+combat_ignore_cond = true
+on_info = {+lim_final_allyes_cover_fire} walker@cs_sc_fire_work2
+meet = no_meet
+
+[smartcover@cs_cov_hide_work3]
+cover_name = lim_final_allyes_cover_3
+cover_state = default_behaviour
+invulnerable = true
+combat_ignore_cond = true
+on_game_timer = 20 | {=dist_to_actor_le(5)} walker@runner3_work3 %+lim_final_allyes_cover_fire +lim_final_sniper_fire_actor%
+on_game_timer2 = 50 | walker@runner3_work3 %+lim_final_allyes_cover_fire +lim_final_sniper_fire_actor%
+meet = no_meet
+
+[smartcover@cs_cov_hide_work4]
+cover_name = lim_final_allyes_cover_4
+danger = danger_condition
+invulnerable = true
+combat_ignore_cond = true
+meet = no_meet
+
+[smartcover@cs_cov_hide_work5]
+loophole_name = lh_5
+cover_name = lim_final_allyes_cover_5
+danger = danger_condition
+invulnerable = true
+combat_ignore_cond = true
+meet = no_meet
+
+[smartcover@cs_cov_order_work1]
+cover_name = lim_final_allyes_cover_2
+cover_state = idle_target
+invulnerable = true
+combat_ignore_cond = true
+on_info = {=dist_to_actor_le(5)} walker@cs_sc_hide_work1 %=play_sound(lim_cs_reconnaissance_squad_order1:csky:st_ui_pda_legend_squad) +lim_recon_squad_order_1%
+on_game_timer = 50 | smartcover@cs_cov_hide_work1 %=play_sound(lim_cs_reconnaissance_squad_order1:csky:st_ui_pda_legend_squad) +lim_recon_squad_order_1%
+meet = no_meet
+
+[smartcover@cs_cov_talk2_work1]
+cover_name = lim_final_allyes_cover_2
+cover_state = lookout_target
+meet = no_meet
+invulnerable = true
+combat_ignore_cond = true
+on_signal = sound_end | smartcover@cs_cov_talk3_work1 %+lim_electro_fence =play_sound(lim_cs_reconnaissance_squad_destroy_generator:csky:st_ui_pda_legend_squad)%
+
+[smartcover@cs_cov_talk3_work1]
+cover_name = lim_final_allyes_cover_2
+cover_state = idle_target
+meet = no_meet
+invulnerable = true
+combat_ignore_cond = true
+on_signal = sound_end | smartcover@cs_cov_fire2_work1 %+lim_shut_transformer_task +lim_final_allyes_cover_fire%
+
+[smartcover@cs_cov_talk_work1]
+cover_name = lim_final_allyes_cover_2
+cover_state = idle_target
+meet = no_meet
+invulnerable = true
+combat_ignore_cond = true
+on_signal = sound_end | smartcover@cs_cov_talk2_work1 %=play_sound(lim_cs_reconnaissance_squad_confused:csky:st_ui_pda_legend_squad)%
+
+[smartcover@cs_cov_wait2_work1]
+cover_name = lim_final_allyes_cover_2
+invulnerable = true
+combat_ignore_cond = true
+on_info = {+lim_final_sniper_fire_actor =dist_to_actor_le(5)} walker@cs_sc_talk_work1 %=play_sound(lim_cs_reconnaissance_squad_electro_fence:csky:st_ui_pda_legend_squad)%
+meet = no_meet

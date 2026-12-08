@@ -1,0 +1,33 @@
+![walker@cs_sc_mechanic]
+on_info99 = {=cs_cover_ok(red_smart_terrain_3_2_mechanic_smartcover)} smartcover@cs_cov_mechanic
+
+![walker@cs_sc_mechanic2]
+on_info99 = {=cs_cover_ok(red_smart_terrain_3_2_mechanic_smartcover)} smartcover@cs_cov_mechanic2
+
+![walker@cs_sc_mechanic3]
+on_info99 = {=cs_cover_ok(red_smart_terrain_3_2_mechanic_smartcover)} smartcover@cs_cov_mechanic3
+
+[smartcover@cs_cov_mechanic]
+loophole_name = lead_sit_sleep_mechanic
+cover_name = red_smart_terrain_3_2_mechanic_smartcover
+cover_state = idle_target
+out_restr = red_smart_terrain_3_2_mechanic_restr
+meet = meet@mechanic
+on_game_timer = 150 | smartcover@cs_cov_mechanic2
+
+[smartcover@cs_cov_mechanic2]
+loophole_name = lead_sit_sleep_mechanic
+cover_name = red_smart_terrain_3_2_mechanic_smartcover
+cover_state = idle_target
+out_restr = red_smart_terrain_3_2_mechanic_restr
+meet = meet@mechanic
+on_game_timer = 300 | {=dist_to_actor_ge(5)} walker@cs_sc_mechanic3
+
+[smartcover@cs_cov_mechanic3]
+loophole_name = lead_sit_sleep_mechanic
+cover_name = red_smart_terrain_3_2_mechanic_smartcover
+cover_state = lookout_target
+out_restr = red_smart_terrain_3_2_mechanic_restr
+meet = no_meet
+on_game_timer = 450 | smartcover@cs_cov_mechanic
+on_info = {=dist_to_actor_le(5)} walker@cs_sc_mechanic

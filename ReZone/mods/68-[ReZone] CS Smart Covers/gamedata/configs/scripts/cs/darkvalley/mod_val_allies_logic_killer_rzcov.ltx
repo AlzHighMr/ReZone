@@ -1,0 +1,45 @@
+![walker@cs_sc_kill1]
+on_info99 = {=cs_cover_ok(val_1_3_kill5_smartcover_1)} smartcover@cs_cov_kill1
+
+![walker@cs_sc_kill2]
+on_info99 = {=cs_cover_ok(val_1_3_kill2_smartcover)} smartcover@cs_cov_kill2
+
+![walker@cs_sc_kill3]
+on_info99 = {=cs_cover_ok(val_1_3_kill3_smartcover)} smartcover@cs_cov_kill3
+
+![walker@cs_sc_kill4]
+on_info99 = {=cs_cover_ok(val_1_3_kill4_smartcover)} smartcover@cs_cov_kill4
+
+![walker@cs_sc_kill5]
+on_info99 = {=cs_cover_ok(val_1_3_kill5_smartcover)} smartcover@cs_cov_kill5
+
+[smartcover@cs_cov_kill1]
+cover_name = val_1_3_kill5_smartcover_1
+cover_state = default_behaviour
+combat_ignore_cond = true
+on_info = {=actor_in_zone(val_attack_killer_1_zone)} walker@killer1_combat
+
+[smartcover@cs_cov_kill2]
+cover_name = val_1_3_kill2_smartcover
+target_path = val_1_3_kill2_smartcover_target
+cover_state = fire_target
+combat_ignore_cond = true
+on_info = {+val_freedom_attack_2} walker@killer2_combat
+
+[smartcover@cs_cov_kill3]
+cover_name = val_1_3_kill3_smartcover
+target_path = val_1_3_kill3_smartcover_target
+cover_state = fire_target
+combat_ignore_cond = true
+
+[smartcover@cs_cov_kill4]
+cover_name = val_1_3_kill4_smartcover
+target_path = val_1_3_kill4_smartcover_target
+cover_state = fire_target
+combat_ignore_cond = true
+
+[smartcover@cs_cov_kill5]
+cover_name = val_1_3_kill5_smartcover
+target_path = val_1_3_kill5_smartcover_target
+cover_state = fire_target
+combat_ignore_cond = true

@@ -1,0 +1,69 @@
+local P = "rz_cs_covers/"
+local function get(id, def)
+	local ok, v = pcall(function() return ui_mcm and ui_mcm.get(P .. id) end)
+	if ok and v ~= nil then return v end
+	return def
+end
+
+function apply()
+	local w, c, p = rawget(_G, "rz_cs_covers_world") or rz_cs_covers_world, rz_cs_covers, rz_prone_combat
+	if w then
+		w.ENABLED = get("covers_world", true)
+		w.COVER_JOBS = get("cover_jobs", true)
+		w.JOB_MAX = math.floor(tonumber(get("job_max", 3)) or 3)
+		w.JOB_R = tonumber(get("job_radius", 60)) or 60
+		w.JOB_PRIOR = tonumber(get("job_prior", 18)) or 18
+	end
+	if c then c.QUIET = get("quiet", true) end
+	if p then
+		p.ENABLED = get("prone", true)
+		p.CHANCE = tonumber(get("prone_chance", 0.45)) or 0.45
+		local cmin = (tonumber(get("prone_check_min", 4)) or 4) * 1000
+		local cmax = (tonumber(get("prone_check_max", 8)) or 8) * 1000
+		p.CHECK_MIN, p.CHECK_MAX = math.floor(math.min(cmin, cmax)), math.floor(math.max(cmin, cmax))
+		local tmin = (tonumber(get("prone_time_min", 8)) or 8) * 1000
+		local tmax = (tonumber(get("prone_time_max", 18)) or 18) * 1000
+		p.TIME_MIN, p.TIME_MAX = math.floor(math.min(tmin, tmax)), math.floor(math.max(tmin, tmax))
+		p.COOLDOWN = math.floor((tonumber(get("prone_cooldown", 15)) or 15) * 1000)
+		local dmin = tonumber(get("prone_dist_min", 18)) or 18
+		local dmax = tonumber(get("prone_dist_max", 120)) or 120
+		p.DIST_MIN, p.DIST_MAX = math.min(dmin, dmax), math.max(dmin, dmax)
+	end
+end
+
+local function title(id) return { id = id, type = "slide", link = "ui_options_slider_player", text = "ui_mcm_rz_cs_covers_" .. id, size = { 512, 50 }, spacing = 20 } end
+
+local function chk(id, def) return { id = id, type = "check", val = 1, def = def, text = "ui_mcm_rz_cs_covers_" .. id, hint = "rz_cs_covers_" .. id } end
+local function trk(id, def, mn, mx, st) return { id = id, type = "track", val = 2, def = def, min = mn, max = mx, step = st,
+	text = "ui_mcm_rz_cs_covers_" .. id, hint = "rz_cs_covers_" .. id } end
+
+function on_mcm_load()
+	return {
+		id = "rz_cs_covers", sh = true,
+		gr = {
+			title("title_covers"),
+			chk("covers_world", true),
+			chk("cover_jobs", true),
+			trk("job_max", 3, 1, 6, 1),
+			trk("job_radius", 60, 20, 120, 5),
+			trk("job_prior", 18, 5, 40, 1),
+			chk("quiet", true),
+			title("title_prone"),
+			chk("prone", true),
+			trk("prone_chance", 0.45, 0.05, 1, 0.05),
+			trk("prone_check_min", 4, 2, 20, 1),
+			trk("prone_check_max", 8, 3, 30, 1),
+			trk("prone_time_min", 8, 3, 30, 1),
+			trk("prone_time_max", 18, 5, 60, 1),
+			trk("prone_cooldown", 15, 5, 60, 1),
+			trk("prone_dist_min", 18, 5, 40, 1),
+			trk("prone_dist_max", 120, 40, 200, 5),
+		}
+	}
+end
+
+function on_game_start()
+	pcall(apply)
+	RegisterScriptCallback("on_option_change", apply)
+	RegisterScriptCallback("actor_on_first_update", apply)
+end

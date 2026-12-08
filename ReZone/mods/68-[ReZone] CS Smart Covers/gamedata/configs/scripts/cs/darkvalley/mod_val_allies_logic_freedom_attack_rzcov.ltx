@@ -1,0 +1,163 @@
+![walker@cs_sc_freelead]
+on_info99 = {=cs_cover_ok(val_2_1_free1_smartcover)} smartcover@cs_cov_freelead
+
+![walker@cs_sc_freelead_1]
+on_info99 = {=cs_cover_ok(val_2_1_free1_smartcover)} smartcover@cs_cov_freelead_1
+
+![walker@cs_sc_free2]
+on_info99 = {=cs_cover_ok(val_2_1_free2_smartcover)} smartcover@cs_cov_free2
+
+![walker@cs_sc_free2_1]
+on_info99 = {=cs_cover_ok(val_2_1_free2_smartcover)} smartcover@cs_cov_free2_1
+
+![walker@cs_sc_free2_2]
+on_info99 = {=cs_cover_ok(val_2_1_free2_1_smartcover)} smartcover@cs_cov_free2_2
+
+![walker@cs_sc_free3]
+on_info99 = {=cs_cover_ok(val_2_1_free3_smartcover)} smartcover@cs_cov_free3
+
+![walker@cs_sc_free3_1]
+on_info99 = {=cs_cover_ok(val_2_1_free3_smartcover)} smartcover@cs_cov_free3_1
+
+![walker@cs_sc_free3_2]
+on_info99 = {=cs_cover_ok(val_2_1_free3_1_smartcover)} smartcover@cs_cov_free3_2
+
+![walker@cs_sc_free4]
+on_info99 = {=cs_cover_ok(val_2_1_free4_smartcover)} smartcover@cs_cov_free4
+
+![walker@cs_sc_free4_1]
+on_info99 = {=cs_cover_ok(val_2_1_free4_smartcover)} smartcover@cs_cov_free4_1
+
+![walker@cs_sc_free4_2]
+on_info99 = {=cs_cover_ok(val_2_1_free4_1_smartcover)} smartcover@cs_cov_free4_2
+
+![walker@cs_sc_free5]
+on_info99 = {=cs_cover_ok(val_2_1_free5_smartcover)} smartcover@cs_cov_free5
+
+![walker@cs_sc_free5_1]
+on_info99 = {=cs_cover_ok(val_2_1_free5_smartcover)} smartcover@cs_cov_free5_1
+
+![walker@cs_sc_free5_2]
+on_info99 = {=cs_cover_ok(val_2_1_free5_1_smartcover)} smartcover@cs_cov_free5_2
+
+[smartcover@cs_cov_free2]
+cover_name = val_2_1_free2_smartcover
+target_path = val_2_1_free2_smartcover_target
+cover_state = fire_target
+meet = no_meet
+combat_ignore_cond = true
+on_info = {+val_freedom_attack_2}  walker@cs_sc_free2_1
+invulnerable = true
+
+[smartcover@cs_cov_free2_1]
+cover_name = val_2_1_free2_smartcover
+target_path = val_2_1_free2_smartcover_target
+use_in_combat = true
+meet = no_meet
+on_info = {+val_freedom_attack_combat}  walker@free2_combat
+invulnerable = true
+
+[smartcover@cs_cov_free2_2]
+cover_name = val_2_1_free2_1_smartcover
+cover_state = default_behaviour
+use_in_combat = true
+meet = no_meet
+on_info = {=fighting_dist_le(15)} remark@work2
+invulnerable = true
+
+[smartcover@cs_cov_free3]
+cover_name = val_2_1_free3_smartcover
+target_path = val_2_1_free3_smartcover_target
+cover_state = fire_target
+use_in_combat = true
+combat_ignore_cond = true
+meet = no_meet
+on_info = {+val_freedom_attack_2}  walker@cs_sc_free3_1
+invulnerable = true
+
+[smartcover@cs_cov_free3_1]
+cover_name = val_2_1_free3_smartcover
+target_path = val_2_1_free3_smartcover_target
+use_in_combat = true
+meet = no_meet
+on_info = {+val_freedom_attack_combat}  walker@free3_combat
+invulnerable = true
+
+[smartcover@cs_cov_free3_2]
+cover_name = val_2_1_free3_1_smartcover
+cover_state = default_behaviour
+use_in_combat = true
+meet = no_meet
+on_info = {=fighting_dist_le(15)} remark@work3
+invulnerable = true
+
+[smartcover@cs_cov_free4]
+cover_name = val_2_1_free4_smartcover
+target_path = val_2_1_free4_smartcover_target
+cover_state = fire_target
+use_in_combat = true
+combat_ignore_cond = true
+meet = no_meet
+on_info = {+val_freedom_attack_2} walker@cs_sc_free4_1
+invulnerable = true
+
+[smartcover@cs_cov_free4_1]
+cover_name = val_2_1_free4_smartcover
+target_path = val_2_1_free4_smartcover_target
+use_in_combat = true
+meet = no_meet
+on_info = {+val_freedom_attack_combat} walker@free4_combat
+invulnerable = true
+
+[smartcover@cs_cov_free4_2]
+cover_name = val_2_1_free4_1_smartcover
+cover_state = default_behaviour
+use_in_combat = true
+meet = no_meet
+on_info = {=fighting_dist_le(15)} remark@work4
+invulnerable = true
+
+[smartcover@cs_cov_free5]
+cover_name = val_2_1_free5_smartcover
+target_path = val_2_1_free5_smartcover_target
+cover_state = fire_target
+use_in_combat = true
+meet = no_meet
+combat_ignore_cond = true
+on_info = {+val_freedom_attack_2} walker@cs_sc_free5_1
+invulnerable = true
+
+[smartcover@cs_cov_free5_1]
+cover_name = val_2_1_free5_smartcover
+target_path = val_2_1_free5_smartcover_target
+use_in_combat = true
+meet = no_meet
+on_info = {+val_freedom_attack_combat} walker@free5_combat
+invulnerable = true
+
+[smartcover@cs_cov_free5_2]
+cover_name = val_2_1_free5_1_smartcover
+cover_state = default_behaviour
+use_in_combat = true
+meet = no_meet
+on_info = {=fighting_dist_le(15)} remark@work5
+invulnerable = true
+
+[smartcover@cs_cov_freelead]
+cover_name = val_2_1_free1_smartcover
+target_path = val_2_1_free1_smartcover_target
+cover_state = fire_target
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+meet = no_meet
+invulnerable = true
+on_info = {+val_freedom_attack_2} walker@cs_sc_freelead_1 %=request_current_squad_stage(prepare)%
+
+[smartcover@cs_cov_freelead_1]
+cover_name = val_2_1_free1_smartcover
+target_path = val_2_1_free1_smartcover_target
+meet = no_meet
+combat_ignore_cond = true
+invulnerable = true
+on_signal = sound_end | {+val_killer_roof_sniper_3_dead +val_killer_roof_sniper_4_dead +val_killer_roof_sniper_5_dead} walker@lead_run %+val_freedom_attack_3%
+on_actor_dist_le_nvis = 13 | %+val_freedom_attack_combat =play_sound(val_zavod_task)%

@@ -1,0 +1,237 @@
+local _rz_printf0, _rz_dbg = printf, nil
+local function printf(fmt, ...)
+	if _rz_dbg == nil then _rz_dbg = (getFS and getFS():exist("$game_scripts$", "trilogy_diag.script")) and true or false end
+	if not _rz_dbg then
+		local ok, s = pcall(string.format, tostring(fmt or ""), ...)
+		s = ok and s or tostring(fmt)
+		if not (s:find("^%s*!") or s:find("%]%s*!") or s:find(":%s*!") or s:find("ERROR") or s:find("[Ee]rror")) then return end
+	end
+	return _rz_printf0(fmt, ...)
+end
+
+VERSION = "1.3.13"
+PORT_MIN = "3.66"
+local function vnum(v)
+	local a, b = string.match(tostring(v or ""), "^(%d+)%.(%d+)")
+	return a and (tonumber(a) * 1000 + tonumber(b)) or nil
+end
+local TAG = "[rz_cs_covers] "
+local AVAIL = "cs_covers_available.ltx"
+local enabled = {}
+local cover_ok = {}
+local stats = { desc = 0, desc_off = 0, covers = 0 }
+
+local function log(fmt, ...)
+	local ok, s = pcall(string.format, fmt, ...)
+	printf("%s", TAG .. (ok and s or fmt))
+end
+
+local function hexs(s)
+	return (s:gsub(".", function(c) return string.format("%02x", c:byte()) end))
+end
+
+local function read_available()
+	local fs = getFS and getFS()
+	if not (fs and fs:exist("$game_config$", AVAIL)) then return nil, "chybi configs\\" .. AVAIL .. " (spust export_cs_covers.ps1)" end
+	local ini = ini_file(AVAIL)
+	if not (ini and ini:section_exist("cs_covers_anims")) then return nil, "poskozeny " .. AVAIL end
+	if ini:section_exist("cs_covers_omf") then
+		for i = 0, ini:line_count("cs_covers_omf") - 1 do
+			local _, k = ini:r_line("cs_covers_omf", i, "", "")
+			if k and k ~= "" and not fs:exist("$game_meshes$", "actors\\modded_stalker_animations\\" .. k) then
+				return nil, "chybi meshes\\actors\\modded_stalker_animations\\" .. k
+			end
+		end
+	end
+	local t = {}
+	for i = 0, ini:line_count("cs_covers_anims") - 1 do
+		local _, k = ini:r_line("cs_covers_anims", i, "", "")
+		if k and k ~= "" then t[k] = true end
+	end
+	return t
+end
+
+function available() return read_available() end
+
+local function fix_loophole(lh)
+	if type(lh) ~= "table" then return end
+	if lh.usable == nil then lh.usable = true end
+	if lh.enterable == nil then lh.enterable = true end
+	if lh.exitable == nil then lh.exitable = true end
+	if lh.fov_position == nil then lh.fov_position = vector():set(0, 0, 0) end
+	if lh.fov == nil then lh.fov = 90.0 end
+	if lh.range == nil then lh.range = 50.0 end
+	if lh.danger_fov_direction == nil then lh.danger_fov_direction = lh.fov_direction end
+	if lh.danger_fov == nil then lh.danger_fov = math.min(180.0, lh.fov + 20.0) end
+end
+
+function functor_no_jump() return false end
+
+local function no_jump_exits(t)
+	for _, tr in ipairs(t.transitions or {}) do
+		for _, act in ipairs(tr.actions or {}) do
+			if act.precondition_functor == "smart_covers.script_functor_jump" then
+				act.precondition_functor = "rz_cs_covers.functor_no_jump"
+			end
+		end
+	end
+end
+
+local function register_descriptions(avail)
+	local D = smart_covers and smart_covers.descriptions
+	if type(D) ~= "table" then log("! smart_covers.descriptions nenalezeno") return end
+	for name, d in pairs(rz_cs_covers_data.descriptions) do
+		local miss
+		for _, a in ipairs(d.anims) do
+			if not avail[a] then miss = a break end
+		end
+		if miss then
+			stats.desc_off = stats.desc_off + 1
+			log("popis %s vypnut - chybi animace %s", name, miss)
+		elseif rawget(D, name) ~= nil then
+			enabled[name] = rawget(D, name)
+		else
+			local ok, t = pcall(d.build)
+			if ok and type(t) == "table" and type(t.loopholes) == "table" then
+				for _, lh in pairs(t.loopholes) do fix_loophole(lh) end
+				no_jump_exits(t)
+				rawset(D, name, t)
+				enabled[name] = t
+				stats.desc = stats.desc + 1
+			else
+				log("! popis %s: %s", name, tostring(t))
+			end
+		end
+	end
+end
+
+function state_suffix(desc)
+	local d = enabled[desc]
+	if not d then return nil end
+	local ids = {}
+	for _, lh in pairs(d.loopholes) do
+		if type(lh) == "table" and lh.id then ids[#ids + 1] = tostring(lh.id) end
+	end
+	local parts = { "01", hexs(desc), "00", string.format("%02x", #ids) }
+	for _, id in ipairs(ids) do parts[#parts + 1] = hexs(id) .. "0001" end
+	return table.concat(parts)
+end
+
+local function add_covers()
+	local sd = rawget(_G, "cs_port_spawn_data")
+	if not (sd and sd.objects) then log("CS Story Port nenalezen - kryty se nevytvori") return end
+	local have = {}
+	for _, o in ipairs(sd.objects) do have[o.name .. "@" .. o.level] = true end
+	for _, c in ipairs(rz_cs_covers_data.covers) do
+		local d = enabled[c.desc]
+		if d and not have[c.name .. "@" .. c.level] then
+			table.insert(sd.objects, { name = c.name, section = "smart_cover", level = c.level, pos = c.pos, ang = c.ang,
+				lvid = c.lvid, gvid = c.gvid, exact = c.exact, state = c.state .. state_suffix(c.desc) })
+			cover_ok[c.name] = true
+			stats.covers = stats.covers + 1
+		elseif d then
+			cover_ok[c.name] = true
+		end
+	end
+end
+
+NO_COVER = { stc_strelok_cover_1 = true, stc_strelok_cover_5 = true, stc_strelok_cover_6 = true }
+function cs_cover_ok(actor, npc, p)
+	local name = p and p[1]
+	if not (name and cover_ok[name]) or NO_COVER[name] then return false end
+	local b = bind_smart_cover and bind_smart_cover.registered_smartcovers
+	return (b and b[name] ~= nil) and true or false
+end
+
+AMB_R = 8
+function cs_cover_amb(actor, npc, p)
+	local zone, name = p and p[1], p and p[2]
+	if not (zone and name and npc) then return false end
+	if not cs_cover_ok(actor, npc, { name }) then return false end
+	local ids = db.script_ids
+	local sid = ids and ids[npc:id()]
+	if sid then return sid == zone end
+	local c = bind_smart_cover.registered_smartcovers[name]
+	if not c then return false end
+	local cp, np = c:position(), npc:position()
+	return math.abs(cp.y - np.y) <= 2 and cp:distance_to(np) <= AMB_R
+end
+
+function is_enabled(desc) return enabled[desc] ~= nil end
+function any_enabled() return next(enabled) ~= nil end
+
+STUCK_MS = 25000
+local stuck_since, stuck_logged, next_stuck = {}, {}, 0
+local function unstick(npc)
+	pcall(npc.set_smart_cover_target, npc)
+	pcall(npc.use_smart_covers_only, npc, false)
+	pcall(npc.set_smart_cover_target_selector, npc)
+	pcall(npc.set_dest_smart_cover, npc)
+	if utils_obj and utils_obj.send_to_nearest_accessible_vertex then
+		pcall(utils_obj.send_to_nearest_accessible_vertex, npc, npc:level_vertex_id(), "rz_cs_cover_exit")
+	end
+end
+function stuck_watch()
+	local t = time_global()
+	if t < next_stuck then return end
+	next_stuck = t + 2000
+	if not (cs_port and cs_port.is_cs_game and cs_port.is_cs_game()) then return end
+	local seen = {}
+	for _, id in ipairs(db.OnlineStalkers or {}) do
+		local npc = level.object_by_id(id)
+		local st = db.storage[id]
+		if npc and npc:alive() and st and st.active_scheme and st.active_scheme ~= "smartcover" and st.active_scheme ~= "animpoint"
+			and npc:in_smart_cover() and not npc:best_enemy() then
+			seen[id] = true
+			stuck_since[id] = stuck_since[id] or t
+			if t - stuck_since[id] > STUCK_MS then
+				unstick(npc)
+				stuck_since[id] = t
+				if not stuck_logged[id] then
+					stuck_logged[id] = true
+					log("%s: zaseknuty v krytu po prepnuti na %s - vyveden", npc:name(), tostring(st.active_section))
+				end
+			end
+		end
+	end
+	for id in pairs(stuck_since) do if not seen[id] then stuck_since[id] = nil end end
+end
+
+QUIET = true
+local function quiet_module(name, pat)
+	local ok, m = pcall(function() return _G[name] end)
+	if not ok or type(m) ~= "table" or rawget(m, "__rz_quiet") then return false end
+	local orig = printf
+	rawset(m, "printf", function(fmt, ...)
+		if QUIET and type(fmt) == "string" and string.find(fmt, pat, 1, true) then return end
+		return orig(fmt, ...)
+	end)
+	rawset(m, "__rz_quiet", true)
+	return true
+end
+function quiet_logs()
+	local n = 0
+	for _, name in ipairs({ "xr_smartcover", "state_mgr_smartcover" }) do
+		if quiet_module(name, "setting smartcover") then n = n + 1 end
+	end
+	return n
+end
+
+function on_game_start()
+	pcall(quiet_logs)
+	local okv, tv = pcall(function() return trilogy_version end)
+	tv = okv and type(tv) == "table" and tv or nil
+	local pv = tv and vnum(tv.VERSION)
+	if pv and pv < vnum(PORT_MIN) then log("! CS Smart Covers %s vyzaduje ReZone Trilogy %s nebo novejsi (nainstalovano %s)", VERSION, PORT_MIN, tostring(tv.VERSION)) end
+	if xr_conditions and xr_conditions.cs_cover_ok == nil then xr_conditions.cs_cover_ok = cs_cover_ok end
+	if xr_conditions and xr_conditions.cs_cover_amb == nil then xr_conditions.cs_cover_amb = cs_cover_amb end
+	local avail, why = read_available()
+	if not avail then
+		log("kryty CS vypnuty: %s", why)
+		return
+	end
+	register_descriptions(avail)
+	add_covers()
+	RegisterScriptCallback("actor_on_update", function() pcall(stuck_watch) end)
+	log("popisy CS: %d (vypnuto %d), kryty CS: %d", stats.desc, stats.desc_off, stats.covers)
+end

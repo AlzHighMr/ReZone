@@ -1,0 +1,21 @@
+![walker@cs_sc_work10]
+on_info99 = {=cs_cover_ok(esc_smart_terrain_7_11_smartcover_65)} smartcover@cs_cov_work10
+
+![walker@cs_sc_work11]
+on_info99 = {=cs_cover_ok(esc_smart_terrain_7_11_smartcover_67)} smartcover@cs_cov_work11
+
+[smartcover@cs_cov_work10]
+cover_name = esc_smart_terrain_7_11_smartcover_65
+loophole_name = lh_8
+cover_state = fire_target
+use_in_combat = true
+on_info = {=actor_in_zone(esc_atp_smartcover_zone)} walker@cs_sc_work10 %+esc_military_atp_smartcover_1%
+on_info2 = {=squad_in_zone(esc_smart_terrain_7_10_stalker_mission_squad:esc_atp_smartcover_zone)} walker@cs_sc_work10 %+esc_military_atp_smartcover_1%
+
+[smartcover@cs_cov_work11]
+cover_name = esc_smart_terrain_7_11_smartcover_67
+loophole_name = lh_8
+cover_state = fire_target
+use_in_combat = true
+on_info = {=actor_in_zone(esc_atp_smartcover_zone)} walker@cs_sc_work11 %+esc_military_atp_smartcover_2%
+on_info2 = {=squad_in_zone(esc_smart_terrain_7_10_stalker_mission_squad:esc_atp_smartcover_zone)} walker@cs_sc_work11 %+esc_military_atp_smartcover_2%

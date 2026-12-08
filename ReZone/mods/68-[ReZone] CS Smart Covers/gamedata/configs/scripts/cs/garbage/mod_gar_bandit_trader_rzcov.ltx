@@ -1,0 +1,32 @@
+![walker@cs_sc_look_at_table_idle_trader]
+on_info99 = {=cs_cover_ok(gar_smart_cover_bandit_trader_lead_stand_look_at_table)} smartcover@cs_cov_look_at_table_idle_trader
+
+![walker@cs_sc_look_at_table_fire_trader]
+on_info99 = {=cs_cover_ok(gar_smart_cover_bandit_trader_lead_stand_look_at_table)} smartcover@cs_cov_look_at_table_fire_trader
+
+![walker@cs_sc_look_at_table_fire_no_lookout_trader]
+on_info99 = {=cs_cover_ok(gar_smart_cover_bandit_trader_lead_stand_look_at_table)} smartcover@cs_cov_look_at_table_fire_no_lookout_trader
+
+[smartcover@cs_cov_look_at_table_fire_no_lookout_trader]
+cover_name = gar_smart_cover_bandit_trader_lead_stand_look_at_table
+loophole_name = lead_stand_look_at_table
+cover_state = fire_no_lookout_target
+on_timer = 15000 | {~50} walker@cs_sc_look_at_table_idle_trader, walker@cs_sc_look_at_table_fire_trader
+out_restr = gar_space_restrictor_bandit_trader_in
+meet = meet
+
+[smartcover@cs_cov_look_at_table_fire_trader]
+cover_name = gar_smart_cover_bandit_trader_lead_stand_look_at_table
+loophole_name = lead_stand_look_at_table
+cover_state = fire_target
+on_timer = 15000 | {~50} walker@cs_sc_look_at_table_idle_trader, walker@cs_sc_look_at_table_fire_no_lookout_trader
+out_restr = gar_space_restrictor_bandit_trader_in
+meet = meet
+
+[smartcover@cs_cov_look_at_table_idle_trader]
+cover_name = gar_smart_cover_bandit_trader_lead_stand_look_at_table
+loophole_name = lead_stand_look_at_table
+cover_state = idle_target
+on_timer = 15000 | {~50} walker@cs_sc_look_at_table_fire_trader, walker@cs_sc_look_at_table_fire_no_lookout_trader
+out_restr = gar_space_restrictor_bandit_trader_in
+meet = meet

@@ -1,0 +1,68 @@
+![walker@cs_sc_near_table]
+on_info99 = {=cs_cover_ok(agr_smart_cover_barman_1)} smartcover@cs_cov_near_table
+
+![walker@cs_sc_near_table2]
+on_info99 = {=cs_cover_ok(agr_smart_cover_barman_1)} smartcover@cs_cov_near_table2
+
+![walker@cs_sc_near_table3]
+on_info99 = {=cs_cover_ok(agr_smart_cover_barman_1)} smartcover@cs_cov_near_table3
+
+![walker@cs_sc_near_table4]
+on_info99 = {=cs_cover_ok(agr_smart_cover_barman_1)} smartcover@cs_cov_near_table4
+
+![walker@cs_sc_trade]
+on_info99 = {=cs_cover_ok(agr_smart_cover_barman_1)} smartcover@cs_cov_trade
+
+[smartcover@cs_cov_near_table]
+cover_name = agr_smart_cover_barman_1
+loophole_name = lead_stand_lean_on_bar
+cover_state = idle_target
+out_restr = agr_in_restr_barman
+on_timer = 13330 | smartcover@cs_cov_near_table2
+def_state_moving = walk
+on_info = {=is_smart_in_combat(agr_smart_terrain_1_6)} remark@enemy
+on_info2 = {=actor_in_zone(agr_trader_tradezone)} walker@cs_sc_trade
+meet = meet
+
+[smartcover@cs_cov_near_table2]
+cover_name = agr_smart_cover_barman_1
+loophole_name = lead_stand_lean_on_bar
+cover_state = lookout_target
+out_restr = agr_in_restr_barman
+on_timer = 15000 | smartcover@cs_cov_near_table3
+def_state_moving = walk
+on_info = {=is_smart_in_combat(agr_smart_terrain_1_6)} remark@enemy
+on_info2 = {=actor_in_zone(agr_trader_tradezone)} walker@cs_sc_trade
+meet = meet
+
+[smartcover@cs_cov_near_table3]
+cover_name = agr_smart_cover_barman_1
+loophole_name = lead_stand_lean_on_bar
+cover_state = fire_no_lookout_target
+out_restr = agr_in_restr_barman
+on_timer = 4500 | smartcover@cs_cov_near_table4
+def_state_moving = walk
+on_info = {=is_smart_in_combat(agr_smart_terrain_1_6)} remark@enemy
+on_info2 = {=actor_in_zone(agr_trader_tradezone)} walker@cs_sc_trade
+meet = meet
+
+[smartcover@cs_cov_near_table4]
+cover_name = agr_smart_cover_barman_1
+loophole_name = lead_stand_lean_on_bar
+cover_state = fire_target
+out_restr = agr_in_restr_barman
+on_timer = 6500 | smartcover@cs_cov_near_table
+def_state_moving = walk
+on_info = {=is_smart_in_combat(agr_smart_terrain_1_6)} remark@enemy
+on_info2 = {=actor_in_zone(agr_trader_tradezone)} walker@cs_sc_trade
+meet = meet
+
+[smartcover@cs_cov_trade]
+cover_name = agr_smart_cover_barman_1
+loophole_name = lead_stand_lean_on_bar
+cover_state = idle_target
+out_restr = agr_in_restr_barman
+def_state_moving = walk
+meet = meet
+on_info = {=is_smart_in_combat(agr_smart_terrain_1_6)} remark@enemy
+on_info2 = {!actor_in_zone(agr_trader_tradezone)} walker@cs_sc_near_table

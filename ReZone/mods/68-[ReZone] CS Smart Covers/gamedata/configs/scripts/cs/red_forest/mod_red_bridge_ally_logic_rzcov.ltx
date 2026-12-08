@@ -1,0 +1,136 @@
+![walker@cs_sc_idle_work1]
+on_info99 = {=cs_cover_ok(red_bridge_ally_smartcover_1)} smartcover@cs_cov_idle_work1
+
+![walker@cs_sc_fire_work1]
+on_info99 = {=cs_cover_ok(red_bridge_ally_smartcover_1)} smartcover@cs_cov_fire_work1
+
+![walker@cs_sc_idle_work2]
+on_info99 = {=cs_cover_ok(red_bridge_ally_smartcover_2)} smartcover@cs_cov_idle_work2
+
+![walker@cs_sc_fire_work2]
+on_info99 = {=cs_cover_ok(red_bridge_ally_smartcover_2)} smartcover@cs_cov_fire_work2
+
+![walker@cs_sc_idle_work3]
+on_info99 = {=cs_cover_ok(red_bridge_ally_smartcover_3)} smartcover@cs_cov_idle_work3
+
+![walker@cs_sc_fire_work3]
+on_info99 = {=cs_cover_ok(red_bridge_ally_smartcover_3)} smartcover@cs_cov_fire_work3
+
+![walker@cs_sc_idle_work4]
+on_info99 = {=cs_cover_ok(red_bridge_ally_smartcover_4)} smartcover@cs_cov_idle_work4
+
+![walker@cs_sc_fire_work4]
+on_info99 = {=cs_cover_ok(red_bridge_ally_smartcover_4)} smartcover@cs_cov_fire_work4
+
+![walker@cs_sc_idle_work5]
+on_info99 = {=cs_cover_ok(red_bridge_ally_smartcover_5)} smartcover@cs_cov_idle_work5
+
+![walker@cs_sc_fire_work5]
+on_info99 = {=cs_cover_ok(red_bridge_ally_smartcover_5)} smartcover@cs_cov_fire_work5
+
+[smartcover@cs_cov_fire_work1]
+use_in_combat = true
+cover_name = red_bridge_ally_smartcover_1
+cover_state = fire_target
+target_path = red_bridge_ally_smart_skirmish_1_fire_look
+meet = no_meet
+invulnerable = true
+combat_ignore_cond = true
+on_game_timer = 70 | smartcover@cs_cov_idle_work1
+on_info = {+red_bridge_csky_assault} camper@attack_work1
+on_info2 = {+red_bridge_bandit_time_out} walker@cs_sc_idle_work1
+on_info3 = {+red_bridge_actor_fail} camper@bridge_on_work1
+on_info4 = {=counter_equal(bridge_allyes_cout:1) +red_bridge_allyes_try_pull_down} camper@bridge_on_work1
+
+[smartcover@cs_cov_fire_work2]
+use_in_combat = true
+cover_name = red_bridge_ally_smartcover_2
+cover_state = fire_no_lookout
+target_path = red_bridge_ally_smart_skirmish_2_fire_look
+meet = no_meet
+invulnerable = true
+combat_ignore_cond = true
+on_game_timer = 50 | smartcover@cs_cov_idle_work2
+on_info = {+red_bridge_csky_assault} camper@attack_work2
+on_info2 = {+red_bridge_bandit_time_out} walker@cs_sc_idle_work2
+
+[smartcover@cs_cov_fire_work3]
+use_in_combat = true
+cover_name = red_bridge_ally_smartcover_3
+meet = no_meet
+invulnerable = true
+on_game_timer = 50 | smartcover@cs_cov_idle_work3
+on_info = {+red_bridge_csky_assault} camper@attack_work3
+on_info2 = {+red_bridge_bandit_time_out} walker@cs_sc_idle_work3
+
+[smartcover@cs_cov_fire_work4]
+use_in_combat = true
+cover_name = red_bridge_ally_smartcover_4
+meet = no_meet
+invulnerable = true
+on_game_timer = 50 | smartcover@cs_cov_idle_work4
+on_info = {+red_bridge_csky_assault} camper@attack_work4
+on_info2 = {+red_bridge_bandit_time_out} walker@cs_sc_idle_work4
+
+[smartcover@cs_cov_fire_work5]
+use_in_combat = true
+cover_name = red_bridge_ally_smartcover_5
+meet = no_meet
+invulnerable = true
+on_game_timer = 50 | smartcover@cs_cov_idle_work5
+on_info = {+red_bridge_csky_assault} camper@attack_work5
+on_info2 = {+red_bridge_bandit_time_out} walker@cs_sc_idle_work5
+
+[smartcover@cs_cov_idle_work1]
+use_in_combat = true
+cover_name = red_bridge_ally_smartcover_1
+target_path = red_bridge_ally_smart_skirmish_1_fire_look
+meet = no_meet
+invulnerable = true
+combat_ignore_cond = true
+on_game_timer = 70 | {-red_bridge_bandit_time_out} walker@cs_sc_fire_work1
+on_info = {+red_bridge_csky_assault} camper@attack_work1
+
+[smartcover@cs_cov_idle_work2]
+use_in_combat = true
+cover_name = red_bridge_ally_smartcover_2
+cover_state = idle_target
+target_path = red_bridge_ally_smart_skirmish_2_fire_look
+meet = no_meet
+invulnerable = true
+combat_ignore_cond = true
+on_game_timer = 70 | {-red_bridge_bandit_time_out} walker@cs_sc_fire_work2
+on_info = {+red_bridge_csky_assault} camper@attack_work2
+
+[smartcover@cs_cov_idle_work3]
+use_in_combat = true
+cover_name = red_bridge_ally_smartcover_3
+cover_state = idle_target
+target_path = red_bridge_ally_smart_skirmish_3_fire_look
+meet = no_meet
+invulnerable = true
+combat_ignore_cond = true
+on_game_timer = 100 | {-red_bridge_bandit_time_out} walker@cs_sc_fire_work3
+on_info = {+red_bridge_csky_assault} camper@attack_work3
+
+[smartcover@cs_cov_idle_work4]
+use_in_combat = true
+cover_name = red_bridge_ally_smartcover_4
+cover_state = idle_target
+target_path = red_bridge_ally_smart_skirmish_4_fire_look
+meet = no_meet
+invulnerable = true
+combat_ignore_cond = true
+on_game_timer = 60 | {-red_bridge_bandit_time_out} walker@cs_sc_fire_work4
+on_info = {+red_bridge_csky_assault} camper@attack_work4
+
+[smartcover@cs_cov_idle_work5]
+use_in_combat = true
+cover_name = red_bridge_ally_smartcover_5
+cover_state = idle_target
+target_path = red_bridge_ally_smart_skirmish_5_fire_look
+meet = no_meet
+invulnerable = true
+combat_ignore_cond = true
+on_game_timer = 110 | {-red_bridge_bandit_time_out} walker@cs_sc_fire_work5
+on_info = {+red_bridge_csky_assault} camper@attack_work5

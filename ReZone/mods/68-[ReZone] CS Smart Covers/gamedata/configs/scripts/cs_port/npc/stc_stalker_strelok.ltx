@@ -1,0 +1,526 @@
+[logic@cs_npc_stc_stalker_strelok]
+suitable = {+cs_start =cs_npc_is(cs_npc_stc_stalker_strelok)} true, false
+prior = 200
+prefix_name = nil
+active = walker@cs_sc_way_1
+
+[danger@ignore]
+ignore_distance = 0
+
+[walker@cs_sc_way_1]
+path_walk = cs_cover_stc_strelok_cover_1
+path_look = stc_fake_fire_point_1
+def_state_standing = threat
+def_state_moving = panic
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info = {=in_zone(stc_strelok_loophole_check_1) +stc_strelok_can_run_1} walker@cs_sc_way_1_fake_wait
+danger = danger@ignore
+meet = no_meet
+on_info99 = {=cs_cover_ok(stc_strelok_cover_1)} smartcover@cs_cov_way_1
+
+[walker@cs_sc_way_1_fake_wait]
+path_walk = cs_cover_stc_strelok_cover_1
+path_look = stc_fake_fire_point_1
+def_state_standing = threat
+def_state_moving = panic
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info = {=is_dead_all(stc_scene_1_enemy_1)} walker@cs_sc_cs2_way_1_fake_wait
+on_timer = 3000 | walker@cs_sc_cs2_way_1_fake_wait %=kill_npc(stc_scene_1_enemy_1)%
+danger = danger@ignore
+meet = no_meet
+on_info99 = {=cs_cover_ok(stc_strelok_cover_1)} smartcover@cs_cov_way_1_fake_wait
+
+[walker@cs_sc_cs2_way_1_fake_wait]
+path_walk = cs_cover_stc_strelok_cover_1
+path_look = stc_fake_fire_point_1
+def_state_standing = threat
+def_state_moving = panic
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info = {=is_dead_all(stc_scene_1_enemy_2)} walker@cs_sc_way_2
+on_timer = 2000 | walker@cs_sc_way_2 %=kill_npc(stc_scene_1_enemy_2)%
+danger = danger@ignore
+meet = no_meet
+on_info99 = {=cs_cover_ok(stc_strelok_cover_1)} smartcover@cs_cov_cs2_way_1_fake_wait
+
+[walker@cs_sc_way_2]
+path_walk = cs_cover_stc_strelok_loophole_2
+path_look = stc_fake_fire_point_2
+def_state_standing = threat
+def_state_moving = panic
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_timer = 300000 | %+stc_strelok_can_run_2%
+on_info = {=in_zone(stc_strelok_loophole_check_2) +stc_strelok_can_run_2} walker@cs_sc_way_2_fake_wait
+danger = danger@ignore
+post_combat_time = 0,0
+meet = no_meet
+on_info99 = {=cs_cover_ok(stc_strelok_cover_1)} smartcover@cs_cov_way_2
+
+[walker@cs_sc_way_2_fake_wait]
+path_walk = cs_cover_stc_strelok_loophole_2
+path_look = stc_fake_fire_point_2
+def_state_standing = threat
+def_state_moving = panic
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_timer = 7000 | walker@cs_sc_way_3 %=kill_npc(stc_scene_2_enemy_1)%
+danger = danger@ignore
+meet = no_meet
+on_info99 = {=cs_cover_ok(stc_strelok_cover_1)} smartcover@cs_cov_way_2_fake_wait
+
+[walker@cs_sc_way_3]
+path_walk = cs_cover_stc_strelok_loophole_3
+path_look = stc_fake_fire_point_3
+def_state_standing = threat
+def_state_moving = panic
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info = {=in_zone(stc_strelok_loophole_check_3)} walker@cs_sc_way_3_fake_wait
+danger = danger@ignore
+post_combat_time = 0,0
+meet = no_meet
+on_info99 = {=cs_cover_ok(stc_strelok_cover_1)} smartcover@cs_cov_way_3
+
+[walker@cs_sc_way_3_fake_wait]
+path_walk = cs_cover_stc_strelok_loophole_3
+path_look = stc_fake_fire_point_3
+def_state_standing = threat
+def_state_moving = panic
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info = {=is_dead_all(stc_scene_2_enemy_2)} walker@cs_sc_way_3_2
+on_timer = 7000 | {!is_dead_all(stc_scene_2_enemy_2)} %=kill_npc(stc_scene_2_enemy_2)%, {=stc_npc_in_zone(stc_scene_3_enemy_1:stc_strelok_enemy_checker_3)} walker@cs_sc_way_3_2
+danger = danger@ignore
+meet = no_meet
+on_info99 = {=cs_cover_ok(stc_strelok_cover_1)} smartcover@cs_cov_way_3_fake_wait
+
+[walker@cs_sc_way_3_2]
+path_walk = cs_cover_stc_strelok_loophole_4
+path_look = stc_fake_fire_point_4
+def_state_standing = threat
+def_state_moving = panic
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+danger = danger@ignore
+on_timer = 300000 | %+stc_strelok_can_run_3%
+on_info = {=in_zone(stc_strelok_loophole_check_4) +stc_strelok_can_run_3} walker@cs_sc_way_3_2_fake_wait
+danger = danger@ignore
+post_combat_time = 0,0
+meet = no_meet
+on_info99 = {=cs_cover_ok(stc_strelok_cover_1)} smartcover@cs_cov_way_3_2
+
+[walker@cs_sc_way_3_2_fake_wait]
+path_walk = cs_cover_stc_strelok_loophole_4
+path_look = stc_fake_fire_point_4
+def_state_standing = threat
+def_state_moving = panic
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info = {=is_dead_all(stc_scene_3_enemy_1)} walker@cs_sc_way_4
+on_timer = 7000 | walker@cs_sc_way_4 %=kill_npc(stc_scene_3_enemy_1)%
+danger = danger@ignore
+meet = no_meet
+on_info99 = {=cs_cover_ok(stc_strelok_cover_1)} smartcover@cs_cov_way_3_2_fake_wait
+
+[walker@cs_sc_way_4]
+path_walk = cs_cover_stc_strelok_loophole_5
+path_look = stc_fake_fire_point_5
+def_state_standing = threat
+def_state_moving = panic
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info = {=in_zone(stc_strelok_loophole_check_5)} walker@cs_sc_way_4_fake_wait
+danger = danger@ignore
+post_combat_time = 0,0
+meet = no_meet
+on_info99 = {=cs_cover_ok(stc_strelok_cover_1)} smartcover@cs_cov_way_4
+
+[walker@cs_sc_way_4_fake_wait]
+path_walk = cs_cover_stc_strelok_loophole_5
+path_look = stc_fake_fire_point_5
+def_state_standing = threat
+def_state_moving = panic
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info = {=is_dead_all(stc_scene_4_enemy_1)} walker@cs_sc_way_4_2_fake_wait
+on_timer = 6000 | walker@cs_sc_way_4_2_fake_wait %=kill_npc(stc_scene_4_enemy_1)%
+danger = danger@ignore
+meet = no_meet
+on_info99 = {=cs_cover_ok(stc_strelok_cover_1)} smartcover@cs_cov_way_4_fake_wait
+
+[walker@cs_sc_way_4_2_fake_wait]
+path_walk = cs_cover_stc_strelok_loophole_5
+path_look = stc_fake_fire_point_5
+def_state_standing = threat
+def_state_moving = panic
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info = {=is_dead_all(stc_scene_4_enemy_2)} walker@cover_5_to_cover_6
+on_timer = 2000 | walker@cover_5_to_cover_6 %=kill_npc(stc_scene_4_enemy_2)%
+danger = danger@ignore
+meet = no_meet
+on_info99 = {=cs_cover_ok(stc_strelok_cover_1)} smartcover@cs_cov_way_4_2_fake_wait
+
+[walker@cover_5_to_cover_6]
+path_walk = stc_strelok_cover_5_to_cover_6_walk
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_signal = path_end | walker@cs_sc_way_5
+def_state_moving = panic
+
+[walker@cs_sc_way_5]
+path_walk = cs_cover_stc_strelok_cover_5
+path_look = stc_fake_fire_point_6
+def_state_standing = threat
+def_state_moving = panic
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+danger = danger@ignore
+meet = no_meet
+on_timer = 300000 | %+stc_strelok_can_run_6%
+on_info = {=in_zone(stc_strelok_loophole_check_6) +stc_strelok_can_run_6} walker@cs_sc_way_5_fake_wait
+post_combat_time = 0,0
+on_info99 = {=cs_cover_ok(stc_strelok_cover_5)} smartcover@cs_cov_way_5
+
+[walker@cs_sc_way_5_fake_wait]
+path_walk = cs_cover_stc_strelok_cover_5
+path_look = stc_fake_fire_point_6
+def_state_standing = threat
+def_state_moving = panic
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info = {=is_dead_all(stc_scene_5_enemy_1)} walker@cs_sc_way_5_1_fake_wait
+on_timer = 2000 | walker@cs_sc_way_5_1_fake_wait %=kill_npc(stc_scene_5_enemy_1)%
+danger = danger@ignore
+meet = no_meet
+on_info99 = {=cs_cover_ok(stc_strelok_cover_5)} smartcover@cs_cov_way_5_fake_wait
+
+[walker@cs_sc_way_5_1_fake_wait]
+path_walk = cs_cover_stc_strelok_cover_5
+path_look = stc_fake_fire_point_6
+def_state_standing = threat
+def_state_moving = panic
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info = {=is_dead_all(stc_scene_5_enemy_2)} walker@cover_6_to_cover_7
+on_timer = 2000 | walker@cover_6_to_cover_7 %=kill_npc(stc_scene_5_enemy_2)%
+danger = danger@ignore
+meet = no_meet
+on_info99 = {=cs_cover_ok(stc_strelok_cover_5)} smartcover@cs_cov_way_5_1_fake_wait
+
+[walker@cover_6_to_cover_7]
+path_walk = stc_strelok_cover_6_to_cover_7_walk
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_signal = path_end | walker@cs_sc_way_6
+def_state_moving = panic
+
+[walker@cs_sc_way_6]
+path_walk = cs_cover_stc_strelok_cover_6
+path_look = stc_fake_fire_point_7
+def_state_standing = threat
+def_state_moving = panic
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+danger = danger@ignore
+meet = no_meet
+on_timer = 30000 | %+stc_strelok_can_run_7%
+on_info = {=in_zone(stc_strelok_loophole_check_7) +stc_strelok_can_run_7 -stc_strelok_dead} walker@cs_sc_way_6_fake_wait %=play_sound(stc_strelok_kill_reminder_4)% ,{=in_zone(stc_strelok_loophole_check_7) +stc_strelok_can_run_7} walker@cs_sc_way_6_fake_wait
+on_info99 = {=cs_cover_ok(stc_strelok_cover_6)} smartcover@cs_cov_way_6
+
+[walker@cs_sc_way_6_fake_wait]
+path_walk = cs_cover_stc_strelok_cover_6
+path_look = stc_fake_fire_point_7
+def_state_standing = threat
+def_state_moving = panic
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info = {=is_dead_all(stc_scene_6_enemy_1)} walker@cs_sc_way_6_1_fake_wait
+on_timer = 2000 | walker@cs_sc_way_6_1_fake_wait %=kill_npc(stc_scene_6_enemy_1)%
+danger = danger@ignore
+meet = no_meet
+on_info99 = {=cs_cover_ok(stc_strelok_cover_6)} smartcover@cs_cov_way_6_fake_wait
+
+[walker@cs_sc_way_6_1_fake_wait]
+path_walk = cs_cover_stc_strelok_cover_6
+path_look = stc_fake_fire_point_7
+def_state_standing = threat
+def_state_moving = panic
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info = {=is_dead_all(stc_scene_6_enemy_2)} walker@run
+on_timer = 2000 | walker@run %=kill_npc(stc_scene_6_enemy_2)%
+danger = danger@ignore
+meet = no_meet
+on_info99 = {=cs_cover_ok(stc_strelok_cover_6)} smartcover@cs_cov_way_6_1_fake_wait
+
+[walker@run]
+path_walk = stc_smartcover_last_way
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_signal = stairway | {-stc_strelok_dead} remark@stairway %=play_sound(stc_strelok_kill_reminder_5)% , remark@stairway
+def_state_moving = panic
+
+[remark@stairway]
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+anim = cs_scene_stc_scene_7_run_anim
+on_info9 = {=cs_scene_anim_done(stc_scene_7_run_anim)} nil %=destroy_object%
+on_timer = 3000 | {!cs_scene_anim_on(stc_scene_7_run_anim)} nil %=destroy_object%
+on_timer9 = 12000 | nil %=destroy_object%
+
+[smartcover@cs_cov_cs2_way_1_fake_wait]
+use_in_combat = true
+cover_name = stc_strelok_cover_1
+cover_state = fire_target
+loophole_name = first
+target_path = stc_fake_fire_point_1
+on_info = {=is_dead_all(stc_scene_1_enemy_2)} walker@cs_sc_way_2
+on_timer = 2000 | walker@cs_sc_way_2 %=kill_npc(stc_scene_1_enemy_2)%
+danger = danger@ignore
+meet = no_meet
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info99 = {!cs_cover_ok(stc_strelok_cover_1)} walker@cs_sc_cs2_way_1_fake_wait
+
+[smartcover@cs_cov_way_1]
+use_in_combat = true
+cover_name = stc_strelok_cover_1
+cover_state = fire_target
+loophole_name = first
+target_path = stc_fake_fire_point_1
+on_info = {=in_zone(stc_strelok_loophole_check_1) +stc_strelok_can_run_1} walker@cs_sc_way_1_fake_wait
+danger = danger@ignore
+meet = no_meet
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info99 = {!cs_cover_ok(stc_strelok_cover_1)} walker@cs_sc_way_1
+
+[smartcover@cs_cov_way_1_fake_wait]
+use_in_combat = true
+cover_name = stc_strelok_cover_1
+cover_state = fire_target
+loophole_name = first
+target_path = stc_fake_fire_point_1
+on_info = {=is_dead_all(stc_scene_1_enemy_1)} walker@cs_sc_cs2_way_1_fake_wait
+on_timer = 3000 | smartcover@cs_cov_cs2_way_1_fake_wait %=kill_npc(stc_scene_1_enemy_1)%
+danger = danger@ignore
+meet = no_meet
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info99 = {!cs_cover_ok(stc_strelok_cover_1)} walker@cs_sc_way_1_fake_wait
+
+[smartcover@cs_cov_way_2]
+use_in_combat = true
+cover_name = stc_strelok_cover_1
+cover_state = fire_target
+target_path = stc_fake_fire_point_2
+loophole_name = second
+on_timer = 300000 | %+stc_strelok_can_run_2%
+on_info = {=in_zone(stc_strelok_loophole_check_2) +stc_strelok_can_run_2} walker@cs_sc_way_2_fake_wait
+danger = danger@ignore
+post_combat_time = 0,0
+meet = no_meet
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info99 = {!cs_cover_ok(stc_strelok_cover_1)} walker@cs_sc_way_2
+
+[smartcover@cs_cov_way_2_fake_wait]
+use_in_combat = true
+cover_name = stc_strelok_cover_1
+cover_state = fire_target
+loophole_name = second
+target_path = stc_fake_fire_point_2
+on_timer = 7000 | walker@cs_sc_way_3 %=kill_npc(stc_scene_2_enemy_1)%
+danger = danger@ignore
+meet = no_meet
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info99 = {!cs_cover_ok(stc_strelok_cover_1)} walker@cs_sc_way_2_fake_wait
+
+[smartcover@cs_cov_way_3]
+use_in_combat = true
+cover_name = stc_strelok_cover_1
+cover_state = fire_target
+target_path = stc_fake_fire_point_3
+loophole_name = third
+on_info = {=in_zone(stc_strelok_loophole_check_3)} walker@cs_sc_way_3_fake_wait
+danger = danger@ignore
+post_combat_time = 0,0
+meet = no_meet
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info99 = {!cs_cover_ok(stc_strelok_cover_1)} walker@cs_sc_way_3
+
+[smartcover@cs_cov_way_3_2]
+use_in_combat = true
+cover_name = stc_strelok_cover_1
+cover_state = fire_target
+target_path = stc_fake_fire_point_4
+loophole_name = fourth
+danger = danger@ignore
+on_timer = 300000 | %+stc_strelok_can_run_3%
+on_info = {=in_zone(stc_strelok_loophole_check_4) +stc_strelok_can_run_3} walker@cs_sc_way_3_2_fake_wait
+post_combat_time = 0,0
+meet = no_meet
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info99 = {!cs_cover_ok(stc_strelok_cover_1)} walker@cs_sc_way_3_2
+
+[smartcover@cs_cov_way_3_2_fake_wait]
+use_in_combat = true
+cover_name = stc_strelok_cover_1
+cover_state = fire_target
+loophole_name = fourth
+target_path = stc_fake_fire_point_4
+on_info = {=is_dead_all(stc_scene_3_enemy_1)} walker@cs_sc_way_4
+on_timer = 7000 | walker@cs_sc_way_4 %=kill_npc(stc_scene_3_enemy_1)%
+danger = danger@ignore
+meet = no_meet
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info99 = {!cs_cover_ok(stc_strelok_cover_1)} walker@cs_sc_way_3_2_fake_wait
+
+[smartcover@cs_cov_way_3_fake_wait]
+use_in_combat = true
+cover_name = stc_strelok_cover_1
+cover_state = fire_target
+loophole_name = third
+target_path = stc_fake_fire_point_3
+on_info = {=is_dead_all(stc_scene_2_enemy_2)} walker@cs_sc_way_3_2
+on_timer = 7000 | {!is_dead_all(stc_scene_2_enemy_2)} %=kill_npc(stc_scene_2_enemy_2)%, {=stc_npc_in_zone(stc_scene_3_enemy_1:stc_strelok_enemy_checker_3)} walker@cs_sc_way_3_2
+danger = danger@ignore
+meet = no_meet
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info99 = {!cs_cover_ok(stc_strelok_cover_1)} walker@cs_sc_way_3_fake_wait
+
+[smartcover@cs_cov_way_4]
+use_in_combat = true
+cover_name = stc_strelok_cover_1
+cover_state = fire_target
+target_path = stc_fake_fire_point_5
+loophole_name = fifth
+on_info = {=in_zone(stc_strelok_loophole_check_5)} walker@cs_sc_way_4_fake_wait
+danger = danger@ignore
+post_combat_time = 0,0
+meet = no_meet
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info99 = {!cs_cover_ok(stc_strelok_cover_1)} walker@cs_sc_way_4
+
+[smartcover@cs_cov_way_4_2_fake_wait]
+use_in_combat = true
+cover_name = stc_strelok_cover_1
+cover_state = fire_target
+loophole_name = fifth
+target_path = stc_fake_fire_point_5
+on_info = {=is_dead_all(stc_scene_4_enemy_2)} walker@cover_5_to_cover_6
+on_timer = 2000 | walker@cover_5_to_cover_6 %=kill_npc(stc_scene_4_enemy_2)%
+danger = danger@ignore
+meet = no_meet
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info99 = {!cs_cover_ok(stc_strelok_cover_1)} walker@cs_sc_way_4_2_fake_wait
+
+[smartcover@cs_cov_way_4_fake_wait]
+use_in_combat = true
+cover_name = stc_strelok_cover_1
+cover_state = fire_target
+loophole_name = fifth
+target_path = stc_fake_fire_point_5
+on_info = {=is_dead_all(stc_scene_4_enemy_1)} walker@cs_sc_way_4_2_fake_wait
+on_timer = 6000 | smartcover@cs_cov_way_4_2_fake_wait %=kill_npc(stc_scene_4_enemy_1)%
+danger = danger@ignore
+meet = no_meet
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info99 = {!cs_cover_ok(stc_strelok_cover_1)} walker@cs_sc_way_4_fake_wait
+
+[smartcover@cs_cov_way_5]
+use_in_combat = true
+cover_name = stc_strelok_cover_5
+cover_state = fire_target
+target_path = stc_fake_fire_point_6
+loophole_name = second
+danger = danger@ignore
+meet = no_meet
+on_timer = 300000 | %+stc_strelok_can_run_6%
+on_info = {=in_zone(stc_strelok_loophole_check_6) +stc_strelok_can_run_6} walker@cs_sc_way_5_fake_wait
+post_combat_time = 0,0
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info99 = {!cs_cover_ok(stc_strelok_cover_5)} walker@cs_sc_way_5
+
+[smartcover@cs_cov_way_5_1_fake_wait]
+use_in_combat = true
+cover_name = stc_strelok_cover_5
+cover_state = fire_target
+loophole_name = second
+target_path = stc_fake_fire_point_6
+on_info = {=is_dead_all(stc_scene_5_enemy_2)} walker@cover_6_to_cover_7
+on_timer = 2000 | walker@cover_6_to_cover_7 %=kill_npc(stc_scene_5_enemy_2)%
+danger = danger@ignore
+meet = no_meet
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info99 = {!cs_cover_ok(stc_strelok_cover_5)} walker@cs_sc_way_5_1_fake_wait
+
+[smartcover@cs_cov_way_5_fake_wait]
+use_in_combat = true
+cover_name = stc_strelok_cover_5
+cover_state = fire_target
+loophole_name = second
+target_path = stc_fake_fire_point_6
+on_info = {=is_dead_all(stc_scene_5_enemy_1)} walker@cs_sc_way_5_1_fake_wait
+on_timer = 2000 | smartcover@cs_cov_way_5_1_fake_wait %=kill_npc(stc_scene_5_enemy_1)%
+danger = danger@ignore
+meet = no_meet
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info99 = {!cs_cover_ok(stc_strelok_cover_5)} walker@cs_sc_way_5_fake_wait
+
+[smartcover@cs_cov_way_6]
+use_in_combat = true
+cover_name = stc_strelok_cover_6
+cover_state = fire_target
+target_path = stc_fake_fire_point_7
+loophole_name = second
+danger = danger@ignore
+meet = no_meet
+on_timer = 30000 | %+stc_strelok_can_run_7%
+on_info = {=in_zone(stc_strelok_loophole_check_7) +stc_strelok_can_run_7 -stc_strelok_dead} walker@cs_sc_way_6_fake_wait %=play_sound(stc_strelok_kill_reminder_4)% ,{=in_zone(stc_strelok_loophole_check_7) +stc_strelok_can_run_7} walker@cs_sc_way_6_fake_wait
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info99 = {!cs_cover_ok(stc_strelok_cover_6)} walker@cs_sc_way_6
+
+[smartcover@cs_cov_way_6_1_fake_wait]
+use_in_combat = true
+cover_name = stc_strelok_cover_6
+cover_state = fire_target
+loophole_name = second
+target_path = stc_fake_fire_point_7
+on_info = {=is_dead_all(stc_scene_6_enemy_2)} walker@run
+on_timer = 2000 | walker@run %=kill_npc(stc_scene_6_enemy_2)%
+danger = danger@ignore
+meet = no_meet
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info99 = {!cs_cover_ok(stc_strelok_cover_6)} walker@cs_sc_way_6_1_fake_wait
+
+[smartcover@cs_cov_way_6_fake_wait]
+use_in_combat = true
+cover_name = stc_strelok_cover_6
+cover_state = fire_target
+loophole_name = second
+target_path = stc_fake_fire_point_7
+on_info = {=is_dead_all(stc_scene_6_enemy_1)} walker@cs_sc_way_6_1_fake_wait
+on_timer = 2000 | smartcover@cs_cov_way_6_1_fake_wait %=kill_npc(stc_scene_6_enemy_1)%
+danger = danger@ignore
+meet = no_meet
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info99 = {!cs_cover_ok(stc_strelok_cover_6)} walker@cs_sc_way_6_fake_wait

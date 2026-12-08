@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="windows-1250"?>
 <string_table>
 	<string id="ui_mcm_menu_rezone">
-		<text>ReZone</text>
+		<text>%c[pda_green]·  ReZone</text>
 	</string>
 	<string id="ui_mcm_menu_rz_econ">
 		<text>Economy</text>
@@ -1889,5 +1889,26 @@
 	</string>
 	<string id="ui_mcm_rz_loot_o_legend_max">
 		<text>Legend - max</text>
+	</string>
+	<string id="ui_mcm_menu_rezone_modpack">
+		<text>%c[255,230,194,90]» ReZone Modpack «</text>
+	</string>
+	<string id="ui_mcm_rezone_modpack_title">
+		<text>ReZone Modpack</text>
+	</string>
+	<string id="ui_mcm_rezone_modpack_info">
+		<text>Addons made for this modpack. You will find the settings of each one in the list on the left under this heading.</text>
+	</string>
+	<string id="ui_mcm_rezone_modpack_core">
+		<text>%c[pda_green]ReZone%c[ui_gray_1] - ballistics, trade, loot, world, effects</text>
+	</string>
+	<string id="ui_mcm_rezone_modpack_trilogy">
+		<text>%c[pda_green]ReZone Trilogy%c[ui_gray_1] - Shadow of Chernobyl, Clear Sky and Call of Pripyat stories</text>
+	</string>
+	<string id="ui_mcm_rezone_modpack_borov">
+		<text>%c[pda_green]ReZone Borov DLC%c[ui_gray_1] - the story of Borov</text>
+	</string>
+	<string id="ui_mcm_rezone_modpack_covers">
+		<text>%c[pda_green]ReZone CS Smart Covers%c[ui_gray_1] - NPC covers in the Clear Sky story</text>
 	</string>
 </string_table>

@@ -1,0 +1,10 @@
+![remark@cs_win2]
+on_info91 = {=cs_cover_amb(lim_winfire_zone_enemy2_1:lim_winfire_zone_enemy2_1_cover)} smartcover@cs_amb_e2_1
+
+[smartcover@cs_amb_e2_1]
+def_state_moving = assault
+use_in_combat = true
+out_restr = lim_winfire_zone_enemy2_1
+cover_name = lim_winfire_zone_enemy2_1_cover
+wounded = wounded
+on_info = {+lim_smart_3_captured !actor_see_npc} %=destroy_object%

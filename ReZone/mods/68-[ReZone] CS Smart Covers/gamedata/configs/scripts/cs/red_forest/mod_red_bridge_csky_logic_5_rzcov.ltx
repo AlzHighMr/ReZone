@@ -1,0 +1,81 @@
+![walker@cs_sc_soldier_5_wait]
+on_info99 = {=cs_cover_ok(red_bridge_east_smartcover_5)} smartcover@cs_cov_soldier_5_wait
+
+![walker@cs_sc_soldier_5_wait_fire]
+on_info99 = {=cs_cover_ok(red_bridge_east_smartcover_5)} smartcover@cs_cov_soldier_5_wait_fire
+
+![walker@cs_sc_clear_path_fire]
+on_info99 = {=cs_cover_ok(red_bridge_east_smartcover_5)} smartcover@cs_cov_clear_path_fire
+
+![walker@cs_sc_clear_path_fire2]
+on_info99 = {=cs_cover_ok(red_bridge_east_smartcover_5)} smartcover@cs_cov_clear_path_fire2
+
+![walker@cs_sc_soldier_5_cover2]
+on_info99 = {=cs_cover_ok(red_bridge_east_smartcover_5_2)} smartcover@cs_cov_soldier_5_cover2
+
+![walker@cs_sc_soldier_5_cover2_fire]
+on_info99 = {=cs_cover_ok(red_bridge_east_smartcover_5_2)} smartcover@cs_cov_soldier_5_cover2_fire
+
+[smartcover@cs_cov_clear_path_fire]
+use_in_combat = true
+cover_name = red_bridge_east_smartcover_5
+cover_state = fire_target
+target_path = red_bridge_csky_smart_soldier_5_f1_fire_look
+meet = no_meet
+invulnerable = true
+on_info = {+red_bridge_allyes_skirmish2} camper@go_to_cover2
+on_info2 = {=has_enemy_in_current_loopholes_fov()} walker@cs_sc_clear_path_fire2
+on_info3 = {+red_bridge_down_done} camper@real_fire_work_5
+out_restr = red_bridge_csky_restr
+
+[smartcover@cs_cov_clear_path_fire2]
+use_in_combat = true
+cover_name = red_bridge_east_smartcover_5
+meet = no_meet
+invulnerable = true
+on_info = {+red_bridge_allyes_skirmish2} camper@go_to_cover2
+on_info2 = {!has_enemy_in_current_loopholes_fov()} walker@cs_sc_clear_path_fire
+on_info3 = {+red_bridge_down_done} camper@real_fire_work_5
+out_restr = red_bridge_csky_restr
+
+[smartcover@cs_cov_soldier_5_cover2]
+use_in_combat = true
+cover_name = red_bridge_east_smartcover_5_2
+invulnerable = true
+meet = no_meet
+combat_ignore_cond = {-red_bridge_actor_come} true, {=fighting_dist_ge(70)} true, false
+on_info = {+red_bridge_down_done} camper@real_fire_work_5
+on_game_timer = 90 | {-red_bridge_bandit_time_out} walker@cs_sc_soldier_5_cover2_fire
+out_restr = red_bridge_csky_restr
+
+[smartcover@cs_cov_soldier_5_cover2_fire]
+use_in_combat = true
+cover_name = red_bridge_east_smartcover_5_2
+invulnerable = true
+meet = no_meet
+on_info = {+red_bridge_down_done} camper@real_fire_work_5
+on_game_timer = 90 | smartcover@cs_cov_soldier_5_cover2
+out_restr = red_bridge_csky_restr
+
+[smartcover@cs_cov_soldier_5_wait]
+use_in_combat = true
+cover_name = red_bridge_east_smartcover_5
+meet = no_meet
+invulnerable = true
+combat_ignore_cond = {-red_bridge_actor_come} true, {=fighting_dist_ge(70)} true, false
+on_info = {+red_bridge_clear_path -red_bridge_bandit_time_out} walker@cs_sc_clear_path_fire
+on_info2 = {+red_bridge_allyes_skirmish2} camper@go_to_cover2
+on_info3 = {+red_bridge_down_done} camper@real_fire_work_5
+on_game_timer = 250 | {-red_bridge_bandit_time_out ~50} walker@cs_sc_soldier_5_wait_fire
+out_restr = red_bridge_csky_restr
+
+[smartcover@cs_cov_soldier_5_wait_fire]
+use_in_combat = true
+cover_name = red_bridge_east_smartcover_5
+meet = no_meet
+invulnerable = true
+on_info = {+red_bridge_clear_path -red_bridge_bandit_time_out} walker@cs_sc_clear_path_fire
+on_info2 = {+red_bridge_allyes_skirmish2} camper@go_to_cover2
+on_info3 = {+red_bridge_down_done} camper@real_fire_work_5
+on_game_timer = 50 | smartcover@cs_cov_soldier_5_wait
+out_restr = red_bridge_csky_restr

@@ -1,0 +1,61 @@
+![remark@cs_win1]
+on_info91 = {=cs_cover_amb(lim_winfire_zone_abush_actor_1:lim_winfire_zone_abush_actor_1_cover)} smartcover@cs_amb_wait_1
+on_info92 = {=cs_cover_amb(lim_winfire_zone_abush_actor_2:lim_winfire_zone_abush_actor_2_cover)} smartcover@cs_amb_wait_2
+on_info94 = {=cs_cover_amb(lim_winfire_zone_abush_actor_4:lim_winfire_zone_abush_actor_4_cover)} smartcover@cs_amb_wait_4
+
+![remark@cs_win2]
+on_info91 = {=cs_cover_amb(lim_winfire_zone_abush_actor_1:lim_winfire_zone_abush_actor_1_cover)} smartcover@cs_amb_fire_1
+on_info92 = {=cs_cover_amb(lim_winfire_zone_abush_actor_2:lim_winfire_zone_abush_actor_2_cover)} smartcover@cs_amb_fire_2
+on_info94 = {=cs_cover_amb(lim_winfire_zone_abush_actor_4:lim_winfire_zone_abush_actor_4_cover)} smartcover@cs_amb_fire_4
+
+[smartcover@cs_amb_wait_1]
+def_state_moving = assault
+use_in_combat = true
+combat_ignore_cond = true
+out_restr = lim_winfire_zone_abush_actor_1
+cover_name = lim_winfire_zone_abush_actor_1_cover
+cover_state = idle_target
+on_info = {+lim_bandit_ambush} smartcover@cs_amb_fire_1 %=hit_npc_from_actor =make_actor_visible_to_npc%
+on_info2 = {+lim_no_bandit_ambush !actor_see_npc =dist_to_actor_ge(50)} %=destroy_object%
+show_spot = false
+
+[smartcover@cs_amb_fire_1]
+def_state_moving = assault
+use_in_combat = true
+out_restr = lim_winfire_zone_abush_actor_1
+cover_name = lim_winfire_zone_abush_actor_1_cover
+on_info = {+lim_no_bandit_ambush !actor_see_npc =dist_to_actor_ge(50)} %=destroy_object%
+
+[smartcover@cs_amb_wait_2]
+def_state_moving = assault
+use_in_combat = true
+combat_ignore_cond = true
+cover_name = lim_winfire_zone_abush_actor_2_cover
+cover_state = idle_target
+on_info = {+lim_bandit_ambush} smartcover@cs_amb_fire_2 %=hit_npc_from_actor =make_actor_visible_to_npc%
+on_info2 = {+lim_no_bandit_ambush !actor_see_npc =dist_to_actor_ge(50)} %=destroy_object%
+show_spot = false
+
+[smartcover@cs_amb_fire_2]
+def_state_moving = assault
+use_in_combat = true
+cover_name = lim_winfire_zone_abush_actor_2_cover
+on_info = {+lim_no_bandit_ambush !actor_see_npc =dist_to_actor_ge(50)} %=destroy_object%
+
+[smartcover@cs_amb_wait_4]
+def_state_moving = assault
+use_in_combat = true
+combat_ignore_cond = true
+out_restr = lim_winfire_zone_abush_actor_4
+cover_name = lim_winfire_zone_abush_actor_4_cover
+cover_state = idle_target
+on_info = {+lim_bandit_ambush} smartcover@cs_amb_fire_4 %=hit_npc_from_actor =make_actor_visible_to_npc%
+on_info2 = {+lim_no_bandit_ambush !actor_see_npc =dist_to_actor_ge(50)} %=destroy_object%
+show_spot = false
+
+[smartcover@cs_amb_fire_4]
+def_state_moving = assault
+use_in_combat = true
+out_restr = lim_winfire_zone_abush_actor_4
+cover_name = lim_winfire_zone_abush_actor_4_cover
+on_info = {+lim_no_bandit_ambush !actor_see_npc =dist_to_actor_ge(50)} %=destroy_object%

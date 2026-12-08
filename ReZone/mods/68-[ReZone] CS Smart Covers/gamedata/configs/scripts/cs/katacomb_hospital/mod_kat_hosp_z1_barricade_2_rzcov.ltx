@@ -1,0 +1,65 @@
+![walker@cs_sc_wait]
+on_info99 = {=cs_cover_ok(hosp_barricade_2_smartcover)} smartcover@cs_cov_wait
+
+![walker@cs_sc_hide]
+on_info99 = {=cs_cover_ok(hosp_barricade_2_smartcover)} smartcover@cs_cov_hide
+
+![walker@cs_sc_fire0]
+on_info99 = {=cs_cover_ok(hosp_barricade_2_smartcover)} smartcover@cs_cov_fire0
+
+![walker@cs_sc_fire]
+on_info99 = {=cs_cover_ok(hosp_barricade_2_smartcover)} smartcover@cs_cov_fire
+
+![walker@cs_sc_runner]
+on_info99 = {=cs_cover_ok(hosp_barricade_2_smartcover)} smartcover@cs_cov_runner
+
+[smartcover@cs_cov_fire]
+use_in_combat = true
+cover_name = hosp_barricade_2_smartcover
+cover_state = fire_target
+target_path = barricade_fire_2_look
+invulnerable = true
+meet = no_meet
+combat_ignore_cond = true
+on_game_timer = 50 | walker@cs_sc_runner
+
+[smartcover@cs_cov_fire0]
+use_in_combat = true
+cover_name = hosp_barricade_2_smartcover
+cover_state = fire_target
+target_path = barricade_fire_2_look
+invulnerable = true
+meet = no_meet
+combat_ignore_cond = true
+on_info = {+sniper_fire_scene} walker@cs_sc_runner
+on_info2 = {+cover_fire_end} walker@cs_sc_hide
+
+[smartcover@cs_cov_hide]
+use_in_combat = true
+cover_name = hosp_barricade_2_smartcover
+cover_state = idle_target
+invulnerable = true
+meet = no_meet
+combat_ignore_cond = true
+on_info = {+cover_fire} walker@cs_sc_fire0
+on_info2 = {+sniper_fire_scene} walker@cs_sc_runner
+
+[smartcover@cs_cov_runner]
+use_in_combat = true
+cover_name = hosp_barricade_2_smartcover
+cover_state = idle_target
+loophole_name = br_1
+meet = no_meet
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_game_timer = 5 | %=play_sound(clear_sky_suicide)%
+on_game_timer2 = 30 | walker
+
+[smartcover@cs_cov_wait]
+use_in_combat = true
+cover_name = hosp_barricade_2_smartcover
+cover_state = idle_target
+invulnerable = true
+meet = no_meet
+combat_ignore_cond = true
+on_info = {+hospital_z1_action} walker@cs_sc_hide

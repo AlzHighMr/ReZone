@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<string_table>
+	<string id="ui_mcm_menu_rz_cs_covers">
+		<text>%c[pda_green]·  ReZone CS Smart Covers</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_title_covers">
+		<text>CS covers</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_covers_world">
+		<text>CS covers in the world</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_covers_world_desc">
+		<text>Creates Clear Sky combat covers on levels taken from CS. Covers are created only on the first visit to a level. If you turn this off, covers already created stay.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_cover_jobs">
+		<text>Covers as smart terrain jobs</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_cover_jobs_desc">
+		<text>Smart terrains offer the nearest CS covers as jobs: NPCs guard in them and stay in them in combat. Applies the next time the smart loads (after loading a save).</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_job_max">
+		<text>Covers per smart</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_job_max_desc">
+		<text>How many of the nearest CS covers one smart terrain gets as jobs.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_job_radius">
+		<text>Cover range from smart (m)</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_job_radius_desc">
+		<text>Up to what distance from the smart centre covers are counted.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_job_prior">
+		<text>Cover job priority</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_job_prior_desc">
+		<text>Walkers and animpoints 15, guards and patrols 25. Higher = NPCs take covers before other jobs.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_quiet">
+		<text>Quiet console</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_quiet_desc">
+		<text>Hides the Anomaly messages "setting smartcover ..." printed every time a cover is taken.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_title_prone">
+		<text>Going prone in combat</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone">
+		<text>NPCs go prone in combat</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_desc">
+		<text>An NPC with a rifle sometimes lies down in combat and shoots prone.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_chance">
+		<text>Chance to go prone</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_chance_desc">
+		<text>Probability at each check.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_check_min">
+		<text>Check at the earliest (s)</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_check_min_desc">
+		<text>How often during combat an NPC considers lying down (lower bound).</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_check_max">
+		<text>Check at the latest (s)</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_check_max_desc">
+		<text>Upper bound of the check interval.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_time_min">
+		<text>Lies at least (s)</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_time_min_desc">
+		<text>Minimum time an NPC stays prone.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_time_max">
+		<text>Lies at most (s)</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_time_max_desc">
+		<text>Maximum time an NPC stays prone.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_cooldown">
+		<text>Pause after getting up (s)</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_cooldown_desc">
+		<text>How long before an NPC can lie down again.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_dist_min">
+		<text>Enemy nearest (m)</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_dist_min_desc">
+		<text>Goes prone only if the enemy is farther than this.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_dist_max">
+		<text>Enemy farthest (m)</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_dist_max_desc">
+		<text>Goes prone only if the enemy is closer than this.</text>
+	</string>
+</string_table>

@@ -1,0 +1,14 @@
+![walker@cs_sc_near_table]
+on_info99 = {=cs_cover_ok(esc_smart_cover_trader_1)} smartcover@cs_cov_near_table
+
+[smartcover@cs_cov_near_table]
+cover_name = esc_smart_cover_trader_1
+loophole_name = lead_stand_look_at_table
+cover_state = idle_target
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+invulnerable = true
+out_restr = esc_space_restrictor_in_restr_1
+def_state_moving = walk_noweap
+def_state_moving1 = walk_noweap
+meet = meet@trader

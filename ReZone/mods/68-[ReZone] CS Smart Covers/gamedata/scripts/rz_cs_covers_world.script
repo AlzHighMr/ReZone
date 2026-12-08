@@ -1,0 +1,213 @@
+local _rz_printf0, _rz_dbg = printf, nil
+local function printf(fmt, ...)
+	if _rz_dbg == nil then _rz_dbg = (getFS and getFS():exist("$game_scripts$", "trilogy_diag.script")) and true or false end
+	if not _rz_dbg then
+		local ok, s = pcall(string.format, tostring(fmt or ""), ...)
+		s = ok and s or tostring(fmt)
+		if not (s:find("^%s*!") or s:find("%]%s*!") or s:find(":%s*!") or s:find("ERROR") or s:find("[Ee]rror")) then return end
+	end
+	return _rz_printf0(fmt, ...)
+end
+
+ENABLED = true
+
+local done = {}
+local BATCH = 120
+local cur_level, stats_n, stats_skip
+
+local function log(fmt, ...)
+	local ok, s = pcall(string.format, fmt, ...)
+	printf("%s", "[rz_cs_covers] " .. (ok and s or fmt))
+end
+
+local function hex_to_packet(p, hex, from, to)
+	for i = from, to, 2 do p:w_u8(tonumber(hex:sub(i, i + 1), 16)) end
+end
+
+local function set_full_state(se, hex, gvid, lvid)
+	local p = net_packet()
+	p:w_begin(0)
+	p:w_u16(gvid)
+	hex_to_packet(p, hex, 5, 20)
+	p:w_s32(lvid)
+	hex_to_packet(p, hex, 29, #hex - 1)
+	local size = p:w_tell()
+	p:r_seek(2)
+	se:STATE_Read(p, size)
+end
+
+local function spawn_batch(lname)
+	local list = rz_cs_covers_world_data.levels[lname]
+	if not list then done[lname] = true return true end
+	local cs_game = cs_port and cs_port.is_cs_game and cs_port.is_cs_game() or false
+	local sim = alife()
+	local i = type(done[lname]) == "number" and done[lname] or 1
+	local last = math.min(#list, i + BATCH - 1)
+	for k = i, last do
+		local c = list[k]
+		local suffix = rz_cs_covers.state_suffix(c.d)
+		if suffix and not (cs_game and c.story) then
+			local ok, err = pcall(function()
+				local se = sim:create("smart_cover", vector():set(c.p[1], c.p[2], c.p[3]), c.lv, c.gv)
+				se.angle = vector():set(c.a[1], c.a[2], c.a[3])
+				set_full_state(se, c.s .. suffix, c.gv, c.lv)
+			end)
+			if ok then stats_n = stats_n + 1 else
+				stats_skip = stats_skip + 1
+				if stats_skip < 4 then log("! kryt %s: %s", c.n, tostring(err)) end
+			end
+		else
+			stats_skip = stats_skip + 1
+		end
+	end
+	if last >= #list then
+		done[lname] = true
+		log("%s: vytvoreno %d krytu CS (preskoceno %d)", lname, stats_n, stats_skip)
+		return true
+	end
+	done[lname] = last + 1
+	return false
+end
+
+local start_at = 0
+local function ready()
+	if time_global() < start_at then return false end
+
+	if cs_port and cs_port.is_cs_game and cs_port.is_cs_game() and level.name() == "k00_marsh"
+		and not has_alife_info("mar_intro_scene_2_end") then return false end
+	return true
+end
+
+local function actor_on_update()
+	if not cur_level then return end
+	if not ready() then return end
+	if spawn_batch(cur_level) then
+		cur_level = nil
+		UnregisterScriptCallback("actor_on_update", actor_on_update)
+	end
+end
+
+local function actor_on_first_update()
+	if not ENABLED or not (rz_cs_covers and rz_cs_covers.state_suffix) then return end
+
+	if not (rz_cs_covers.any_enabled and rz_cs_covers.any_enabled()) then return end
+	local lname = level.name()
+	if done[lname] == true then return end
+	cur_level, stats_n, stats_skip = lname, 0, 0
+	start_at = time_global() + 20000
+	RegisterScriptCallback("actor_on_update", actor_on_update)
+end
+
+local function save_state(m) m.rz_cs_covers_world = done end
+local function load_state(m) done = m.rz_cs_covers_world or {} end
+
+COVER_JOBS = true
+JOB_R, JOB_MAX, JOB_PRIOR = 60, 3, 18
+local job_n = 0
+
+JOB_SPACING = 12
+OWN_GAP = 4
+local claimed = {}
+local claimed_pos = {}
+local function has_story_id(id)
+	if not id or id == 65535 then return false end
+	local ok, sid = pcall(get_object_story_id, id)
+	return ok and sid ~= nil and not tostring(sid):find("^trilogy_p_")
+end
+function cover_job_allowed(se_obj, smart, job, npc_info)
+	if not se_obj then return true end
+	if has_story_id(se_obj.id) then return false end
+	local gid = se_obj.group_id
+	if gid and gid ~= 65535 and has_story_id(gid) then return false end
+	return true
+end
+function cover_jobs(smart)
+	if not COVER_JOBS or not (se_smart_cover and se_smart_cover.registered_smartcovers) then return 0 end
+	if not (smart and smart.position and smart.m_game_vertex_id and smart.stalker_jobs) then return 0 end
+	local gg = game_graph()
+	local lvl = gg:vertex(smart.m_game_vertex_id):level_id()
+	local JOB_R2 = JOB_R * JOB_R
+	local SP2 = JOB_SPACING * JOB_SPACING
+	local sid = smart.id
+	local found = {}
+
+	local own = {}
+	for name, sc in pairs(se_smart_cover.registered_smartcovers) do
+		if type(name) == "string" and not name:find("^smart_cover%d+$") and sc.position and sc.m_game_vertex_id
+			and gg:vertex(sc.m_game_vertex_id):level_id() == lvl
+			and sc.position:distance_to_sqr(smart.position) <= (JOB_R + OWN_GAP) * (JOB_R + OWN_GAP) then
+			own[#own + 1] = sc.position
+		end
+	end
+	local OG2 = OWN_GAP * OWN_GAP
+	local function by_own(pos)
+		for _, p in ipairs(own) do if p:distance_to_sqr(pos) < OG2 then return true end end
+		return false
+	end
+	for name, sc in pairs(se_smart_cover.registered_smartcovers) do
+		if type(name) == "string" and name:find("^smart_cover%d+$") and sc.position and sc.m_game_vertex_id
+			and (claimed[name] == nil or claimed[name] == sid)
+			and gg:vertex(sc.m_game_vertex_id):level_id() == lvl and not by_own(sc.position) then
+			local d = sc.position:distance_to_sqr(smart.position)
+			if d <= JOB_R2 then found[#found + 1] = { name, d, sc.position } end
+		end
+	end
+	if #found == 0 then return 0 end
+	table.sort(found, function(a, b) return a[2] < b[2] end)
+	local taken = claimed_pos[lvl] or {}
+	claimed_pos[lvl] = taken
+	local chosen = {}
+	for _, f in ipairs(found) do
+		if #chosen >= JOB_MAX then break end
+		local near = false
+		if claimed[f[1]] ~= sid then
+			for _, p in ipairs(taken) do
+				if p:distance_to_sqr(f[3]) < SP2 then near = true break end
+			end
+		end
+		if not near then
+			chosen[#chosen + 1] = f
+			if claimed[f[1]] ~= sid then
+				claimed[f[1]] = sid
+				taken[#taken + 1] = f[3]
+			end
+		end
+	end
+	if #chosen == 0 then return 0 end
+	local n = #chosen
+	local parts = {}
+	for i = 1, n do
+		local cn = chosen[i][1]
+		parts[#parts + 1] = string.format("[logic@rz_cs_cover_%s]\nactive = smartcover@rz_cs_cover_%s\n\n" ..
+			"[smartcover@rz_cs_cover_%s]\ncover_name = %s\nuse_in_combat = true\n%s", cn, cn, cn, cn,
+			smart.def_restr and ("out_restr = " .. smart.def_restr .. "\n") or "")
+	end
+	local key = "rz_cs_cov_" .. smart:name()
+	local ini = create_ini_file(table.concat(parts, "\n"))
+	db.dynamic_ltx[key] = ini
+	for i = 1, n do
+		local cn = chosen[i][1]
+		smart.stalker_jobs[#smart.stalker_jobs + 1] = { section = "logic@rz_cs_cover_" .. cn, ltx = ini, ini_path = "*" .. key,
+			job_type = "smartcover_job", prior = JOB_PRIOR, exclusive = true, precondition_function = cover_job_allowed }
+	end
+	table.sort(smart.stalker_jobs, function(a, b) return gulag_general.get_job_prior(a) > gulag_general.get_job_prior(b) end)
+	job_n = job_n + n
+	return n
+end
+local function hook_jobs()
+	if not gulag_general or rawget(gulag_general, "__rz_cs_cover_jobs") then return end
+	rawset(gulag_general, "__rz_cs_cover_jobs", true)
+	local orig = gulag_general.load_job
+	gulag_general.load_job = function(smart, debug_save)
+		local r = orig(smart, debug_save)
+		if not debug_save then pcall(cover_jobs, smart) end
+		return r
+	end
+end
+
+function on_game_start()
+	pcall(hook_jobs)
+	RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
+	RegisterScriptCallback("save_state", save_state)
+	RegisterScriptCallback("load_state", load_state)
+end

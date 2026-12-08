@@ -1,0 +1,19 @@
+![walker@cs_sc_lean_on_bar_fire]
+on_info99 = {=cs_cover_ok(gar_smart_cover_bandit_barman_lead_stand_lean_on_bar)} smartcover@cs_cov_lean_on_bar_fire
+
+![walker@cs_sc_lean_on_bar_fire_no_lookout]
+on_info99 = {=cs_cover_ok(gar_smart_cover_bandit_barman_lead_stand_lean_on_bar)} smartcover@cs_cov_lean_on_bar_fire_no_lookout
+
+[smartcover@cs_cov_lean_on_bar_fire]
+cover_name = gar_smart_cover_bandit_barman_lead_stand_lean_on_bar
+loophole_name = lead_stand_lean_on_bar
+cover_state = fire_target
+on_timer = 15000 | smartcover@cs_cov_lean_on_bar_fire_no_lookout
+meet = meet
+
+[smartcover@cs_cov_lean_on_bar_fire_no_lookout]
+cover_name = gar_smart_cover_bandit_barman_lead_stand_lean_on_bar
+loophole_name = lead_stand_lean_on_bar
+cover_state = fire_no_lookout_target
+on_timer = 15000 | smartcover@cs_cov_lean_on_bar_fire
+meet = meet

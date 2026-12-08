@@ -1,0 +1,48 @@
+![walker@cs_sc_main_1]
+on_info99 = {=cs_cover_ok(mar_smart_cover_csky_tactic_lead_sit_sleep_mechanic)} smartcover@cs_cov_main_1
+
+![walker@cs_sc_main_2]
+on_info99 = {=cs_cover_ok(mar_smart_cover_csky_tactic_lead_sit_sleep_mechanic)} smartcover@cs_cov_main_2
+
+![walker@cs_sc_main_autouse_1]
+on_info99 = {=cs_cover_ok(mar_smart_cover_csky_tactic_lead_sit_sleep_mechanic)} smartcover@cs_cov_main_autouse_1
+
+![walker@cs_sc_main_autouse_2]
+on_info99 = {=cs_cover_ok(mar_smart_cover_csky_tactic_lead_sit_sleep_mechanic)} smartcover@cs_cov_main_autouse_2
+
+[smartcover@cs_cov_main_1]
+cover_name = mar_smart_cover_csky_tactic_lead_sit_sleep_mechanic
+loophole_name = lead_sit_sleep_mechanic
+cover_state = idle_target
+on_info = {!talking} walker@cs_sc_main_2
+combat_ignore_cond = true
+meet = meet@main_tactic
+def_state_moving = walk
+
+[smartcover@cs_cov_main_2]
+cover_name = mar_smart_cover_csky_tactic_lead_sit_sleep_mechanic
+loophole_name = lead_sit_sleep_mechanic
+cover_state = lookout_target
+on_info = {=talking} walker@cs_sc_main_1
+on_info2 = {+mar_intro_talk_with_commander_3_control -mar_intro_talk_with_tactic_done =actor_in_zone(mar_space_restrictor_tactic)} walker@cs_sc_main_autouse_1
+combat_ignore_cond = true
+meet = meet@main_tactic
+def_state_moving = walk
+
+[smartcover@cs_cov_main_autouse_1]
+cover_name = mar_smart_cover_csky_tactic_lead_sit_sleep_mechanic
+loophole_name = lead_sit_sleep_mechanic
+cover_state = idle_target
+on_info = {=talking} walker@cs_sc_main_autouse_2
+combat_ignore_cond = true
+meet = meet@autouse_tactic
+def_state_moving = walk
+
+[smartcover@cs_cov_main_autouse_2]
+cover_name = mar_smart_cover_csky_tactic_lead_sit_sleep_mechanic
+loophole_name = lead_sit_sleep_mechanic
+cover_state = idle_target
+on_info = {!talking} walker@cs_sc_main_2
+combat_ignore_cond = true
+meet = meet@autouse_tactic
+def_state_moving = walk

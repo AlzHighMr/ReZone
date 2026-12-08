@@ -1,0 +1,66 @@
+[logic]
+active = remark@wait
+trade = items\trade\trade_stalker_basic.ltx
+level_spot = trader
+on_death = death
+
+[remark@wait]
+anim = wait_trade
+on_signal = anim_end | walker@cs_sc_near_table
+meet = no_meet
+invulnerable = true
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+
+[walker@cs_sc_near_table]
+path_walk = cs_cover_esc_smart_cover_trader_1
+def_state_standing = wait_trade
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+invulnerable = true
+out_restr = esc_space_restrictor_in_restr_1
+def_state_moving = walk_noweap
+def_state_moving1 = walk_noweap
+meet = meet@trader
+on_info99 = {=cs_cover_ok(esc_smart_cover_trader_1)} smartcover@cs_cov_near_table
+
+
+[death]
+on_info = %+esc_stalker_trader_dead%
+
+[meet@trader]
+meet_state		= 3|nil@nil
+meet_state_wpn	= 3|nil@nil
+victim			= 3|actor
+victim_wpn		= 3|actor
+precond 		= usability
+sound_start 	= esc_stalker_trader_meet
+sound_stop 		= esc_stalker_trader_meet_bye
+use				= {!actor_enemy} true, false
+use_wpn			= {!actor_enemy} true, false
+abuse			= false
+quest_npc = true
+
+close_distance = 3
+close_anim = nil
+close_victim = actor
+close_snd_hello = esc_stalker_trader_meet
+close_snd_distance = 3
+far_distance = 0
+far_anim = nil
+far_victim = nil
+far_snd = nil
+far_snd_distance = 0
+close_snd_bye = esc_stalker_trader_meet_bye
+
+[smartcover@cs_cov_near_table]
+cover_name = esc_smart_cover_trader_1
+loophole_name = lead_stand_look_at_table
+cover_state = idle_target
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+invulnerable = true
+out_restr = esc_space_restrictor_in_restr_1
+def_state_moving = walk_noweap
+def_state_moving1 = walk_noweap
+meet = meet@trader

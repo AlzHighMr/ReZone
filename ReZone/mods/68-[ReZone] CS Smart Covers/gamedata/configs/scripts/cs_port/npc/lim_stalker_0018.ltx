@@ -1,0 +1,27 @@
+[logic@cs_npc_lim_stalker_0018]
+suitable = {+cs_start =cs_npc_is(cs_npc_lim_stalker_0018)} true, false
+prior = 200
+prefix_name = nil
+active = camper@wait
+
+[camper@wait]
+out_restr = lim_final_enemy_restr_1
+combat_ignore_cond = true
+path_walk = lim_final_enemy_wait_1_walk
+on_info = {+lim_final_sniper_fire2} camper@fire
+
+[walker@cs_sc_fire]
+path_walk = cs_cover_lim_final_enemy_wait_1_cover
+def_state_standing = guard
+on_info99 = {=cs_cover_ok(lim_final_enemy_wait_1_cover)} smartcover@cs_cov_fire
+
+[camper@fire]
+out_restr = lim_final_enemy_restr_1
+path_walk = lim_final_enemy_fire_1_walk
+path_look = lim_final_enemy_fire_1_look
+radius = 30
+
+[smartcover@cs_cov_fire]
+use_in_combat = true
+cover_name = lim_final_enemy_wait_1_cover
+cover_state = default_behaviour

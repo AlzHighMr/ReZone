@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="windows-1250"?>
+<string_table>
+	<string id="ui_mcm_menu_rz_cs_covers">
+		<text>%c[pda_green]·  ReZone CS Smart Covers</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_title_covers">
+		<text>Kryty CS</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_covers_world">
+		<text>Kryty CS ve světě</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_covers_world_desc">
+		<text>Vytváří bojové kryty z Clear Sky na levelech převzatých z CS. Kryty ve světě se vytváří jen při první návštěvě levelu. Když je vypneš, už vytvořené kryty zůstanou.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_cover_jobs">
+		<text>Kryty jako práce smartů</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_cover_jobs_desc">
+		<text>Smarty nabízejí nejbližší kryty CS jako práci: NPC v nich stojí na stráži a v boji v nich zůstanou. Projeví se při dalším načtení smartu (nahrání hry).</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_job_max">
+		<text>Krytů na smart</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_job_max_desc">
+		<text>Kolik nejbližších krytů CS dostane jeden smart jako práci.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_job_radius">
+		<text>Dosah krytů od smartu (m)</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_job_radius_desc">
+		<text>Do jaké vzdálenosti od středu smartu se kryty počítají.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_job_prior">
+		<text>Priorita práce v krytu</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_job_prior_desc">
+		<text>Chůze po okolí a animpointy 15, stráže a hlídky 25. Vyšší = NPC půjdou do krytů dřív než na jiné práce.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_quiet">
+		<text>Tichá konzole</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_quiet_desc">
+		<text>Skryje výpisy Anomaly „setting smartcover ...“ při každém obsazení krytu.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_title_prone">
+		<text>Lehání v boji</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone">
+		<text>NPC si v boji lehají</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_desc">
+		<text>NPC s puškou si občas v boji lehne a střílí vleže.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_chance">
+		<text>Šance lehnout si</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_chance_desc">
+		<text>Pravděpodobnost při každé kontrole.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_check_min">
+		<text>Kontrola nejdříve za (s)</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_check_min_desc">
+		<text>Jak často během boje NPC zvažuje, jestli si lehne (spodní hranice).</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_check_max">
+		<text>Kontrola nejpozději za (s)</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_check_max_desc">
+		<text>Horní hranice intervalu kontroly.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_time_min">
+		<text>Leží nejméně (s)</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_time_min_desc">
+		<text>Jak dlouho NPC nejméně leží.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_time_max">
+		<text>Leží nejvíce (s)</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_time_max_desc">
+		<text>Jak dlouho NPC nejvíce leží.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_cooldown">
+		<text>Pauza po vstání (s)</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_cooldown_desc">
+		<text>Za jak dlouho si po vstání může lehnout znovu.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_dist_min">
+		<text>Nepřítel nejblíž (m)</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_dist_min_desc">
+		<text>Lehne si, jen když je nepřítel dál než tato vzdálenost.</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_dist_max">
+		<text>Nepřítel nejdál (m)</text>
+	</string>
+	<string id="ui_mcm_rz_cs_covers_prone_dist_max_desc">
+		<text>Lehne si, jen když je nepřítel blíž než tato vzdálenost.</text>
+	</string>
+</string_table>

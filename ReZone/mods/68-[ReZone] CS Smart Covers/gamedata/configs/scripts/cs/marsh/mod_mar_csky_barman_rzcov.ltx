@@ -1,0 +1,61 @@
+![walker@cs_sc_intro_3]
+on_info99 = {=cs_cover_ok(mar_smart_cover_csky_barman_lead_stand_lean_on_bar)} smartcover@cs_cov_intro_3
+
+![walker@cs_sc_intro_3_no_meet]
+on_info99 = {=cs_cover_ok(mar_smart_cover_csky_barman_lead_stand_lean_on_bar)} smartcover@cs_cov_intro_3_no_meet
+
+![walker@cs_sc_main_idle]
+on_info99 = {=cs_cover_ok(mar_smart_cover_csky_barman_lead_stand_lean_on_bar)} smartcover@cs_cov_main_idle
+
+![walker@cs_sc_main_lookout]
+on_info99 = {=cs_cover_ok(mar_smart_cover_csky_barman_lead_stand_lean_on_bar)} smartcover@cs_cov_main_lookout
+
+![walker@cs_sc_main_fire_no_lookout]
+on_info99 = {=cs_cover_ok(mar_smart_cover_csky_barman_lead_stand_lean_on_bar)} smartcover@cs_cov_main_fire_no_lookout
+
+[smartcover@cs_cov_intro_3]
+cover_name = mar_smart_cover_csky_barman_lead_stand_lean_on_bar
+loophole_name = lead_stand_lean_on_bar
+cover_state = idle_target
+on_info = {+mar_intro_talk_with_commander_1_done} walker@cs_sc_main_idle, {+mar_intro_talk_with_commander_1_started} walker@cs_sc_intro_3_no_meet %=play_sound(mar_csky_barman_reply_0:csky:mar_csky_barman_name)%
+combat_ignore_cond = true
+meet = meet@no_break
+def_state_moving = walk
+
+[smartcover@cs_cov_intro_3_no_meet]
+cover_name = mar_smart_cover_csky_barman_lead_stand_lean_on_bar
+loophole_name = lead_stand_lean_on_bar
+cover_state = idle_target
+on_signal = sound_end | smartcover@cs_cov_main_idle
+combat_ignore_cond = true
+meet = no_meet
+def_state_moving = walk
+
+[smartcover@cs_cov_main_fire_no_lookout]
+cover_name = mar_smart_cover_csky_barman_lead_stand_lean_on_bar
+loophole_name = lead_stand_lean_on_bar
+cover_state = fire_no_lookout_target
+on_timer = 15000 | {~50} walker@cs_sc_main_idle, walker@cs_sc_main_lookout
+on_info = {=talking} walker@cs_sc_main_idle
+combat_ignore_cond = true
+meet = meet@main
+def_state_moving = walk
+
+[smartcover@cs_cov_main_idle]
+cover_name = mar_smart_cover_csky_barman_lead_stand_lean_on_bar
+loophole_name = lead_stand_lean_on_bar
+cover_state = idle_target
+on_timer = 15000 | {~50 !talking} walker@cs_sc_main_lookout, {!talking} walker@cs_sc_main_fire_no_lookout
+combat_ignore_cond = true
+meet = meet@main
+def_state_moving = walk
+
+[smartcover@cs_cov_main_lookout]
+cover_name = mar_smart_cover_csky_barman_lead_stand_lean_on_bar
+loophole_name = lead_stand_lean_on_bar
+cover_state = lookout_target
+on_timer = 15000 | {~50} walker@cs_sc_main_fire_no_lookout, walker@cs_sc_main_idle
+on_info = {=talking} walker@cs_sc_main_idle
+combat_ignore_cond = true
+meet = meet@main
+def_state_moving = walk

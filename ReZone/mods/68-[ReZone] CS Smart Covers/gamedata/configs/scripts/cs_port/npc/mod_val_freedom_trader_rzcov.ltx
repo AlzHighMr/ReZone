@@ -1,0 +1,25 @@
+![walker@cs_sc_idle]
+on_info99 = {=cs_cover_ok(val_trader_smart_cover)} smartcover@cs_cov_idle
+
+![walker@cs_sc_fire]
+on_info99 = {=cs_cover_ok(val_trader_smart_cover)} smartcover@cs_cov_fire
+
+[smartcover@cs_cov_fire]
+cover_name = val_trader_smart_cover
+loophole_name = lead_sit_sleep_write
+cover_state = lookout_target
+on_timer = 14000 | smartcover@cs_cov_idle
+combat_ignore_cond = true
+meet = meet
+def_state_moving = walk
+out_restr = val_gunnery_zone
+
+[smartcover@cs_cov_idle]
+cover_name = val_trader_smart_cover
+loophole_name = lead_sit_sleep_write
+cover_state = idle_target
+on_timer = 14000 | smartcover@cs_cov_fire
+combat_ignore_cond = true
+meet = meet
+def_state_moving = walk
+out_restr = val_gunnery_zone

@@ -1,0 +1,41 @@
+![remark@cs_win1]
+on_info90 = {=cs_cover_amb(lim_winfire_zone_fountain_1:lim_winfire_zone_fountain_1_cover)} smartcover@cs_amb_f_1
+on_info91 = {=cs_cover_amb(lim_winfire_zone_fountain_6:lim_winfire_zone_fountain_6_cover)} smartcover@cs_amb_f_6
+on_info92 = {=cs_cover_amb(lim_winfire_zone_fountain_7:lim_winfire_zone_fountain_7_cover)} smartcover@cs_amb_f_7
+on_info93 = {=cs_cover_amb(lim_winfire_zone_fountain_9:lim_winfire_zone_fountain_9_cover)} smartcover@cs_amb_f_9
+on_info94 = {=cs_cover_amb(lim_winfire_zone_fountain_10:lim_winfire_zone_fountain_10_cover)} smartcover@cs_amb_f_10
+
+[smartcover@cs_amb_f_1]
+def_state_moving = assault
+use_in_combat = true
+out_restr = lim_winfire_zone_fountain_1
+cover_name = lim_winfire_zone_fountain_1_cover
+on_info = {+lim_military_minigun_out !actor_see_npc =dist_to_actor_ge(50)} %=destroy_object%
+
+[smartcover@cs_amb_f_6]
+def_state_moving = assault
+use_in_combat = true
+out_restr = lim_winfire_zone_fountain_6
+cover_name = lim_winfire_zone_fountain_6_cover
+on_info = {+lim_military_minigun_out !actor_see_npc =dist_to_actor_ge(50)} %=destroy_object%
+
+[smartcover@cs_amb_f_7]
+def_state_moving = assault
+use_in_combat = true
+out_restr = lim_winfire_zone_fountain_7
+cover_name = lim_winfire_zone_fountain_7_cover
+on_info = {+lim_military_minigun_out !actor_see_npc =dist_to_actor_ge(50)} %=destroy_object%
+
+[smartcover@cs_amb_f_9]
+def_state_moving = assault
+use_in_combat = true
+out_restr = lim_winfire_zone_fountain_9
+cover_name = lim_winfire_zone_fountain_9_cover
+on_info = {+lim_military_minigun_out !actor_see_npc =dist_to_actor_ge(50)} %=destroy_object%
+
+[smartcover@cs_amb_f_10]
+def_state_moving = assault
+use_in_combat = true
+out_restr = lim_winfire_zone_fountain_10
+cover_name = lim_winfire_zone_fountain_10_cover
+on_info = {+lim_military_minigun_out !actor_see_npc =dist_to_actor_ge(50)} %=destroy_object%

@@ -1,0 +1,90 @@
+[logic@cs_npc_stc_stalker_0016]
+suitable = {+cs_start =cs_npc_is(cs_npc_stc_stalker_0016)} true, false
+prior = 200
+prefix_name = nil
+active = walker@cs_sc_1
+
+[walker@cs_sc_1]
+path_walk = cs_cover_stc_first_scene_smart_cover_2
+def_state_standing = guard
+on_info = {!black_screen} walker@cs_sc_1w
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+danger = danger@ignore
+on_info99 = {=cs_cover_ok(stc_first_scene_smart_cover_2)} smartcover@cs_cov_1
+
+[walker@cs_sc_1w]
+path_walk = cs_cover_stc_first_scene_smart_cover_2
+def_state_standing = guard
+on_info = {+stc_scene_start} walker@to_battle
+on_timer = 4000 | walker@cs_sc_2
+invulnerable = true
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+danger = danger@ignore
+on_info99 = {=cs_cover_ok(stc_first_scene_smart_cover_2)} smartcover@cs_cov_1w
+
+[walker@cs_sc_2]
+path_walk = cs_cover_stc_first_scene_smart_cover_2
+def_state_standing = guard
+on_info = {+stc_scene_start} walker@to_battle
+on_timer = 4000 | walker@cs_sc_1w
+invulnerable = true
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+danger = danger@ignore
+on_info99 = {=cs_cover_ok(stc_first_scene_smart_cover_2)} smartcover@cs_cov_2
+
+[walker@to_battle]
+path_walk = stc_battle_walk
+invulnerable = false
+
+[danger@ignore]
+ignore_distance = 0
+
+[smartcover@cs_cov_1]
+cover_name = stc_first_scene_smart_cover_2
+loophole_name = lh_2
+cover_state = default_behaviour
+use_in_combat = true
+idle_min_time = 4
+idle_max_time = 5
+lookout_min_time = 2
+lookout_max_time = 3
+on_info = {!black_screen} walker@cs_sc_1w
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+danger = danger@ignore
+
+[smartcover@cs_cov_1w]
+cover_name = stc_first_scene_smart_cover_2
+loophole_name = lh_2
+cover_state = default_behaviour
+use_in_combat = true
+idle_min_time = 4
+idle_max_time = 5
+lookout_min_time = 2
+lookout_max_time = 3
+on_info = {+stc_scene_start} walker@to_battle
+on_timer = 4000 | smartcover@cs_cov_2
+invulnerable = true
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+danger = danger@ignore
+
+[smartcover@cs_cov_2]
+cover_name = stc_first_scene_smart_cover_2
+loophole_name = lh_2
+cover_state = default_behaviour
+target_path = stc_first_scene_smart_cover_2_path
+use_in_combat = true
+idle_min_time = 4
+idle_max_time = 5
+lookout_min_time = 2
+lookout_max_time = 3
+on_info = {+stc_scene_start} walker@to_battle
+on_timer = 4000 | smartcover@cs_cov_1w
+invulnerable = true
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+danger = danger@ignore

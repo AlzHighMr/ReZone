@@ -1,0 +1,227 @@
+[logic@cs_npc_agr_stalker_base_trader]
+suitable = {+cs_start =cs_npc_is(cs_npc_agr_stalker_base_trader)} true, false
+prior = 200
+prefix_name = nil
+active = remark@wait
+trade = items\trade\trade_stalker_basic.ltx
+level_spot = trader
+
+[remark@enemy]
+path_walk = agr_stalker_trader_walk
+path_look = agr_stalker_trader_look
+out_restr = agr_in_restr_stalker_trader
+anim = hands_up
+target = story|actor
+meet = no_meet
+on_info = {!is_smart_in_combat(agr_smart_terrain_4_4)} remark@wait
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+
+[remark@wait]
+path_walk = agr_stalker_trader_walk
+path_look = agr_stalker_trader_look
+out_restr = agr_in_restr_stalker_trader
+anim = wait_trade
+on_info2 = walker@cs_sc_near_table
+meet = meet
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+on_info = {=is_smart_in_combat(agr_smart_terrain_4_4)} remark@enemy
+
+[walker@cs_sc_near_table]
+path_walk = cs_cover_agr_smart_cover_stalker_trader_1
+def_state_standing = wait_trade
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+out_restr = agr_in_restr_stalker_trader
+on_timer = 13330 | walker@cs_sc_near_table2
+def_state_moving = walk
+on_info = {=is_smart_in_combat(agr_smart_terrain_4_4)} remark@enemy
+on_info2 = {=actor_in_zone(agr_stalker_trader_tradezone)} walker@cs_sc_trade
+meet = meet
+on_info99 = {=cs_cover_ok(agr_smart_cover_stalker_trader_1)} smartcover@cs_cov_near_table
+
+[walker@cs_sc_near_table2]
+path_walk = cs_cover_agr_smart_cover_stalker_trader_1
+def_state_standing = wait_trade
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+out_restr = agr_in_restr_stalker_trader
+on_timer = 15000 | walker@cs_sc_near_table3
+def_state_moving = walk
+on_info = {=is_smart_in_combat(agr_smart_terrain_4_4)} remark@enemy
+on_info2 = {=actor_in_zone(agr_stalker_trader_tradezone)} walker@cs_sc_trade
+meet = meet
+on_info99 = {=cs_cover_ok(agr_smart_cover_stalker_trader_1)} smartcover@cs_cov_near_table2
+
+[walker@cs_sc_near_table3]
+path_walk = cs_cover_agr_smart_cover_stalker_trader_1
+def_state_standing = wait_trade
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+out_restr = agr_in_restr_stalker_trader
+on_timer = 4500 | walker@cs_sc_near_table4
+def_state_moving = walk
+on_info = {=is_smart_in_combat(agr_smart_terrain_4_4)} remark@enemy
+on_info2 = {=actor_in_zone(agr_stalker_trader_tradezone)} walker@cs_sc_trade
+meet = meet
+on_info99 = {=cs_cover_ok(agr_smart_cover_stalker_trader_1)} smartcover@cs_cov_near_table3
+
+[walker@cs_sc_near_table4]
+path_walk = cs_cover_agr_smart_cover_stalker_trader_1
+def_state_standing = wait_trade
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+out_restr = agr_in_restr_stalker_trader
+on_timer = 6500 | walker@cs_sc_near_table
+def_state_moving = walk
+on_info = {=is_smart_in_combat(agr_smart_terrain_4_4)} remark@enemy
+on_info2 = {=actor_in_zone(agr_stalker_trader_tradezone)} walker@cs_sc_trade
+meet = meet
+on_info99 = {=cs_cover_ok(agr_smart_cover_stalker_trader_1)} smartcover@cs_cov_near_table4
+
+[walker@cs_sc_look_up]
+path_walk = cs_cover_agr_smart_cover_stalker_trader_2
+def_state_standing = wait_trade
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+out_restr = agr_in_restr_stalker_trader
+on_timer = 15000 | walker@cs_sc_look_up2
+def_state_moving = walk
+on_info = {=is_smart_in_combat(agr_smart_terrain_4_4)} remark@enemy
+on_info2 = {=actor_in_zone(agr_stalker_trader_tradezone)} walker@cs_sc_trade
+meet = meet
+on_info99 = {=cs_cover_ok(agr_smart_cover_stalker_trader_2)} smartcover@cs_cov_look_up
+
+[walker@cs_sc_look_up2]
+path_walk = cs_cover_agr_smart_cover_stalker_trader_2
+def_state_standing = wait_trade
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+out_restr = agr_in_restr_stalker_trader
+on_timer = 15000 | walker@cs_sc_near_table
+def_state_moving = walk
+on_info = {=is_smart_in_combat(agr_smart_terrain_4_4)} remark@enemy
+on_info2 = {=actor_in_zone(agr_stalker_trader_tradezone)} walker@cs_sc_trade
+meet = meet
+on_info99 = {=cs_cover_ok(agr_smart_cover_stalker_trader_2)} smartcover@cs_cov_look_up2
+
+[walker@cs_sc_trade]
+path_walk = cs_cover_agr_smart_cover_stalker_trader_1
+def_state_standing = wait_trade
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+out_restr = agr_in_restr_stalker_trader
+def_state_moving = walk
+meet = meet
+on_info = {=is_smart_in_combat(agr_smart_terrain_4_4)} remark@enemy
+on_info2 = {!actor_in_zone(agr_stalker_trader_tradezone)} walker@cs_sc_near_table
+on_info99 = {=cs_cover_ok(agr_smart_cover_stalker_trader_1)} smartcover@cs_cov_trade
+
+[meet]
+meet_state            = 0| nil@nil
+victim                = 0| nil
+use                   = true
+abuse                 = false
+
+close_distance = 0
+close_anim = nil
+close_victim = nil
+close_snd_hello = nil
+close_snd_distance = 0
+far_distance = 0
+far_anim = nil
+far_victim = nil
+far_snd = nil
+far_snd_distance = 0
+close_snd_bye = nil
+
+[smartcover@cs_cov_look_up]
+cover_name = agr_smart_cover_stalker_trader_2
+loophole_name = lead_stand_look_down_2
+cover_state = lookout_target
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+out_restr = agr_in_restr_stalker_trader
+on_timer = 15000 | smartcover@cs_cov_look_up2
+def_state_moving = walk
+on_info = {=is_smart_in_combat(agr_smart_terrain_4_4)} remark@enemy
+on_info2 = {=actor_in_zone(agr_stalker_trader_tradezone)} walker@cs_sc_trade
+meet = meet
+
+[smartcover@cs_cov_look_up2]
+cover_name = agr_smart_cover_stalker_trader_2
+loophole_name = lead_stand_look_down_2
+cover_state = fire_no_lookout_target
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+out_restr = agr_in_restr_stalker_trader
+on_timer = 15000 | walker@cs_sc_near_table
+def_state_moving = walk
+on_info = {=is_smart_in_combat(agr_smart_terrain_4_4)} remark@enemy
+on_info2 = {=actor_in_zone(agr_stalker_trader_tradezone)} walker@cs_sc_trade
+meet = meet
+
+[smartcover@cs_cov_near_table]
+cover_name = agr_smart_cover_stalker_trader_1
+loophole_name = lead_stand_look_at_table
+cover_state = idle_target
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+out_restr = agr_in_restr_stalker_trader
+on_timer = 13330 | smartcover@cs_cov_near_table2
+def_state_moving = walk
+on_info = {=is_smart_in_combat(agr_smart_terrain_4_4)} remark@enemy
+on_info2 = {=actor_in_zone(agr_stalker_trader_tradezone)} walker@cs_sc_trade
+meet = meet
+
+[smartcover@cs_cov_near_table2]
+cover_name = agr_smart_cover_stalker_trader_1
+loophole_name = lead_stand_look_at_table
+cover_state = lookout_target
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+out_restr = agr_in_restr_stalker_trader
+on_timer = 15000 | smartcover@cs_cov_near_table3
+def_state_moving = walk
+on_info = {=is_smart_in_combat(agr_smart_terrain_4_4)} remark@enemy
+on_info2 = {=actor_in_zone(agr_stalker_trader_tradezone)} walker@cs_sc_trade
+meet = meet
+
+[smartcover@cs_cov_near_table3]
+cover_name = agr_smart_cover_stalker_trader_1
+loophole_name = lead_stand_look_at_table
+cover_state = fire_no_lookout_target
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+out_restr = agr_in_restr_stalker_trader
+on_timer = 4500 | smartcover@cs_cov_near_table4
+def_state_moving = walk
+on_info = {=is_smart_in_combat(agr_smart_terrain_4_4)} remark@enemy
+on_info2 = {=actor_in_zone(agr_stalker_trader_tradezone)} walker@cs_sc_trade
+meet = meet
+
+[smartcover@cs_cov_near_table4]
+cover_name = agr_smart_cover_stalker_trader_1
+loophole_name = lead_stand_look_at_table
+cover_state = fire_target
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+out_restr = agr_in_restr_stalker_trader
+on_timer = 6500 | smartcover@cs_cov_near_table
+def_state_moving = walk
+on_info = {=is_smart_in_combat(agr_smart_terrain_4_4)} remark@enemy
+on_info2 = {=actor_in_zone(agr_stalker_trader_tradezone)} walker@cs_sc_trade
+meet = meet
+
+[smartcover@cs_cov_trade]
+cover_name = agr_smart_cover_stalker_trader_1
+loophole_name = lead_stand_look_at_table
+cover_state = idle_target
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+out_restr = agr_in_restr_stalker_trader
+def_state_moving = walk
+meet = meet
+on_info = {=is_smart_in_combat(agr_smart_terrain_4_4)} remark@enemy
+on_info2 = {!actor_in_zone(agr_stalker_trader_tradezone)} walker@cs_sc_near_table

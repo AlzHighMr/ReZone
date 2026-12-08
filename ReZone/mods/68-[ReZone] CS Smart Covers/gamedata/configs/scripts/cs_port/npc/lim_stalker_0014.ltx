@@ -1,0 +1,40 @@
+[logic@cs_npc_lim_stalker_0014]
+suitable = {+cs_start =cs_npc_is(cs_npc_lim_stalker_0014)} true, false
+prior = 200
+prefix_name = nil
+active = camper@wait
+relation = enemy
+
+[camper@wait]
+path_walk = lim_bandit_house_bandit_6_walk
+path_look = lim_bandit_house_bandit_6_look
+combat_ignore_cond = true
+def_state_moving = raid
+def_state_campering = hide_na
+def_state_campering_fire = hide_fire
+radius = 1
+on_info = {+lim_bandit_house_attack1} walker@cs_sc_fire
+
+[walker@cs_sc_fire]
+path_walk = cs_cover_lim_bandit_house_cover_1
+def_state_standing = guard
+out_restr = lim_bandit_house_zone_1
+on_info = {=actor_in_zone(lim_bandit_house_zone_1)} camper@fire
+on_info99 = {=cs_cover_ok(lim_bandit_house_cover_1)} smartcover@cs_cov_fire
+
+[camper@fire]
+out_restr = lim_bandit_house_zone_1
+path_walk = lim_bandit_house_bandit_6_walk
+path_look = lim_bandit_house_bandit_6_look
+def_state_moving = raid
+def_state_campering = hide_na
+def_state_campering_fire = hide_fire
+radius = 15
+on_info = {=actor_out_zone(lim_bandit_house_zone_1)} walker@cs_sc_fire
+
+[smartcover@cs_cov_fire]
+cover_name = lim_bandit_house_cover_1
+target_path = lim_bandit_house_bandit_6_fire_look
+cover_state = fire_target
+out_restr = lim_bandit_house_zone_1
+on_info = {=actor_in_zone(lim_bandit_house_zone_1)} camper@fire

@@ -1,0 +1,21 @@
+![walker@cs_sc_sleep_mechanic_idle_fixer]
+on_info99 = {=cs_cover_ok(gar_smart_cover_bandit_fixer_lead_sit_sleep_mechanic)} smartcover@cs_cov_sleep_mechanic_idle_fixer
+
+![walker@cs_sc_sleep_mechanic_fire_fixer]
+on_info99 = {=cs_cover_ok(gar_smart_cover_bandit_fixer_lead_sit_sleep_mechanic)} smartcover@cs_cov_sleep_mechanic_fire_fixer
+
+[smartcover@cs_cov_sleep_mechanic_fire_fixer]
+cover_name = gar_smart_cover_bandit_fixer_lead_sit_sleep_mechanic
+loophole_name = lead_sit_sleep_mechanic
+cover_state = lookout_target
+on_timer = 15000 | smartcover@cs_cov_sleep_mechanic_idle_fixer
+out_restr = gar_space_restrictor_bandit_fixer_in
+meet = meet
+
+[smartcover@cs_cov_sleep_mechanic_idle_fixer]
+cover_name = gar_smart_cover_bandit_fixer_lead_sit_sleep_mechanic
+loophole_name = lead_sit_sleep_mechanic
+cover_state = idle_target
+on_timer = 15000 | smartcover@cs_cov_sleep_mechanic_fire_fixer
+out_restr = gar_space_restrictor_bandit_fixer_in
+meet = meet

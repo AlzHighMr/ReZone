@@ -1,0 +1,40 @@
+![walker@cs_sc_main_idle]
+on_info99 = {=cs_cover_ok(val_barman_smart_cover)} smartcover@cs_cov_main_idle
+
+![walker@cs_sc_main_lookout]
+on_info99 = {=cs_cover_ok(val_barman_smart_cover)} smartcover@cs_cov_main_lookout
+
+![walker@cs_sc_main_fire_no_lookout]
+on_info99 = {=cs_cover_ok(val_barman_smart_cover)} smartcover@cs_cov_main_fire_no_lookout
+
+[smartcover@cs_cov_main_fire_no_lookout]
+cover_name = val_barman_smart_cover
+loophole_name = lead_stand_lean_on_bar
+cover_state = fire_no_lookout_target
+on_timer = 15000 | {~50} walker@cs_sc_main_idle, walker@cs_sc_main_lookout
+on_info = {=talking} walker@cs_sc_main_idle
+combat_ignore_cond = true
+meet = meet@main
+def_state_moving = walk
+out_restr = val_space_restrictor_freedom_barmen
+
+[smartcover@cs_cov_main_idle]
+cover_name = val_barman_smart_cover
+loophole_name = lead_stand_lean_on_bar
+cover_state = idle_target
+on_timer = 15000 | {~50 !talking} walker@cs_sc_main_lookout, {!talking} walker@cs_sc_main_fire_no_lookout
+combat_ignore_cond = true
+meet = meet@main
+def_state_moving = walk
+out_restr = val_space_restrictor_freedom_barmen
+
+[smartcover@cs_cov_main_lookout]
+cover_name = val_barman_smart_cover
+loophole_name = lead_stand_lean_on_bar
+cover_state = lookout_target
+on_timer = 15000 | {~50} walker@cs_sc_main_fire_no_lookout, walker@cs_sc_main_idle
+on_info = {=talking} walker@cs_sc_main_idle
+combat_ignore_cond = true
+meet = meet@main
+def_state_moving = walk
+out_restr = val_space_restrictor_freedom_barmen

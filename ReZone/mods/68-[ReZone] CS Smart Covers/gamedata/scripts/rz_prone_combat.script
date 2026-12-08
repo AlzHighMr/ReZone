@@ -1,0 +1,341 @@
+local _rz_printf0, _rz_dbg = printf, nil
+local function printf(fmt, ...)
+	if _rz_dbg == nil then _rz_dbg = (getFS and getFS():exist("$game_scripts$", "trilogy_diag.script")) and true or false end
+	if not _rz_dbg then
+		local ok, s = pcall(string.format, tostring(fmt or ""), ...)
+		s = ok and s or tostring(fmt)
+		if not (s:find("^%s*!") or s:find("%]%s*!") or s:find(":%s*!") or s:find("ERROR") or s:find("[Ee]rror")) then return end
+	end
+	return _rz_printf0(fmt, ...)
+end
+
+actid = 188171
+evaid = 188171
+
+ENABLED       = true
+CHANCE        = 0.45
+CHECK_MIN     = 4000
+CHECK_MAX     = 8000
+TIME_MIN      = 8000
+TIME_MAX      = 18000
+COOLDOWN      = 15000
+DIST_MIN      = 18
+DIST_MAX      = 120
+DIST_GETUP    = 10
+LOST_SIGHT    = 6000
+MIN_DOWN      = 6000
+ABORT_COOL    = 40000
+ELEVATED      = 2.0
+TREE_R        = 2.5
+OPEN_R        = 6.0
+EYE_H         = 0.45
+STATE_FIRE    = "rz_prone_fire"
+STATE_AIM     = "rz_prone_aim"
+
+local math_random = math.random
+local SKIP_COMM = { zombied = true, monster = true }
+
+local function here_ok(npc)
+	local lv = npc:level_vertex_id()
+	return lv and lv < 4294967295 and npc:accessible(lv) and true or false
+end
+
+local function enemy_ok(e)
+	if not (e and e:alive()) then return false end
+	if e:id() == AC_ID then return true end
+	return IsStalker(e) and not IsWounded(e)
+end
+
+local function weapon_ok(npc)
+	local w = npc:active_item() or npc:best_weapon()
+	if not w then return false end
+	if (IsPistol and IsPistol(w)) or (IsMelee and IsMelee(w)) then return false end
+	if IsWeapon then return IsWeapon(w) and true or false end
+	return true
+end
+
+local function ray(from, to, ignore, range)
+	local dir = vector():set(to):sub(from)
+	local d = range or dir:magnitude()
+	if d < 0.01 then return nil end
+	dir:normalize()
+	local rp = ray_pick(from, dir, d, rq_target.rqtStatic, ignore)
+	if not rp:query() then return nil end
+	local res = rp:get_result()
+	return rp:get_distance(), res and res.material_name or ""
+end
+
+local DIRS = {}
+for i = 0, 7 do
+	local a = i * math.pi / 4
+	DIRS[#DIRS + 1] = { math.cos(a), math.sin(a) }
+end
+
+local function los_clear(npc, be)
+	local from = vector():set(npc:position()):add(vector():set(0, EYE_H, 0))
+	local to = vector():set(be:position()):add(vector():set(0, 1.2, 0))
+	local total = from:distance_to(to)
+	local hit = ray(from, to, npc)
+	return not hit or hit >= total - 1.5
+end
+
+BODY_FRONT    = 1.9
+BODY_BACK     = 1.1
+BODY_SIDE     = 0.5
+BODY_H        = 0.35
+FLOOR_DROP    = 0.8
+
+local function body_fits(npc, be)
+	local p = npc:position()
+	local dir = vector():set(be:position()):sub(p)
+	dir.y = 0
+	if dir:magnitude() < 0.1 then return false end
+	dir:normalize()
+	local side = vector():set(-dir.z, 0, dir.x)
+	local base = vector():set(p):add(vector():set(0, BODY_H, 0))
+	local checks = {
+		{ dir, BODY_FRONT }, { vector():set(dir):mul(-1), BODY_BACK },
+		{ side, BODY_SIDE }, { vector():set(side):mul(-1), BODY_SIDE },
+	}
+	for _, c in ipairs(checks) do
+		local to = vector():set(base):add(vector():set(c[1]):mul(c[2]))
+		if ray(base, to, npc) then return false end
+	end
+	for _, c in ipairs({ { dir, BODY_FRONT - 0.3 }, { vector():set(dir):mul(-1), BODY_BACK - 0.2 } }) do
+		local top = vector():set(p):add(vector():set(c[1]):mul(c[2])):add(vector():set(0, 0.5, 0))
+		local bottom = vector():set(top):add(vector():set(0, -(0.5 + FLOOR_DROP), 0))
+		if not ray(top, bottom, npc) then return false end
+	end
+	return true
+end
+
+local function spot_ok(npc, be)
+	local p = npc:position()
+	if p.y - be:position().y >= ELEVATED then return true end
+	local from = vector():set(p):add(vector():set(0, 0.6, 0))
+	local open = true
+	for _, d in ipairs(DIRS) do
+		local to = vector():set(from.x + d[1] * OPEN_R, from.y, from.z + d[2] * OPEN_R)
+		local dist, mat = ray(from, to, npc)
+		if dist then
+			mat = string.lower(mat or "")
+			if dist <= TREE_R and (mat:find("tree") or mat:find("trunk") or mat:find("bark")) then return true end
+			open = false
+		end
+	end
+	return open
+end
+
+local function can_prone(npc, st)
+	if not ENABLED then return false end
+	if not npc:alive() or IsWounded(npc) or npc:in_smart_cover() then return false end
+	if not here_ok(npc) then return false end
+	if npc:section() == "actor_visual_stalker" or SKIP_COMM[npc:character_community()] then return false end
+	local s = db.storage[npc:id()]
+	if not s then return false end
+
+	if s.script_combat_type or s.active_scheme == "camper" or s.active_scheme == "smartcover" or s.active_scheme == "animpoint" then return false end
+	if s.rx_dont_shoot or (s.help_wounded and s.help_wounded.selected_id ~= nil) then return false end
+	if axr_companions and axr_companions.is_companion and axr_companions.is_companion(npc:id()) then return false end
+	local bd = npc:best_danger()
+	if bd and bd:type() == danger_object.grenade then return false end
+	local be = npc:best_enemy()
+	if not (enemy_ok(be) and npc:see(be)) then return false end
+	local d = npc:position():distance_to(be:position())
+	if d < DIST_MIN or d > DIST_MAX then return false end
+	if not weapon_ok(npc) then return false end
+	local ok1, clear = pcall(los_clear, npc, be)
+	if not (ok1 and clear) then return false end
+	local ok2, spot = pcall(spot_ok, npc, be)
+	if not (ok2 and spot) then return false end
+	local ok3, fits = pcall(body_fits, npc, be)
+	return ok3 and fits and true or false
+end
+
+class "evaluator_prone" (property_evaluator)
+function evaluator_prone:__init(npc, name, storage) super (nil, name)
+	self.st = storage
+	self.st.next_check = 0
+	self.st.cool_until = 0
+end
+
+function evaluator_prone:evaluate()
+	local npc = self.object
+	local st = self.st
+	local tg = time_global()
+	if st.active then
+		local be = npc:best_enemy()
+		local keep = npc:alive() and not IsWounded(npc) and enemy_ok(be) and tg < st.until_t and here_ok(npc)
+		local urgent = not keep
+		if keep then
+			if tg >= (st.los_t or 0) then
+				st.los_t = tg + 1000
+				local okc, clear = pcall(los_clear, npc, be)
+				if npc:see(be) or (okc and clear) then st.seen_t = tg end
+			end
+			if tg - (st.seen_t or tg) > LOST_SIGHT and tg - st.down_t > MIN_DOWN then keep = false end
+			if npc:position():distance_to_sqr(be:position()) < DIST_GETUP * DIST_GETUP then keep, urgent = false, true end
+			local bd = npc:best_danger()
+			if bd and bd:type() == danger_object.grenade then keep, urgent = false, true end
+		end
+		if not keep then
+			st.active = false
+			local early = tg - (st.down_t or 0) < TIME_MIN
+			st.cool_until = tg + ((early and not urgent) and ABORT_COOL or COOLDOWN)
+			return false
+		end
+		return true
+	end
+	if tg < st.next_check or tg < st.cool_until then return false end
+	st.next_check = tg + math_random(CHECK_MIN, CHECK_MAX)
+	if not npc:best_enemy() or not can_prone(npc, st) then return false end
+	if math_random() > CHANCE then return false end
+	st.active = true
+	st.until_t = tg + math_random(TIME_MIN, TIME_MAX)
+	st.seen_t = tg
+	st.down_t = tg
+	st.los_t = 0
+	return true
+end
+
+class "action_prone" (action_base)
+function action_prone:__init(npc, name, storage) super (nil, name)
+	self.st = storage
+end
+
+function action_prone:initialize()
+	action_base.initialize(self)
+	local npc = self.object
+	npc:set_desired_position()
+	npc:set_desired_direction()
+	if npc:path_type() ~= game_object.level_path then npc:set_path_type(game_object.level_path) end
+	if here_ok(npc) then npc:set_dest_level_vertex_id(npc:level_vertex_id()) end
+end
+
+function action_prone:execute()
+	action_base.execute(self)
+	local npc = self.object
+	local be = npc:best_enemy()
+	if not be then return end
+	if here_ok(npc) then npc:set_dest_level_vertex_id(npc:level_vertex_id()) end
+	local w = npc:best_weapon()
+	local sniper = w and IsSniper and IsSniper(w)
+	if npc:see(be) then
+		state_mgr.set_state(npc, sniper and "rz_prone_sniper_fire" or STATE_FIRE, nil, nil, { look_object = be }, { fast_set = true })
+	else
+		state_mgr.set_state(npc, STATE_AIM, nil, nil, { look_position = npc:memory_position(be) or be:position() }, { fast_set = true })
+	end
+end
+
+function action_prone:finalize()
+	action_base.finalize(self)
+	self.st.active = false
+end
+
+local function install_states()
+	if not (state_lib and state_lib.states and state_mgr_animation_list and state_mgr_animation_list.animations) then return false end
+	local A = state_mgr_animation_list.animations
+	if not A.rz_prone_attack then
+		A.rz_prone_attack = {
+			prop = { maxidle = 5, sumidle = 3, rnd = 80, moving = true },
+			into = { [0] = { "loophole_9_in_front_0", "loophole_9_attack_in_0" }, [1] = { "loophole_9_in_front_0", "loophole_9_attack_in_0" } },
+			out  = { [0] = { "loophole_9_attack_out_0" }, [1] = { "loophole_9_attack_out_0" } },
+			idle = { [0] = "loophole_9_attack_idle_0", [1] = "loophole_9_attack_idle_0" },
+			rnd  = nil,
+		}
+	end
+	local S = state_lib.states
+	local function def(name, weapon, extra)
+		if S[name] then return end
+		local t = { weapon = weapon, movement = move.run, mental = anim.danger, bodystate = move.crouch, animstate = nil, animation = "rz_prone_attack" }
+		for k, v in pairs(extra or {}) do t[k] = v end
+		S[name] = t
+	end
+	def(STATE_FIRE, "fire")
+	def("rz_prone_sniper_fire", "sniper_fire", { direction = look.fire_point })
+	def(STATE_AIM, "unstrapped")
+	return true
+end
+
+function setup_generic_scheme(npc, ini, scheme, section, stype, temp)
+	local st = xr_logic.assign_storage_and_bind(npc, ini, scheme, section, temp)
+end
+
+function add_to_binder(npc, ini, scheme, section, storage, temp)
+	if not npc then return end
+	local manager = npc:motivation_action_manager()
+	if not manager then return end
+
+	if (not npc:alive()) or SKIP_COMM[npc:character_community()] or npc:section() == "actor_visual_stalker" then
+		manager:add_evaluator(evaid, property_evaluator_const(false))
+		temp.needs_configured = false
+		return
+	end
+
+	local evaluator = evaluator_prone(npc, "eva_rz_prone", storage)
+	temp.action = action_prone(npc, "act_rz_prone", storage)
+	if not evaluator or not temp.action then return end
+	manager:add_evaluator(evaid, evaluator)
+
+	temp.action:add_precondition(world_property(stalker_ids.property_alive, true))
+	temp.action:add_precondition(world_property(stalker_ids.property_enemy, true))
+	temp.action:add_precondition(world_property(stalker_ids.property_danger, false))
+	temp.action:add_precondition(world_property(evaid, true))
+	temp.action:add_effect(world_property(evaid, false))
+	manager:add_action(actid, temp.action)
+end
+
+function configure_actions(npc, ini, scheme, section, stype, temp)
+	if not npc then return end
+	local manager = npc:motivation_action_manager()
+	if not manager or not temp.action then return end
+
+	temp.action:add_precondition(world_property(xr_evaluators_id.sidor_wounded_base, false))
+	temp.action:add_precondition(world_property(xr_evaluators_id.wounded_exist, false))
+
+	for _, other in ipairs({ { "rx_ff", "evaid" }, { "gl", nil }, { "facer", nil }, { "fight_from_cover", "evaid" } }) do
+		if _G.schemes and _G.schemes[other[1]] then
+			if other[1] == "facer" then
+				temp.action:add_precondition(world_property(xrs_facer.evid_facer, false))
+				temp.action:add_precondition(world_property(xrs_facer.evid_steal_up_facer, false))
+			elseif other[1] == "gl" then
+				if rx_gl and rx_gl.evid_gl_reload then temp.action:add_precondition(world_property(rx_gl.evid_gl_reload, false)) end
+			else
+				local m = _G[_G.schemes[other[1]]]
+				if m and m[other[2]] then temp.action:add_precondition(world_property(m[other[2]], false)) end
+			end
+		end
+	end
+
+	local p = {
+		xr_danger.actid,
+		stalker_ids.action_combat_planner,
+		stalker_ids.action_danger_planner,
+		xr_actions_id.state_mgr + 2,
+		xr_actions_id.alife,
+	}
+	for i = 1, #p do
+		local action = manager:action(p[i])
+		if action then action:add_precondition(world_property(evaid, false)) end
+	end
+end
+
+function disable_generic_scheme(npc, scheme, stype)
+	local st = db.storage[npc:id()][scheme]
+	if st then st.enabled = false end
+end
+
+function npc_add_precondition(action)
+	if not action then return end
+	action:add_precondition(world_property(evaid, false))
+end
+
+function on_game_start()
+	if not install_states() then
+		printf("[rz_prone] ! state_lib / state_mgr_animation_list nenalezeny - lehani v boji vypnuto")
+		return
+	end
+	if rawget(_G, "LoadScheme") and modules and modules.stype_stalker then
+		LoadScheme("rz_prone_combat", "rz_prone", modules.stype_stalker)
+	end
+end

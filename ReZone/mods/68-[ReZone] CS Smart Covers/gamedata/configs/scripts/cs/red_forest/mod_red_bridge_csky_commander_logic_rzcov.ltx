@@ -1,0 +1,72 @@
+![walker@cs_sc_commander_wait]
+on_info99 = {=cs_cover_ok(red_bridge_east_smartcover_com)} smartcover@cs_cov_commander_wait
+
+![walker@cs_sc_actor_come]
+on_info99 = {=cs_cover_ok(red_bridge_east_smartcover_com)} smartcover@cs_cov_actor_come
+
+![walker@cs_sc_actor_come2]
+on_info99 = {=cs_cover_ok(red_bridge_east_smartcover_com)} smartcover@cs_cov_actor_come2
+
+![walker@cs_sc_commander_wait2]
+on_info99 = {=cs_cover_ok(red_bridge_east_smartcover_com)} smartcover@cs_cov_commander_wait2
+
+![walker@cs_sc_commander_wait3]
+on_info99 = {=cs_cover_ok(red_bridge_east_smartcover_com)} smartcover@cs_cov_commander_wait3
+
+[smartcover@cs_cov_actor_come]
+cover_name = red_bridge_east_smartcover_com
+cover_state = idle_target
+invulnerable = true
+combat_ignore_cond = {!is_enemy_actor =fighting_dist_ge(15)} true, false
+on_game_timer = 10 | smartcover@cs_cov_actor_come2 %=play_sound(red_bridge_actor_come:csky:cs_mar_csky_commander_name)%
+on_actor_dist_ge_nvis = 7 | walker@cs_sc_commander_wait2 %+red_bridge_actor_talk_with_cs_commander%
+on_info = {+red_bridge_actor_talk_with_cs_commander} walker@cs_sc_commander_wait2
+meet = no_meet
+combat_ignore_keep_when_attacked = true
+out_restr = red_bridge_csky_restr
+
+[smartcover@cs_cov_actor_come2]
+cover_name = red_bridge_east_smartcover_com
+cover_state = idle_target
+invulnerable = true
+combat_ignore_cond = {!is_enemy_actor =fighting_dist_ge(15)} true, false
+on_signal = sound_end | walker@cs_sc_commander_wait2 %+red_bridge_actor_talk_with_cs_commander%
+on_actor_dist_ge_nvis = 7 | walker@cs_sc_commander_wait2 %+red_bridge_actor_talk_with_cs_commander%
+on_info = {+red_bridge_actor_talk_with_cs_commander} walker@cs_sc_commander_wait2
+meet = no_meet
+combat_ignore_keep_when_attacked = true
+out_restr = red_bridge_csky_restr
+
+[smartcover@cs_cov_commander_wait]
+cover_name = red_bridge_east_smartcover_com
+loophole_name = lh_4
+meet = no_meet
+invulnerable = true
+combat_ignore_cond = {!is_enemy_actor =fighting_dist_ge(15)} true, false
+on_actor_dist_le = 5 | walker@cs_sc_actor_come %+mil_freedom_com_talked%
+on_info = {+red_bridge_down_done} walker@cs_sc_commander_wait3
+on_info2 = {+red_bridge_actor_in_position} walker@cs_sc_commander_wait2
+combat_ignore_keep_when_attacked = true
+out_restr = red_bridge_csky_restr
+
+[smartcover@cs_cov_commander_wait2]
+cover_name = red_bridge_east_smartcover_com
+loophole_name = lh_4
+meet = no_meet
+invulnerable = true
+combat_ignore_cond = {!is_enemy_actor =fighting_dist_ge(15)} true, false
+on_info = {+red_bridge_down_done} walker@cs_sc_commander_wait3
+combat_ignore_keep_when_attacked = true
+out_restr = red_bridge_csky_restr
+
+[smartcover@cs_cov_commander_wait3]
+use_in_combat = true
+cover_name = red_bridge_east_smartcover_com
+loophole_name = lh_4
+meet = no_meet
+invulnerable = true
+combat_ignore_cond = {!is_enemy_actor =fighting_dist_ge(15)} true, false
+on_game_timer = 150 | walker@bridge_walk_work_6 %+red_bridge_cs_commander_wait_1%
+on_info = {+red_bridge_cs_commander_wait_1} walker@bridge_walk_work_6
+combat_ignore_keep_when_attacked = true
+out_restr = red_bridge_csky_restr

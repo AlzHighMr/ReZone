@@ -1,0 +1,34 @@
+[logic@cs_npc_stc_stalker_0014]
+suitable = {+cs_start =cs_npc_is(cs_npc_stc_stalker_0014)} true, false
+prior = 200
+prefix_name = nil
+active = walker@cs_sc_1
+
+[walker@cs_sc_1]
+path_walk = cs_cover_stc_first_scene_smart_cover
+def_state_standing = guard
+on_info = {+stc_scene_start} walker@to_battle
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+danger = danger@ignore
+on_info99 = {=cs_cover_ok(stc_first_scene_smart_cover)} smartcover@cs_cov_1
+
+[walker@to_battle]
+path_walk = stc_battle_walk
+
+[danger@ignore]
+ignore_distance = 0
+
+[smartcover@cs_cov_1]
+cover_name = stc_first_scene_smart_cover
+loophole_name = lh_6
+cover_state = default_behaviour
+use_in_combat = true
+idle_min_time = 4
+idle_max_time = 5
+lookout_min_time = 2
+lookout_max_time = 3
+on_info = {+stc_scene_start} walker@to_battle
+combat_ignore_cond = true
+combat_ignore_keep_when_attacked = true
+danger = danger@ignore

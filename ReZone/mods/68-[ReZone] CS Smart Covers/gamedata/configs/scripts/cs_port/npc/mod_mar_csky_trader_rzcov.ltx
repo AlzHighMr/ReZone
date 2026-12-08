@@ -1,0 +1,20 @@
+![walker@cs_sc_intro2]
+on_info99 = {=cs_cover_ok(mar_smart_cover_csky_trader_lead_stand_look_in_window)} smartcover@cs_cov_intro2
+
+![walker@cs_sc_main_window_idle]
+on_info99 = {=cs_cover_ok(mar_smart_cover_csky_trader_lead_stand_look_in_window)} smartcover@cs_cov_main_window_idle
+
+[smartcover@cs_cov_intro2]
+cover_name = mar_smart_cover_csky_trader_lead_stand_look_in_window
+loophole_name = lead_stand_look_in_window
+cover_state = idle_target
+on_info = {+mar_csky_trader_first_talked} walker@cs_sc_main_window_idle
+combat_ignore_cond = true
+meet = meet@no_trade
+
+[smartcover@cs_cov_main_window_idle]
+cover_name = mar_smart_cover_csky_trader_lead_stand_look_in_window
+loophole_name = lead_stand_look_in_window
+cover_state = idle_target
+combat_ignore_cond = true
+meet = meet@ward
