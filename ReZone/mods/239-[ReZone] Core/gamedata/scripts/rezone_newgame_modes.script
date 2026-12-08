@@ -26,7 +26,7 @@ end
 function is_treasurehunt()
 	local m = storage()
 	if m and m.enable_treasurehunt_mode then return true end
-	return cfg_get(KEY_TH) or (rezone_gamma_like_mode and rezone_gamma_like_mode.enabled()) or false
+	return (rezone_gamma_like_mode and rezone_gamma_like_mode.enabled()) or false
 end
 
 local function exist_item(sec)
@@ -262,6 +262,68 @@ local function tiers_for(id)
 	return c
 end
 
+local function level_of_id(id)
+	local se = id and alife_object(id)
+	if not se then return nil end
+	local ok, l = pcall(function() return alife():level_name(game_graph():vertex(se.m_game_vertex_id):level_id()) end)
+	return ok and l or nil
+end
+
+local function default_tiers()
+	if not map_tiers then load_map_tiers() end
+	local v = map_tiers and map_tiers["default"]
+	if v then
+		local c = {}
+		for i = 1, #v do c[i] = v[i] end
+		return c
+	end
+	return { 1, 2, 2, 3, 3 }
+end
+
+local lvl_cache = {}
+local function stash_lvl(id)
+	local l = lvl_cache[id]
+	if l == nil then
+		l = level_of_id(id) or false
+		lvl_cache[id] = l
+	end
+	return l or nil
+end
+
+local function stash_level_blocked(lvl, here)
+	if lvl == here then return false end
+	if not map_tiers then load_map_tiers() end
+	if not map_tiers[lvl] then return true end
+	if here and not map_tiers[here] then return true end
+	if trilogy_story_gate and trilogy_story_gate.level_blocked then
+		local ok, b = pcall(trilogy_story_gate.level_blocked, lvl)
+		if ok and b then return true end
+	end
+	return false
+end
+
+local function can_fill(items, st)
+	if type(st) ~= "table" or type(st.kind_list) ~= "table" or type(st.tier_list) ~= "table" then return true end
+	if #st.kind_list == 0 or #st.tier_list == 0 then return false end
+	for _, k in ipairs(st.kind_list) do
+		local t = items[k]
+		local tv = st.tier_val and st.tier_val[k]
+		local kv = st.kind_val and st.kind_val[k]
+		if type(t) == "table" and tv and kv then
+			for _, tr in ipairs(st.tier_list) do
+				if type(t[tr]) == "table" and #t[tr] > 0 and tv[tr] then return true end
+			end
+		end
+	end
+	return false
+end
+
+local function list_kinds(items)
+	local o = {}
+	for k in pairs(items) do o[#o + 1] = tostring(k) end
+	return table.concat(o, ",")
+end
+
 local function patch_treasure()
 	local tm = treasure_manager
 	if not tm or tm.__rz_th then return end
@@ -305,17 +367,37 @@ local function patch_treasure()
 
 	local base_set = tm.set_random_stash
 	if base_set then
+		local grok = find_upvalue(base_set, "map_tiers")
+		if type(grok) ~= "table" then grok = nil end
+		if grok then rezone_core.dbg("ReZone skryse: treasure_manager s map_tiers (Stash Overhaul) - urovne skrysi bere z rz_map_tiers") end
 		tm.set_random_stash = function(no_spot, hint, bonus_items, id, dbg, ...)
 			local v = (not dbg) and items and common and rare and tiers_for(id)
-			local oc, orr
+			local oc, orr, glvl, gold
+			if grok and not dbg then
+				glvl = level_of_id(id)
+				if glvl then
+					gold = grok[glvl]
+					grok[glvl] = v or gold or default_tiers()
+				end
+				v = nil
+			end
 			if v then
 
 				if next(items) == nil then tm.init_settings() end
 				oc, orr = common.tier_list, rare.tier_list
 				common.tier_list, rare.tier_list = v, v
 			end
+			if (not dbg) and items and common and rare then
+				if next(items) == nil then pcall(tm.init_settings) end
+				if not (can_fill(items, common) and can_fill(items, rare)) then
+					if v then common.tier_list, rare.tier_list = oc, orr end
+					rezone_core.dbg("! ReZone skryse: obsah skryse %s nejde vytvorit (item_list %s, druhy %s) - skryse se preskakuje, aby hra nezamrzla", tostring(id), tostring(next(items) ~= nil), list_kinds(items))
+					return
+				end
+			end
 			local ok, a, b, c = pcall(base_set, no_spot, hint, bonus_items, id, dbg, ...)
 			if v then common.tier_list, rare.tier_list = oc, orr end
+			if glvl and gold then grok[glvl] = gold end
 			if not ok then rezone_core.dbg("! ReZone skryse: %s", tostring(a)) return end
 			local s = id and tm.caches and tm.caches[id]
 			if type(s) == "string" then
@@ -331,6 +413,29 @@ local function patch_treasure()
 				tm.caches[id] = table.concat(out, ",")
 			end
 			return a, b, c
+		end
+	end
+
+	local base_get = tm.get_random_stash
+	if base_get then
+		tm.get_random_stash = function(no_spot, hint, spawn_local, inv_box, ...)
+			local caches = tm.caches
+			local hidden = {}
+			if type(caches) == "table" then
+				local here = level and level.present and level.present() and level.name() or nil
+				if here == "fake_start" then here = nil end
+				for id, v in pairs(caches) do
+					if v == false then
+						local lvl = stash_lvl(id)
+						if lvl and stash_level_blocked(lvl, here) then hidden[#hidden + 1] = id end
+					end
+				end
+				for i = 1, #hidden do caches[hidden[i]] = nil end
+			end
+			local r = { pcall(base_get, no_spot, hint, spawn_local, inv_box, ...) }
+			for i = 1, #hidden do if caches[hidden[i]] == nil then caches[hidden[i]] = false end end
+			if not r[1] then rezone_core.dbg("! ReZone skryse: %s", tostring(r[2])) return end
+			return unpack(r, 2)
 		end
 	end
 
@@ -361,9 +466,8 @@ local function on_game_load()
 		save = true
 	end
 	if cfg_get(KEY_TH) then
-		m.enable_treasurehunt_mode = true
-
-		m.rz_th_clear = true
+		c:w_value(CFG, KEY_TH)
+		save = true
 	end
 	if save then c:save() end
 end

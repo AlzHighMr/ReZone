@@ -1,4 +1,4 @@
-VERSION = "2.6.77"
+VERSION = "2.6.82"
 
 ROOT = "rezone"
 TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_SURV, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_survival", "rz_other"
@@ -576,6 +576,8 @@ local function gp_secrets()
 		desc("d", "ui_mcm_rz_secrets_info"),
 		line("l1"),
 		check("enabled", true, "rz_secrets_enabled"),
+		line("l2"),
+		(function() local o = track("corpse_stash", 5, 0, 30, 1, "rz_secrets_corpse_stash") o.prec = 0 return o end)(),
 	})
 end
 

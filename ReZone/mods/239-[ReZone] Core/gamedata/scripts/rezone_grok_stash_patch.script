@@ -1,0 +1,64 @@
+local PATH = rezone_mcm.path("rz_secrets") .. "/corpse_stash"
+
+local function grok()
+	local tm = treasure_manager
+	return type(tm) == "table" and rawget(tm, "ini_tiers") ~= nil
+end
+
+local function corpse_chance()
+	local v
+	pcall(function() v = rezone_core.get(PATH) end)
+	v = tonumber(v)
+	if not v then v = 5 end
+	return math.max(0, math.min(100, v)) / 100
+end
+
+local function apply_corpse()
+	local m = rawget(_G, "grok_stashes_on_corpses")
+	if type(m) ~= "table" or type(m.npc_on_use) ~= "function" then return end
+	local i = 1
+	while true do
+		local n, v = debug.getupvalue(m.npc_on_use, i)
+		if not n then return end
+		if n == "SETTINGS" and type(v) == "table" then
+			v.chance = corpse_chance()
+			return
+		end
+		i = i + 1
+	end
+end
+
+local function hunt_on()
+	local ok, v = pcall(function() return rezone_newgame_modes and rezone_newgame_modes.is_treasurehunt() end)
+	return ok and v == true
+end
+
+local fill_open = true
+
+local function patch_first_fill()
+	local tm = treasure_manager
+	if not grok() or rawget(tm, "__rz_grok_fill") or type(tm.create_random_stash) ~= "function" then return end
+	rawset(tm, "__rz_grok_fill", true)
+	local base = tm.create_random_stash
+	local done = false
+	tm.create_random_stash = function(no_spot, hint, bonus_items, spawn_local, inv_box, ...)
+		local r = { base(no_spot, hint, bonus_items, spawn_local, inv_box, ...) }
+		if fill_open and not done and no_spot == true and hint == "stash" and bonus_items == nil and spawn_local == nil and inv_box == nil then
+			done = true
+			if not hunt_on() then
+				local cnt = 0
+				for _ in pairs(tm.caches or {}) do cnt = cnt + 1 end
+				local extra = math.floor(cnt / 2) - math.floor(cnt / 100)
+				for i = 1, extra do pcall(base, true, "stash") end
+				rezone_core.dbg("ReZone skryse: Stash Overhaul - dalsich nahodnych skrysi na zacatku hry: %d", extra)
+			end
+		end
+		return unpack(r)
+	end
+end
+
+function on_game_start()
+	pcall(patch_first_fill)
+	RegisterScriptCallback("actor_on_first_update", function() fill_open = false pcall(apply_corpse) end)
+	RegisterScriptCallback("on_option_change", function() pcall(apply_corpse) end)
+end
