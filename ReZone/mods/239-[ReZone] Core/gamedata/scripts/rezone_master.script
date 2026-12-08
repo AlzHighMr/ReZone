@@ -9,7 +9,7 @@ local BASE_E = "rz_master_base_e"
 NAMES = { [0] = "custom", [1] = "cop", [2] = "trilogy", [3] = "hardcore" }
 
 PAGES = {
-	"rz_trade", "rz_prices", "rz_loot",
+	"rz_trade", "rz_loot",
 	"rz_ball", "rz_wpnwear", "rz_pdmg", "rz_sthp", "rz_muthp", "rz_mutdmg", "rz_vision",
 	"rz_pop", "rz_walk", "rz_afsp", "rz_hunt",
 	"rz_af",
@@ -24,17 +24,17 @@ local MAP = {
 	[1] = { ball = 0, pdmg = 1, loot = 2, efth = 5, afsp = 2, pop = 2, rl = true,
 	        tough = 1.0, mut = 1.0, mutdmg = 0.85, vis = { 0.5, 0.5, 0.15 },
 	        wear = 0.25, pl_wear = 0.6, parts_loot = 1.25, dis_yield = 0.6, wpn = 0.5,
-	        prices = 1, prices_on = false, stock = false, buy = 40, punish = 0.75, risk = 0.75 },
+	        stock = false, buy = 40, punish = 0.75, risk = 0.75 },
 
 	[2] = { ball = 1, pdmg = 3, loot = 2, efth = 2, afsp = 3, pop = 3, rl = true,
 	        tough = 1.0, mut = 1.0, mutdmg = 1.0, vis = { 0.25, 0.25, 0.1 },
 	        wear = 0.5, pl_wear = 1.0, parts_loot = 1.0, dis_yield = 0.5, wpn = 1.0,
-	        prices = 1, prices_on = false, stock = false, buy = 60, punish = 1.0, risk = 1.0 },
+	        stock = false, buy = 60, punish = 1.0, risk = 1.0 },
 
 	[3] = { ball = 2, pdmg = 4, loot = 3, efth = 4, afsp = 4, pop = 4, rl = false,
 	        tough = 1.2, mut = 1.3, mutdmg = 1.25, vis = { 0, 0, 0 },
 	        wear = 1.0, pl_wear = 1.2, parts_loot = 0.75, dis_yield = 0.4, wpn = 1.3,
-	        prices = 6, prices_on = true, stock = true, buy = 75, punish = 1.5, risk = 1.25 },
+	        stock = true, buy = 75, punish = 1.5, risk = 1.25 },
 }
 
 local function differs(a)
@@ -81,11 +81,6 @@ local function build(id)
 	s["rz_combat/rz_vision/st_danger"] = m.vis[2]
 	s["rz_combat/rz_vision/mutant"] = m.vis[3]
 
-	s["rz_econ/rz_prices/enabled"] = m.prices_on
-	s["rz_econ/rz_prices/preset"] = m.prices
-	if rezone_prices and rezone_prices.PRESETS[m.prices] then
-		copy_into(s, "rz_econ/rz_prices/", rezone_prices.PRESETS[m.prices])
-	end
 	s["rz_econ/rz_trade/enabled"] = true
 	s["rz_econ/rz_trade/stock"] = m.stock
 	s["rz_econ/rz_trade/buy_cond"] = m.buy
@@ -102,8 +97,8 @@ local function build(id)
 		copy_into(s, "rz_world/rz_afsp/", rezone_mod_afspawn.PRESETS[m.afsp])
 	end
 
-	s["rz_survival/rz_af/punish_chance"] = m.punish
-	s["rz_survival/rz_af/punish_strength"] = m.punish
+	s["rz_econ/rz_af/punish_chance"] = m.punish
+	s["rz_econ/rz_af/punish_strength"] = m.punish
 
 	s["rz_world/rz_walk/enabled"] = false
 	s["rz_world/rz_hunt/risk"] = m.risk

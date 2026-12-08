@@ -1,17 +1,16 @@
-VERSION = "2.6.83"
+VERSION = "2.6.85"
 
 ROOT = "rezone"
-TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_SURV, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_survival", "rz_other"
+TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_other"
 TAB_RES = "rz_resist"
 
 PAGE_TAB = {
-	rz_master = TAB_MAIN, rz_links = TAB_MAIN,
-	rz_trade = TAB_ECO, rz_prices = TAB_ECO, rz_loot = TAB_ECO, rz_craft = TAB_ECO,
+	rz_master = TAB_MAIN,
+	rz_trade = TAB_ECO, rz_prices = TAB_ECO, rz_loot = TAB_ECO, rz_af = TAB_ECO,
 	rz_ball = TAB_COMBAT, rz_wpnwear = TAB_COMBAT, rz_mutdmg = TAB_COMBAT, rz_vision = TAB_COMBAT,
 	rz_pdmg = TAB_RES, rz_sthp = TAB_RES, rz_muthp = TAB_RES,
 	rz_pop = TAB_WORLD, rz_walk = TAB_WORLD, rz_afsp = TAB_WORLD, rz_hunt = TAB_WORLD, rz_ranks = TAB_WORLD, rz_secrets = TAB_WORLD,
-	rz_meds = TAB_SURV, rz_needs = TAB_SURV, rz_af = TAB_SURV,
-	rz_fx = TAB_OT, rz_hud = TAB_OT, rz_taskhud = TAB_OT, rz_binoc = TAB_OT, rz_pda = TAB_OT, rz_menu = TAB_OT, rz_debug = TAB_OT,
+	rz_fx = TAB_OT, rz_hud = TAB_OT, rz_binoc = TAB_OT, rz_pda = TAB_OT, rz_menu = TAB_OT, rz_debug = TAB_OT,
 }
 
 function path(pg)
@@ -19,9 +18,8 @@ function path(pg)
 end
 
 local OLD_TAB = {
-	rz_trade = "rz_gameplay", rz_prices = "rz_gameplay", rz_loot = "rz_gameplay", rz_craft = "rz_gameplay",
+	rz_trade = "rz_gameplay", rz_prices = "rz_gameplay", rz_loot = "rz_gameplay",
 	rz_ball = "rz_gameplay", rz_vision = "rz_gameplay", rz_afsp = "rz_gameplay",
-	rz_meds = "rz_gameplay", rz_needs = "rz_gameplay",
 	rz_pdmg = "rz_health", rz_sthp = "rz_health", rz_muthp = "rz_health", rz_mutdmg = "rz_health", rz_af = "rz_health",
 	rz_pop = "rz_population", rz_walk = "rz_population",
 }
@@ -62,20 +60,6 @@ local function track(id, def, min, max, step, hint)
 end
 local function page(id, gr) return { id = id, sh = true, gr = gr } end
 
-local function gp_needs()
-	return page("rz_needs", {
-		slide("ui_mcm_rz_needs_title"),
-		desc("d", "ui_mcm_rz_needs_info"),
-		line("l1"),
-		check("enabled", true, "rz_needs_enabled"),
-		track("hunger", 1, 0, 3, 0.05, "rz_needs_hunger"),
-		track("thirst", 1, 0, 3, 0.05, "rz_needs_thirst"),
-		track("sleep", 1, 0, 3, 0.05, "rz_needs_sleep"),
-		line("l2"),
-		desc("n", "ui_mcm_rz_needs_note", CLR_NOTE),
-	})
-end
-
 local function gp_vision()
 	return page("rz_vision", {
 		slide("ui_mcm_rz_vision_title"),
@@ -90,15 +74,6 @@ local function gp_vision()
 	})
 end
 
-
-local function gp_craft()
-	return page("rz_craft", {
-		slide("ui_mcm_rz_craft_title"),
-		desc("d", "ui_mcm_rz_craft_info"),
-		line("l1"),
-		check("mech_tools", true, "rz_craft_mech_tools"),
-	})
-end
 
 local function gp_ballistics()
 	local gr = {
@@ -218,18 +193,25 @@ local function gp_loot()
 	local content = {}
 	for i = 1, #pr.NAMES do content[#content + 1] = { i, "rz_loot_" .. pr.NAMES[i] } end
 	local function pct(id) return track(id, d[id], 1, 100, 1, "rz_loot_" .. id) end
-	return page("rz_loot", {
+	local R = rezone_mod_loot and rezone_mod_loot.RANKS or { "novice", "trainee", "experienced", "professional", "veteran", "expert", "master", "legend" }
+	local gr = {
 		slide("ui_mcm_rz_loot_title"),
 		desc("d", "ui_mcm_rz_loot_info"),
 		line("l1"),
 		check("enabled", false, "rz_loot_enabled"),
 		{ id = "preset", type = "preset", val = 2, def = pr.DEFAULT, content = content, presets = pr.PRESETS, hint = "rz_loot_preset" },
-		line("l2"),
-		desc("dw", "ui_mcm_rz_loot_weapons"),
-		pct("w_lo_min"), pct("w_lo_max"), pct("w_hi_min"), pct("w_hi_max"), pct("w_zmin"), pct("w_zmax"),
-		line("l3"),
-		desc("do", "ui_mcm_rz_loot_outfits"),
-		pct("o_lo_min"), pct("o_lo_max"), pct("o_hi_min"), pct("o_hi_max"), pct("o_zmin"), pct("o_zmax"),
+	}
+	for _, kind in ipairs({ { "w", "ui_mcm_rz_loot_weapons", "l2" }, { "o", "ui_mcm_rz_loot_outfits", "l3" } }) do
+		gr[#gr + 1] = line(kind[3])
+		gr[#gr + 1] = desc("d" .. kind[1], kind[2])
+		for _, r in ipairs(R) do
+			gr[#gr + 1] = pct(kind[1] .. "_" .. r .. "_min")
+			gr[#gr + 1] = pct(kind[1] .. "_" .. r .. "_max")
+		end
+		gr[#gr + 1] = pct(kind[1] .. "_zmin")
+		gr[#gr + 1] = pct(kind[1] .. "_zmax")
+	end
+	for _, o in ipairs({
 		line("l4"),
 		desc("da", "ui_mcm_rz_loot_ammo_h"),
 		track("ammo", d.ammo, 0.25, 5, 0.05, "rz_loot_ammo"),
@@ -245,7 +227,8 @@ local function gp_loot()
 		track("gren_n", d.gren_n, 0, 3, 0.05, "rz_loot_gren_n"),
 		track("oth_ch", d.oth_ch, 0, 3, 0.05, "rz_loot_oth_ch"),
 		track("oth_n", d.oth_n, 0, 3, 0.05, "rz_loot_oth_n"),
-	})
+	}) do gr[#gr + 1] = o end
+	return page("rz_loot", gr)
 end
 
 local function gp_ranks()
@@ -530,22 +513,6 @@ local function ot_hud()
 	})
 end
 
-local function ot_taskhud()
-	return page("rz_taskhud", {
-		slide("ui_mcm_rz_taskhud_title"),
-		desc("d", "ui_mcm_rz_taskhud_info"),
-		line("l1"),
-		check("enabled", true, "rz_taskhud_enabled"),
-		{ id = "pos_y", type = "track", val = 2, def = 60, min = 0, max = 300, step = 5, hint = "rz_taskhud_pos_y" },
-		{ id = "time", type = "track", val = 2, def = 7, min = 3, max = 20, step = 1, hint = "rz_taskhud_time" },
-		{ id = "rows", type = "track", val = 2, def = 3, min = 1, max = 5, step = 1, hint = "rz_taskhud_rows" },
-		line("l2"),
-		check("fade_bottom", true, "rz_taskhud_fade_bottom"),
-		{ id = "fade_y", type = "track", val = 2, def = 625, min = 450, max = 740, step = 5, hint = "rz_taskhud_fade_y" },
-		desc("n", "ui_mcm_rz_taskhud_note", CLR_NOTE),
-	})
-end
-
 local function ot_menu()
 	local content = modxml_rezone_mm_video and modxml_rezone_mm_video.mcm_content() or { { "default", "default" } }
 	return page("rz_menu", {
@@ -660,7 +627,7 @@ end
 local function clean_old(tabs)
 	local c = axr_main and axr_main.config
 	if not (c and c.collect_section and c.remove_line) then return end
-	if c:r_value("rezone_internal", "clean_v260", 1, false) then return end
+	if c:r_value("rezone_internal", "clean_v2684", 1, false) then return end
 	local valid = {}
 	local function walk(n, pth)
 		local cur = pth .. "/" .. n.id
@@ -680,7 +647,8 @@ local function clean_old(tabs)
 		end
 	end
 	if c:line_exist("rezone_internal", "pop_tab_moved") then c:remove_line("rezone_internal", "pop_tab_moved") end
-	c:w_value("rezone_internal", "clean_v260", true)
+	if c:line_exist("rezone_internal", "clean_v260") then c:remove_line("rezone_internal", "clean_v260") end
+	c:w_value("rezone_internal", "clean_v2684", true)
 	c:save()
 	if n > 0 then rezone_core.dbg("[ReZone] MCM: smazano %d starych ulozenych voleb", n) end
 end
@@ -701,6 +669,64 @@ local function add_reset(tabs)
 			end
 		end
 	end
+end
+
+local LOOT_RANKS = { "novice", "trainee", "experienced", "professional", "veteran", "expert", "master", "legend" }
+local function migrate_loot()
+	local c = axr_main and axr_main.config
+	if not c or c:r_value("rezone_internal", "loot_v2684", 1, false) then return end
+	local base = path("rz_loot") .. "/"
+	for _, k in ipairs({ "w", "o" }) do
+		local v = {}
+		for _, e in ipairs({ "lo_min", "lo_max", "hi_min", "hi_max" }) do v[e] = c:r_value("mcm", base .. k .. "_" .. e, 2) end
+		if v.lo_min or v.lo_max or v.hi_min or v.hi_max then
+			local d = rezone_loot_presets.PRESETS[rezone_loot_presets.DEFAULT]
+			for i, r in ipairs(LOOT_RANKS) do
+				local t = (i - 1) / (#LOOT_RANKS - 1)
+				for _, e in ipairs({ "min", "max" }) do
+					local lo = v["lo_" .. e] or d[k .. "_novice_" .. e]
+					local hi = v["hi_" .. e] or d[k .. "_legend_" .. e]
+					local key = base .. k .. "_" .. r .. "_" .. e
+					if c:r_value("mcm", key, 2) == nil then c:w_value("mcm", key, math.floor(lo + (hi - lo) * t + 0.5)) end
+				end
+			end
+		end
+	end
+	c:w_value("rezone_internal", "loot_v2684", true)
+	c:save()
+end
+
+local function migrate_af()
+	local c = axr_main and axr_main.config
+	if not (c and c.collect_section and c.remove_line) or c:r_value("rezone_internal", "af_v2684", 1, false) then return end
+	local all = c:collect_section("mcm") or {}
+	local old = ROOT .. "/rz_survival/rz_af/"
+	local n = 0
+	for k, v in pairs(all) do
+		if type(k) == "string" and k:sub(1, #old) == old then
+			local new = path("rz_af") .. "/" .. k:sub(#old + 1)
+			if not c:line_exist("mcm", new) then
+				c:w_value("mcm", new, v)
+				n = n + 1
+			end
+			c:remove_line("mcm", k)
+		end
+	end
+	c:w_value("rezone_internal", "af_v2684", true)
+	c:save()
+	if n > 0 and rezone_core then rezone_core.dbg("[ReZone] MCM: %d voleb artefaktu presunuto do Ekonomiky", n) end
+end
+
+local function migrate_off()
+	local c = axr_main and axr_main.config
+	if not c or c:r_value("rezone_internal", "off_v2685", 1, false) then return end
+	local pp = path("rz_prices") .. "/"
+	c:w_value("mcm", pp .. "enabled", false)
+	c:w_value("mcm", pp .. "preset", rezone_prices.DEFAULT)
+	for k, v in pairs(rezone_prices.PRESETS[rezone_prices.DEFAULT]) do c:w_value("mcm", pp .. k, v) end
+	c:w_value("mcm", path("rz_hunt") .. "/enabled", false)
+	c:w_value("rezone_internal", "off_v2685", true)
+	c:save()
 end
 
 local function migrate_helm()
@@ -742,11 +768,11 @@ function migrate_resist()
 end
 
 function build_tree()
-	local eco, combat, world, surv = {}, {}, {}, {}
+	local eco, combat, world = {}, {}, {}
 	add(eco, true, gp_trade)
 	add(eco, true, gp_prices)
 	add(eco, true, gp_loot)
-	add(eco, true, gp_craft)
+	add(eco, true, hp_artefacts)
 
 	add(combat, true, gp_ballistics)
 	add(combat, rezone_mod_wpnwear, gp_wpnwear)
@@ -766,22 +792,21 @@ function build_tree()
 	add(res, true, hp_sthp)
 	add(res, true, hp_mutants)
 
-	add(surv, true, gp_needs)
-	add(surv, true, hp_artefacts)
-
 	local tabs = {
-		{ id = TAB_MAIN, gr = { main_master(), rezone_links.build_page() } },
+		{ id = TAB_MAIN, gr = { main_master() } },
 		{ id = TAB_ECO, gr = eco },
 		{ id = TAB_COMBAT, gr = combat },
 		{ id = TAB_RES, gr = res },
 		{ id = TAB_WORLD, gr = world },
-		{ id = TAB_SURV, gr = surv },
-		{ id = TAB_OT, gr = { ot_fx(), ot_hud(), ot_taskhud(), ot_binoc(), ot_pda(), ot_menu(), ot_debug() } },
+		{ id = TAB_OT, gr = { ot_fx(), ot_hud(), ot_binoc(), ot_pda(), ot_menu(), ot_debug() } },
 	}
 	pcall(migrate_tabs, tabs)
 	pcall(migrate_sthp)
 	pcall(migrate_helm)
 	pcall(migrate_resist)
+	pcall(migrate_loot)
+	pcall(migrate_af)
+	pcall(migrate_off)
 	if rezone_master and rezone_master.reset_fn then pcall(add_reset, tabs) end
 
 	if db and db.actor then pcall(clean_old, tabs) end
@@ -789,8 +814,6 @@ function build_tree()
 end
 
 function on_mcm_load()
-	rezone_links.reset()
-
 	if rezone_master and rezone_master.hook_gui then pcall(rezone_master.hook_gui) end
 
 	if modxml_rezone_mm_video and modxml_rezone_mm_video.ensure_live then pcall(modxml_rezone_mm_video.ensure_live) end
@@ -799,4 +822,6 @@ end
 
 function on_game_start()
 	pcall(migrate_resist)
+	pcall(migrate_af)
+	pcall(migrate_off)
 end

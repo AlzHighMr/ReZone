@@ -2,7 +2,6 @@ VERSION = "1.2"
 TABS_FILE = "items\\settings\\rezone_craft_tabs.ltx"
 TABS_LIST = "rezone_craft_tabs"
 
-local OPT = rezone_mcm.path("rz_craft") .. "/"
 local defaults = { remove_recipe = true, keep_known = true, keep_open = true, learn_popup = true }
 
 local function log(fmt, ...)

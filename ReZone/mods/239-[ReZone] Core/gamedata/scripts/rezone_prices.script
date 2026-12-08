@@ -22,7 +22,7 @@ HELMETS = {
 	helm_exo = "o_helmet_heavy", helm_metro = "o_helmet_heavy", helm_spartan = "o_helmet_heavy",
 }
 
-NAMES = { [1] = "default", [2] = "arty", [3] = "helmets", [4] = "guns", [5] = "all", [6] = "gamma" }
+NAMES = { [1] = "default", [2] = "arty", [3] = "helmets", [4] = "guns", [5] = "all" }
 DEFAULT = 1
 
 local function P(t)
@@ -47,6 +47,4 @@ PRESETS = {
 	[3] = P(HELM),
 	[4] = P(GUNS),
 	[5] = P(merge(ARTY, HELM, GUNS)),
-
-	[6] = P(merge(ARTY, { w_ammo = 0.8 })),
 }

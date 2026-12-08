@@ -9,16 +9,13 @@ local cfg = { on = false }
 local cur_comm = nil
 local in_ammo = false
 
-local function lerp(a, b, t) return a + (b - a) * t end
-
 local function range_for(kind, rank, comm)
 	if comm == "zombied" then
 		return cfg[kind .. "_zmin"], cfg[kind .. "_zmax"]
 	end
-	local i = RANK_IDX[rank] or 1
-	local t = (i - 1) / (#RANKS - 1)
-	local lo = lerp(cfg[kind .. "_lo_min"], cfg[kind .. "_hi_min"], t)
-	local hi = lerp(cfg[kind .. "_lo_max"], cfg[kind .. "_hi_max"], t)
+	local r = RANK_IDX[rank] and rank or RANKS[1]
+	local lo = cfg[kind .. "_" .. r .. "_min"]
+	local hi = cfg[kind .. "_" .. r .. "_max"]
 	if hi < lo then hi = lo end
 	return lo, hi
 end
@@ -142,9 +139,16 @@ end
 function load()
 	local g = core.page(PAGE)
 	cfg.on = g("enabled") == true
-	for _, k in ipairs({ "w_lo_min", "w_lo_max", "w_hi_min", "w_hi_max", "w_zmin", "w_zmax",
-	                     "o_lo_min", "o_lo_max", "o_hi_min", "o_hi_max", "o_zmin", "o_zmax" }) do
+	for _, k in ipairs({ "w_zmin", "w_zmax", "o_zmin", "o_zmax" }) do
 		cfg[k] = tonumber(g(k)) or 10
+	end
+	for _, kind in ipairs({ "w", "o" }) do
+		for _, r in ipairs(RANKS) do
+			for _, e in ipairs({ "_min", "_max" }) do
+				local k = kind .. "_" .. r .. e
+				cfg[k] = tonumber(g(k)) or 10
+			end
+		end
 	end
 	cfg.ammo = tonumber(g("ammo")) or 1
 	cfg.ammo_ch = clamp(tonumber(g("ammo_ch")) or 1, 0, 1)

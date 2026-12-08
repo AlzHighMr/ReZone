@@ -12,14 +12,8 @@
 	<string id="ui_mcm_menu_rz_world">
 		<text>World</text>
 	</string>
-	<string id="ui_mcm_menu_rz_survival">
-		<text>Survival</text>
-	</string>
 	<string id="ui_mcm_menu_rz_other">
 		<text>Other</text>
-	</string>
-	<string id="ui_mcm_menu_rz_links">
-		<text>Links to other mods</text>
 	</string>
 	<string id="ui_mcm_menu_rz_pdmg">
 		<text>Player damage</text>
@@ -29,15 +23,6 @@
 	</string>
 	<string id="ui_mcm_menu_rz_debug">
 		<text>Debug</text>
-	</string>
-	<string id="ui_mcm_rz_links_title">
-		<text>Links to other mods</text>
-	</string>
-	<string id="ui_mcm_rz_links_desc">
-		<text>Settings of other mods in one place. Links are defined in configs\rezone\rezone_mcm_links.ltx and only show for installed mods.</text>
-	</string>
-	<string id="ui_mcm_rz_links_none">
-		<text>No links yet (or the target mods are not installed).</text>
 	</string>
 	<string id="ui_mcm_rz_link_open">
 		<text>Open settings &gt;&gt;</text>
@@ -240,9 +225,6 @@
 	<string id="ui_mcm_lst_rz_price_all">
 		<text>All of them</text>
 	</string>
-	<string id="ui_mcm_lst_rz_price_gamma">
-		<text>ReZone: like GAMMA</text>
-	</string>
 	<string id="ui_mcm_rz_price_g_arty">
 		<text>Artefacts and mutants</text>
 	</string>
@@ -343,7 +325,7 @@
 		<text>Loot condition from bodies</text>
 	</string>
 	<string id="ui_mcm_rz_loot_info">
-		<text>Condition of weapons, outfits and helmets dropped by dead NPCs and how much ammo they carry. Set a range for novices and for legends, ranks in between are interpolated.</text>
+		<text>Condition of weapons, outfits and helmets dropped by dead NPCs and how much ammo they carry. Set a range for each rank separately.</text>
 	</string>
 	<string id="ui_mcm_rz_loot_enabled">
 		<text>Enable</text>
@@ -375,35 +357,11 @@
 	<string id="ui_mcm_rz_loot_ammo">
 		<text>Ammo</text>
 	</string>
-	<string id="ui_mcm_rz_loot_w_lo_min">
-		<text>Novice - min</text>
-	</string>
-	<string id="ui_mcm_rz_loot_w_lo_max">
-		<text>Novice - max</text>
-	</string>
-	<string id="ui_mcm_rz_loot_w_hi_min">
-		<text>Legend - min</text>
-	</string>
-	<string id="ui_mcm_rz_loot_w_hi_max">
-		<text>Legend - max</text>
-	</string>
 	<string id="ui_mcm_rz_loot_w_zmin">
 		<text>Zombie - min</text>
 	</string>
 	<string id="ui_mcm_rz_loot_w_zmax">
 		<text>Zombie - max</text>
-	</string>
-	<string id="ui_mcm_rz_loot_o_lo_min">
-		<text>Novice - min</text>
-	</string>
-	<string id="ui_mcm_rz_loot_o_lo_max">
-		<text>Novice - max</text>
-	</string>
-	<string id="ui_mcm_rz_loot_o_hi_min">
-		<text>Legend - min</text>
-	</string>
-	<string id="ui_mcm_rz_loot_o_hi_max">
-		<text>Legend - max</text>
 	</string>
 	<string id="ui_mcm_rz_loot_o_zmin">
 		<text>Zombie - min</text>
@@ -723,27 +681,6 @@
 	<string id="ui_mcm_rz_pdmg_cop_note">
 		<text>All damage you take is set only here. Easy (Call of Pripyat): bullets x0.45, mutants x1 (as in CoP), falls and blows x0.75, explosions x0.3, fire x0.65, anomalies and psi x0.75, radiation x0.75 (drains health slower). Medium (Anomaly): bullets x0.7. Hard (Hardcore): everything stronger. Everything at 1 = vanilla.</text>
 	</string>
-	<string id="ui_mcm_menu_rz_craft">
-		<text>Crafting</text>
-	</string>
-	<string id="ui_mcm_rz_craft_title">
-		<text>ReZone Crafting</text>
-	</string>
-	<string id="ui_mcm_rz_craft_info">
-		<text>Recipes in the vanilla workshop and extra tabs (Hideout, Backpacks, Magazines). A read recipe always disappears; a recipe you already know stays so you can sell it. Workshop, cooking and repair kit windows stay open after an action and reading a recipe shows what it unlocks.</text>
-	</string>
-	<string id="ui_mcm_rz_craft_remove_recipe">
-		<text>Recipe disappears after reading</text>
-	</string>
-	<string id="ui_mcm_rz_craft_remove_recipe_desc">
-		<text>The read recipe is removed from the inventory. Known recipes are in the PDA (Encyclopedia > Notes).</text>
-	</string>
-	<string id="ui_mcm_rz_craft_keep_known">
-		<text>Keep already known recipe (to sell)</text>
-	</string>
-	<string id="ui_mcm_rz_craft_keep_known_desc">
-		<text>When you read a recipe you already know, it stays in the inventory so you can sell it.</text>
-	</string>
 	<string id="ui_mcm_menu_rz_menu">
 		<text>Main menu</text>
 	</string>
@@ -778,7 +715,7 @@
 		<text>Game preset</text>
 	</string>
 	<string id="ui_mcm_rz_master_info">
-		<text>One choice sets all of ReZone for a play style - ballistics, armor and wear, player damage, stalker and mutant toughness, loot, prices, traders and their stock, artefacts - and with EFT Health System its difficulty too. Easy is based on Call of Pripyat, Medium on vanilla Anomaly, Hard is Hardcore.</text>
+		<text>One choice sets all of ReZone for a play style - ballistics, armor and wear, player damage, stalker and mutant toughness, loot, traders and their stock, artefacts - and with EFT Health System its difficulty too. Easy is based on Call of Pripyat, Medium on vanilla Anomaly, Hard is Hardcore.</text>
 	</string>
 	<string id="ui_mcm_rz_master">
 		<text>Game preset</text>
@@ -805,10 +742,10 @@
 		<text>Medium (Anomaly): Anomaly ballistics and armor, bullets x0.7, suit wear 0.5, weapons and parts unchanged, prices and trade like vanilla Anomaly without stock limits, traders buy from 60 % condition, vanilla mutants and artefact penalties, NPCs see you a bit worse through vegetation, Anomaly field artefacts, no strong stalkers early on, EFTH difficulty Normal. Zone population: Living Zone.</text>
 	</string>
 	<string id="ui_mcm_rz_master_hardcore_info">
-		<text>Hard (Hardcore): bullets x1.5 and everything stronger, stalkers 20 % and mutants 30 % tougher, mutants hit 25 % harder, lethal headshots and armor breaking, full suit wear, faster weapon (1.3) and plate (1.2) wear, stronger artefact penalties, GAMMA-like economy (gear sells cheap, limited stock, traders buy from 75 % condition), little usable loot and materials, NPCs see you like in Anomaly, Hardcore field artefacts, EFTH difficulty Hardcore. Zone population: Dangerous Zone.</text>
+		<text>Hard (Hardcore): bullets x1.5 and everything stronger, stalkers 20 % and mutants 30 % tougher, mutants hit 25 % harder, lethal headshots and armor breaking, full suit wear, faster weapon (1.3) and plate (1.2) wear, stronger artefact penalties, limited stock, traders buy from 75 % condition, little usable loot and materials, NPCs see you like in Anomaly, Hardcore field artefacts, EFTH difficulty Hardcore. Zone population: Dangerous Zone.</text>
 	</string>
 	<string id="ui_mcm_rz_master_note">
-		<text>All options the preset changes are marked right after you pick it and saved on Apply. Afterwards you can fine-tune anything by hand. Every page the preset controls has a Restore from difficulty button at the bottom - it restores just that page. Wandering stalkers, helmets, needs (hunger, thirst, sleep), effects, HUD and stashes are never changed by a preset. Zone population is turned on and set: Easy = Calm Zone, Medium = Living Zone, Hard = Dangerous Zone.</text>
+		<text>All options the preset changes are marked right after you pick it and saved on Apply. Afterwards you can fine-tune anything by hand. Every page the preset controls has a Restore from difficulty button at the bottom - it restores just that page. Prices, wandering stalkers, helmets, effects, HUD and stashes are never changed by a preset. Zone population is turned on and set: Easy = Calm Zone, Medium = Living Zone, Hard = Dangerous Zone.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_fx">
 		<text>Effects</text>
@@ -1341,36 +1278,6 @@
 	<string id="ui_mcm_rz_sp_rs_fur">
 		<text>Fur (giant)</text>
 	</string>
-	<string id="ui_mcm_menu_rz_needs">
-		<text>Hunger, thirst and sleep</text>
-	</string>
-	<string id="ui_mcm_rz_needs_title">
-		<text>Hunger, thirst and sleep</text>
-	</string>
-	<string id="ui_mcm_rz_needs_info">
-		<text>How fast hunger, thirst and sleepiness grow. 1 = vanilla Anomaly, 0.5 = twice as slow, 2 = twice as fast, 0 = doesn't grow at all. Food, drinks, sleep and energy drinks work the same as before.</text>
-	</string>
-	<string id="ui_mcm_rz_needs_hunger">
-		<text>Hunger</text>
-	</string>
-	<string id="ui_mcm_rz_needs_hunger_desc">
-		<text>How fast satiety drops (energy with EFTH).</text>
-	</string>
-	<string id="ui_mcm_rz_needs_thirst">
-		<text>Thirst</text>
-	</string>
-	<string id="ui_mcm_rz_needs_thirst_desc">
-		<text>How fast thirst grows, also while sleeping (hydration with EFTH). Because of the multiplier, sleep never pushes you into thirst that drains health and stamina - above the vanilla gain only up to the yellow level. You never wake up straight into another forced sleep (the vanilla loop you could die in).</text>
-	</string>
-	<string id="ui_mcm_rz_needs_sleep">
-		<text>Sleepiness</text>
-	</string>
-	<string id="ui_mcm_rz_needs_sleep_desc">
-		<text>How fast the need to sleep grows. How much sleep removes stays the same.</text>
-	</string>
-	<string id="ui_mcm_rz_needs_note">
-		<text>Applies right away. Thirst and sleepiness only work when enabled in Options > Gameplay. Game files are not changed.</text>
-	</string>
 	<string id="ui_mcm_rz_sthp_title">
 		<text>Stalker toughness by rank</text>
 	</string>
@@ -1479,12 +1386,6 @@
 	<string id="ui_mcm_rz_pop_zcp_warn">
 		<text>Zone Customization Project is installed. Both population settings would stack - use only one of them.</text>
 	</string>
-	<string id="ui_mcm_rz_craft_keep_open">
-		<text>Keep windows open after use</text>
-	</string>
-	<string id="ui_mcm_rz_craft_keep_open_desc">
-		<text>Vanilla closes the window after every action. On = workshop (craft, repair, upgrade), cooking and repair kits stay open with the same selection. The window closes when the cooker or repair kit runs out.</text>
-	</string>
 	<string id="ui_mcm_rz_pda_corpses_keep">
 		<text>Persistent corpse dots</text>
 	</string>
@@ -1517,12 +1418,6 @@
 	</string>
 	<string id="ui_mcm_rz_vision_enabled_desc">
 		<text>Off = stalker and mutant vision is like vanilla Anomaly (original values are restored right away).</text>
-	</string>
-	<string id="ui_mcm_rz_needs_enabled">
-		<text>Enable hunger, thirst and sleep changes</text>
-	</string>
-	<string id="ui_mcm_rz_needs_enabled_desc">
-		<text>Off = hunger, thirst and sleepiness grow like vanilla Anomaly.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_ranks">
 		<text>NPC ranks</text>
@@ -1575,12 +1470,6 @@
 	<string id="st_rz_mech_no_tools">
 		<text>The mechanic does not have the tools for this repair. Bring him: %s.</text>
 	</string>
-	<string id="ui_mcm_rz_craft_mech_tools">
-		<text>Mechanic repairs need toolkits</text>
-	</string>
-	<string id="ui_mcm_rz_craft_mech_tools_desc">
-		<text>A mechanic only repairs what he has tools for (toolkits you brought him). Light outfits, helmets and cheap weapons are always repaired. Medium outfits, helmets and weapons from 30,000 RU need the basic toolkit, heavy outfits and weapons from 50,000 RU the advanced one, exoskeletons and weapons from 75,000 RU the expert one.</text>
-	</string>
 	<string id="ui_mcm_menu_rz_secrets">
 		<text>Stashes</text>
 	</string>
@@ -1600,7 +1489,7 @@
 		<text>Stash chance from corpses (percent)</text>
 	</string>
 	<string id="ui_mcm_rz_secrets_corpse_stash_desc">
-		<text>Stash Overhaul: chance to get stash coordinates when you search a corpse for the first time. Only with the Stash Overhaul addon.</text>
+		<text>Chance to get stash coordinates when you search a corpse for the first time. Applies to the Stash Overhaul addon and to trilogy story stashes (SoC, CS).</text>
 	</string>
 	<string id="ui_mcm_rz_debug_sec_info">
 		<text>Stash creation tool. Stash console output is enabled by the Debug log option.</text>
@@ -1812,12 +1701,6 @@
 	<string id="ui_mcm_rz_ball_ricochet_desc">
 		<text>When a bullet hits you and fails to penetrate your hard armor (heavy suit, exo, heavy helmet on the head), you hear a metal ricochet like when shooting an NPC in exo. Takes suit condition and bullet penetration into account.</text>
 	</string>
-	<string id="ui_mcm_rz_craft_learn_popup">
-		<text>Learned recipes window</text>
-	</string>
-	<string id="ui_mcm_rz_craft_learn_popup_desc">
-		<text>After reading a recipe a window shows everything it unlocks, with ingredients (green = you carry enough). Off = original Anomaly window.</text>
-	</string>
 	<string id="ui_mcm_rz_trade_supply_step">
 		<text>Goodwill per supply level</text>
 	</string>
@@ -1869,69 +1752,6 @@
 	<string id="ui_mcm_rz_master_link_info">
 		<text>Easy = Easy (Call of Pripyat), Medium = Medium (Anomaly), Hard and Hardcore = Hard (Hardcore). Difficulty and Economy can be combined (e.g. Hard difficulty with Easy economy) - the preset then shows Custom. Applies only when a new game starts, an ongoing game is not changed; afterwards you can adjust anything by hand.</text>
 	</string>
-	<string id="ui_mcm_menu_rz_taskhud">
-		<text>Notifications and messages</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_title">
-		<text>Notifications and messages</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_info">
-		<text>New, updated, completed and failed tasks, and the active task shown with the "Current task" key (Tab by default), appear at the top centre of the screen: a diamond, the task name and below it what to do (same as in the PDA). Several notifications stack, newest on top. Below is the location discovery text position.</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_enabled">
-		<text>New task notifications</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_enabled_desc">
-		<text>Off = tasks show as PDA messages like before. During a conversation the task always shows in the dialog window.</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_pos_y">
-		<text>Distance from top edge</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_pos_y_desc">
-		<text>How far from the top of the screen the notifications start. Default 60. Move lower if they overlap the compass or another HUD element.</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_time">
-		<text>Display time (s)</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_time_desc">
-		<text>How many seconds a notification stays on screen. Default 7. The timer pauses while the inventory or PDA is open.</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_rows">
-		<text>Max notifications at once</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_rows_desc">
-		<text>How many notifications can be on screen at the same time. Older ones disappear when a new one arrives. Default 3.</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_fade_bottom">
-		<text>Location discovery at bottom center</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_fade_bottom_desc">
-		<text>The text shown when you discover a new location (e.g. Elevator) appears at the bottom center of the screen above the HUD, at the height of the dynamic news. Off = top center as in Anomaly.</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_fade_y">
-		<text>Location discovery text height</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_fade_y_desc">
-		<text>Vertical position of the text on a 1024x768 screen (0 = top edge, 768 = bottom). Default 625. Raise it if it overlaps the dynamic news, lower it if it covers the HUD.</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_note">
-		<text>The PDA task sound stays. Task messages are no longer added to the PDA message history; the tasks themselves remain in the tasks tab.</text>
-	</string>
-	<string id="st_rz_task_complete">
-		<text>Task complete</text>
-	</string>
-	<string id="st_rz_task_fail">
-		<text>Task failed</text>
-	</string>
-	<string id="st_rz_task_reversed">
-		<text>Task cancelled</text>
-	</string>
-	<string id="st_rz_task_new">
-		<text>New task</text>
-	</string>
-	<string id="st_rz_task_updated">
-		<text>Task updated</text>
-	</string>
 	<string id="ui_mcm_rz_menu_story_menu">
 		<text>Story selection on New game</text>
 	</string>
@@ -1973,5 +1793,101 @@
 	</string>
 	<string id="ui_mcm_menu_rz_sthp">
 		<text>Stalker toughness</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_novice_min">
+		<text>Novice - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_novice_max">
+		<text>Novice - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_trainee_min">
+		<text>Trainee - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_trainee_max">
+		<text>Trainee - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_experienced_min">
+		<text>Experienced - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_experienced_max">
+		<text>Experienced - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_professional_min">
+		<text>Professional - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_professional_max">
+		<text>Professional - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_veteran_min">
+		<text>Veteran - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_veteran_max">
+		<text>Veteran - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_expert_min">
+		<text>Expert - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_expert_max">
+		<text>Expert - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_master_min">
+		<text>Master - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_master_max">
+		<text>Master - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_legend_min">
+		<text>Legend - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_legend_max">
+		<text>Legend - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_novice_min">
+		<text>Novice - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_novice_max">
+		<text>Novice - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_trainee_min">
+		<text>Trainee - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_trainee_max">
+		<text>Trainee - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_experienced_min">
+		<text>Experienced - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_experienced_max">
+		<text>Experienced - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_professional_min">
+		<text>Professional - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_professional_max">
+		<text>Professional - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_veteran_min">
+		<text>Veteran - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_veteran_max">
+		<text>Veteran - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_expert_min">
+		<text>Expert - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_expert_max">
+		<text>Expert - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_master_min">
+		<text>Master - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_master_max">
+		<text>Master - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_legend_min">
+		<text>Legend - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_legend_max">
+		<text>Legend - max</text>
 	</string>
 </string_table>

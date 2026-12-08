@@ -12,14 +12,8 @@
 	<string id="ui_mcm_menu_rz_world">
 		<text>Svìt</text>
 	</string>
-	<string id="ui_mcm_menu_rz_survival">
-		<text>Pøeití</text>
-	</string>
 	<string id="ui_mcm_menu_rz_other">
 		<text>Ostatní</text>
-	</string>
-	<string id="ui_mcm_menu_rz_links">
-		<text>Odkazy na jiné mody</text>
 	</string>
 	<string id="ui_mcm_menu_rz_pdmg">
 		<text>Poškození hráèe</text>
@@ -29,15 +23,6 @@
 	</string>
 	<string id="ui_mcm_menu_rz_debug">
 		<text>Ladìní</text>
-	</string>
-	<string id="ui_mcm_rz_links_title">
-		<text>Odkazy na jiné mody</text>
-	</string>
-	<string id="ui_mcm_rz_links_desc">
-		<text>Nastavení z jinıch modù na jednom místì. Odkazy se pøidávají v configs\rezone\rezone_mcm_links.ltx a zobrazí se jen u nainstalovanıch modù.</text>
-	</string>
-	<string id="ui_mcm_rz_links_none">
-		<text>Zatím tu nejsou ádné odkazy (nebo cílové mody nejsou nainstalované).</text>
 	</string>
 	<string id="ui_mcm_rz_link_open">
 		<text>Otevøít nastavení &gt;&gt;</text>
@@ -240,9 +225,6 @@
 	<string id="ui_mcm_lst_rz_price_all">
 		<text>Všechno dohromady</text>
 	</string>
-	<string id="ui_mcm_lst_rz_price_gamma">
-		<text>ReZone: jako GAMMA</text>
-	</string>
 	<string id="ui_mcm_rz_price_g_arty">
 		<text>Artefakty a mutanti</text>
 	</string>
@@ -343,7 +325,7 @@
 		<text>Stav koøisti z mrtvol</text>
 	</string>
 	<string id="ui_mcm_rz_loot_info">
-		<text>V jakém stavu jsou zbranì, armory a helmy z mrtvıch NPC a kolik u nich najdeš munice. Nastavíš rozsah pro nováèka a pro legendu, hodnosti mezi nimi se dopoèítají.</text>
+		<text>V jakém stavu jsou zbranì, armory a helmy z mrtvıch NPC a kolik u nich najdeš munice. Rozsah nastavíš pro kadou hodnost zvláš.</text>
 	</string>
 	<string id="ui_mcm_rz_loot_enabled">
 		<text>Zapnout</text>
@@ -375,35 +357,11 @@
 	<string id="ui_mcm_rz_loot_ammo">
 		<text>Munice</text>
 	</string>
-	<string id="ui_mcm_rz_loot_w_lo_min">
-		<text>Nováèek – nejménì</text>
-	</string>
-	<string id="ui_mcm_rz_loot_w_lo_max">
-		<text>Nováèek – nejvíc</text>
-	</string>
-	<string id="ui_mcm_rz_loot_w_hi_min">
-		<text>Legenda – nejménì</text>
-	</string>
-	<string id="ui_mcm_rz_loot_w_hi_max">
-		<text>Legenda – nejvíc</text>
-	</string>
 	<string id="ui_mcm_rz_loot_w_zmin">
 		<text>Zombie – nejménì</text>
 	</string>
 	<string id="ui_mcm_rz_loot_w_zmax">
 		<text>Zombie – nejvíc</text>
-	</string>
-	<string id="ui_mcm_rz_loot_o_lo_min">
-		<text>Nováèek – nejménì</text>
-	</string>
-	<string id="ui_mcm_rz_loot_o_lo_max">
-		<text>Nováèek – nejvíc</text>
-	</string>
-	<string id="ui_mcm_rz_loot_o_hi_min">
-		<text>Legenda – nejménì</text>
-	</string>
-	<string id="ui_mcm_rz_loot_o_hi_max">
-		<text>Legenda – nejvíc</text>
 	</string>
 	<string id="ui_mcm_rz_loot_o_zmin">
 		<text>Zombie – nejménì</text>
@@ -723,27 +681,6 @@
 	<string id="ui_mcm_rz_pdmg_cop_note">
 		<text>Všechno poškození, které dostáváš, se nastavuje jen tady. Lehká (Call of Pripyat): kulky x0.45, mutanti x1 (jako v CoP), pády a údery x0.75, vıbuchy x0.3, oheò x0.65, anomálie a psí x0.75, radiace x0.75 (ubírá zdraví pomaleji). Støední (Anomaly): kulky x0.7. Tìká (Hardcore): všechno silnìjší. Všechno na 1 = vanilla.</text>
 	</string>
-	<string id="ui_mcm_menu_rz_craft">
-		<text>Crafting</text>
-	</string>
-	<string id="ui_mcm_rz_craft_title">
-		<text>ReZone Crafting</text>
-	</string>
-	<string id="ui_mcm_rz_craft_info">
-		<text>Recepty ve vanilla dílnì a další záloky (Úkryt, Batohy, Zásobníky). Pøeètenı recept vdy zmizí; recept, kterı u znáš, ti zùstane, abys ho mohl prodat. Okna dílny, vaøení a opraváøskıch sad zùstanou po akci otevøená a po pøeètení receptu se ukáe, co odemyká.</text>
-	</string>
-	<string id="ui_mcm_rz_craft_remove_recipe">
-		<text>Recept po pøeètení zmizí</text>
-	</string>
-	<string id="ui_mcm_rz_craft_remove_recipe_desc">
-		<text>Pøeètenı recept se odebere z inventáøe. Recepty, které umíš, najdeš v PDA (Encyklopedie > Poznámky).</text>
-	</string>
-	<string id="ui_mcm_rz_craft_keep_known">
-		<text>U známı recept nechat (na prodej)</text>
-	</string>
-	<string id="ui_mcm_rz_craft_keep_known_desc">
-		<text>Kdy èteš recept, kterı u znáš, zùstane ti v inventáøi a mùeš ho prodat.</text>
-	</string>
 	<string id="ui_mcm_menu_rz_menu">
 		<text>Hlavní menu</text>
 	</string>
@@ -778,7 +715,7 @@
 		<text>Pøedvolba hry</text>
 	</string>
 	<string id="ui_mcm_rz_master_info">
-		<text>Jedna volba nastaví celé ReZone najednou podle stylu hry – balistiku, brnìní a opotøebení, poškození hráèe, odolnost stalkerù a mutantù, koøist, ceny, obchodníky a jejich zásoby, artefakty – a s EFT Health System i jeho obtínost. Lehká vychází z Call of Pripyat, Støední z vanilla Anomaly, Tìká je Hardcore.</text>
+		<text>Jedna volba nastaví celé ReZone najednou podle stylu hry – balistiku, brnìní a opotøebení, poškození hráèe, odolnost stalkerù a mutantù, koøist, obchodníky a jejich zásoby, artefakty – a s EFT Health System i jeho obtínost. Lehká vychází z Call of Pripyat, Støední z vanilla Anomaly, Tìká je Hardcore.</text>
 	</string>
 	<string id="ui_mcm_rz_master">
 		<text>Pøedvolba hry</text>
@@ -805,10 +742,10 @@
 		<text>Støední (Anomaly): balistika a brnìní Anomaly, kulky x0.7, opotøebení oblekù 0.5, zbranì a souèástky beze zmìny, ceny a obchod jako vanilla Anomaly bez omezení zásob, vıkup od 60 % stavu, mutanti a postih artefaktù vanilla, NPC tì o nìco hùø vidí pøes vegetaci, artefakty v polích Anomaly, bez silnıch stalkerù na zaèátku, EFTH obtínost Normální. Populace Zóny: ivá zóna.</text>
 	</string>
 	<string id="ui_mcm_rz_master_hardcore_info">
-		<text>Tìká (Hardcore): kulky x1.5 a všechno silnìjší, stalkeøi o 20 % a mutanti o 30 % odolnìjší, mutanti zraòují o 25 % víc, smrtící zásahy do hlavy a rozbíjení brnìní, plné opotøebení oblekù, rychlejší opotøebení zbraní (1.3) a plátù (1.2), silnìjší postih artefaktù, ekonomika jako GAMMA (vıbava se prodává levnì, omezené zásoby, vıkup od 75 % stavu), málo pouitelné koøisti a surovin, NPC tì vidí jako v Anomaly, artefakty v polích Hardcore, EFTH obtínost Hardcore. Populace Zóny: Nebezpeèná zóna.</text>
+		<text>Tìká (Hardcore): kulky x1.5 a všechno silnìjší, stalkeøi o 20 % a mutanti o 30 % odolnìjší, mutanti zraòují o 25 % víc, smrtící zásahy do hlavy a rozbíjení brnìní, plné opotøebení oblekù, rychlejší opotøebení zbraní (1.3) a plátù (1.2), silnìjší postih artefaktù, omezené zásoby, vıkup od 75 % stavu, málo pouitelné koøisti a surovin, NPC tì vidí jako v Anomaly, artefakty v polích Hardcore, EFTH obtínost Hardcore. Populace Zóny: Nebezpeèná zóna.</text>
 	</string>
 	<string id="ui_mcm_rz_master_note">
-		<text>Po vıbìru se hned oznaèí všechny volby, které pøedvolba zmìní, a uloí se po Pouít. Potom si mùeš cokoliv doladit ruènì. Na kadé stránce, kterou pøedvolba øídí, je dole tlaèítko Obnovit podle obtínosti – vrátí jen tu stránku. Toulavé stalkery, helmy, potøeby (hlad, ízeò, spánek), efekty, HUD a skrıše pøedvolba nemìní. Populaci Zóny zapne a nastaví: Lehká = Klidná zóna, Støední = ivá zóna, Tìká = Nebezpeèná zóna.</text>
+		<text>Po vıbìru se hned oznaèí všechny volby, které pøedvolba zmìní, a uloí se po Pouít. Potom si mùeš cokoliv doladit ruènì. Na kadé stránce, kterou pøedvolba øídí, je dole tlaèítko Obnovit podle obtínosti – vrátí jen tu stránku. Ceny, toulavé stalkery, helmy, efekty, HUD a skrıše pøedvolba nemìní. Populaci Zóny zapne a nastaví: Lehká = Klidná zóna, Støední = ivá zóna, Tìká = Nebezpeèná zóna.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_fx">
 		<text>Efekty</text>
@@ -1341,36 +1278,6 @@
 	<string id="ui_mcm_rz_sp_rs_fur">
 		<text>Chlupáè (obr)</text>
 	</string>
-	<string id="ui_mcm_menu_rz_needs">
-		<text>Hlad, ízeò a únava</text>
-	</string>
-	<string id="ui_mcm_rz_needs_title">
-		<text>Hlad, ízeò a únava</text>
-	</string>
-	<string id="ui_mcm_rz_needs_info">
-		<text>Jak rychle pøibıvá hlad, ízeò a únava. 1 = vanilla Anomaly, 0.5 = dvakrát pomaleji, 2 = dvakrát rychleji, 0 = vùbec nepøibıvá. Jídlo, pití, spánek a energetické nápoje fungují dál stejnì.</text>
-	</string>
-	<string id="ui_mcm_rz_needs_hunger">
-		<text>Hlad</text>
-	</string>
-	<string id="ui_mcm_rz_needs_hunger_desc">
-		<text>Jak rychle ubıvá sytost (u EFTH energie).</text>
-	</string>
-	<string id="ui_mcm_rz_needs_thirst">
-		<text>ízeò</text>
-	</string>
-	<string id="ui_mcm_rz_needs_thirst_desc">
-		<text>Jak rychle pøibıvá ízeò, i bìhem spánku (u EFTH hydratace). Spánek tì kvùli násobièi nikdy nedostane do íznì, která ubírá zdraví a vıdr – nad vanilla pøírùstek jen do luté úrovnì. Po probuzení tì ízeò nikdy nevrátí rovnou do vynuceného spánku (vanilla smyèka, ve které se dalo umøít).</text>
-	</string>
-	<string id="ui_mcm_rz_needs_sleep">
-		<text>Únava</text>
-	</string>
-	<string id="ui_mcm_rz_needs_sleep_desc">
-		<text>Jak rychle pøibıvá potøeba spát. Kolik únavy spánek odbourá, zùstává stejné.</text>
-	</string>
-	<string id="ui_mcm_rz_needs_note">
-		<text>Platí hned. ízeò a únava fungují, jen kdy jsou zapnuté v Monosti > Gameplay. Soubory hry se nemìní.</text>
-	</string>
 	<string id="ui_mcm_rz_sthp_title">
 		<text>Odolnost stalkerù podle hodnosti</text>
 	</string>
@@ -1479,12 +1386,6 @@
 	<string id="ui_mcm_rz_pop_zcp_warn">
 		<text>Je nainstalovanı Zone Customization Project. Obì nastavení populace by se násobila – pouívej jen jedno z nich.</text>
 	</string>
-	<string id="ui_mcm_rz_craft_keep_open">
-		<text>Okna zùstanou po akci otevøená</text>
-	</string>
-	<string id="ui_mcm_rz_craft_keep_open_desc">
-		<text>Vanilla po kadé akci okno zavøe. Zapnuto = dílna (vıroba, oprava, vylepšení), vaøení i opraváøské sady zùstanou otevøené a vıbìr se zachová, take mùeš pokraèovat. Kdy dojde vaøiè nebo opraváøská sada, okno se zavøe.</text>
-	</string>
 	<string id="ui_mcm_rz_pda_corpses_keep">
 		<text>Trvalé teèky mrtvol</text>
 	</string>
@@ -1517,12 +1418,6 @@
 	</string>
 	<string id="ui_mcm_rz_vision_enabled_desc">
 		<text>Vypnuto = zrak stalkerù a mutantù je jako ve vanilla Anomaly (pùvodní hodnoty se vrátí hned).</text>
-	</string>
-	<string id="ui_mcm_rz_needs_enabled">
-		<text>Zapnout úpravu hladu, íznì a únavy</text>
-	</string>
-	<string id="ui_mcm_rz_needs_enabled_desc">
-		<text>Vypnuto = hlad, ízeò a únava pøibıvají jako ve vanilla Anomaly.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_ranks">
 		<text>Hodnosti NPC</text>
@@ -1575,12 +1470,6 @@
 	<string id="st_rz_mech_no_tools">
 		<text>Mechanik na tuhle opravu nemá náøadí. Pøines mu: %s.</text>
 	</string>
-	<string id="ui_mcm_rz_craft_mech_tools">
-		<text>Opravy u mechanika podle náøadí</text>
-	</string>
-	<string id="ui_mcm_rz_craft_mech_tools_desc">
-		<text>Mechanik opraví jen to, na co má náøadí (sady, které jsi mu pøinesl). Lehké obleky, helmy a levné zbranì opraví vdy. Støední obleky, helmy a zbranì od 30 000 RU potøebují základní sadu, tìké obleky a zbranì od 50 000 RU pokroèilou, exoskelety a zbranì od 75 000 RU expertní.</text>
-	</string>
 	<string id="ui_mcm_menu_rz_secrets">
 		<text>Skrıše</text>
 	</string>
@@ -1600,7 +1489,7 @@
 		<text>Šance na skrıš z mrtvoly (procenta)</text>
 	</string>
 	<string id="ui_mcm_rz_secrets_corpse_stash_desc">
-		<text>Stash Overhaul: šance, e pøi prvním prohledání mrtvoly dostaneš souøadnice skrıše. Platí jen s addonem Stash Overhaul.</text>
+		<text>Šance, e pøi prvním prohledání mrtvoly dostaneš souøadnice skrıše. Platí pro addon Stash Overhaul i pro skrıše pøíbìhù trilogie (SoC, CS).</text>
 	</string>
 	<string id="ui_mcm_rz_debug_sec_info">
 		<text>Nástroj pro tvorbu skrıší. Vıpis skrıší do konzole zapíná volba Vıpis do konzole.</text>
@@ -1812,12 +1701,6 @@
 	<string id="ui_mcm_rz_ball_ricochet_desc">
 		<text>Kdy tì trefí kulka a neprorazí tvé tvrdé brnìní (tìkı oblek, exo, tìká helma na hlavì), uslyšíš kovovı odraz jako pøi støelbì do NPC v exo. Poèítá se se stavem obleku a prùrazností kulky.</text>
 	</string>
-	<string id="ui_mcm_rz_craft_learn_popup">
-		<text>Okno s nauèenımi recepty</text>
-	</string>
-	<string id="ui_mcm_rz_craft_learn_popup_desc">
-		<text>Po pøeètení receptu se ukáe okno se všemi vìcmi, které recept odemyká, i se surovinami (zelená = máš u sebe dost). Vypnuto = pùvodní okno Anomaly.</text>
-	</string>
 	<string id="ui_mcm_rz_trade_supply_step">
 		<text>Reputace na kadı supply level</text>
 	</string>
@@ -1869,69 +1752,6 @@
 	<string id="ui_mcm_rz_master_link_info">
 		<text>Snadná = Lehká (Call of Pripyat), Støední = Støední (Anomaly), Tìká a Hardcore = Tìká (Hardcore). Obtínost a Ekonomiku lze kombinovat (tøeba Tìká obtínost a Snadná ekonomika) – pøedvolba pak ukáe Vlastní. Platí jen pøi zaèátku nové hry, rozehranou hru to nezmìní; potom mùeš cokoli upravit ruènì.</text>
 	</string>
-	<string id="ui_mcm_menu_rz_taskhud">
-		<text>Oznámení a zprávy</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_title">
-		<text>Oznámení a zprávy</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_info">
-		<text>Nové, aktualizované, splnìné a nesplnìné úkoly a aktivní úkol po stisku klávesy „Aktuální úkol“ (vıchozí Tab) se ukazují nahoøe uprostøed obrazovky: kosoètverec, název úkolu a pod ním, co dìlat (stejnì jako v PDA). Nìkolik oznámení najednou se skládá pod sebe, nejnovìjší nahoøe. Ní je poloha textu pøi objevení místa.</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_enabled">
-		<text>Nová oznámení úkolù</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_enabled_desc">
-		<text>Vypnuto = úkoly se ukazují jako zprávy PDA jako døív. Pøi rozhovoru se úkol vdy ukáe v oknì rozhovoru.</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_pos_y">
-		<text>Vıška od horního okraje</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_pos_y_desc">
-		<text>Jak daleko od horního okraje obrazovky zaèínají oznámení. Vıchozí 60. Posuò ní, kdy se pøekrıvají s kompasem nebo jinım prvkem HUD.</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_time">
-		<text>Doba zobrazení (s)</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_time_desc">
-		<text>Kolik sekund zùstane oznámení na obrazovce, ne zmizí. Vıchozí 7. Kdy máš otevøenı inventáø nebo PDA, èas se zastaví.</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_rows">
-		<text>Nejvíc oznámení najednou</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_rows_desc">
-		<text>Kolik oznámení mùe bıt na obrazovce zároveò. Starší zmizí, kdy pøijde nové. Vıchozí 3.</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_fade_bottom">
-		<text>Objevení místa dole uprostøed</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_fade_bottom_desc">
-		<text>Text pøi objevení nového místa (tøeba Vıtah) se ukáe dole uprostøed obrazovky nad HUD, ve vıšce dynamickıch zpráv. Vypnuto = nahoøe uprostøed jako v Anomaly.</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_fade_y">
-		<text>Vıška textu objevení místa</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_fade_y_desc">
-		<text>Svislá poloha textu v obrazovce 1024×768 (0 = horní okraj, 768 = spodní). Vıchozí 625. Zvyš, kdy se kryje s dynamickımi zprávami, sni, kdy zasahuje do HUD.</text>
-	</string>
-	<string id="ui_mcm_rz_taskhud_note">
-		<text>Zvuk PDA u úkolu zùstává. Zprávy o úkolech se u nepøidávají do historie zpráv v PDA, úkoly samotné jsou dál v záloce úkolù.</text>
-	</string>
-	<string id="st_rz_task_complete">
-		<text>Úkol splnìn</text>
-	</string>
-	<string id="st_rz_task_fail">
-		<text>Úkol nesplnìn</text>
-	</string>
-	<string id="st_rz_task_reversed">
-		<text>Úkol zrušen</text>
-	</string>
-	<string id="st_rz_task_new">
-		<text>Novı úkol</text>
-	</string>
-	<string id="st_rz_task_updated">
-		<text>Úkol aktualizován</text>
-	</string>
 	<string id="ui_mcm_rz_menu_story_menu">
 		<text>Vıbìr pøíbìhu po Nová hra</text>
 	</string>
@@ -1973,5 +1793,101 @@
 	</string>
 	<string id="ui_mcm_menu_rz_sthp">
 		<text>Odolnost stalkerù</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_novice_min">
+		<text>Nováèek – nejménì</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_novice_max">
+		<text>Nováèek – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_trainee_min">
+		<text>Uèeò – nejménì</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_trainee_max">
+		<text>Uèeò – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_experienced_min">
+		<text>Zkušenı – nejménì</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_experienced_max">
+		<text>Zkušenı – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_professional_min">
+		<text>Profesionál – nejménì</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_professional_max">
+		<text>Profesionál – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_veteran_min">
+		<text>Veterán – nejménì</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_veteran_max">
+		<text>Veterán – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_expert_min">
+		<text>Expert – nejménì</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_expert_max">
+		<text>Expert – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_master_min">
+		<text>Mistr – nejménì</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_master_max">
+		<text>Mistr – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_legend_min">
+		<text>Legenda – nejménì</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_legend_max">
+		<text>Legenda – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_novice_min">
+		<text>Nováèek – nejménì</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_novice_max">
+		<text>Nováèek – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_trainee_min">
+		<text>Uèeò – nejménì</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_trainee_max">
+		<text>Uèeò – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_experienced_min">
+		<text>Zkušenı – nejménì</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_experienced_max">
+		<text>Zkušenı – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_professional_min">
+		<text>Profesionál – nejménì</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_professional_max">
+		<text>Profesionál – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_veteran_min">
+		<text>Veterán – nejménì</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_veteran_max">
+		<text>Veterán – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_expert_min">
+		<text>Expert – nejménì</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_expert_max">
+		<text>Expert – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_master_min">
+		<text>Mistr – nejménì</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_master_max">
+		<text>Mistr – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_legend_min">
+		<text>Legenda – nejménì</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_legend_max">
+		<text>Legenda – nejvíc</text>
 	</string>
 </string_table>
