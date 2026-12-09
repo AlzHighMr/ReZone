@@ -62,34 +62,6 @@ local function patch()
 	end
 end
 
-local FADE_Y = 625
-
-local FADE_ID = "not_enough_money_mine"
-local FADE_W = 800
-local fade_pos = nil
-local function place_fade()
-	local hud = get_hud()
-	local cs = hud and hud:GetCustomStatic(FADE_ID)
-	local w = cs and cs:wnd()
-	if not w then return end
-	fade_pos = fade_pos or vector2()
-	w:SetWndPos(fade_pos:set(512 - FADE_W / 2, FADE_Y))
-end
-
-local orig_fade_check = nil
-local function fade_check()
-	local r = orig_fade_check()
-	if not r then pcall(place_fade) end
-	return r
-end
-
-local function patch_fade()
-	if not orig_fade_check and actor_menu and actor_menu.check_hud_fading_msg then
-		orig_fade_check = actor_menu.check_hud_fading_msg
-		actor_menu.check_hud_fading_msg = fade_check
-	end
-end
-
 local AF_PTS = {
 	burn_immunity = 1 / 0.0006,
 	shock_immunity = 1 / 0.03,
@@ -147,7 +119,6 @@ end
 
 function on_game_start()
 	patch()
-	patch_fade()
 	patch_af()
 	core.on_change(load)
 	load()
