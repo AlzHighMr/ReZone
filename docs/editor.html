@@ -201,6 +201,7 @@ details.adv > .in { padding: 0 14px 14px; }
     <button data-grp="mody" title="Volitelné mody, patche a ModDB addony v launcheru">Mody</button>
     <button data-grp="hraci" title="Co launcher změní hráčům v modlistu a které mody smaže">Hráči</button>
     <button data-grp="odkazy" title="Odkazy ke stažení modpacku">Odkazy</button>
+    <button data-grp="prirucka" title="Články příručky a časté otázky na webu">Příručka</button>
     <button data-grp="preklad" title="Slovník pro kontrolu překladů">Překlad</button>
   </nav>
   <div class="ab-sub"><a class="btn small" href="preklad.html" style="text-decoration:none">Překlad</a><a class="btn small" href="index.html" style="text-decoration:none">Web</a><span id="who"></span><button class="btn small pri" id="saveAll" hidden title="Uloží všechny neuložené soubory najednou jedním commitem">Uložit vše</button><button class="btn small" id="logout" hidden>Odhlásit</button></div>
@@ -214,6 +215,8 @@ details.adv > .in { padding: 0 14px 14px; }
     <button data-tab="ml" data-g="hraci">Modlist profilů</button>
     <button data-tab="hrac" data-g="hraci">Opravy u hráčů</button>
     <button data-tab="src" data-g="odkazy">Odkazy</button>
+    <button data-tab="clanky" data-g="prirucka">Články</button>
+    <button data-tab="faq" data-g="prirucka">Časté otázky</button>
     <button data-tab="gl" data-g="preklad">Slovník</button>
 </nav></header>
 
@@ -342,6 +345,20 @@ details.adv > .in { padding: 0 14px 14px; }
     <div id="hracForm"></div>
     <div class="bar" data-save="hrac"></div>
   </section>
+  <section class="card" id="tab-clanky" hidden>
+    <div class="eb">// docs/prirucka.json</div>
+    <h2>Články příručky</h2>
+    <p class="hint">Články se na webu ukážou v Příručce pod kapitolou „Než vyrazíš (MCM)“, v tomhle pořadí. <b>Úvod</b> je krátký text vždy vidět, <b>Text</b> je pod „Podrobnosti“ (bez úvodu je vidět celý). Formát textu: <code>## Podnadpis</code>, <code>- bod</code>, <code>1. krok</code>, <code>**tučně**</code>, <code>`Cesta › v › menu`</code>, <code>[odkaz](https://…)</code>, <code>&gt; Tip: …</code> nebo <code>&gt; Pozor: …</code>.</p>
+    <div id="clBody"></div>
+    <div class="bar" data-save="clanky"></div>
+  </section>
+  <section class="card" id="tab-faq" hidden>
+    <div class="eb">// docs/prirucka.json</div>
+    <h2>Časté otázky</h2>
+    <p class="hint">Otázky se na webu přidají do Častých otázek pod „Launcher a instalace“, v tomhle pořadí. Odpověď má stejný formát jako text článku.</p>
+    <div id="fqBody"></div>
+    <div class="bar" data-save="faq"></div>
+  </section>
   <section class="card" id="tab-gl" hidden>
     <div class="eb">// docs/tr/glossary.json</div>
     <h2>Slovník překladu</h2>
@@ -410,9 +427,10 @@ details.adv > .in { padding: 0 14px 14px; }
     src: { path: 'ReZone/sources.json', sha: null, orig: '', dirty: false },
     ml: { path: 'ReZone/modlist.json', sha: null, orig: '', dirty: false },
     gl: { path: 'docs/tr/glossary.json', sha: null, orig: '', dirty: false },
+    pr: { path: 'docs/prirucka.json', sha: null, orig: '', dirty: false },
     web: { path: 'docs/index.html', sha: null, orig: '', dirty: false, big: true }
   };
-  var TAB_FILE = { news: 'news', opt: 'opt', patch: 'opt', moddb: 'moddb', src: 'src', ml: 'ml', hrac: 'src', gl: 'gl', web: 'web' };
+  var TAB_FILE = { news: 'news', opt: 'opt', patch: 'opt', moddb: 'moddb', src: 'src', ml: 'ml', hrac: 'src', gl: 'gl', web: 'web', clanky: 'pr', faq: 'pr' };
   function api(path, opts) {
     opts = opts || {};
     opts.headers = Object.assign({ 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + S.token, 'X-GitHub-Api-Version': '2022-11-28' }, opts.headers || {});
@@ -498,7 +516,7 @@ details.adv > .in { padding: 0 14px 14px; }
       return putFile(fk, r.text, m + ' (editor, ' + S.user + ')').then(function () {
         if (r.after) r.after();
         FILES[fk].dirty = false; markTabs(); msg.value = '';
-        status.className = 'msg ok'; status.textContent = 'Uloženo. Hráči změnu uvidí při další kontrole aktualizací v launcheru.';
+        status.className = 'msg ok'; status.textContent = fk === 'pr' ? 'Uloženo. Na webu se změna ukáže za pár minut (GitHub Pages web obnoví sám).' : 'Uloženo. Hráči změnu uvidí při další kontrole aktualizací v launcheru.';
       }, function (e) { status.className = 'msg err'; status.textContent = friendly(e); });
       }).catch(function (e) { status.className = 'msg err'; status.textContent = e && e.message ? e.message : String(e); })
         .then(function () { save.disabled = false; });
@@ -579,6 +597,72 @@ details.adv > .in { padding: 0 14px 14px; }
     var t = $('newsText').value.replace(/\r\n/g, '\n');
     if (!/\n$/.test(t)) t += '\n';
     return { text: t, errors: t.trim() ? [] : ['Novinky nesmí být prázdné.'] };
+  };
+
+  // ---------- PRIRUCKA (clanky a FAQ) ----------
+  var PR = { clanky: [], faq: [] };
+  function prMd(t) {
+    var e = function (x) { return esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>'); };
+    var out = [], list = null, end = function () { if (list) { out.push('</' + list + '>'); list = null; } };
+    String(t || '').split(/\r?\n/).forEach(function (line) {
+      var l = line.trim(), m;
+      if (!l) { end(); return; }
+      if ((m = /^[-*•]\s+(.*)/.exec(l))) { if (list !== 'ul') { end(); out.push('<ul>'); list = 'ul'; } out.push('<li>' + e(m[1]) + '</li>'); return; }
+      if ((m = /^\d+[.)]\s+(.*)/.exec(l))) { if (list !== 'ol') { end(); out.push('<ol>'); list = 'ol'; } out.push('<li>' + e(m[1]) + '</li>'); return; }
+      end();
+      if ((m = /^#{2,3}\s+(.*)/.exec(l))) { out.push('<h3>' + e(m[1]) + '</h3>'); return; }
+      if ((m = /^>\s*(tip|pozor)?:?\s*(.*)/i.exec(l))) { out.push('<p><b>' + ((m[1] || '').toLowerCase() === 'pozor' ? 'Pozor: ' : 'Tip: ') + '</b>' + e(m[2]) + '</p>'); return; }
+      out.push('<p>' + e(l) + '</p>');
+    });
+    end(); return out.join('');
+  }
+  function prList(box, arr, fields, empty, addLabel, blank) {
+    box.innerHTML = '';
+    if (!arr.length) box.appendChild(el('p', { class: 'hint', text: empty }));
+    arr.forEach(function (it, i) {
+      var card = el('div', { class: 'catbox', style: 'padding:12px;margin:0 0 12px' });
+      var head = el('div', { style: 'display:flex;align-items:center;gap:8px;margin-bottom:8px' });
+      head.appendChild(el('b', { text: (i + 1) + '. ' + (it[fields[0].k] || '(bez názvu)'), style: 'flex:1;color:#e0a43a' }));
+      var mv = function (d) { return function () { var j = i + d; if (j < 0 || j >= arr.length) return; var x = arr[i]; arr[i] = arr[j]; arr[j] = x; setDirty('pr'); prRender(); }; };
+      head.appendChild(el('button', { class: 'btn small', text: '↑', title: 'Výš', onclick: mv(-1) }));
+      head.appendChild(el('button', { class: 'btn small', text: '↓', title: 'Níž', onclick: mv(1) }));
+      head.appendChild(el('button', { class: 'btn small', text: 'Smazat', onclick: function () {
+        confirmBox('Smazat?', '<p>Smazat „' + esc(it[fields[0].k] || '') + '“? Na webu zmizí po uložení.</p>', 'Smazat').then(function (ok) { if (ok) { arr.splice(i, 1); setDirty('pr'); prRender(); } });
+      } }));
+      card.appendChild(head);
+      var prev = el('div', { class: 'news-prev', style: 'margin-top:8px;min-height:0' });
+      var upd = function () { prev.innerHTML = prMd(fields.filter(function (f) { return f.md; }).map(function (f) { return it[f.k] || ''; }).join('\n\n')) || '<p class="hint">Náhled</p>'; };
+      fields.forEach(function (f) {
+        var lab = el('label', { class: 'f' });
+        lab.appendChild(el('span', { text: f.label }));
+        var inp = f.area ? el('textarea', { class: 'mono', style: 'min-height:' + (f.h || 120) + 'px', spellcheck: 'true' }) : el('input', { type: 'text' });
+        inp.value = it[f.k] || '';
+        inp.addEventListener('input', function () { it[f.k] = inp.value; setDirty('pr'); if (f.md) upd(); if (f === fields[0]) head.firstChild.textContent = (i + 1) + '. ' + (inp.value || '(bez názvu)'); });
+        lab.appendChild(inp); card.appendChild(lab);
+      });
+      card.appendChild(prev); upd();
+      box.appendChild(card);
+    });
+    box.appendChild(el('button', { class: 'btn pri', text: addLabel, onclick: function () { arr.push(blank()); setDirty('pr'); prRender(); } }));
+  }
+  function prRender() {
+    prList($('clBody'), PR.clanky, [{ k: 'nadpis', label: 'Nadpis' }, { k: 'uvod', label: 'Úvod (krátký, vždy vidět)', area: true, h: 70, md: true }, { k: 'text', label: 'Text (pod Podrobnosti)', area: true, h: 220, md: true }],
+      'Zatím žádný článek.', '+ Přidat článek', function () { return { nadpis: 'Nový článek', uvod: '', text: '' }; });
+    prList($('fqBody'), PR.faq, [{ k: 'otazka', label: 'Otázka' }, { k: 'odpoved', label: 'Odpověď', area: true, h: 110, md: true }],
+      'Zatím žádná otázka navíc.', '+ Přidat otázku', function () { return { otazka: 'Nová otázka', odpoved: '' }; });
+  }
+  builders.pr = function (text) {
+    var d = null; try { d = text ? JSON.parse(text) : {}; } catch (e) { d = {}; }
+    PR.clanky = Array.isArray(d.clanky) ? d.clanky : []; PR.faq = Array.isArray(d.faq) ? d.faq : [];
+    prRender();
+  };
+  validators.pr = function () {
+    var err = [];
+    PR.clanky.forEach(function (c, i) { if (!String(c.nadpis || '').trim()) err.push('Článek ' + (i + 1) + ' nemá nadpis.'); });
+    PR.faq.forEach(function (q, i) { if (!String(q.otazka || '').trim()) err.push('Otázka ' + (i + 1) + ' je prázdná.'); });
+    var clean = function (o, keys) { var r = {}; keys.forEach(function (k) { var v = String(o[k] || '').replace(/\r\n/g, '\n').trim(); if (v) r[k] = v; }); return r; };
+    var out = { clanky: PR.clanky.map(function (c) { return clean(c, ['id', 'nadpis', 'uvod', 'text']); }), faq: PR.faq.map(function (q) { return clean(q, ['otazka', 'odpoved']); }) };
+    return { text: JSON.stringify(out, null, 2) + '\n', errors: err };
   };
 
   // ---------- definice poli ----------
