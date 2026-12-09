@@ -90,6 +90,56 @@ local function patch_fade()
 	end
 end
 
+local AF_PTS = {
+	burn_immunity = 1 / 0.0006,
+	shock_immunity = 1 / 0.03,
+	chemical_burn_immunity = 1 / 0.0001,
+	telepatic_immunity = 1 / 0.0036,
+	radiation_immunity = 1 / 0.0005,
+	wound_immunity = 1 / 0.017,
+	fire_wound_immunity = 1 / 0.017,
+	explosion_immunity = 1 / 0.017,
+	strike_immunity = 1 / 0.017,
+}
+
+local function af_apply()
+	local t = utils_ui.stats_table and utils_ui.stats_table.artefact
+	if not t then return end
+	for k, m in pairs(AF_PTS) do
+		local g = t[k]
+		if g and not g.rz_pts then
+			g.magnitude = m
+			g.unit = ""
+			g.rz_pts = true
+		end
+	end
+end
+
+local af_patched = false
+local function patch_af()
+	if af_patched or not (utils_ui and utils_ui.prepare_stats_table and utils_ui.get_stats_string_value) then return end
+	af_patched = true
+	local prep = utils_ui.prepare_stats_table
+	utils_ui.prepare_stats_table = function(...)
+		local r = prep(...)
+		af_apply()
+		return r
+	end
+	af_apply()
+	local orig = utils_ui.get_stats_string_value
+	utils_ui.get_stats_string_value = function(obj, sec, gr, stat, to_text)
+		local g = gr
+		if type(g) == "string" then g = utils_ui.stats_table[g] end
+		if not (g and g.rz_pts) then return orig(obj, sec, gr, stat, to_text) end
+		local value = utils_ui.get_stats_value(obj, sec, g, stat)
+		if not value then return end
+		local v = value * g.magnitude
+		local a = math.floor(math.abs(v) + 0.5)
+		local txt = (a == 0 and math.abs(v) > 0) and "<1" or tostring(a)
+		return ((v < 0 and "-" or "+") .. txt), v < 0
+	end
+end
+
 function load()
 	local g = core.page(PAGE)
 	opt.msv = g("enabled") ~= false
@@ -98,6 +148,7 @@ end
 function on_game_start()
 	patch()
 	patch_fade()
+	patch_af()
 	core.on_change(load)
 	load()
 end

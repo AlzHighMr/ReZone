@@ -31,8 +31,13 @@ local function actor_on_before_hit(s_hit, bone_id, flags)
 		if not w then return end
 		local loss = p * (w[key] or 0) * mult
 		if loss <= 0 then return end
-		local c = obj:condition() - loss
+		local before = obj:condition()
+		local c = before - loss
 		obj:set_condition(c > MIN_COND and c or MIN_COND)
+		if before > MIN_COND + 0.001 and c <= MIN_COND then
+			local name = game.translate_string(ini_sys:r_string_ex(obj:section(), "inv_name") or obj:section())
+			actor_menu.set_msg(1, string.format(game.translate_string("st_rz_plate_broken"), name), 5)
+		end
 		if core.DEBUG then core.log("plate %s -%.3f -> %.2f", obj:section(), loss, obj:condition()) end
 	end)
 end
