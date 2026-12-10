@@ -49,8 +49,21 @@ local function patch_first_fill()
 				local cnt = 0
 				for _ in pairs(tm.caches or {}) do cnt = cnt + 1 end
 				local extra = math.floor(cnt / 2) - math.floor(cnt / 100)
-				for i = 1, extra do pcall(base, true, "stash") end
-				rezone_core.dbg("ReZone skryse: Stash Overhaul - dalsich nahodnych skrysi na zacatku hry: %d", extra)
+				local made = 0
+				local function free()
+					local n = 0
+					for _, v in pairs(tm.caches or {}) do if v == false then n = n + 1 end end
+					return n
+				end
+				local left = free()
+				for i = 1, extra do
+					pcall(base, true, "stash")
+					local now = free()
+					if now >= left then break end
+					left = now
+					made = made + 1
+				end
+				rezone_core.dbg("ReZone skryse: Stash Overhaul - dalsich nahodnych skrysi na zacatku hry: %d z %d", made, extra)
 			end
 		end
 		return unpack(r)
