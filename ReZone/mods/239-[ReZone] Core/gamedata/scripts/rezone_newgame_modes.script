@@ -442,6 +442,7 @@ local function patch_treasure()
 	local base_create = tm.create_random_stash
 	if base_create then
 		tm.create_random_stash = function(no_spot, hint, bonus_items, spawn_local, inv_box, ...)
+			if level and level.name and level.name() == "fake_start" then return end
 			if no_spot == true and hint == "stash" and bonus_items == nil and spawn_local == nil and inv_box == nil
 				and is_treasurehunt() then
 				return

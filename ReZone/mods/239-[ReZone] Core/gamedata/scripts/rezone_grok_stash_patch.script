@@ -42,6 +42,7 @@ local function patch_first_fill()
 	local base = tm.create_random_stash
 	local done = false
 	tm.create_random_stash = function(no_spot, hint, bonus_items, spawn_local, inv_box, ...)
+		if level and level.name and level.name() == "fake_start" then return end
 		local r = { base(no_spot, hint, bonus_items, spawn_local, inv_box, ...) }
 		if fill_open and not done and no_spot == true and hint == "stash" and bonus_items == nil and spawn_local == nil and inv_box == nil then
 			done = true
