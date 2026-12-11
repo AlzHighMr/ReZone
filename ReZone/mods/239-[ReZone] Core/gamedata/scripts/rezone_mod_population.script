@@ -1,148 +1,10 @@
 local core = rezone_core
 local PAGE = rezone_mcm.path("rz_pop")
 
-MAX_MEMBERS = 12
-POP_STALKER = "alife/general/alife_stalker_pop"
-POP_MUTANT  = "alife/general/alife_mutant_pop"
-
-local cfg = { on = false }
-
-NAMES = { [1] = "vanilla", [2] = "calm", [3] = "alive", [4] = "danger" }
-DEFAULT = 1
-
-PRESETS = {
-
-	[1] = { st_pop = 1,   mu_pop = 1,   st_size = 1,   st_var = 0,   mu_size = 1,   mu_var = 0,
-	        st_random = false, st_random_ch = 10, mu_random = false, mu_random_ch = 10 },
-
-	[2] = { st_pop = 1.3, mu_pop = 1.2, st_size = 0.8, st_var = 0, mu_size = 0.8, mu_var = 0,
-	        st_random = false, st_random_ch = 10, mu_random = false, mu_random_ch = 10 },
-
-	[3] = { st_pop = 1.5, mu_pop = 1.35, st_size = 1.0, st_var = 0, mu_size = 1.0, mu_var = 0,
-	        st_random = true,  st_random_ch = 15, mu_random = true,  mu_random_ch = 10 },
-
-	[4] = { st_pop = 1.85, mu_pop = 1.6, st_size = 1.1, st_var = 0, mu_size = 1.1, mu_var = 0,
-	        st_random = true,  st_random_ch = 20, mu_random = true,  mu_random_ch = 25 },
-}
-
-local active = 0
-local created = nil
-local fill_mode, dither = false, false
+local cfg = { rl = false, rl_max = 2, rl_bases = true, rl_levels = {} }
 
 local function is_mutant_faction(f)
 	return f and is_squad_monster and is_squad_monster[f] and true or false
-end
-
-local function squad_is_mutant(squad)
-	local f = squad.player_id or ini_sys:r_string_ex(squad:section_name(), "faction")
-	return is_mutant_faction(f)
-end
-
-function target_size(n, size, var, rnd)
-	local r = (rnd or math.random)() * 2 - 1
-	local f = size * (1 + r * var)
-	if f < 0 then f = 0 end
-	local t = math.floor(n * f + 0.5)
-	if t < 1 then t = 1 end
-	if t > MAX_MEMBERS then t = math.max(n, MAX_MEMBERS) end
-	return t
-end
-
-local function resize(squad)
-	local mu = squad_is_mutant(squad)
-	local size = mu and cfg.mu_size or cfg.st_size
-	local var  = mu and cfg.mu_var  or cfg.st_var
-	if math.abs(size - 1) < 0.001 and var < 0.001 then return end
-
-	local ids, n = {}, 0
-	for m in squad:squad_members() do
-		n = n + 1
-		ids[n] = m.id
-	end
-	if n == 0 then return end
-
-	local t = target_size(n, size, var)
-	if t > n then
-
-		for i = 1, t - n do
-			local se = alife_object(ids[math.random(n)])
-			if se then
-				squad:add_squad_member(se:section_name(), se.position, se.m_level_vertex_id, se.m_game_vertex_id)
-			end
-		end
-	elseif t < n then
-
-		local cmd = squad:commander_id()
-		local pool = {}
-		for i = 1, n do
-			if ids[i] ~= cmd then pool[#pool + 1] = ids[i] end
-		end
-		for i = 1, n - t do
-			if #pool == 0 then break end
-			local k = math.random(#pool)
-			squad:remove_npc(pool[k], true)
-			table.remove(pool, k)
-		end
-	end
-	if core.DEBUG then core.log("populace: %s %d -> %d", squad:section_name(), n, t) end
-end
-
-local level_pool = {}
-
-local function level_of(obj)
-	local gg = game_graph and game_graph()
-	if not (gg and obj and obj.m_game_vertex_id) then return end
-	return gg:vertex(obj.m_game_vertex_id):level_id()
-end
-
-local function pool_for(lvl)
-	local p = level_pool[lvl]
-	if p then return p end
-	p = { st = {}, mu = {} }
-	local seen = {}
-	for _, s in pairs(SIMBOARD and SIMBOARD.smarts or {}) do
-		local smrt = s.smrt
-		if smrt and smrt.respawn_params and level_of(smrt) == lvl then
-			for _, v in pairs(smrt.respawn_params) do
-				for _, sq in ipairs(v.squads or {}) do
-					if not seen[sq] and ini_sys:section_exist(sq) and ini_sys:r_bool_ex(sq, "common") then
-						seen[sq] = true
-						local t = is_mutant_faction(ini_sys:r_string_ex(sq, "faction")) and p.mu or p.st
-						t[#t + 1] = sq
-					end
-				end
-			end
-		end
-	end
-	level_pool[lvl] = p
-	return p
-end
-
-local function random_extra(smart)
-	if not (created and #created > 0) then return end
-	if smart.props and (smart.props.base or 0) > 0 then return end
-
-	local mu = squad_is_mutant(created[1])
-	local want = mu and cfg.mu_random or cfg.st_random
-	local ch   = mu and cfg.mu_random_ch or cfg.st_random_ch
-	if not want or math.random(100) > ch then return end
-
-	local lvl = level_of(smart)
-	if not lvl then return end
-	local list = pool_for(lvl)[mu and "mu" or "st"]
-	if #list == 0 then return end
-
-	local sec = list[math.random(#list)]
-	local ok, sq = pcall(SIMBOARD.create_squad, SIMBOARD, smart, sec)
-	if ok and sq then
-
-		for m in sq:squad_members() do
-			if m.object then SIMBOARD:setup_squad_and_group(m.object) end
-		end
-		if core.DEBUG then core.log("populace: nahodna skupina %s na %s", sec, smart:name()) end
-	elseif not ok then
-		core.warn("populace: nahodna skupina %s: %s", sec, tostring(sq))
-	end
 end
 
 RL_LEVELS = {
@@ -240,72 +102,21 @@ local patched = false
 local function patch()
 	if patched then return end
 	local st = smart_terrain and smart_terrain.se_smart_terrain
-	local sb = sim_board and sim_board.simulation_board
 	local sq = sim_squad_scripted and sim_squad_scripted.sim_squad_scripted
-	if not (st and st.try_respawn and sb and sb.fill_start_position and sb.create_squad and st.target_precondition and sq and sq.create_npc and ui_options) then
-		core.warn("populace: vanilla funkce chybi (jiny mod je prepsal?), stranka Populace nic nedela")
+	if not (st and st.target_precondition and sq and sq.create_npc) then
+		core.warn("hodnosti: vanilla funkce chybi (jiny mod je prepsal?)")
 		return
 	end
 	patched = true
 
-	local orig_respawn = st.try_respawn
-	st.try_respawn = function(self, ...)
-		if not cfg.on then return orig_respawn(self, ...) end
-		active = active + 1
-		created = {}
-		dither = true
-		local ok, err = pcall(orig_respawn, self, ...)
-		dither = false
-		if ok then
-			ok, err = pcall(random_extra, self)
-		end
-		active = active - 1
-		created = nil
-		if not ok then core.warn("populace: %s", tostring(err)) end
-	end
-
-	local orig_fill = sb.fill_start_position
-	sb.fill_start_position = function(self, ...)
-		if not cfg.on then return orig_fill(self, ...) end
-		active = active + 1
-		fill_mode = true
-		local ok, err = pcall(orig_fill, self, ...)
-		fill_mode = false
-		active = active - 1
-		if not ok then core.warn("populace: %s", tostring(err)) end
-	end
-
-	local orig_create = sb.create_squad
-	sb.create_squad = function(self, smart, sq_id, ...)
-		if fill_mode and cfg.on and type(sq_id) == "string" and ini_sys:section_exist(sq_id) and is_common(sq_id) then
-			local mu = is_mutant_faction(ini_sys:r_string_ex(sq_id, "faction"))
-			local f = mu and VANILLA_POP[POP_MUTANT] * cfg.mu_pop or VANILLA_POP[POP_STALKER] * cfg.st_pop
-			local n = math.floor(f)
-			if math.random() < f - n then n = n + 1 end
-			if n <= 0 then return nil end
-			local squad = orig_create(self, smart, sq_id, ...)
-			for i = 2, n do orig_create(self, smart, sq_id, ...) end
-			return squad
-		end
-		local squad = orig_create(self, smart, sq_id, ...)
-		if squad and created then created[#created + 1] = squad end
-		return squad
-	end
-
 	local orig_npc = sq.create_npc
 	sq.create_npc = function(self, spawn_smart, ...)
 		local r = orig_npc(self, spawn_smart, ...)
-		if (cfg.on or cfg.rl) and is_common(self:section_name()) then
-			if cfg.rl and not is_mutant_faction(self.player_id) and cfg.rl_levels[level_name_of(self.m_game_vertex_id) or ""] then
-				local smart = spawn_smart or (self.smart_id and alife_object(self.smart_id))
-				if not (smart and cfg.rl_bases and smart.props and (smart.props.base or 0) > 0) then
-					local ok, err = pcall(limit_ranks, self)
-					if not ok then core.warn("populace: hodnosti: %s", tostring(err)) end
-				end
-			end
-			if cfg.on and active > 0 then
-				local ok, err = pcall(resize, self)
-				if not ok then core.warn("populace: velikost skupiny: %s", tostring(err)) end
+		if cfg.rl and is_common(self:section_name()) and not is_mutant_faction(self.player_id) and cfg.rl_levels[level_name_of(self.m_game_vertex_id) or ""] then
+			local smart = spawn_smart or (self.smart_id and alife_object(self.smart_id))
+			if not (smart and cfg.rl_bases and smart.props and (smart.props.base or 0) > 0) then
+				local ok, err = pcall(limit_ranks, self)
+				if not ok then core.warn("hodnosti: %s", tostring(err)) end
 			end
 		end
 		return r
@@ -319,222 +130,10 @@ local function patch()
 		end
 		return orig_pre(self, squad, ...)
 	end
-	core.log("populace: patch nasazen")
 end
 
-function zcp_present()
-	local fs = getFS and getFS()
-	return fs and fs:exist("$game_scripts$", "smr_amain_mcm.script") and true or false
-end
-
-VANILLA_POP = { [POP_STALKER] = 0.5, [POP_MUTANT] = 0.75 }
-
-local get_installed = false
-local function install_get()
-	if get_installed or not (ui_options and ui_options.get) then return end
-	get_installed = true
-	local orig_get = ui_options.get
-	ui_options.get = function(path, ...)
-		if cfg.on and (path == POP_STALKER or path == POP_MUTANT) then
-			if fill_mode then return 1 end
-			local v = VANILLA_POP[path] * (path == POP_STALKER and cfg.st_pop or cfg.mu_pop)
-			if dither then v = math.max(0, v + math.random() - 0.5) end
-			return v
-		end
-		return orig_get(path, ...)
-	end
-end
-
-function anomaly_pop_shown()
-	return not cfg.on
-end
-
-local function hide_in_tree()
-	for _, t in ipairs(ui_options and ui_options.options or {}) do
-		if t.id == "alife" then
-			for _, g in ipairs(t.gr or {}) do
-				if g.id == "general" then
-					for _, o in ipairs(g.gr or {}) do
-						if o.id == "alife_stalker_pop" or o.id == "alife_mutant_pop" then
-							o.precondition = { anomaly_pop_shown }
-						end
-					end
-				end
-			end
-		end
-	end
-end
-
-local hide_installed = false
-local function install_hide()
-	if hide_installed or not (ui_options and ui_options.init_opt_base) then return end
-	hide_installed = true
-	local orig_init = ui_options.init_opt_base
-	ui_options.init_opt_base = function(...)
-		local r = orig_init(...)
-		hide_in_tree()
-		return r
-	end
-	hide_in_tree()
-end
-
-SLEEP_MIN_HOURS = 2
-SLEEP_MAX_SPAWN = 30
-SLEEP_MAX_REMOVE = 40
-SLEEP_SAFE_DIST = 200
-
-local function pop_factor(sq)
-	if not (sq and ini_sys:section_exist(sq) and ini_sys:r_bool_ex(sq, "common")) then return nil end
-	local get = ui_options and ui_options.get
-	if not get then return nil end
-	if sq:find("simulation") or sq:find("zombied") then return tonumber(get(POP_MUTANT)) end
-	if sq:find("sim_squad") then return tonumber(get(POP_STALKER)) end
-end
-
-local function wanted(smart, k)
-	local v = smart.respawn_params and smart.respawn_params[k]
-	if not (v and v.num and v.squads and v.squads[1]) then return nil end
-	local f = pop_factor(v.squads[1])
-	if not f then return nil end
-	local n = tonumber(xr_logic.pick_section_from_condlist(db.actor, smart, v.num) or 0) or 0
-	return math.floor(n * f + 0.5)
-end
-
-local function protected_ids()
-	local ids = {}
-	local function walk(t, d)
-		if d > 4 or type(t) ~= "table" then return end
-		for _, v in pairs(t) do
-			if type(v) == "number" then ids[v] = true elseif type(v) == "table" then walk(v, d + 1) end
-		end
-	end
-	local ok, tm = pcall(function() return task_manager.get_task_manager() end)
-	if ok and tm then walk(tm.task_info, 0) end
-	local cs = axr_companions and axr_companions.companion_squads
-	if cs then for id in pairs(cs) do ids[id] = true end end
-	return ids
-end
-
-local function squad_safe(squad, prot, apos, alvl)
-	if not squad or squad.online then return false end
-	if prot[squad.id] then return false end
-	if get_object_story_id and get_object_story_id(squad.id) then return false end
-	if squad.player_id == "actor" then return false end
-	for m in squad:squad_members() do
-		if prot[m.id] then return false end
-		local se = m.object or alife_object(m.id)
-		if se and se.online then return false end
-	end
-	if alvl and level_of(squad) == alvl and squad.position and squad.position:distance_to(apos) < SLEEP_SAFE_DIST then return false end
-	return true
-end
-
-local function trim()
-	local prot = protected_ids()
-	local apos = db.actor:position()
-	local alvl = level_of(alife():actor())
-	local groups = {}
-	for id, squad in pairs(SIMBOARD and SIMBOARD.squads or {}) do
-		local sid, k = squad.respawn_point_id, squad.respawn_point_prop_section
-		if sid and k then
-			local key = sid .. "|" .. k
-			local g = groups[key]
-			if not g then g = { sid = sid, k = k, list = {} }; groups[key] = g end
-			g.list[#g.list + 1] = squad
-		end
-	end
-	local removed = 0
-	for _, g in pairs(groups) do
-		if removed >= SLEEP_MAX_REMOVE then break end
-		local smart = alife_object(g.sid)
-		local want = smart and not (smart.props and (smart.props.base or 0) > 0) and wanted(smart, g.k)
-		local have = smart and smart.already_spawned and smart.already_spawned[g.k] and smart.already_spawned[g.k].num
-		if want and have and have > want then
-			local extra = have - want
-			for _, squad in ipairs(g.list) do
-				if extra <= 0 or removed >= SLEEP_MAX_REMOVE then break end
-				if squad_safe(squad, prot, apos, alvl) and pcall(squad.remove_squad, squad) then
-					extra = extra - 1
-					removed = removed + 1
-				end
-			end
-		end
-	end
-	return removed
-end
-
-local function fill()
-	local spawned = 0
-	local before = 0
-	for _ in pairs(SIMBOARD.squads) do before = before + 1 end
-	for pass = 1, 5 do
-		for _, s in pairs(SIMBOARD.smarts or {}) do
-			local smart = s.smrt
-			if smart and smart.respawn_params and smart.already_spawned and smart.try_respawn then
-				smart.last_respawn_update = nil
-				pcall(smart.try_respawn, smart)
-			end
-			local now = 0
-			for _ in pairs(SIMBOARD.squads) do now = now + 1 end
-			spawned = now - before
-			if spawned >= SLEEP_MAX_SPAWN then return spawned end
-		end
-	end
-	return spawned
-end
-
-local function factors()
-	local get = ui_options and ui_options.get
-	if not get then return nil end
-	return tonumber(get(POP_STALKER)) or 1, tonumber(get(POP_MUTANT)) or 1
-end
-
-local function remember()
-	local st = alife_storage_manager and alife_storage_manager.get_state()
-	local fs, fm = factors()
-	if st and fs then st.rz_pop_last = { fs, fm } end
-	return st
-end
-
-local function on_first_update()
-	local st = alife_storage_manager and alife_storage_manager.get_state()
-	if st and st.rz_pop_last == nil then remember() end
-end
-
-local function actor_on_sleep(hours)
-	if not cfg.sleep then return end
-	if (tonumber(hours) or 0) < SLEEP_MIN_HOURS then return end
-	if not (db.actor and SIMBOARD and SIMBOARD.squads) then return end
-	local st = alife_storage_manager and alife_storage_manager.get_state()
-	local last = st and st.rz_pop_last
-	local fs, fm = factors()
-	if not (st and fs) then return end
-	if type(last) ~= "table" then remember() return end
-	local ls, lm = tonumber(last[1]) or fs, tonumber(last[2]) or fm
-	local down = fs < ls - 0.001 or fm < lm - 0.001
-	local up = fs > ls + 0.001 or fm > lm + 0.001
-	remember()
-	if not (down or up) then return end
-	local ok1, r, ok2, a = true, 0, true, 0
-	if down then ok1, r = pcall(trim) end
-	if up then ok2, a = pcall(fill) end
-	if not ok1 then core.warn("populace po spanku: %s", tostring(r)) end
-	if not ok2 then core.warn("populace po spanku: %s", tostring(a)) end
-	if core.DEBUG then core.log("populace po spanku: odebrano %s, pribylo %s skupin", tostring(r), tostring(a)) end
-end
-
-local zcp_warned = false
 function load()
 	local g = core.page(PAGE)
-	cfg.on = g("enabled") == true
-	local d = PRESETS[DEFAULT]
-	for _, k in ipairs({ "st_pop", "mu_pop", "st_size", "st_var", "mu_size", "mu_var", "st_random_ch", "mu_random_ch" }) do
-		cfg[k] = tonumber(g(k)) or d[k]
-	end
-	cfg.st_random = g("st_random") == true
-	cfg.mu_random = g("mu_random") == true
-	cfg.sleep = g("sleep") ~= false
-
 	cfg.rl = g("rl_enabled") == true
 	cfg.rl_max = tonumber(g("rl_max")) or 2
 	cfg.rl_bases = g("rl_bases") ~= false
@@ -544,19 +143,10 @@ function load()
 	end
 	restricted_cache, tier_cache = {}, {}
 	if cfg.rl then patch() end
-
-	if cfg.on then
-		patch()
-		if zcp_present() and not zcp_warned then zcp_warned = true; core.warn("populace: je nainstalovany i Zone Customization Project - nastaveni se mohou nasobit") end
-	end
-	core.log("populace: %s, hodnosti na zacatku: %s", cfg.on and "zapnuto" or "vypnuto", cfg.rl and ("max " .. cfg.rl_max) or "vypnuto")
+	core.log("hodnosti na zacatku: %s", cfg.rl and ("max " .. cfg.rl_max) or "vypnuto")
 end
 
 function on_game_start()
-	install_get()
-	install_hide()
 	core.on_change(load)
 	load()
-	RegisterScriptCallback("actor_on_sleep", actor_on_sleep)
-	RegisterScriptCallback("actor_on_first_update", on_first_update)
 end

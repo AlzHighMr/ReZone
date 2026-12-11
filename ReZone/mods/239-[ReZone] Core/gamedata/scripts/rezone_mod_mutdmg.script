@@ -14,15 +14,20 @@ local function actor_on_before_hit(shit, bone_id, flags)
 	if m then shit.power = shit.power * m end
 end
 
+local function after_calcs(shit, target, bone_id)
+	if not (target and target:id() == AC_ID) then return end
+	actor_on_before_hit(shit, bone_id)
+end
+
+local cb_name = nil
 local function set_registered(on)
-	if on == registered then return end
-	registered = on
-	if on then
-		RegisterScriptCallback("actor_on_before_hit", actor_on_before_hit)
-	else
-		UnregisterScriptCallback("actor_on_before_hit", actor_on_before_hit)
-	end
-	core.log("sila utoku mutantu: %s", on and "zapnuto" or "vypnuto")
+	local want = on and (((tonumber(rawget(_G, "MODDED_EXES_VERSION")) or 0) >= 20230805) and "on_before_hit_after_calcs" or "actor_on_before_hit") or nil
+	if want == cb_name then return end
+	if cb_name then UnregisterScriptCallback(cb_name, cb_name == "actor_on_before_hit" and actor_on_before_hit or after_calcs) end
+	cb_name = want
+	registered = want ~= nil
+	if want then RegisterScriptCallback(want, want == "actor_on_before_hit" and actor_on_before_hit or after_calcs) end
+	core.log("sila utoku mutantu: %s", want and "zapnuto" or "vypnuto")
 end
 
 function load()

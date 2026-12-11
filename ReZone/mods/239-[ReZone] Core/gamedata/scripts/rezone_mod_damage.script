@@ -27,7 +27,12 @@ local function actor_on_before_hit(shit, bone_id, flags)
 	if not m then return end
 	local p = shit.power
 	if m > 1 and BLEED[shit.type] and db.actor then
-		pend = { h = db.actor.health, m = m, t = time_global(), ty = shit.type }
+		if pend then
+			if m > pend.m then pend.m = m end
+			pend.t = time_global()
+		else
+			pend = { h = db.actor.health, m = m, t = time_global(), ty = shit.type }
+		end
 		if core.debug_on() then
 			core.log("poskozeni hrace: %s %.3f, zdravi x %.2f po zasahu, krvaceni beze zmeny (kost %s)", HIT_NAME[shit.type] or tostring(shit.type), p, m, tostring(bone_id))
 		end
@@ -39,15 +44,18 @@ local function actor_on_before_hit(shit, bone_id, flags)
 	end
 end
 
-local function actor_on_hit(obj, amount, dir, who, bone)
+local function settle()
 	local q = pend
-	pend = nil
-	if not q or time_global() - q.t > 300 then return end
+	if not q then return end
 	local a = db.actor
-	if not (a and a:alive()) then return end
-	if get_console_cmd(1, "g_god") then return end
+	if not (a and a:alive()) then pend = nil return end
 	local lost = q.h - a.health
-	if lost <= 0 then return end
+	if lost <= 0 then
+		if time_global() - q.t > 600 then pend = nil end
+		return
+	end
+	pend = nil
+	if get_console_cmd(1, "g_god") then return end
 	local extra = lost * (q.m - 1)
 	a:change_health(-extra)
 	if core.debug_on() then
@@ -92,18 +100,41 @@ local function set_rad(on)
 	end
 end
 
+local function after_calcs(shit, target, bone_id)
+	if not (shit and target and shit.power > 0) or target:id() ~= AC_ID then return end
+	local m = by_type[shit.type]
+	if not m then return end
+	local p = shit.power
+	shit.power = p * m
+	if core.debug_on() then
+		core.log("poskozeni hrace: %s %.3f x %.2f = %.3f po vypoctu brneni (kost %s)", HIT_NAME[shit.type] or tostring(shit.type), p, m, shit.power, tostring(bone_id))
+	end
+end
+
+local function has_after_calcs()
+	return (tonumber(rawget(_G, "MODDED_EXES_VERSION")) or 0) >= 20230805
+end
+
+local mode = nil
 local function set_registered(on)
-	if on == registered then return end
-	registered = on
-	if on then
-		RegisterScriptCallback("actor_on_before_hit", actor_on_before_hit)
-		RegisterScriptCallback("actor_on_hit_callback", actor_on_hit)
-	else
+	local want = on and (has_after_calcs() and "calcs" or "hit") or nil
+	if want == mode then return end
+	if mode == "calcs" then
+		UnregisterScriptCallback("on_before_hit_after_calcs", after_calcs)
+	elseif mode == "hit" then
 		UnregisterScriptCallback("actor_on_before_hit", actor_on_before_hit)
-		UnregisterScriptCallback("actor_on_hit_callback", actor_on_hit)
+		UnregisterScriptCallback("actor_on_update", settle)
 		pend = nil
 	end
-	core.log("poskozeni hrace: %s", on and "zapnuto" or "vse x1, vypnuto")
+	mode = want
+	registered = want ~= nil
+	if want == "calcs" then
+		RegisterScriptCallback("on_before_hit_after_calcs", after_calcs)
+	elseif want == "hit" then
+		RegisterScriptCallback("actor_on_before_hit", actor_on_before_hit)
+		RegisterScriptCallback("actor_on_update", settle)
+	end
+	core.log("poskozeni hrace: %s", want == "calcs" and "zapnuto (po vypoctu brneni)" or (want == "hit" and "zapnuto" or "vse x1, vypnuto"))
 end
 
 function load()

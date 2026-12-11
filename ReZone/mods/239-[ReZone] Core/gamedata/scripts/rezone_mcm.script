@@ -1,4 +1,4 @@
-VERSION = "2.6.97"
+VERSION = "2.7.1"
 
 ROOT = "rezone"
 TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_other"
@@ -9,7 +9,7 @@ PAGE_TAB = {
 	rz_trade = TAB_ECO, rz_prices = TAB_ECO, rz_loot = TAB_ECO, rz_af = TAB_ECO,
 	rz_ball = TAB_COMBAT, rz_wpnwear = TAB_COMBAT, rz_mutdmg = TAB_COMBAT, rz_vision = TAB_COMBAT,
 	rz_pdmg = TAB_RES, rz_sthp = TAB_RES, rz_muthp = TAB_RES,
-	rz_pop = TAB_WORLD, rz_walk = TAB_WORLD, rz_afsp = TAB_WORLD, rz_hunt = TAB_WORLD, rz_ranks = TAB_WORLD, rz_secrets = TAB_WORLD,
+	rz_pop = TAB_WORLD, rz_afsp = TAB_WORLD, rz_hunt = TAB_WORLD, rz_ranks = TAB_WORLD, rz_secrets = TAB_WORLD,
 	rz_fx = TAB_OT, rz_hud = TAB_OT, rz_binoc = TAB_OT, rz_pda = TAB_OT, rz_menu = TAB_OT, rz_debug = TAB_OT,
 }
 
@@ -21,7 +21,7 @@ local OLD_TAB = {
 	rz_trade = "rz_gameplay", rz_prices = "rz_gameplay", rz_loot = "rz_gameplay",
 	rz_ball = "rz_gameplay", rz_vision = "rz_gameplay", rz_afsp = "rz_gameplay",
 	rz_pdmg = "rz_health", rz_sthp = "rz_health", rz_muthp = "rz_health", rz_mutdmg = "rz_health", rz_af = "rz_health",
-	rz_pop = "rz_population", rz_walk = "rz_population",
+	rz_pop = "rz_population",
 }
 
 MUTANT_SPECIES = {
@@ -294,78 +294,18 @@ end
 
 local function gp_population()
 	local P = rezone_mod_population
-	local d = P.PRESETS[P.DEFAULT]
-	local content = {}
-	for i = 1, #P.NAMES do content[#content + 1] = { i, "rz_pop_p_" .. P.NAMES[i] } end
-	local function tr(id, min, max, step) return track(id, d[id], min, max, step, "rz_pop_" .. id) end
 	local gr = {
 		slide("ui_mcm_rz_pop_title"),
-		desc("d", "ui_mcm_rz_pop_info"),
-		line("l1"),
-		check("enabled", false, "rz_pop_enabled"),
-		{ id = "preset", type = "preset", val = 2, def = P.DEFAULT, content = content, presets = P.PRESETS, hint = "rz_pop_preset" },
-		desc("pn", "ui_mcm_rz_pop_preset_note", CLR_NOTE),
-		line("l2"),
-		desc("dz", "ui_mcm_rz_pop_zone"),
-		tr("st_pop", 0, 3, 0.05),
-		tr("mu_pop", 0, 3, 0.05),
-		check("sleep", true, "rz_pop_sleep"),
-		line("l3"),
-		desc("ds", "ui_mcm_rz_pop_stalkers"),
-		tr("st_size", 0.5, 3, 0.05),
-		tr("st_var", 0, 1, 0.05),
-		check("st_random", d.st_random, "rz_pop_st_random"),
-		tr("st_random_ch", 1, 100, 1),
-		line("l4"),
-		desc("dm", "ui_mcm_rz_pop_mutants"),
-		tr("mu_size", 0.5, 3, 0.05),
-		tr("mu_var", 0, 1, 0.05),
-		check("mu_random", d.mu_random, "rz_pop_mu_random"),
-		tr("mu_random_ch", 1, 100, 1),
-		line("l5"),
 		desc("dr", "ui_mcm_rz_pop_rl"),
+		line("l1"),
 		check("rl_enabled", false, "rz_pop_rl_enabled"),
 		{ id = "rl_max", type = "list", val = 2, def = 2, hint = "rz_pop_rl_max",
 		  content = { { 1, "rz_pop_rl_max_1" }, { 2, "rz_pop_rl_max_2" }, { 3, "rz_pop_rl_max_3" } } },
 		check("rl_bases", true, "rz_pop_rl_bases"),
 	}
 	for _, l in ipairs(P.RL_LEVELS) do gr[#gr + 1] = check(l[1], l[3], "rz_pop_" .. l[1]) end
-	if P.zcp_present() then
-		gr[#gr + 1] = line("l6")
-		gr[#gr + 1] = desc("zcp", "ui_mcm_rz_pop_zcp_warn", { 255, 230, 150, 80 })
-	end
 	return page("rz_pop", gr)
 end
-
-local function gp_wander()
-	local W = rezone_mod_wander
-	local gr = {
-		slide("ui_mcm_rz_walk_title"),
-		desc("d", "ui_mcm_rz_walk_info"),
-		line("l1"),
-		check("enabled", false, "rz_walk_enabled"),
-		track("max_squads", 2, 1, 6, 1, "rz_walk_max_squads"),
-		track("interval", 45, 10, 240, 5, "rz_walk_interval"),
-		{ id = "size", type = "list", val = 2, def = 2, hint = "rz_walk_size",
-		  content = { { 1, "rz_walk_size_1" }, { 2, "rz_walk_size_2" }, { 3, "rz_walk_size_3" } } },
-		track("lifetime", 8, 1, 24, 1, "rz_walk_lifetime"),
-		track("radius", 120, 60, 250, 10, "rz_walk_radius"),
-		line("l2"),
-		check("day_only", true, "rz_walk_day_only"),
-		track("day_start", 6, 0, 23, 1, "rz_walk_day_start"),
-		track("day_end", 20, 0, 23, 1, "rz_walk_day_end"),
-		check("wipe", true, "rz_walk_wipe"),
-		line("l3"),
-		desc("df", "ui_mcm_rz_walk_factions"),
-		check("native", true, "rz_walk_native"),
-	}
-	for _, f in ipairs(W.FACTIONS) do gr[#gr + 1] = check(f[2], f[3], "rz_walk_" .. f[2]) end
-	gr[#gr + 1] = line("l4")
-	gr[#gr + 1] = desc("dl", "ui_mcm_rz_walk_levels")
-	for _, l in ipairs(W.LEVELS) do gr[#gr + 1] = check("lv_" .. l[2], l[3], "rz_walk_lv_" .. l[2]) end
-	return page("rz_walk", gr)
-end
-
 local function hp_artefacts()
 	return page("rz_af", {
 		slide("ui_mcm_menu_rzaf"),
@@ -780,8 +720,6 @@ function build_tree()
 	add(combat, true, gp_vision)
 
 	add(world, rezone_mod_population, gp_population)
-	if rezone_mod_wander then rezone_mod_wander.read_cfg() end
-	add(world, rezone_mod_wander, gp_wander)
 	add(world, rezone_mod_afspawn, gp_afspawn)
 	add(world, rezone_mod_hunt, gp_hunt)
 	add(world, rezone_mod_ranks, gp_ranks)

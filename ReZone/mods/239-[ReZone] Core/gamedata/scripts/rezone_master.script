@@ -11,7 +11,7 @@ NAMES = { [0] = "custom", [1] = "cop", [2] = "trilogy", [3] = "hardcore" }
 PAGES = {
 	"rz_trade", "rz_loot",
 	"rz_ball", "rz_wpnwear", "rz_pdmg", "rz_sthp", "rz_muthp", "rz_mutdmg", "rz_vision",
-	"rz_pop", "rz_walk", "rz_afsp", "rz_hunt",
+	"rz_pop", "rz_afsp", "rz_hunt",
 	"rz_af",
 }
 
@@ -21,17 +21,17 @@ end
 
 local MAP = {
 
-	[1] = { ball = 0, pdmg = 1, loot = 2, efth = 5, afsp = 2, pop = 2, rl = true,
+	[1] = { ball = 0, pdmg = 1, loot = 2, efth = 5, afsp = 2, rl = true,
 	        tough = 1.0, mut = 1.0, mutdmg = 0.85, vis = { 0.5, 0.5, 0.15 },
 	        wear = 0.25, pl_wear = 0.6, parts_loot = 1.25, dis_yield = 0.6, wpn = 0.5,
 	        stock = false, buy = 40, punish = 0.75, risk = 0.75 },
 
-	[2] = { ball = 1, pdmg = 3, loot = 2, efth = 2, afsp = 3, pop = 3, rl = true,
+	[2] = { ball = 1, pdmg = 3, loot = 2, efth = 2, afsp = 3, rl = true,
 	        tough = 1.0, mut = 1.0, mutdmg = 1.0, vis = { 0.25, 0.25, 0.1 },
 	        wear = 0.5, pl_wear = 1.0, parts_loot = 1.0, dis_yield = 0.5, wpn = 1.0,
 	        stock = false, buy = 60, punish = 1.0, risk = 1.0 },
 
-	[3] = { ball = 2, pdmg = 4, loot = 3, efth = 4, afsp = 4, pop = 4, rl = false,
+	[3] = { ball = 2, pdmg = 4, loot = 3, efth = 4, afsp = 4, rl = false,
 	        tough = 1.2, mut = 1.3, mutdmg = 1.25, vis = { 0, 0, 0 },
 	        wear = 1.0, pl_wear = 1.2, parts_loot = 0.75, dis_yield = 0.4, wpn = 1.3,
 	        stock = true, buy = 75, punish = 1.5, risk = 1.25 },
@@ -46,12 +46,6 @@ local function build(id)
 	if not m then return {} end
 	local s = {}
 
-	local P = rezone_mod_population
-	if P and P.PRESETS and P.PRESETS[m.pop] then
-		s["rz_world/rz_pop/enabled"] = true
-		s["rz_world/rz_pop/preset"] = m.pop
-		copy_into(s, "rz_world/rz_pop/", P.PRESETS[m.pop])
-	end
 	s["rz_world/rz_pop/rl_enabled"] = m.rl
 
 	s["rz_combat/rz_ball/enabled"] = true
@@ -100,7 +94,6 @@ local function build(id)
 	s["rz_econ/rz_af/punish_chance"] = m.punish
 	s["rz_econ/rz_af/punish_strength"] = m.punish
 
-	s["rz_world/rz_walk/enabled"] = false
 	s["rz_world/rz_hunt/risk"] = m.risk
 
 	s["!efth/efth_gen/difficulty"] = m.efth
