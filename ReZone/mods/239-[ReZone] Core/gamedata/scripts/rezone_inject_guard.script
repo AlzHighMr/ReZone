@@ -1,0 +1,71 @@
+local last = {}
+local patched = false
+local LIMIT = 100
+local KEEP = 10
+
+local function dbg(fmt, ...)
+	if rezone_core and rezone_core.debug_on and rezone_core.debug_on() then rezone_core.log(fmt, ...) end
+end
+
+local function patch()
+	if patched then return end
+	local ta = rawget(_G, "trader_autoinject")
+	if type(ta) ~= "table" or type(ta.timed_update) ~= "function" then return end
+	patched = true
+	local orig = ta.timed_update
+	ta.timed_update = function(npc, ...)
+		local id = npc and npc.id and npc:id()
+		if id then
+			local now = game.get_game_time()
+			local hours = game_difficulties.get_eco_factor("restock") or 24
+			local t = last[id]
+			if t and now:diffSec(t) < hours * 3600 then return true end
+			last[id] = now
+		end
+		return orig(npc, ...)
+	end
+end
+
+local function clean_floods()
+	local sim = alife()
+	if not sim then return end
+	local by = {}
+	for id = 1, 65534 do
+		local se = sim:object(id)
+		local pid = se and se.parent_id
+		if pid and pid ~= 65535 and pid ~= 0 then
+			local p = by[pid]
+			if not p then p = {} by[pid] = p end
+			local sec = se:section_name()
+			local l = p[sec]
+			if not l then l = {} p[sec] = l end
+			l[#l + 1] = id
+		end
+	end
+	local n = 0
+	for pid, secs in pairs(by) do
+		local owner = sim:object(pid)
+		if owner and IsStalker(nil, owner:clsid()) then
+			for sec, ids in pairs(secs) do
+				if #ids > LIMIT then
+					for i = KEEP + 1, #ids do
+						local se = sim:object(ids[i])
+						if se then
+							sim:release(se, true)
+							n = n + 1
+						end
+					end
+					dbg("obchod: %s mel %s x %s, nadbytek odstranen", owner:name(), #ids, sec)
+				end
+			end
+		end
+	end
+	return n
+end
+
+function on_game_start()
+	RegisterScriptCallback("actor_on_first_update", function()
+		pcall(patch)
+		pcall(clean_floods)
+	end)
+end
