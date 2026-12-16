@@ -29,13 +29,30 @@ local MAP = {
 	[2] = { ball = 1, pdmg = 3, loot = 2, efth = 2, afsp = 3, rl = true,
 	        tough = 1.0, mut = 1.0, mutdmg = 1.0, vis = { 0.25, 0.25, 0.1 },
 	        wear = 0.5, pl_wear = 1.0, parts_loot = 1.0, dis_yield = 0.5, wpn = 1.0,
-	        stock = false, buy = 60, punish = 1.0, risk = 1.0 },
+	        stock = true, buy = 60, punish = 1.0, risk = 1.0 },
 
 	[3] = { ball = 2, pdmg = 4, loot = 3, efth = 4, afsp = 4, rl = false,
 	        tough = 1.2, mut = 1.3, mutdmg = 1.25, vis = { 0, 0, 0 },
 	        wear = 1.0, pl_wear = 1.2, parts_loot = 0.75, dis_yield = 0.4, wpn = 1.3,
 	        stock = true, buy = 75, punish = 1.5, risk = 1.25 },
 }
+
+local STOCK = {
+	[2] = { st_guns = 5, st_snipers = 2, st_pistols = 5, st_melee = 2, st_explosives = 8, st_attach = 4, st_outfits = 4, st_helmets = 2,
+	        st_backpacks = 2, st_mags = 8, st_food = 20, st_meds = 20, st_repair = 15, st_ammo = 80, st_random = 25 },
+	[3] = { st_guns = 3, st_snipers = 1, st_pistols = 3, st_melee = 1, st_explosives = 4, st_attach = 2, st_outfits = 3, st_helmets = 1,
+	        st_backpacks = 1, st_mags = 4, st_food = 12, st_meds = 10, st_repair = 8, st_ammo = 50, st_random = 30 },
+}
+
+local function stock_limits(id)
+	local t = STOCK[id]
+	if t then return t end
+	local S = rezone_mod_stock
+	if not (S and S.GROUPS) then return {} end
+	t = { st_ammo = S.AMMO_DEFAULT, st_random = S.RANDOM_DEFAULT }
+	for _, it in ipairs(S.GROUPS) do t[it[1]] = it[2] end
+	return t
+end
 
 local function differs(a)
 	return math.abs(a - 1) > 0.001
@@ -77,6 +94,7 @@ local function build(id)
 
 	s["rz_econ/rz_trade/enabled"] = true
 	s["rz_econ/rz_trade/stock"] = m.stock
+	copy_into(s, "rz_econ/rz_trade/", stock_limits(id))
 	s["rz_econ/rz_trade/buy_cond"] = m.buy
 	s["rz_econ/rz_trade/helm_no_sell"] = false
 	s["rz_econ/rz_trade/helm_no_buy"] = false

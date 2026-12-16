@@ -462,6 +462,9 @@
 	<string id="ui_mcm_rz_st_guns">
 		<text>Rifles, SMGs, shotguns</text>
 	</string>
+	<string id="ui_mcm_rz_st_snipers">
+		<text>Sniper rifles</text>
+	</string>
 	<string id="ui_mcm_rz_st_pistols">
 		<text>Pistols</text>
 	</string>
@@ -502,7 +505,7 @@
 		<text>Randomness (± % of the limit)</text>
 	</string>
 	<string id="ui_mcm_rz_stock_note">
-		<text>Items are counted per piece (ammo boxes, packs). Items you sold are not limited until the next restock.</text>
+		<text>Items are counted per piece (ammo boxes, packs). Items you sold are not limited until the next restock. In a "Play like GAMMA" game traders do not sell weapons, suits and helmets, so the limits of those groups do nothing.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_ball">
 		<text>Ballistics and toughness</text>
@@ -586,7 +589,7 @@
 		<text>Sets all hit types at once, fine-tune afterwards.</text>
 	</string>
 	<string id="ui_mcm_rz_pdmg_cop_note">
-		<text>All damage you take is set only here. Easy (Call of Pripyat): bullets x0.45, mutants x1 (as in CoP), falls and blows x0.75, explosions x0.3, fire x0.65, anomalies and psi x0.75, radiation x0.75 (drains health slower). Medium (Anomaly): bullets x0.7. Hard (Hardcore): everything stronger. Everything at 1 = vanilla.</text>
+		<text>All damage you take is set only here. Easy (Call of Pripyat): bullets x0.4, mutants x1 (as in CoP), falls and blows x0.75, explosions x0.3, fire x0.65, anomalies and psi x0.75, radiation x0.75 (drains health slower). Medium (Anomaly): bullets x0.6. Hard (Hardcore): bullets x1.2, everything else stronger. Everything at 1 = vanilla.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_menu">
 		<text>Main menu</text>
@@ -643,13 +646,13 @@
 		<text>Hard (Hardcore)</text>
 	</string>
 	<string id="ui_mcm_rz_master_cop_info">
-		<text>Easy (Call of Pripyat): CoP ballistics and armor, realistic head hits, low wear of suits (0.25), weapons and parts (0.5) and plates (0.6), CoP player damage (bullets x0.45, anomalies x0.75, radiation x0.75), mutants hit 15 % softer, NPCs see you worse through vegetation (stalkers 0.5, mutants 0.15), weaker artefact penalties, more ammo materials, traders buy from 40 % condition, CoP field artefacts, no strong stalkers early on, EFTH difficulty Call of Pripyat. Zone population: Calm Zone.</text>
+		<text>Easy (Call of Pripyat): CoP ballistics and armor, realistic head hits, low wear of suits (0.25), weapons and parts (0.5) and plates (0.6), CoP player damage (bullets x0.4, anomalies x0.75, radiation x0.75), mutants hit 15 % softer, NPCs see you worse through vegetation (stalkers 0.5, mutants 0.15), weaker artefact penalties, more ammo materials, traders buy from 40 % condition, CoP field artefacts, no strong stalkers early on, EFTH difficulty Call of Pripyat. Zone population: Calm Zone.</text>
 	</string>
 	<string id="ui_mcm_rz_master_trilogy_info">
-		<text>Medium (Anomaly): Anomaly ballistics and armor, bullets x0.7, suit wear 0.5, weapons and parts unchanged, prices and trade like vanilla Anomaly without stock limits, traders buy from 60 % condition, vanilla mutants and artefact penalties, NPCs see you a bit worse through vegetation, Anomaly field artefacts, no strong stalkers early on, EFTH difficulty Normal. Zone population: Living Zone.</text>
+		<text>Medium (Anomaly): Anomaly ballistics and armor, bullets x0.6, suit wear 0.5, weapons and parts unchanged, vanilla Anomaly prices, mildly limited trader stock, traders buy from 60 % condition, vanilla mutants and artefact penalties, NPCs see you a bit worse through vegetation, Anomaly field artefacts, no strong stalkers early on, EFTH difficulty Normal. Zone population: Living Zone.</text>
 	</string>
 	<string id="ui_mcm_rz_master_hardcore_info">
-		<text>Hard (Hardcore): bullets x1.5 and everything stronger, stalkers 20 % and mutants 30 % tougher, mutants hit 25 % harder, lethal headshots and armor breaking, full suit wear, faster weapon (1.3) and plate (1.2) wear, stronger artefact penalties, limited stock, traders buy from 75 % condition, little usable loot and materials, NPCs see you like in Anomaly, Hardcore field artefacts, EFTH difficulty Hardcore. Zone population: Dangerous Zone.</text>
+		<text>Hard (Hardcore): bullets x1.2 and everything else stronger, stalkers 20 % and mutants 30 % tougher, mutants hit 25 % harder, lethal headshots and armor breaking, full suit wear, faster weapon (1.3) and plate (1.2) wear, stronger artefact penalties, limited stock, traders buy from 75 % condition, little usable loot and materials, NPCs see you like in Anomaly, Hardcore field artefacts, EFTH difficulty Hardcore. Zone population: Dangerous Zone.</text>
 	</string>
 	<string id="ui_mcm_rz_master_note">
 		<text>All options the preset changes are marked right after you pick it and saved on Apply. Afterwards you can fine-tune anything by hand. Every page the preset controls has a Restore from difficulty button at the bottom - it restores just that page. Prices, helmets, effects, HUD and stashes are never changed by a preset.</text>

@@ -3,6 +3,7 @@ local PAGE = rezone_mcm.path("rz_trade")
 
 GROUPS = {
 	{ "st_guns",       4 },
+	{ "st_snipers",    1 },
 	{ "st_pistols",    3 },
 	{ "st_melee",      2 },
 	{ "st_explosives", 7 },
@@ -20,7 +21,7 @@ RANDOM_DEFAULT = 20
 
 local cfg = { on = false }
 
-local LONG = { w_rifle = true, w_smg = true, w_shotgun = true, w_sniper = true, w_explosive = true }
+local LONG = { w_rifle = true, w_smg = true, w_shotgun = true, w_explosive = true }
 local EXPLOSIVE_CLS = { G_F1 = true, G_F1_S = true, G_RGD5 = true, G_RGD5_S = true,
                         S_M209 = true, S_VOG25 = true, S_OG7B = true }
 local FOOD = { i_food = true, i_drink = true, i_mutant_cooked = true }
@@ -41,6 +42,8 @@ function group_of(sec)
 		g = "st_mags"
 	elseif EXPLOSIVE_CLS[cls] then
 		g = "st_explosives"
+	elseif kind == "w_sniper" then
+		g = "st_snipers"
 	elseif LONG[kind] then
 		g = "st_guns"
 	elseif kind == "w_pistol" then
