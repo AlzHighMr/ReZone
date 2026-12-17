@@ -38,7 +38,7 @@ function trade_init(npc, cfg)
 			local con = itm:condition()
 			if (con >= 0.99) then
 
-				itm:set_condition(math.random(35,98)/100)
+				itm:set_condition(math.random(43,98)/100)
 			end
 		end
 	end
@@ -167,7 +167,7 @@ function update(npc, itm, force_refresh)
 			local con = itm:condition()
 			if (con >= 0.99) then
 
-				itm:set_condition(math.random(70,99)/100)
+				itm:set_condition(math.random(78,99)/100)
 			end
 		end
 	end
