@@ -549,6 +549,10 @@ table.dbt tr[data-item]:hover td { background: #1a1a1a; }
 }
 @media (max-width: 600px) { .rcard .hd { flex-wrap: wrap; } .rcard .badge { white-space: normal; margin-left: 0; } }
 @media (max-width: 900px) { .ab-in { min-width: 0; } .ab-tabs { min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; } .ab-tabs::-webkit-scrollbar { display: none; } }
+.trtiers { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
+.trtiers button { background: var(--panel); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 5px 10px; font: 14px var(--body); cursor: pointer; }
+.trtiers button:hover { color: var(--text); border-color: var(--muted); }
+.trtiers button.on { color: var(--bg); background: var(--amber); border-color: var(--amber); font-weight: 600; }
 </style>
 <style>
 .nv-idl { margin: -4px 0 10px; font: 12.5px/1.4 "JetBrains Mono", Consolas, monospace; color: #96938b; }
@@ -1658,12 +1662,8 @@ function dbRender() {
   if (st.cat === 'obchod') {
     var tr = st.sub && DB.traders.filter(function (t) { return t.id === st.sub; })[0];
     crumb('#db-crumb', tr ? [['Databáze', '#db'], ['Obchodníci', '#db/obchod'], [tr.name]] : [['Databáze', '#db'], ['Obchodníci']]);
-    var ss = $('#db-sort');
-    if (tr && tr.tiers.length > 1) {
-      if (st.trFor !== tr.id) { st.trFor = tr.id; st.trTier = ''; }
-      ss.innerHTML = '<option value="">Všechny stupně zásob</option><optgroup label="Dostupné na stupni">' + tr.tiers.map(function (x, n) { return '<option value="le:' + n + '">' + (n + 1) + ' – ' + esc(x) + '</option>'; }).join('') + '</optgroup><optgroup label="Nové od stupně">' + tr.tiers.map(function (x, n) { return '<option value="eq:' + n + '">jen nové: ' + (n + 1) + ' – ' + esc(x) + '</option>'; }).join('') + '</optgroup>';
-      ss.value = st.trTier || ''; ss.hidden = false;
-    } else { ss.innerHTML = ''; ss.hidden = true; st.trTier = ''; }
+    var ss = $('#db-sort'); ss.innerHTML = ''; ss.hidden = true;
+    if (!tr || st.trFor !== tr.id) { st.trFor = tr ? tr.id : null; st.trSel = {}; }
     trRender(); dbSide(); return;
   }
   if (st.cat === 'fav') crumb('#db-crumb', [['Databáze', '#db'], ['Oblíbené']]);
@@ -1770,11 +1770,14 @@ function trRender() {
     }).join('') + '</table></div></div>';
     $('#db-count').textContent = tl.length + ' obchodníků';
   } else {
-    var tf = st.trTier ? st.trTier.split(':') : null;
-    var l = t.items.filter(function (x) { return (!q || nmOf(x[0]).toLowerCase().indexOf(q) >= 0) && (!tf || (tf[0] === 'eq' ? x[1] === +tf[1] : x[1] <= +tf[1])); }), g = {};
+    var tsel = st.trSel || {}, tany = Object.keys(tsel).length > 0;
+    var l = t.items.filter(function (x) { return (!q || nmOf(x[0]).toLowerCase().indexOf(q) >= 0) && (!tany || tsel[x[1]]); }), g = {};
     l.forEach(function (x) { var k = trGroup(x[0]); (g[k] = g[k] || []).push(x); });
     h = '<div class="selpage"><p><a href="#db/obchod">← Všichni obchodníci</a></p><h3>' + esc(t.name) + '</h3><p>' + esc(t.where) + ' · ' + esc(t.fac) + '</p>';
-    if (t.tiers.length > 1) h += '<p class="dh">Stupně zásob: ' + t.tiers.map(function (x, n) { return (n + 1) + ' – ' + esc(x); }).join(' · ') + '. Vyšší stupeň má i všechno z nižších.</p>';
+    var trep = t.tiers.every(function (x) { return x === 'od začátku' || /^pověst \d+$/.test(x); });
+    var tlv = function (x, n) { var m = /^pověst (\d+)$/.exec(x); return 'Level zásob ' + (n + 1) + ' (' + (m ? m[1] : x === 'od začátku' && trep ? '0' : esc(x)) + ')'; };
+    if (t.tiers.length > 1) h += '<p class="dh">' + (trep ? 'Číslo v závorce je potřebná pověst u frakce obchodníka. ' : '') + 'Vyšší level zásob má i všechno z nižších. Tlačítky zobrazíš jen to, co na vybraných levelech přibude.</p>' +
+      '<div class="trtiers"><button type="button" data-trt="all"' + (tany ? '' : ' class="on"') + '>Vše</button>' + t.tiers.map(function (x, n) { return '<button type="button" data-trt="' + n + '"' + (tsel[n] ? ' class="on"' : '') + '>' + tlv(x, n) + '</button>'; }).join('') + '</div>';
     TRG.forEach(function (k) {
       var a = g[k[0]]; if (!a) return;
       a.sort(function (x, y) { return x[1] - y[1] || nmOf(x[0]).localeCompare(nmOf(y[0]), 'cs'); });
@@ -1912,8 +1915,10 @@ function route() {
 window.addEventListener('hashchange', function () { if (!$('#idlg').hidden) closeDetail(); route(); });
 $('#db-filter').addEventListener('input', function (e) { st.q = e.target.value; dbRender(); });
 $('#cr-filter').addEventListener('input', function (e) { cr.q = e.target.value; crRender(); });
-$('#db-sort').addEventListener('change', function (e) { if (st.cat === 'obchod') { st.trTier = e.target.value; trRender(); return; } var v = e.target.value.split('|'); st.sort = v[0]; st.dir = +v[1] || 1; dbRender(); });
+$('#db-sort').addEventListener('change', function (e) { var v = e.target.value.split('|'); st.sort = v[0]; st.dir = +v[1] || 1; dbRender(); });
 document.addEventListener('click', function (e) {
+  var tb = e.target.closest && e.target.closest('[data-trt]');
+  if (tb) { var v = tb.getAttribute('data-trt'); st.trSel = st.trSel || {}; if (v === 'all') st.trSel = {}; else if (st.trSel[v]) delete st.trSel[v]; else st.trSel[v] = 1; var t0 = DB.traders.filter(function (x) { return x.id === st.sub; })[0]; if (t0 && Object.keys(st.trSel).length >= t0.tiers.length) st.trSel = {}; trRender(); return; }
   var b = e.target.closest('[data-fav]');
   if (b) { var id = b.dataset.fav; if (favs[id]) delete favs[id]; else favs[id] = 1; store.set('fav', favs); dbRender(); return; }
   var m = e.target.closest('.tb-views button');
