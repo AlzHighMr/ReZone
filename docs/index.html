@@ -1658,12 +1658,18 @@ function dbRender() {
   if (st.cat === 'obchod') {
     var tr = st.sub && DB.traders.filter(function (t) { return t.id === st.sub; })[0];
     crumb('#db-crumb', tr ? [['Databáze', '#db'], ['Obchodníci', '#db/obchod'], [tr.name]] : [['Databáze', '#db'], ['Obchodníci']]);
-    $('#db-sort').innerHTML = ''; trRender(); dbSide(); return;
+    var ss = $('#db-sort');
+    if (tr && tr.tiers.length > 1) {
+      if (st.trFor !== tr.id) { st.trFor = tr.id; st.trTier = ''; }
+      ss.innerHTML = '<option value="">Všechny stupně zásob</option><optgroup label="Dostupné na stupni">' + tr.tiers.map(function (x, n) { return '<option value="le:' + n + '">' + (n + 1) + ' – ' + esc(x) + '</option>'; }).join('') + '</optgroup><optgroup label="Nové od stupně">' + tr.tiers.map(function (x, n) { return '<option value="eq:' + n + '">jen nové: ' + (n + 1) + ' – ' + esc(x) + '</option>'; }).join('') + '</optgroup>';
+      ss.value = st.trTier || ''; ss.hidden = false;
+    } else { ss.innerHTML = ''; ss.hidden = true; st.trTier = ''; }
+    trRender(); dbSide(); return;
   }
   if (st.cat === 'fav') crumb('#db-crumb', [['Databáze', '#db'], ['Oblíbené']]);
   else if (c0) crumb('#db-crumb', [['Databáze', '#db'], [c0.group], [c0.title, st.sub ? '#db/' + c0.id : null]].concat(st.sub ? [[st.sub]] : []));
   var c = CATS.filter(function (x) { return x.id === st.cat; })[0] || CATS[0];
-  var sel = $('#db-sort'); sel.innerHTML = c.sort.map(function (s) {
+  var sel = $('#db-sort'); sel.hidden = false; sel.innerHTML = c.sort.map(function (s) {
     var txt = /^(name|subo)$/.test(s[0]) ? [' (A–Z)', ' (Z–A)'] : [' (nejnižší)', ' (nejvyšší)'];
     return [1, -1].map(function (d, n) { var v = s[0] + '|' + d;
       return '<option value="' + v + '"' + (s[0] === st.sort && d === st.dir ? ' selected' : '') + '>Řadit: ' + s[1] + txt[n] + '</option>'; }).join('');
@@ -1764,7 +1770,8 @@ function trRender() {
     }).join('') + '</table></div></div>';
     $('#db-count').textContent = tl.length + ' obchodníků';
   } else {
-    var l = t.items.filter(function (x) { return !q || nmOf(x[0]).toLowerCase().indexOf(q) >= 0; }), g = {};
+    var tf = st.trTier ? st.trTier.split(':') : null;
+    var l = t.items.filter(function (x) { return (!q || nmOf(x[0]).toLowerCase().indexOf(q) >= 0) && (!tf || (tf[0] === 'eq' ? x[1] === +tf[1] : x[1] <= +tf[1])); }), g = {};
     l.forEach(function (x) { var k = trGroup(x[0]); (g[k] = g[k] || []).push(x); });
     h = '<div class="selpage"><p><a href="#db/obchod">← Všichni obchodníci</a></p><h3>' + esc(t.name) + '</h3><p>' + esc(t.where) + ' · ' + esc(t.fac) + '</p>';
     if (t.tiers.length > 1) h += '<p class="dh">Stupně zásob: ' + t.tiers.map(function (x, n) { return (n + 1) + ' – ' + esc(x); }).join(' · ') + '. Vyšší stupeň má i všechno z nižších.</p>';
@@ -1905,7 +1912,7 @@ function route() {
 window.addEventListener('hashchange', function () { if (!$('#idlg').hidden) closeDetail(); route(); });
 $('#db-filter').addEventListener('input', function (e) { st.q = e.target.value; dbRender(); });
 $('#cr-filter').addEventListener('input', function (e) { cr.q = e.target.value; crRender(); });
-$('#db-sort').addEventListener('change', function (e) { var v = e.target.value.split('|'); st.sort = v[0]; st.dir = +v[1] || 1; dbRender(); });
+$('#db-sort').addEventListener('change', function (e) { if (st.cat === 'obchod') { st.trTier = e.target.value; trRender(); return; } var v = e.target.value.split('|'); st.sort = v[0]; st.dir = +v[1] || 1; dbRender(); });
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-fav]');
   if (b) { var id = b.dataset.fav; if (favs[id]) delete favs[id]; else favs[id] = 1; store.set('fav', favs); dbRender(); return; }
