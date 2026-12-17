@@ -16,8 +16,6 @@ local parameters = {
 	["sky_texture"]                      = { typ = 4, def = {"",""},   indx = 14 	                                 	  , path= "sky\\" },
 	["sun"]                              = { typ = 0, def = {""},      indx = 15 	                                 	  , ini= "environment\\suns.ltx" , empty_value= true },
 	["sun_color"]                        = { typ = 2, def = {0,0,0},   indx = 16, 	min = 0,   max = 5,    step = 0.001   },
-	["sun_longitude"]                    = { typ = 1, def = {0},       indx = 17, 	min = 0,   max = 360,  step = 1       },
-	["sun_altitude"]                     = { typ = 1, def = {0},       indx = 18, 	min = 0,   max = 360,  step = 1       },
 	["sun_shafts_intensity"]             = { typ = 1, def = {0},       indx = 19, 	min = 0,   max = 1,    step = 0.01    },
 	["thunderbolt_collection"]           = { typ = 0, def = {""},      indx = 20 	                                 	  , ini= "environment\\thunderbolt_collections.ltx" , empty_value= true },
 	["thunderbolt_duration"]             = { typ = 1, def = {0},       indx = 21, 	min = 0,   max = 1,    step = 0.01    },

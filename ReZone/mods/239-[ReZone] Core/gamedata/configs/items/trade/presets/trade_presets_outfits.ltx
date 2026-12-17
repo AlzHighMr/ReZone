@@ -45,6 +45,25 @@ helm_metro                        = 1, 0.4
 helm_spartan                      = 1, 0.4
 
 ;==============================================================
+;                    BEZ FRAKCE (VSECHNY FRAKCE)
+;==============================================================
+
+[rz_out_neutral_t2]
+
+;[outfits]
+ghillie_outfit                    = 1, 0.5
+
+[rz_out_neutral_t3]:rz_out_neutral_t2
+
+;[outfits]
+novice_outfit                     = 1, 0.5
+trenchcoat_outfit                 = 1, 0.5
+trenchcoat_brown_outfit           = 1, 0.5
+trenchcoat_green_outfit           = 1, 0.5
+hybrid_outfit                     = 1, 0.4
+exo_wood_outfit                   = 1, 0.4
+
+;==============================================================
 ;                         SPOLECNE WP
 ;==============================================================
 
@@ -53,37 +72,29 @@ helm_spartan                      = 1, 0.4
 ;[outfits]
 trenchcoat_outfit                 = 1, 0.62
 
-[rz_out_wp_t2]:rz_out_helm_t2
+[rz_out_wp_t2]:rz_out_helm_t2,rz_out_neutral_t2
 
 ;[outfits]
 trenchcoat_outfit                 = 1, 0.45
 trenchcoat_brown_outfit           = 1, 0.5
 nbc_outfit                        = 1, 0.5
 travel_outfit                     = 1, 0.78
-ghillie_outfit                    = 1, 0.5
 
-[rz_out_wp_t3]:rz_out_helm_t3
+[rz_out_wp_t3]:rz_out_helm_t3,rz_out_neutral_t3
 
 ;[outfits]
-ghillie_outfit                    = 1, 0.5
-trenchcoat_brown_outfit           = 1, 0.57
-trenchcoat_green_outfit           = 1, 0.75
 mutant_outfit                     = 1, 0.5
 
 [rz_out_wp_t4]:rz_out_helm_t4
 
 ;[outfits]
 travel_outfit                     = 1, 0.5
-ghillie_outfit                    = 1, 0.75
 scientific_outfit                 = 1, 0.75
 
 [rz_out_wp_t5]:rz_out_helm_t5
 
 ;[outfits]
 nbc_outfit                        = 1, 0.5
-trenchcoat_brown_outfit           = 1, 0.5
-trenchcoat_green_outfit           = 1, 0.5
-ghillie_outfit                    = 1, 0.5
 travel_outfit                     = 1, 0.5
 
 ;==============================================================
@@ -95,19 +106,13 @@ travel_outfit                     = 1, 0.5
 ;[outfits]
 scientific_outfit                 = 1, 0.5
 
-[rz_out_nato_t2]:rz_out_helm_t2
+[rz_out_nato_t2]:rz_out_helm_t2,rz_out_neutral_t2
 
-[rz_out_nato_t3]:rz_out_helm_t3
-
-;[outfits]
-ghillie_outfit                    = 1, 0.5
+[rz_out_nato_t3]:rz_out_helm_t3,rz_out_neutral_t3
 
 [rz_out_nato_t4]:rz_out_helm_t4
 
 [rz_out_nato_t5]:rz_out_helm_t5
-
-;[outfits]
-ghillie_outfit                    = 1, 0.5
 
 ;==============================================================
 ;                             ARMY                             
@@ -130,7 +135,6 @@ military_proto_exo_outfit         = 1, 0.5
 
 [rz_out_army_t5]:rz_out_wp_t5
 army_nosorog_outfit               = 1, 0.1
-ghillie_outfit                    = 1, 0.5
 
 ;==============================================================
 ;                            BANDIT                            
@@ -149,7 +153,6 @@ specops_bandit_outfit             = 1, 0.5
 
 [rz_out_bandit_t3]:rz_out_wp_t3
 military_bandit_outfit            = 1, 0.75
-trenchcoat_brown_outfit           = 1, 0.5
 
 [rz_out_bandit_t4]:rz_out_wp_t4
 bandit_exolight_outfit            = 1, 0.5
@@ -158,7 +161,6 @@ bandit_scientific_outfit          = 1, 0.42
 
 [rz_out_bandit_t5]:rz_out_wp_t5
 bandit_exo_outfit                 = 1, 0.7
-ghillie_outfit                    = 1, 0.5
 
 ;==============================================================
 ;                          CLEAR SKY                           
@@ -185,7 +187,6 @@ military_sky_outfit               = 1, 0.5
 [rz_out_csky_t5]:rz_out_nato_t5
 cs_exo_outfit                     = 1, 0.35
 cs_scientific_outfit_good         = 1, 0.4
-ghillie_outfit                    = 1, 0.5
 
 ;==============================================================
 ;                             DUTY                             
@@ -223,7 +224,6 @@ exo_dolg_wood_outfit              = 1, 0.5
 [rz_out_dolg_t5]:rz_out_wp_t5
 dolg_exo_outfit                   = 1, 0.5
 dolg_nosorog_outfit               = 1, 0.5
-ghillie_outfit                    = 1, 0.5
 
 ;==============================================================
 ;                           FREEDOM                            
@@ -250,7 +250,6 @@ svoboda_scientific_outfit         = 1, 0.5
 
 [rz_out_freedom_t5]:rz_out_nato_t5
 freedom_nosorog_outfit            = 1, 0.2
-ghillie_outfit                    = 1, 0.5
 svoboda_exo_outfit                = 1, 0.2
 
 ;==============================================================
@@ -295,7 +294,6 @@ isg_exo_outfit                    = 1, 0.5
 isg_proto_exo_outfit              = 1, 0.5
 
 [rz_out_isg_t5]:rz_out_nato_t5
-ghillie_outfit                    = 1, 0.5
 isg_nosorog_outfit                = 1, 0.5
 
 ;==============================================================
@@ -331,7 +329,6 @@ merc_scientific_outfit            = 1, 0.5
 military_merc_outfit              = 1, 0.5
 
 [rz_out_killer_t5]:rz_out_nato_t5
-ghillie_outfit                    = 1, 0.5
 merc_exo_outfit                   = 1, 0.5
 merc_nosorog_outfit               = 1, 0.5
 
@@ -357,7 +354,6 @@ monolith_exolight_outfit          = 1, 0.5
 monolith_proto_exo_outfit         = 1, 0.5
 
 [rz_out_monolith_t5]:rz_out_wp_t5,rz_out_nato_t5
-ghillie_outfit                    = 1, 0.5
 monolith_exo_outfit               = 1, 0.5
 monolith_nosorog_outfit           = 1, 0.5
 
@@ -374,7 +370,6 @@ renegade_scientific_outfit        = 1, 0.5
 
 [rz_out_renegade_t3]:rz_out_wp_t3
 renegade_exo_outfit               = 1, 0.5
-trenchcoat_brown_outfit           = 1, 0.5
 
 [rz_out_renegade_t4]:rz_out_wp_t4
 
@@ -408,9 +403,7 @@ wastelander_outfit                = 1, 0.5
 light_loner_outfit                = 1, 0.62
 
 [rz_out_stalker_t4]:rz_out_wp_t4
-exo_wood_outfit                   = 1, 0.75
 exolight_outfit                   = 1, 0.5
-hybrid_outfit                     = 1, 0.62
 scientific_outfit                 = 1, 0.5
 stalker_proto_exo_outfit          = 1, 0.75
 
