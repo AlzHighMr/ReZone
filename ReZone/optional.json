@@ -424,6 +424,9 @@
       "description": "Nositelná elektronika na předloktí: látkový návlek (bracer) s úchyty, na který si připneš zařízení. Vojenský tablet Promin hlídá zdraví a s rozšiřujícími moduly umí GPS a mapy Zóny, chytré hodinky Vektor mají navigaci k bodům a kompas, k tomu Ulmanovy hodinky z Metra a chemická světla. Zařízení mají vlastní rozhraní, baterie a animace, dají se vyrobit a najít u mrtvých. Příručka autorů: https://www.figma.com/deck/4DU6ARNuRGBRN4s1Zjt77S\n\nStahuje se přímo z oficiálního GitHubu autorů (nejnovější release, aktualizace hlídá launcher sám), instalátor projde launcher automaticky.\n\nPo instalaci SMAŽ SHADER CACHE.\nAddon je dělaný hlavně pro GAMMA - v ReZone jde o zkušební zařazení.\nMáš-li zapnuté GFY (NPC Models) a v exoskeletu vidíš „plovoucí“ rozhraní, nainstaluj addon v MO2 ručně s volbou „Disable Exo UI Screen“.",
       "images": [
         "https://raw.githubusercontent.com/sulikz/st-wearable-devices/main/fomod/images/wd_ahhh.png"
+      ],
+      "requires": [
+        "Wearable Devices CZ Patch"
       ]
     },
     {
@@ -698,6 +701,13 @@
       "mirrors": [
         "https://drive.google.com/file/d/1OAVSWXZyR6HDABD8AUVVsfsJtu1GI4M0"
       ]
+    },
+    {
+      "name": "Wearable Devices CZ Patch",
+      "title": "Wearable Devices CZ Patch",
+      "hidden": true,
+      "url": "https://drive.google.com/file/d/1WLr_WzywuYsTk8ZcpnFReq4g-RE-qUCD",
+      "after": "[sulikz] Wearable Devices"
     }
   ]
 }
