@@ -114,7 +114,7 @@ end
 function destock(id)
 	if not cfg.on then return true end
 	local npc = level.object_by_id(id)
-	if not (npc and npc:alive()) or is_companion(npc) then return true end
+	if not (npc and IsStalker(npc) and npc:alive()) or is_companion(npc) then return true end
 
 	local worn = {}
 	for slot = 0, 14 do

@@ -42,11 +42,11 @@ local function guard(npc)
 end
 
 local function npc_on_update(npc)
-	if addon_on() or not (npc and npc:alive()) then return end
+	if addon_on() or not npc then return end
 	local id, tg = npc:id(), time_global()
 	if (next_t[id] or 0) > tg then return end
 	next_t[id] = tg + PERIOD
-	pcall(guard, npc)
+	if npc:alive() then pcall(guard, npc) end
 end
 
 local function npc_on_death(npc)
@@ -95,4 +95,5 @@ function on_game_start()
 	RegisterScriptCallback("actor_on_first_update", try_patch)
 	RegisterScriptCallback("npc_on_update", npc_on_update)
 	RegisterScriptCallback("npc_on_death_callback", npc_on_death)
+	RegisterScriptCallback("npc_on_net_destroy", npc_on_death)
 end

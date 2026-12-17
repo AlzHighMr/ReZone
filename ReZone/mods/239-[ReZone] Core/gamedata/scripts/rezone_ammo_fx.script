@@ -441,7 +441,7 @@ local function on_update()
 	next_tick = now + 1000
 	for id, b in pairs(burns) do
 		local o = level.object_by_id(id)
-		if o and o:alive() and b.left > 0 then
+		if o and (IsStalker(o) or IsMonster(o)) and o:alive() and b.left > 0 then
 			local h = hit()
 			h.type = hit.burn
 			h.draftsman = db.actor

@@ -188,7 +188,7 @@ local function on_npc_spawn(npc)
 	se_save_var(id, name, "rz_ammo_dg", true)
 	CreateTimeEvent("rz_ammo_dg", "n" .. id, 0, function()
 		local o = level.object_by_id(id)
-		if o and o:alive() then
+		if o and IsStalker(o) and o:alive() then
 			o:iterate_inventory(function(_, it) if IsWeapon(it) then pcall(downgrade_weapon, it) end end)
 		end
 		return true

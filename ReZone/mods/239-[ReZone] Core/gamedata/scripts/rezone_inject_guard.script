@@ -26,11 +26,43 @@ local function patch()
 	end
 end
 
-local function clean_floods()
+local STEP = 4096
+local scan = nil
+
+local function release_floods(by)
 	local sim = alife()
-	if not sim then return end
-	local by = {}
-	for id = 1, 65534 do
+	if not sim then return 0 end
+	local n = 0
+	for pid, secs in pairs(by) do
+		local owner = sim:object(pid)
+		if owner and IsStalker(nil, owner:clsid()) then
+			for sec, ids in pairs(secs) do
+				if #ids > LIMIT then
+					for i = KEEP + 1, #ids do
+						local se = sim:object(ids[i])
+						if se and se.parent_id == pid then
+							sim:release(se, true)
+							n = n + 1
+						end
+					end
+					dbg("obchod: %s mel %s x %s, nadbytek odstranen", owner:name(), #ids, sec)
+				end
+			end
+		end
+	end
+	return n
+end
+
+local function scan_step()
+	local sim = alife()
+	if not (scan and sim) then
+		scan = nil
+		UnregisterScriptCallback("actor_on_update", scan_step)
+		return
+	end
+	local by = scan.by
+	local last_id = math.min(scan.id + STEP - 1, 65534)
+	for id = scan.id, last_id do
 		local se = sim:object(id)
 		local pid = se and se.parent_id
 		if pid and pid ~= 65535 and pid ~= 0 then
@@ -42,25 +74,18 @@ local function clean_floods()
 			l[#l + 1] = id
 		end
 	end
-	local n = 0
-	for pid, secs in pairs(by) do
-		local owner = sim:object(pid)
-		if owner and IsStalker(nil, owner:clsid()) then
-			for sec, ids in pairs(secs) do
-				if #ids > LIMIT then
-					for i = KEEP + 1, #ids do
-						local se = sim:object(ids[i])
-						if se then
-							sim:release(se, true)
-							n = n + 1
-						end
-					end
-					dbg("obchod: %s mel %s x %s, nadbytek odstranen", owner:name(), #ids, sec)
-				end
-			end
-		end
+	if last_id < 65534 then
+		scan.id = last_id + 1
+		return
 	end
-	return n
+	scan = nil
+	UnregisterScriptCallback("actor_on_update", scan_step)
+	pcall(release_floods, by)
+end
+
+local function clean_floods()
+	if not scan then RegisterScriptCallback("actor_on_update", scan_step) end
+	scan = { id = 1, by = {} }
 end
 
 function on_game_start()

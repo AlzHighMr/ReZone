@@ -164,13 +164,19 @@ local function refresh_near(pos)
 	near_dirty = false
 end
 
+local upd_t = 0
 local function actor_on_update()
 	if not (db.actor) then
 		return
 	end
+	local tg = time_global()
+	if tg < upd_t then
+		return
+	end
+	upd_t = tg + 100
 
 	local pos = db.actor:position()
-	if near_dirty or (time_global() - near_time > 1000) or (pos:distance_to_sqr(near_pos) > 100) then
+	if near_dirty or (tg - near_time > 1000) or (pos:distance_to_sqr(near_pos) > 100) then
 		refresh_near(pos)
 	end
 	local obj = level.get_target_obj()

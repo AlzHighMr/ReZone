@@ -288,7 +288,7 @@ function on_restock(fn)
 			if kind and kind ~= "generic" then
 				CreateTimeEvent("rz_restock", "r" .. id, 1.0, function(nid)
 					local o = level.object_by_id(nid)
-					if o and o:alive() then
+					if o and IsStalker(o) and o:alive() then
 						for i = 1, #restock_fns do
 							local ok, err = pcall(restock_fns[i], o)
 							if not ok then warn("doplneni zasob: %s", tostring(err)) end

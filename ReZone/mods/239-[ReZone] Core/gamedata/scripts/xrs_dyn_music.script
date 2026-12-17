@@ -245,7 +245,7 @@ local function has_enemy(actor)
 	_scan_hit = false
 	for _, id in ipairs(db.OnlineStalkers or {}) do
 		local npc = db.storage[id] and db.storage[id].object
-		if (npc and npc:alive() and IsStalker(npc) and npc:position():distance_to_sqr(apos) <= d) then
+		if (npc and IsStalker(npc) and npc:alive() and npc:position():distance_to_sqr(apos) <= d) then
 			local ok, be = pcall(npc.best_enemy, npc)
 			if (ok and be and be:id() == AC_ID) then
 				_scan_hit = true
