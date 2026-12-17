@@ -178,10 +178,10 @@ function stuck_watch()
 	if not (cs_port and cs_port.is_cs_game and cs_port.is_cs_game()) then return end
 	local seen = {}
 	for _, id in ipairs(db.OnlineStalkers or {}) do
-		local npc = level.object_by_id(id)
 		local st = db.storage[id]
-		if npc and npc:alive() and st and st.active_scheme and st.active_scheme ~= "smartcover" and st.active_scheme ~= "animpoint"
-			and npc:in_smart_cover() and not npc:best_enemy() then
+		local sch = st and st.active_scheme
+		local npc = sch and sch ~= "smartcover" and sch ~= "animpoint" and st.object
+		if npc and IsStalker(npc) and npc:alive() and npc:in_smart_cover() and not npc:best_enemy() then
 			seen[id] = true
 			stuck_since[id] = stuck_since[id] or t
 			if t - stuck_since[id] > STUCK_MS then
