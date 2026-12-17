@@ -1,4 +1,4 @@
-VERSION = "2.7.21"
+VERSION = "2.7.34"
 
 ROOT = "rezone"
 TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_other"
@@ -46,8 +46,8 @@ for i = 1, #RS_SPECIES do ALL_SPECIES[#ALL_SPECIES + 1] = RS_SPECIES[i][1] end
 local function rs_installed(base) return ini_sys:section_exist(base) end
 
 local CLR_DESC = { 255, 200, 200, 200 }
-local CLR_NOTE = { 255, 150, 150, 150 }
 local CLR_EXP = { 255, 230, 120, 90 }
+local CLR_IMP = { 255, 240, 195, 80 }
 
 local function slide(text)
 	return { id = "banner", type = "slide", link = "ui_options_slider_disguise", text = text, size = { 512, 50 }, spacing = 20 }
@@ -63,14 +63,13 @@ local function page(id, gr) return { id = id, sh = true, gr = gr } end
 local function gp_vision()
 	return page("rz_vision", {
 		slide("ui_mcm_rz_vision_title"),
-		desc("d", "ui_mcm_rz_vision_info"),
 		line("l1"),
 		check("enabled", true, "rz_vision_enabled"),
 		track("st_free", 0, 0, 1, 0.05, "rz_vision_st_free"),
 		track("st_danger", 0, 0, 1, 0.05, "rz_vision_st_danger"),
 		track("mutant", 0, 0, 1, 0.05, "rz_vision_mutant"),
 		line("l2"),
-		desc("n", "ui_mcm_rz_vision_note", CLR_NOTE),
+		desc("n", "ui_mcm_rz_vision_note", CLR_IMP),
 	})
 end
 
@@ -78,12 +77,10 @@ end
 local function gp_ballistics()
 	local gr = {
 		slide("ui_mcm_rz_ball_title"),
-		desc("d", "ui_mcm_rz_ball_info"),
 		line("l1"),
 		check("enabled", true, "rz_ball_enabled"),
 		{ id = "preset", type = "list", val = 2, def = 0, hint = "rz_ball_preset",
 		  content = { { 0, "rz_ball_cop" }, { 1, "rz_ball_trilogy" }, { 2, "rz_ball_hardcore" } } },
-		desc("pn", "ui_mcm_rz_ball_preset_note", CLR_NOTE),
 		line("l2"),
 		desc("dc", "ui_mcm_rz_ball_craft"),
 		track("parts_loot", 1, 0, 3, 0.1, "rz_ball_parts_loot"),
@@ -92,9 +89,8 @@ local function gp_ballistics()
 		line("l4"),
 		track("wear", 0.33, 0, 2, 0.01, "rz_ball_wear"),
 		line("l_pl"),
-		desc("dpl", "ui_mcm_rz_ball_pl_info"),
 		track("pl_wear", 1, 0, 3, 0.05, "rz_ball_pl_wear"),
-		desc("dh", "ui_mcm_rz_ball_helm_info"),
+		desc("dh", "ui_mcm_rz_ball_helm_info", CLR_IMP),
 		check("head_kill", true, "rz_ball_head_kill"),
 		check("helmets", false, "rz_ball_helmets"),
 	}
@@ -105,13 +101,11 @@ local function hp_sthp()
 	local R = rezone_mod_sthp and rezone_mod_sthp.RANKS or { "novice", "trainee", "experienced", "professional", "veteran", "expert", "master", "legend" }
 	local gr = {
 		slide("ui_mcm_rz_sthp_title"),
-		desc("dst", "ui_mcm_rz_sthp_info"),
 		line("l1"),
 		check("st_enabled", false, "rz_sthp_enabled"),
 		track("st_all", 1, 0.25, 3, 0.05, "rz_sthp_all"),
 	}
 	for i = 1, #R do gr[#gr + 1] = track("st_" .. R[i], 1, 0.25, 4, 0.05, "rz_sthp_" .. R[i]) end
-	gr[#gr + 1] = desc("nst", "ui_mcm_rz_sthp_note", CLR_NOTE)
 	return page("rz_sthp", gr)
 end
 
@@ -119,7 +113,6 @@ local function gp_wpnwear()
 	local W = rezone_mod_wpnwear
 	return page("rz_wpnwear", {
 		slide("ui_mcm_rz_wpnwear_title"),
-		desc("d", "ui_mcm_rz_wpnwear_info"),
 		line("l1"),
 		check("enabled", true, "rz_wpnwear_enabled"),
 		track("wpn", 1, 0, 3, 0.05, "rz_wpnwear_wpn"),
@@ -127,16 +120,13 @@ local function gp_wpnwear()
 		{ id = "nowpo", type = "desc", text = "ui_mcm_rz_wpnwear_nowpo", clr = CLR_EXP,
 		  precondition = { function() return not (W and W.wpo_present()) end } },
 		line("l2"),
-		desc("n", "ui_mcm_rz_wpnwear_note", CLR_NOTE),
 	})
 end
 
 local function gp_trade()
 	local gr = {
 		slide("ui_mcm_rz_trade_title"),
-		desc("d", "ui_mcm_rz_trade_info"),
 		line("l1"),
-		desc("n", "ui_mcm_rz_trade_note", CLR_NOTE),
 		check("enabled", true, "rz_trade_enabled"),
 		line("lb"),
 		track("buy_cond", 60, 0, 100, 1, "rz_trade_buy_cond"),
@@ -159,7 +149,6 @@ local function gp_trade()
 		end
 		gr[#gr + 1] = track("st_ammo", S.AMMO_DEFAULT, 0, 100, 5, "rz_st_ammo")
 		gr[#gr + 1] = track("st_random", S.RANDOM_DEFAULT, 0, 100, 5, "rz_st_random")
-		gr[#gr + 1] = desc("sn", "ui_mcm_rz_stock_note", CLR_NOTE)
 	end
 	return page("rz_trade", gr)
 end
@@ -170,7 +159,6 @@ local function gp_prices()
 	for i = 1, #pr.NAMES do content[#content + 1] = { i, "rz_price_" .. pr.NAMES[i] } end
 	local gr = {
 		slide("ui_mcm_rz_prices_title"),
-		desc("d", "ui_mcm_rz_prices_info"),
 		{ id = "warn", type = "desc", text = "ui_mcm_rz_prices_warn", clr = { 255, 230, 120, 90 },
 		  precondition = { function() return rezone_mod_prices and rezone_mod_prices.demonized_present() end } },
 		line("l1"),
@@ -196,7 +184,6 @@ local function gp_loot()
 	local R = rezone_mod_loot and rezone_mod_loot.RANKS or { "novice", "trainee", "experienced", "professional", "veteran", "expert", "master", "legend" }
 	local gr = {
 		slide("ui_mcm_rz_loot_title"),
-		desc("d", "ui_mcm_rz_loot_info"),
 		line("l1"),
 		check("enabled", false, "rz_loot_enabled"),
 		{ id = "preset", type = "preset", val = 2, def = pr.DEFAULT, content = content, presets = pr.PRESETS, hint = "rz_loot_preset" },
@@ -234,12 +221,11 @@ end
 local function gp_ranks()
 	return page("rz_ranks", {
 		slide("ui_mcm_rz_ranks_title"),
-		desc("d", "ui_mcm_rz_ranks_info"),
 		line("l1"),
 		check("enabled", true, "rz_ranks_enabled"),
 		(function() local o = track("max_rank", 150000, 30000, 300000, 10000, "rz_ranks_max_rank") o.prec = 0 return o end)(),
 		line("l2"),
-		desc("n", "ui_mcm_rz_ranks_note", CLR_NOTE),
+		desc("n", "ui_mcm_rz_ranks_note", CLR_IMP),
 	})
 end
 
@@ -251,7 +237,6 @@ local function gp_afspawn()
 	for i = 1, #A.NAMES do rar[#rar + 1] = { i, "rz_afsp_r_" .. A.NAMES[i] } end
 	return page("rz_afsp", {
 		slide("ui_mcm_rz_afsp_title"),
-		desc("d", "ui_mcm_rz_afsp_info"),
 		line("l1"),
 		check("enabled", true, "rz_afsp_enabled"),
 		{ id = "preset", type = "preset", val = 2, def = A.PRESET_DEFAULT, content = content, presets = A.PRESETS, hint = "rz_afsp_preset" },
@@ -261,7 +246,7 @@ local function gp_afspawn()
 		track("psi", d.psi, 0, 3, 0.05, "rz_afsp_psi"),
 		{ id = "rarity", type = "list", val = 2, def = d.rarity, content = rar, hint = "rz_afsp_rarity" },
 		line("l3"),
-		desc("n", "ui_mcm_rz_afsp_note", CLR_NOTE),
+		desc("n", "ui_mcm_rz_afsp_note", CLR_IMP),
 	})
 end
 
@@ -270,7 +255,6 @@ local function gp_hunt()
 	H.read_cfg()
 	local gr = {
 		slide("ui_mcm_rz_hunt_title"),
-		desc("d", "ui_mcm_rz_hunt_info"),
 		line("l1"),
 		desc("exp", "ui_mcm_rz_hunt_experimental", CLR_EXP),
 		check("enabled", false, "rz_hunt_enabled"),
@@ -287,8 +271,6 @@ local function gp_hunt()
 		desc("df", "ui_mcm_rz_hunt_factions"),
 	}
 	for _, f in ipairs(H.FACTIONS) do gr[#gr + 1] = check("f_" .. f[1], f[2], "rz_hunt_f_" .. f[1]) end
-	gr[#gr + 1] = line("l4")
-	gr[#gr + 1] = desc("n", "ui_mcm_rz_hunt_note", CLR_NOTE)
 	return page("rz_hunt", gr)
 end
 
@@ -309,7 +291,6 @@ end
 local function hp_artefacts()
 	return page("rz_af", {
 		slide("ui_mcm_menu_rzaf"),
-		desc("d", "ui_mcm_rzaf_desc"),
 		line("l1"),
 		check("punish", true, "rzaf_punish"),
 		track("punish_chance", 1, 0, 3, 0.05, "rzaf_punish_chance"),
@@ -338,11 +319,9 @@ local function hp_damage()
 
 	local gr = {
 		slide("ui_mcm_rz_pdmg_title"),
-		desc("d", "ui_mcm_rz_pdmg_info"),
 		line("l1"),
 		check("enabled", true, "rz_pdmg_enabled"),
 		{ id = "preset", type = "preset", val = 2, def = pr.DEFAULT, content = content, presets = pr.PRESETS, hint = "rz_pdmg_preset" },
-		desc("cn", "ui_mcm_rz_pdmg_cop_note", CLR_NOTE),
 		line("l3"),
 		desc("d_hit", "ui_mcm_rz_pdmg_hits"),
 	}
@@ -358,7 +337,6 @@ end
 local function hp_mutants()
 	local gr = {
 		slide("ui_mcm_rz_muthp_title"),
-		desc("d", "ui_mcm_rz_muthp_info"),
 		line("l1"),
 		check("enabled", false, "rz_muthp_enabled"),
 		track("all", 1, 0.25, 3, 0.05, "rz_muthp_all"),
@@ -381,7 +359,6 @@ end
 local function hp_mutdmg()
 	local gr = {
 		slide("ui_mcm_rz_mutdmg_title"),
-		desc("d", "ui_mcm_rz_mutdmg_info"),
 		line("l1"),
 		check("enabled", false, "rz_mutdmg_enabled"),
 		track("all", 1, 0.1, 3, 0.05, "rz_mutdmg_all"),
@@ -404,28 +381,25 @@ end
 local function ot_binoc()
 	return page("rz_binoc", {
 		slide("ui_mcm_rz_binoc_title"),
-		desc("d", "ui_mcm_rz_binoc_info"),
 		line("l1"),
 		check("detect", true, "rz_binoc_detect"),
-		desc("n", "ui_mcm_rz_binoc_note", CLR_NOTE),
+		desc("n", "ui_mcm_rz_binoc_note", CLR_IMP),
 	})
 end
 
 local function ot_pda()
 	return page("rz_pda", {
 		slide("ui_mcm_rz_pda_title"),
-		desc("d", "ui_mcm_rz_pda_info"),
 		line("l1"),
 		check("corpses", true, "rz_pda_corpses"),
 		check("corpses_keep", false, "rz_pda_corpses_keep"),
-		desc("n", "ui_mcm_rz_pda_note", CLR_NOTE),
+		desc("n", "ui_mcm_rz_pda_note", CLR_IMP),
 	})
 end
 
 local function ot_fx()
 	return page("rz_fx", {
 		slide("ui_mcm_rz_fx_title"),
-		desc("d", "ui_mcm_rz_fx_info"),
 		line("l1"),
 		check("rad", false, "rz_fx_rad"),
 		check("polter", false, "rz_fx_polter"),
@@ -435,34 +409,30 @@ local function ot_fx()
 		check("psi_filter", true, "rz_fx_psi_filter"),
 		check("psi_voices", true, "rz_fx_psi_voices"),
 		line("l2"),
-		desc("n", "ui_mcm_rz_fx_note", CLR_NOTE),
+		desc("n", "ui_mcm_rz_fx_note", CLR_IMP),
 		line("l3"),
 		desc("dh", "ui_mcm_rz_fx_hit_info"),
 		check("hitmark", false, "rz_fx_hitmark"),
 		check("aimpunch", false, "rz_fx_aimpunch"),
-		desc("nh", "ui_mcm_rz_fx_hit_note", CLR_NOTE),
+		desc("nh", "ui_mcm_rz_fx_hit_note", CLR_IMP),
 	})
 end
 
 local function ot_hud()
 	return page("rz_hud", {
 		slide("ui_mcm_rz_hud_title"),
-		desc("d", "ui_mcm_rz_hud_info"),
 		line("l1"),
 		check("enabled", true, "rz_hud_enabled"),
 	})
 end
 
 local function ot_menu()
-	local content = modxml_rezone_mm_video and modxml_rezone_mm_video.mcm_content() or { { "default", "default" } }
 	return page("rz_menu", {
 		slide("ui_mcm_rz_menu_title"),
-		desc("d", "ui_mcm_rz_menu_info"),
 		line("l1"),
-		{ id = "mm_bg_video", type = "list", val = 0, def = "default", content = content, no_str = true, hint = "rz_menu_mm_bg_video" },
 		check("story_menu", true, "rz_menu_story_menu"),
 		check("story_stash", true, "rz_menu_story_stash"),
-		desc("n", "ui_mcm_rz_menu_note", CLR_NOTE),
+		desc("n", "ui_mcm_rz_menu_note", CLR_IMP),
 	})
 end
 
@@ -476,14 +446,13 @@ local function ot_debug()
 		desc("dsec", "ui_mcm_rz_debug_sec_info"),
 		check("sec_cam", false, "rz_debug_sec_cam"),
 		{ id = "sec_key", type = "key_bind", val = 2, def = DIK_keys.DIK_ADD, hint = "rz_debug_sec_key" },
-		desc("nsec", "ui_mcm_rz_debug_sec_note", CLR_NOTE),
+		desc("nsec", "ui_mcm_rz_debug_sec_note", CLR_IMP),
 	})
 end
 
 local function gp_secrets()
 	return page("rz_secrets", {
 		slide("ui_mcm_rz_secrets_title"),
-		desc("d", "ui_mcm_rz_secrets_info"),
 		line("l1"),
 		check("enabled", true, "rz_secrets_enabled"),
 		line("l2"),
@@ -496,19 +465,14 @@ local function main_master()
 	for i = 0, #rezone_master.NAMES do content[#content + 1] = { i, "rz_master_" .. rezone_master.NAMES[i] } end
 	return page("rz_master", {
 		slide("ui_mcm_rz_master_title"),
-		desc("d", "ui_mcm_rz_master_info"),
 		line("l1"),
 		{ id = "master", type = "list", val = 2, def = 1, content = content, hint = "rz_master" },
 		check("link", true, "rz_master_link"),
-		desc("dl", "ui_mcm_rz_master_link_info", CLR_NOTE),
+		desc("dl", "ui_mcm_rz_master_link_info", CLR_IMP),
 		check("keep", true, "rz_master_keep"),
 		{ id = "mod", type = "desc", text = "ui_mcm_rz_master_modified", clr = CLR_EXP, precondition = { rezone_master.is_modified } },
 		line("l2"),
-		desc("d1", "ui_mcm_rz_master_cop_info"),
-		desc("d2", "ui_mcm_rz_master_trilogy_info"),
-		desc("d3", "ui_mcm_rz_master_hardcore_info"),
-		line("l3"),
-		desc("n", "ui_mcm_rz_master_note", CLR_NOTE),
+		desc("n", "ui_mcm_rz_master_note", CLR_IMP),
 	})
 end
 
@@ -754,7 +718,6 @@ end
 function on_mcm_load()
 	if rezone_master and rezone_master.hook_gui then pcall(rezone_master.hook_gui) end
 
-	if modxml_rezone_mm_video and modxml_rezone_mm_video.ensure_live then pcall(modxml_rezone_mm_video.ensure_live) end
 	return build_tree()
 end
 

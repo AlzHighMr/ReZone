@@ -1,5 +1,7 @@
 local DIR = "ui\\rz_mm_bg\\"
-local PATH = "rezone/rz_other/rz_menu/mm_bg_video"
+local OLD_PATH = "rezone/rz_other/rz_menu/mm_bg_video"
+local SEC, KEY = "rezone_menu", "mm_bg_video"
+local BTN = "rz_mm_bg_btn"
 
 local cache
 
@@ -50,17 +52,44 @@ function list_videos()
 	return cache
 end
 
-function mcm_content()
-	local gts = game.translate_string
-	local t = { { "default", gts("ui_mcm_lst_rz_mm_bg_default") }, { "random", gts("ui_mcm_lst_rz_mm_bg_random") } }
-	for _, v in ipairs(list_videos()) do
-		t[#t + 1] = { v, v }
-	end
+function options()
+	local t = { "default", "random" }
+	for _, v in ipairs(list_videos()) do t[#t + 1] = v end
 	return t
 end
 
+function title(v)
+	if v == "default" then return game.translate_string("ui_rz_mm_bg_default") end
+	if v == "random" then return game.translate_string("ui_rz_mm_bg_random") end
+	return v
+end
+
+function stored()
+	local c = axr_main and axr_main.config
+	if not c then return "default" end
+	local v = c:r_value(SEC, KEY, 0)
+	if v == nil or v == "" then
+		local old = c:r_value("mcm", OLD_PATH, 0)
+		v = (old ~= nil and old ~= "") and tostring(old) or "default"
+		pcall(function() c:w_value(SEC, KEY, v); c:save() end)
+	end
+	return tostring(v)
+end
+
+function store(v)
+	local c = axr_main and axr_main.config
+	if not c then return end
+	pcall(function() c:w_value(SEC, KEY, v); c:save() end)
+end
+
+function next_of(cur, list)
+	local i = 0
+	for k, v in ipairs(list) do if v == cur then i = k break end end
+	return list[i % #list + 1]
+end
+
 local function chosen()
-	local v = rezone_core.mcm_value(PATH, "default", true) or "default"
+	local v = stored()
 	if v == "random" then
 		local l = list_videos()
 		if #l == 0 then return nil end
@@ -101,7 +130,7 @@ local setting
 local video, vw, vh
 
 local function refresh()
-	local v = rezone_core.mcm_value(PATH, "default", true) or "default"
+	local v = stored()
 	if v == setting then return false end
 	local old = video
 	setting = v
@@ -201,35 +230,46 @@ local function rebuild()
 			mm.rz_mm_disc:TextControl():SetText(game.translate_string("ui_mm_disclaimer"))
 		end
 
+		raise(mm.rz_mm_bg_btn, true)
 		raise(mm.shniaga, true)
 		raise(mm.msg_wnd, false)
 	end)
 	if not ok then log("! zmena pozadi za behu selhala: %s", tostring(err)) end
 end
 
-local function on_option_change()
-	if refresh() then
-		log("zmena pozadi za behu")
-		rebuild()
+local function caption()
+	if mm and mm.rz_mm_bg_btn then
+		mm.rz_mm_bg_btn:TextControl():SetText(game.translate_string("ui_rz_mm_bg_label") .. " " .. title(stored()))
 	end
+end
+
+local function on_button()
+	local list = options()
+	if #list < 3 then return end
+	local v = next_of(stored(), list)
+	store(v)
+	log("tlacitko: %s", v)
+	if refresh() then rebuild() end
+	caption()
+end
+
+local function add_button(wnd)
+	if #list_videos() == 0 then return end
+	local xml = CScriptXmlInit()
+	xml:ParseFile("ui_rz_mm_bg.xml")
+	wnd.rz_mm_bg_btn = xml:Init3tButton("btn", wnd)
+	wnd:Register(wnd.rz_mm_bg_btn, BTN)
+	wnd:AddCallback(BTN, ui_events.BUTTON_CLICKED, on_button, wnd)
+	caption()
 end
 
 local function main_menu_on_init(wnd)
 	mm = wnd
 	refresh()
-end
-
-local live_mcm = false
-function ensure_live()
-	if live_mcm then return end
-	if rezone_core and rezone_core.has_callback("mcm_option_change") then
-		RegisterScriptCallback("mcm_option_change", on_option_change)
-		live_mcm = true
-	end
+	local ok, err = pcall(add_button, wnd)
+	if not ok then log("! tlacitko pozadi: %s", tostring(err)) end
 end
 
 live_cb = function()
 	RegisterScriptCallback("main_menu_on_init", main_menu_on_init)
-	RegisterScriptCallback("on_option_change", on_option_change)
-	ensure_live()
 end

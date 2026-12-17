@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="windows-1250"?>
+<string_table>
+	<string id="ui_mm_title_rz_sss_upscalers">
+		<text>Screen Space Shaders - upscalers (DLSS / FSR)</text>
+	</string>
+	<string id="ui_mm_desc_rz_sss_upscalers">
+		<text>DLSS and FSR from the Screen Space Shaders mod - the same settings as MCM > Screen Space Shaders > Upscalers. If your exes have their own FSR or DLSS, enable only one of them.</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_upscaler">
+		<text>Upscaler</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_upscaler_desc">
+		<text>Which upscaler to use. DLSS needs an NVIDIA GPU. With an upscaler enabled TAA is skipped automatically and the upscaler does the anti-aliasing. Upscalers do not work with MSAA enabled.</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_resolution">
+		<text>Render resolution</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_resolution_desc">
+		<text>Base render resolution (100% to 33%). Performance and Ultra Performance are meant for 4K.</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_dlsspreset">
+		<text>DLSS preset</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_dlsspreset_desc">
+		<text>DLSS only. Default lets the driver decide. Presets L and M can be demanding on older GPUs (30 series or older).</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_automipmap">
+		<text>Auto mip-map bias</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_automipmap_desc">
+		<text>Adjusts texture sharpness to the selected render resolution.</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_sharpness">
+		<text>Sharpness</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_sharpness_desc">
+		<text>Sharpening applied after upscaling.</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_off">
+		<text>Off</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_dlss">
+		<text>DLSS</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_fsr">
+		<text>FSR</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_native">
+		<text>DLAA/NativeAA [100%]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_quality">
+		<text>Quality [66%]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_balanced">
+		<text>Balanced [58%]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_performance">
+		<text>Performance [50%]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_ultra">
+		<text>Ultra Performance [33%]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_p_default">
+		<text>Default [driver]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_p_f">
+		<text>Preset F [CNN]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_p_j">
+		<text>Preset J [Transformer]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_p_k">
+		<text>Preset K [Transformer]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_p_l">
+		<text>Preset L [Transformer 2nd gen]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_p_m">
+		<text>Preset M [Transformer 2nd gen]</text>
+	</string>
+</string_table>

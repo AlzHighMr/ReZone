@@ -60,9 +60,6 @@
 	<string id="ui_mcm_rz_muthp_title">
 		<text>Odolnost mutantù</text>
 	</string>
-	<string id="ui_mcm_rz_muthp_info">
-		<text>Kolik mutanti vydrí. 2.0 = vydrí dvakrát víc. Platí hned, i pro mutanty, kteøí u jsou ve høe.</text>
-	</string>
 	<string id="ui_mcm_rz_muthp_enabled">
 		<text>Zapnout odolnost mutantù</text>
 	</string>
@@ -180,20 +177,11 @@
 	<string id="ui_mcm_rz_trade_title">
 		<text>Obchod</text>
 	</string>
-	<string id="ui_mcm_rz_trade_info">
-		<text>Vıkup, helmy a zásoby obchodníkù. „Hrát jako GAMMA“ (obchodníci neprodávají ani nevykupují zbranì, obleky a helmy, skrıše jen se souøadnicemi) je teï herní reim v menu Nová hra – zaškrtává se pøi zaloení hry a platí pro celou hru.</text>
-	</string>
-	<string id="ui_mcm_rz_trade_note">
-		<text>Hrát jako GAMMA najdeš v menu Nová hra › Monosti (ve vıchozím stavu vypnuté). Tady se u nezapíná.</text>
-	</string>
 	<string id="ui_mcm_menu_rz_prices">
 		<text>Ceny</text>
 	</string>
 	<string id="ui_mcm_rz_prices_title">
 		<text>Ceny u obchodníkù</text>
-	</string>
-	<string id="ui_mcm_rz_prices_info">
-		<text>Násobiè ceny podle druhu pøedmìtu. 1.0 = beze zmìny, 2.0 = dvojnásobek. Platí pro nákup i prodej. Celkové ceny pøi nákupu a prodeji se nastavují jen v nastavení obtínosti Anomaly (Ekonomika).</text>
 	</string>
 	<string id="ui_mcm_rz_prices_warn">
 		<text>Pozor: je zapnutı i mod Configurable Item Cost Modifiers. Vypni ho, jinak se ceny násobí dvakrát.</text>
@@ -324,9 +312,6 @@
 	<string id="ui_mcm_rz_loot_title">
 		<text>Stav koøisti z mrtvol</text>
 	</string>
-	<string id="ui_mcm_rz_loot_info">
-		<text>V jakém stavu jsou zbranì, armory a helmy z mrtvıch NPC a kolik u nich najdeš munice. Rozsah nastavíš pro kadou hodnost zvláš.</text>
-	</string>
 	<string id="ui_mcm_rz_loot_enabled">
 		<text>Zapnout</text>
 	</string>
@@ -451,7 +436,7 @@
 		<text>Helmy zmizí z jejich nabídky (nemaou se, po vypnutí jsou zpìt).</text>
 	</string>
 	<string id="ui_mcm_rz_stock_info">
-		<text>Omezení zásob obchodníkù: po kadém doplnìní zásob si obchodník nechá jen omezenı poèet kusù z kadé skupiny, zbytek zmizí. -1 = bez omezení.</text>
+		<text>Zásoby obchodníkù (-1 = bez omezení)</text>
 	</string>
 	<string id="ui_mcm_rz_stock">
 		<text>Omezit zásoby obchodníkù</text>
@@ -504,17 +489,11 @@
 	<string id="ui_mcm_rz_st_random">
 		<text>Náhoda (± % k limitu)</text>
 	</string>
-	<string id="ui_mcm_rz_stock_note">
-		<text>Poèítají se kusy (krabice munice, balení). Tvoje prodané vìci se do limitu nepoèítají, dokud nepøijde další doplnìní. Ve høe „Hrát jako GAMMA“ obchodníci zbranì, obleky a helmy neprodávají, take limity tìchto skupin nic nedìlají.</text>
-	</string>
 	<string id="ui_mcm_menu_rz_ball">
 		<text>Balistika a odolnost</text>
 	</string>
 	<string id="ui_mcm_rz_ball_title">
 		<text>ReZone balistika a odolnost</text>
-	</string>
-	<string id="ui_mcm_rz_ball_info">
-		<text>Jak NPC a mutanti snesou tvoje støely (pøedvolba balistiky) a kolik stalkeøi vydrí celkovì (odolnost podle hodnosti). Data munice: configs\rezone\ammo.ltx. Boje NPC mezi sebou poèítá hra jako døív. Stalkeøi v exoskeletu dostávají od tebe trochu vìtší poškození (exo asi o 10-20 %, tìké exo a o 30 %, zásahy do hlavy beze zmìny).</text>
 	</string>
 	<string id="ui_mcm_rz_ball_preset">
 		<text>Pøedvolba poškození</text>
@@ -530,9 +509,6 @@
 	</string>
 	<string id="ui_mcm_lst_rz_ball_hardcore">
 		<text>Tìká (Hardcore)</text>
-	</string>
-	<string id="ui_mcm_rz_ball_preset_note">
-		<text>Lehká (Call of Pripyat): kdy náboj prorazí brnìní, poškození klesne podle pomìru (prùraz - brnìní) / prùraz; kdy ne, projde jen tupı náraz. Proto AP munice proti obrnìnım a obyèejná proti neobrnìnım.</text>
 	</string>
 	<string id="ui_mcm_rz_ball_craft">
 		<text>Suroviny a vıroba munice</text>
@@ -556,7 +532,7 @@
 		<text>Kolik stavu ztratí oblek nebo helma pøi zásahu (1 = vanilla, 0.33 = tøikrát pomaleji, 0 = vùbec). Nahrazuje DLTX armor_degradation_reduction – ten sma, jinak se to násobí. Projeví se po naètení hry.</text>
 	</string>
 	<string id="ui_mcm_rz_ball_helm_info">
-		<text>Helmy (vlastní oddìlené helmy ReZone): kadı oblek má slot na helmu a hlavu chrání jen helma. Uzavøené obleky (SEVA, exo, Nosorog, NBC, SSP) ztratily vestavìnou masku – èást ochrany proti radiaci, psí a chemii je teï v helmì a mrtvı stalker v takovém obleku helmu upustí. Pancíø helem se øídí profilem oblekù vıše. Kdy tvé tvrdé brnìní zastaví kulku, uslyšíš kovovı odraz. Samostatnı mod Separated Helmets u nepotøebuješ.</text>
+		<text>Mod Separated Helmets u nepotøebuješ – ReZone helmy obsahuje.</text>
 	</string>
 	<string id="ui_mcm_rz_ball_helmets">
 		<text>Zapnout ReZone helmy</text>
@@ -582,14 +558,8 @@
 	<string id="ui_mcm_lst_rz_pd_hardcore">
 		<text>Tìká (Hardcore)</text>
 	</string>
-	<string id="ui_mcm_rz_pdmg_info">
-		<text>Kolik poškození dostáváš ty, podle typu zásahu. 1 = beze zmìny (vanilla).</text>
-	</string>
 	<string id="ui_mcm_rz_pdmg_preset_desc">
 		<text>Nastaví všechny typy zásahu najednou, pak je mùeš doladit.</text>
-	</string>
-	<string id="ui_mcm_rz_pdmg_cop_note">
-		<text>Všechno poškození, které dostáváš, se nastavuje jen tady. Lehká (Call of Pripyat): kulky x0.4, mutanti x1 (jako v CoP), pády a údery x0.75, vıbuchy x0.3, oheò x0.65, anomálie a psí x0.75, radiace x0.75 (ubírá zdraví pomaleji). Støední (Anomaly): kulky x0.6. Tìká (Hardcore): kulky x1.2, všechno ostatní silnìjší. Všechno na 1 = vanilla.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_menu">
 		<text>Hlavní menu</text>
@@ -597,23 +567,8 @@
 	<string id="ui_mcm_rz_menu_title">
 		<text>Hlavní menu</text>
 	</string>
-	<string id="ui_mcm_rz_menu_info">
-		<text>Video na pozadí hlavního menu a obrazovky nahrávání. Videa .ogm (Theora) vlo do gamedata\textures\ui\rz_mm_bg\ – kadé se tu objeví pod svım jménem.</text>
-	</string>
-	<string id="ui_mcm_rz_menu_mm_bg_video">
-		<text>Pozadí menu (video)</text>
-	</string>
-	<string id="ui_mcm_rz_menu_mm_bg_video_desc">
-		<text>Vıchozí = pozadí z tvıch UI modù beze zmìny. Náhodné = pøi kadém spuštìní (a zmìnì volby) jiné video.</text>
-	</string>
 	<string id="ui_mcm_rz_menu_note">
-		<text>Zmìna se projeví hned po Pouít. Nová videa ve sloce se v seznamu objeví po restartu hry. Názvy souborù malımi písmeny, bez mezer a diakritiky (napø. zaton_noc.ogm).</text>
-	</string>
-	<string id="ui_mcm_lst_rz_mm_bg_default">
-		<text>Vıchozí</text>
-	</string>
-	<string id="ui_mcm_lst_rz_mm_bg_random">
-		<text>Náhodné</text>
+		<text>Videa .ogm dej do gamedata\textures\ui\rz_mm_bg\ (malá písmena, bez mezer). Nová se objeví po restartu hry.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_main">
 		<text>Hlavní</text>
@@ -624,14 +579,11 @@
 	<string id="ui_mcm_rz_master_title">
 		<text>Pøedvolba hry</text>
 	</string>
-	<string id="ui_mcm_rz_master_info">
-		<text>Jedna volba nastaví celé ReZone najednou podle stylu hry – balistiku, brnìní a opotøebení, poškození hráèe, odolnost stalkerù a mutantù, koøist, obchodníky a jejich zásoby, artefakty – a s EFT Health System i jeho obtínost. Lehká vychází z Call of Pripyat, Støední z vanilla Anomaly, Tìká je Hardcore.</text>
-	</string>
 	<string id="ui_mcm_rz_master">
 		<text>Pøedvolba hry</text>
 	</string>
 	<string id="ui_mcm_rz_master_desc">
-		<text>Vlastní = nic se nemìní, platí tvoje nastavení na jednotlivıch stránkách.</text>
+		<text>Vlastní = nic se nemìní, platí tvoje nastavení na jednotlivıch stránkách.\n\nLehká (Call of Pripyat): balistika a brnìní CoP, realistické zásahy do hlavy, nízké opotøebení oblekù (0.25), zbraní a souèástek (0.5) i plátù (0.6), poškození hráèe CoP (kulky x0.4, anomálie x0.75, radiace x0.75), mutanti zraòují o 15 % ménì, NPC tì hùø vidí pøes vegetaci (stalkeøi 0.5, mutanti 0.15), slabší postih artefaktù, víc surovin na munici, vıkup od 40 % stavu, artefakty v polích jako v CoP, bez silnıch stalkerù na zaèátku, EFTH obtínost Call of Pripyat. Populace Zóny: Klidná zóna.\n\nStøední (Anomaly): balistika a brnìní Anomaly, kulky x0.6, opotøebení oblekù 0.5, zbranì a souèástky beze zmìny, ceny jako vanilla Anomaly, mírnì omezené zásoby obchodníkù, vıkup od 60 % stavu, mutanti a postih artefaktù vanilla, NPC tì o nìco hùø vidí pøes vegetaci, artefakty v polích Anomaly, bez silnıch stalkerù na zaèátku, EFTH obtínost Normální. Populace Zóny: ivá zóna.\n\nTìká (Hardcore): kulky x1.2 a všechno ostatní silnìjší, stalkeøi o 20 % a mutanti o 30 % odolnìjší, mutanti zraòují o 25 % víc, smrtící zásahy do hlavy a rozbíjení brnìní, plné opotøebení oblekù, rychlejší opotøebení zbraní (1.3) a plátù (1.2), silnìjší postih artefaktù, omezené zásoby, vıkup od 75 % stavu, málo pouitelné koøisti a surovin, NPC tì vidí jako v Anomaly, artefakty v polích Hardcore, EFTH obtínost Hardcore. Populace Zóny: Nebezpeèná zóna.</text>
 	</string>
 	<string id="ui_mcm_lst_rz_master_custom">
 		<text>Vlastní (ruèní nastavení)</text>
@@ -645,26 +597,14 @@
 	<string id="ui_mcm_lst_rz_master_hardcore">
 		<text>Tìká (Hardcore)</text>
 	</string>
-	<string id="ui_mcm_rz_master_cop_info">
-		<text>Lehká (Call of Pripyat): balistika a brnìní CoP, realistické zásahy do hlavy, nízké opotøebení oblekù (0.25), zbraní a souèástek (0.5) i plátù (0.6), poškození hráèe CoP (kulky x0.4, anomálie x0.75, radiace x0.75), mutanti zraòují o 15 % ménì, NPC tì hùø vidí pøes vegetaci (stalkeøi 0.5, mutanti 0.15), slabší postih artefaktù, víc surovin na munici, vıkup od 40 % stavu, artefakty v polích jako v CoP, bez silnıch stalkerù na zaèátku, EFTH obtínost Call of Pripyat. Populace Zóny: Klidná zóna.</text>
-	</string>
-	<string id="ui_mcm_rz_master_trilogy_info">
-		<text>Støední (Anomaly): balistika a brnìní Anomaly, kulky x0.6, opotøebení oblekù 0.5, zbranì a souèástky beze zmìny, ceny jako vanilla Anomaly, mírnì omezené zásoby obchodníkù, vıkup od 60 % stavu, mutanti a postih artefaktù vanilla, NPC tì o nìco hùø vidí pøes vegetaci, artefakty v polích Anomaly, bez silnıch stalkerù na zaèátku, EFTH obtínost Normální. Populace Zóny: ivá zóna.</text>
-	</string>
-	<string id="ui_mcm_rz_master_hardcore_info">
-		<text>Tìká (Hardcore): kulky x1.2 a všechno ostatní silnìjší, stalkeøi o 20 % a mutanti o 30 % odolnìjší, mutanti zraòují o 25 % víc, smrtící zásahy do hlavy a rozbíjení brnìní, plné opotøebení oblekù, rychlejší opotøebení zbraní (1.3) a plátù (1.2), silnìjší postih artefaktù, omezené zásoby, vıkup od 75 % stavu, málo pouitelné koøisti a surovin, NPC tì vidí jako v Anomaly, artefakty v polích Hardcore, EFTH obtínost Hardcore. Populace Zóny: Nebezpeèná zóna.</text>
-	</string>
 	<string id="ui_mcm_rz_master_note">
-		<text>Po vıbìru se hned oznaèí všechny volby, které pøedvolba zmìní, a uloí se po Pouít. Potom si mùeš cokoliv doladit ruènì. Na kadé stránce, kterou pøedvolba øídí, je dole tlaèítko Obnovit podle obtínosti – vrátí jen tu stránku. Ceny, helmy, efekty, HUD a skrıše pøedvolba nemìní.</text>
+		<text>Ceny, helmy, efekty, HUD a skrıše pøedvolba nemìní.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_fx">
 		<text>Efekty</text>
 	</string>
 	<string id="ui_mcm_rz_fx_title">
 		<text>Obrazové efekty</text>
-	</string>
-	<string id="ui_mcm_rz_fx_info">
-		<text>Vypne zkreslení obrazu (PPE), které se objeví, kdy jsi blízko monstra nebo radiace. Zvuky, poškození, psí útoky i chování monster zùstanou stejné – zmizí jen efekt na obrazovce. Ní je psi filtr psího psa pro psi mutanty a psi pole a psi hlasy pøi psi bouøi.</text>
 	</string>
 	<string id="ui_mcm_rz_fx_rad">
 		<text>Vypnout efekt radiace</text>
@@ -697,7 +637,7 @@
 		<text>Jak èasto mrtvola má k zbrani i munici (1 = vdy jako ve vanille, 0.5 = u poloviny mrtvol). Mnoství urèuje posuvník nad tím.</text>
 	</string>
 	<string id="ui_mcm_rz_loot_items">
-		<text>Vìci z mrtvol – šance (jak èasto) a poèet (kolik kusù). 1 = vanilla, 0 = nikdy, 2 = dvojnásobek. Kategorie podle druhu pøedmìtu; jisté vìci (pøedmìty pøíbìhovıch postav) se nemìní.</text>
+		<text>Vìci z mrtvol</text>
 	</string>
 	<string id="ui_mcm_rz_loot_med_ch">
 		<text>Léky – šance</text>
@@ -777,9 +717,6 @@
 	<string id="ui_mcm_rz_vision_title">
 		<text>Zrak NPC pøes vegetaci</text>
 	</string>
-	<string id="ui_mcm_rz_vision_info">
-		<text>Jak moc keøe, koruny stromù a jiné prùhledné pøekáky zakryjí hráèe pøed NPC. Ve vanille vidí stalkeøi pøes keøe skoro jako by tam nebyly. 0 = vanilla, 0.5 = hustší keø tì zakryje, 1 = cokoli prùhledného (i sklo) tì zakryje úplnì. Zdi a terén zakrıvají vdy.</text>
-	</string>
 	<string id="ui_mcm_rz_vision_st_free">
 		<text>Stalkeøi – v klidu</text>
 	</string>
@@ -799,10 +736,10 @@
 		<text>Všichni mutanti, i z modù (Re:Spawn apod.).</text>
 	</string>
 	<string id="ui_mcm_rz_vision_note">
-		<text>Tráva a rákosí na to nemají vliv – ve høe nemají kolizi, take pohled NPC jimi vdy projde. Projeví se u NPC, která se naètou po zmìnì – nejjistìji po naètení uloené hry. Vyaduje modded exes. Soubory hry se nemìní.</text>
+		<text>Projeví se po naètení uloené hry.</text>
 	</string>
 	<string id="ui_mcm_rz_fx_hit_info">
-		<text>Zásahy hráèe: krvavá smìrovka, která ukazuje, odkud tì støela zasáhla, a cuknutí kamery (aim punch) pøi zásahu.</text>
+		<text>Zásahy hráèe</text>
 	</string>
 	<string id="ui_mcm_rz_fx_hitmark">
 		<text>Vypnout krvavou smìrovku zásahu</text>
@@ -817,7 +754,7 @@
 		<text>Kamera a zbraò sebou pøi zásahu necuknou – vypne cuknutí z enginu i animace kamery Anomaly pøi vìtším zranìní. Èervenı záblesk a zvuk bolesti zùstanou.</text>
 	</string>
 	<string id="ui_mcm_rz_fx_hit_note">
-		<text>Cuknutí kamery platí hned. Smìrovka zmizí po naètení uloené hry nebo pøechodu do jiné lokace (kdy vypneš obojí, zmizí hned). Vyaduje modded exes.</text>
+		<text>Smìrovka zásahu zmizí a po naètení uloené hry.</text>
 	</string>
 	<string id="ui_mcm_rz_fx_psi_filter">
 		<text>Psi filtr psího psa</text>
@@ -832,16 +769,13 @@
 		<text>Bìhem psi bouøe obèas zazní psi hlasy (zhruba u kadého druhého víru, nejvıš jednou za 25 s), které za 8 s doznìjí; v úkrytu tišeji. Bouøe jinak zùstává jako v Anomaly.</text>
 	</string>
 	<string id="ui_mcm_rz_fx_note">
-		<text>Projeví se u monster a radiaèních polí, která se naètou po zmìnì – nejjistìji po naètení uloené hry. Vyaduje modded exes. Soubory hry se nemìní.</text>
+		<text>Projeví se po naètení uloené hry.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_afsp">
 		<text>Artefakty v anomáliích</text>
 	</string>
 	<string id="ui_mcm_rz_afsp_title">
 		<text>Artefakty v anomáliích</text>
-	</string>
-	<string id="ui_mcm_rz_afsp_info">
-		<text>Jak èasto v anomálních polích rostou artefakty a jak silné. Kadé pole má podle místa své skupiny: na Kordonu hlavnì bezcenné a slabé, dál v Zónì støední, v Pripyati, laboratoøích a u elektrárny silné. Síla odpovídá artefaktùm ReZone ve stylu Call of Pripyat (slabé, støední, silné). Nové artefakty rostou po emisi nebo psí bouøi.</text>
 	</string>
 	<string id="ui_mcm_rz_afsp_enabled">
 		<text>Zapnout artefakty ReZone</text>
@@ -901,7 +835,7 @@
 		<text>Vzácné – silné jen vıjimeènì</text>
 	</string>
 	<string id="ui_mcm_rz_afsp_note">
-		<text>Šance se projeví u polí, která se obnoví po zmìnì (po další emisi nebo psí bouøi).</text>
+		<text>Projeví se po další emisi nebo psí bouøi.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_af">
 		<text>Artefakty</text>
@@ -911,9 +845,6 @@
 	</string>
 	<string id="ui_mcm_rz_mutdmg_title">
 		<text>Síla útoku mutantù</text>
-	</string>
-	<string id="ui_mcm_rz_mutdmg_info">
-		<text>Kolik poškození ti dá útok mutanta podle druhu. 0.5 = polovièní zásah, 2.0 = dvojnásobnı. Násobí se s nastavením Poškození hráèe (Mutanti).</text>
 	</string>
 	<string id="ui_mcm_rz_mutdmg_enabled">
 		<text>Zapnout sílu útoku mutantù</text>
@@ -1002,9 +933,6 @@
 	<string id="ui_mcm_rz_sthp_title">
 		<text>Odolnost stalkerù podle hodnosti</text>
 	</string>
-	<string id="ui_mcm_rz_sthp_info">
-		<text>Kolik stalker vydrí podle své hodnosti. 1 = vanilla, 2 = vydrí dvakrát víc, 0.5 = polovinu. Platí na všechno poškození (hráè, NPC, mutanti, anomálie, granáty) a hned i pro NPC ve høe. Brnìní a zásahy do hlavy fungují dál stejnì – hodnota je násobek navíc.</text>
-	</string>
 	<string id="ui_mcm_rz_sthp_enabled">
 		<text>Zapnout odolnost stalkerù</text>
 	</string>
@@ -1038,17 +966,11 @@
 	<string id="ui_mcm_rz_sthp_legend">
 		<text>Legenda</text>
 	</string>
-	<string id="ui_mcm_rz_sthp_note">
-		<text>Vısledek = hodnost x Všichni stalkeøi. Skriptová zabití jinıch modù (tiché zabití, pøíbìh) se nemìní. Soubory hry se nemìní.</text>
-	</string>
 	<string id="ui_mcm_menu_rz_binoc">
 		<text>Dalekohled</text>
 	</string>
 	<string id="ui_mcm_rz_binoc_title">
 		<text>Detekce cílù v dalekohledu</text>
-	</string>
-	<string id="ui_mcm_rz_binoc_info">
-		<text>Dalekohled (a zamìøovaèe s upgradem „automatické zachycení cílù“) orámuje stalkery a mutanty a pozná nepøátele. Tady se to dá vypnout – pak musíš cíle hledat jen oèima.</text>
 	</string>
 	<string id="ui_mcm_rz_binoc_detect">
 		<text>Detekce cílù v dalekohledu</text>
@@ -1057,7 +979,7 @@
 		<text>Zapnuto = vanilla. Vypnuto = dalekohled jen pøibliuje.</text>
 	</string>
 	<string id="ui_mcm_rz_binoc_note">
-		<text>Projeví se po naètení uloené hry (nebo u novì získaného dalekohledu). Funguje i pro dalekohledy a zamìøovaèe z modù. Vyaduje modded exes. Soubory hry se nemìní.</text>
+		<text>Projeví se po naètení uloené hry.</text>
 	</string>
 	<string id="ui_mcm_rz_sthp_novice_desc">
 		<text>Kolik vydrí nováèek. 1 = vanilla, 2 = dvakrát víc zásahù, 0.5 = polovina. Dostane jen (poškození / tato hodnota). Celkem se ještì násobí volbou Všichni stalkeøi.</text>
@@ -1092,9 +1014,6 @@
 	<string id="ui_mcm_rz_pda_title">
 		<text>PDA – minimapa</text>
 	</string>
-	<string id="ui_mcm_rz_pda_info">
-		<text>Všechna PDA (1, 2, 3 i PDA z modù) ukazují na minimapì postavy v dosahu – PDA 1 asi 68 m, PDA 2 120 m, PDA 3 240 m. Kdy nìkdo zemøe, zùstane po nìm šedá teèka. Tady se dají mrtvoly na minimapì skrıt, take je musíš najít sám.</text>
-	</string>
 	<string id="ui_mcm_rz_pda_corpses">
 		<text>Mrtvoly na minimapì</text>
 	</string>
@@ -1102,7 +1021,7 @@
 		<text>Zapnuto = vanilla (šedé teèky mrtvıch). Vypnuto = mrtvoly se na minimapì nezobrazí u ádného PDA. ivé postavy zùstanou.</text>
 	</string>
 	<string id="ui_mcm_rz_pda_note">
-		<text>Skrytí mrtvol se projeví po naètení uloené hry nebo pøechodu do jiné lokace. Trvalé teèky platí hned. Soubory hry se nemìní.</text>
+		<text>Skrytí mrtvol se projeví po naètení uloené hry.</text>
 	</string>
 	<string id="ui_mcm_rz_pda_corpses_keep">
 		<text>Trvalé teèky mrtvol</text>
@@ -1143,9 +1062,6 @@
 	<string id="ui_mcm_rz_ranks_title">
 		<text>ReZone hodnosti NPC</text>
 	</string>
-	<string id="ui_mcm_rz_ranks_info">
-		<text>Rozšíøí hodnosti stalkerù nad 30 000 z Anomaly. Všechny hranice (nováèek … legenda), rozsahy frakcí a úrovní, body za zabití i rùst hodnosti NPC se vynásobí stejnì, take pomìry zùstanou jako v Anomaly. Platí pro jakıkoli mod s modely NPC (DUX, KVMA, DICK…), vèetnì jejich novıch úrovní (armáda 5, oldáci 5, ISG 0/5, renegáti 3/4, zombie 0).</text>
-	</string>
 	<string id="ui_mcm_rz_ranks_enabled">
 		<text>Zapnout hodnosti ReZone</text>
 	</string>
@@ -1159,10 +1075,7 @@
 		<text>30 000 = Anomaly, 150 000 = vıchozí ReZone (×5). Hranice hodností a rozsahy NPC se pøepoèítají podle tohoto èísla.</text>
 	</string>
 	<string id="ui_mcm_rz_ranks_note">
-		<text>Nová maximální hodnost platí pro novì vytvoøené NPC; tvoje hodnost se po zmìnì pøepoèítá, aby zùstala na stejném stupni. Samostatnı rank150k sma – ReZone ho nahrazuje.</text>
-	</string>
-	<string id="ui_mcm_rz_ball_pl_info">
-		<text>Pláty v obleku (kevlar, ocel, polymer, keramika) chrání proti kulkám, støepinám a úderùm a s kadım zásahem se opotøebí. Èím horší stav, tím ménì chrání. Keramika chrání nejvíc, ale nejrychleji praská, ocel je tìká a vydrí nejdéle. Na pásu mùe bıt jen jeden plát.</text>
+		<text>Samostatnı mod rank150k sma – ReZone ho nahrazuje.</text>
 	</string>
 	<string id="ui_mcm_rz_ball_pl_enabled">
 		<text>Opotøebení plátù zásahy</text>
@@ -1197,9 +1110,6 @@
 	<string id="ui_mcm_rz_secrets_title">
 		<text>Skrıše</text>
 	</string>
-	<string id="ui_mcm_rz_secrets_info">
-		<text>Pøedmìty rozmístìné po Zónì: volnì leící, v bednách a u mrtvol. Kadá skrıš se objeví jednou za hru a nové se doplní i do rozehrané hry.</text>
-	</string>
 	<string id="ui_mcm_rz_secrets_enabled">
 		<text>Zapnout skrıše ReZone</text>
 	</string>
@@ -1213,7 +1123,7 @@
 		<text>Šance, e pøi prvním prohledání mrtvoly dostaneš souøadnice skrıše. Platí pro addon Stash Overhaul i pro skrıše pøíbìhù trilogie (SoC, CS).</text>
 	</string>
 	<string id="ui_mcm_rz_debug_sec_info">
-		<text>Nástroj pro tvorbu skrıší. Vıpis skrıší do konzole zapíná volba Vıpis do konzole.</text>
+		<text>Nástroj pro tvorbu skrıší</text>
 	</string>
 	<string id="ui_mcm_rz_debug_sec_cam">
 		<text>Kamera pro pozice skrıší</text>
@@ -1260,9 +1170,6 @@
 	<string id="ui_mcm_rz_hud_title">
 		<text>Ukazatel radiace</text>
 	</string>
-	<string id="ui_mcm_rz_hud_info">
-		<text>S Geigerovım poèítaèem v inventáøi ukáe u ikony radiace na HUD nasbíranou dávku v mSv (stejnì jako dozimetr).</text>
-	</string>
 	<string id="ui_mcm_rz_hud_enabled">
 		<text>Zobrazit dávku v mSv</text>
 	</string>
@@ -1274,9 +1181,6 @@
 	</string>
 	<string id="ui_mcm_rz_hunt_title">
 		<text>Lovci artefaktù</text>
-	</string>
-	<string id="ui_mcm_rz_hunt_info">
-		<text>Po emisi a psi bouøi vyrazí pár skupin stalkerù na lokaci, kde jsi, do polí anomálií sbírat èerstvé artefakty. U pole házejí šrouby, opatrnì prohledávají a sbírají – artefakt ti tak mùou vyfouknout pøed nosem. Lovec mùe od anomálie dostat zásah a zranit se nebo zemøít; èím vyšší hodnost, tím menší riziko. Kdy jsi daleko, vše se jen dopoèítá a nestojí to ádnı vıkon. Na ostatních lokacích si lovci najdou artefakty v batohu (prodají je nebo je u nich najdeš).</text>
 	</string>
 	<string id="ui_mcm_rz_hunt_enabled">
 		<text>Zapnout lovce artefaktù</text>
@@ -1407,9 +1311,6 @@
 	<string id="ui_mcm_rz_hunt_f_greh_desc">
 		<text>Skupiny Høíchu.</text>
 	</string>
-	<string id="ui_mcm_rz_hunt_note">
-		<text>Lovci nikdy nejsou pøíbìhové postavy, spoleèníci ani rukojmí. Neberou artefakty do 3 m od tebe. Lov se ruší pøi boji, nebezpeèí, emisi a po 3 herních hodinách. Seznam frakcí, rizika podle hodnosti a lokací je v configs\rezone\hunt.ltx.</text>
-	</string>
 	<string id="ui_mcm_rz_ball_head_kill">
 		<text>Realistické zásahy do hlavy</text>
 	</string>
@@ -1437,9 +1338,6 @@
 	<string id="ui_mcm_rz_wpnwear_title">
 		<text>Opotøebení zbraní a souèástek</text>
 	</string>
-	<string id="ui_mcm_rz_wpnwear_info">
-		<text>Jak rychle se tvoje zbranì a jejich souèástky opotøebovávají pøi støelbì. 1 = beze zmìny, 0.5 = dvakrát pomaleji, 0 = vùbec, 2 = dvakrát rychleji. Platí jen pro zbranì hráèe.</text>
-	</string>
 	<string id="ui_mcm_rz_wpnwear_enabled">
 		<text>Zapnout</text>
 	</string>
@@ -1461,9 +1359,6 @@
 	<string id="ui_mcm_rz_wpnwear_nowpo">
 		<text>Weapon Parts Overhaul není nainstalovanı – posuvník Souèástky nemá vliv.</text>
 	</string>
-	<string id="ui_mcm_rz_wpnwear_note">
-		<text>Zmìna platí hned, i v rozehrané høe. Opravy, sady na opravu a šance na zaseknutí se nemìní – jen rychlost opotøebení.</text>
-	</string>
 	<string id="ui_mcm_rz_master_link">
 		<text>Podle obtínosti nové hry</text>
 	</string>
@@ -1471,7 +1366,7 @@
 		<text>Pøi zaèátku nové hry se ReZone nastaví podle toho, co hráè vybere v obrazovce vıbìru frakce. Obtínost øídí boj, zdraví a svìt, Ekonomika øídí ceny, koøist, artefakty a opotøebení oblekù.</text>
 	</string>
 	<string id="ui_mcm_rz_master_link_info">
-		<text>Snadná = Lehká (Call of Pripyat), Støední = Støední (Anomaly), Tìká a Hardcore = Tìká (Hardcore). Obtínost a Ekonomiku lze kombinovat (tøeba Tìká obtínost a Snadná ekonomika) – pøedvolba pak ukáe Vlastní. Platí jen pøi zaèátku nové hry, rozehranou hru to nezmìní; potom mùeš cokoli upravit ruènì.</text>
+		<text>Pøi nové høe se pøedvolba nastaví podle obtínosti Anomaly: Snadná = Lehká, Støední = Støední, Tìká a Hardcore = Tìká. Rozehranou hru to nezmìní.</text>
 	</string>
 	<string id="ui_mcm_rz_menu_story_menu">
 		<text>Vıbìr pøíbìhu po Nová hra</text>
@@ -1604,26 +1499,5 @@
 	</string>
 	<string id="ui_mcm_rz_loot_o_legend_max">
 		<text>Legenda – nejvíc</text>
-	</string>
-	<string id="ui_mcm_menu_rezone_modpack">
-		<text>%c[255,230,194,90]» ReZone Modpack «</text>
-	</string>
-	<string id="ui_mcm_rezone_modpack_title">
-		<text>ReZone Modpack</text>
-	</string>
-	<string id="ui_mcm_rezone_modpack_info">
-		<text>Addony vytvoøené pro tento modpack. Nastavení kadého najdeš v seznamu vlevo pod tímto nadpisem.</text>
-	</string>
-	<string id="ui_mcm_rezone_modpack_core">
-		<text>%c[pda_green]ReZone%c[ui_gray_1] - balistika, obchod, koøist, svìt, efekty</text>
-	</string>
-	<string id="ui_mcm_rezone_modpack_trilogy">
-		<text>%c[pda_green]ReZone Trilogie%c[ui_gray_1] - pøíbìhy Shadow of Chernobyl, Clear Sky a Call of Pripyat</text>
-	</string>
-	<string id="ui_mcm_rezone_modpack_borov">
-		<text>%c[pda_green]ReZone Borov DLC%c[ui_gray_1] - pøíbìh za Borova</text>
-	</string>
-	<string id="ui_mcm_rezone_modpack_covers">
-		<text>%c[pda_green]ReZone CS Smart Covers%c[ui_gray_1] - kryty NPC v pøíbìzích Clear Sky</text>
 	</string>
 </string_table>

@@ -1,0 +1,157 @@
+local PATH = "video/basic/rz_sssu_"
+local MCM_PATH = "ssfx_module/upscalers/"
+local VARS = { upscaler = 2, resolution = 2, dlsspreset = 2, automipmap = 1, sharpness = 2 }
+
+local patched = false
+local dirty = false
+
+local function log(fmt, ...)
+	if rezone_core and rezone_core.dbg then rezone_core.dbg("[ReZone SSS upscalery] " .. fmt, ...) end
+end
+
+local function has_script(name)
+	local ok, r = pcall(function() return getFS():exist("$game_scripts$", name .. ".script") and true or false end)
+	return ok and r
+end
+
+local function sss_default(var)
+	local s = ssfx_upscalers_settings and ssfx_upscalers_settings.ssfx_default_settings
+	local v = s and s[var]
+	if VARS[var] == 1 then return v == true or v == 1 end
+	return v or 0
+end
+
+function mcm_value(var)
+	local key = MCM_PATH .. var .. "_mcm"
+	local c = axr_main and axr_main.config
+	local v = c and c:r_value("mcm", key, VARS[var])
+	if v ~= nil then return v end
+	if ui_mcm and ui_mcm.get then
+		local ok, r = pcall(ui_mcm.get, key)
+		if ok and r ~= nil then return r end
+	end
+	return sss_default(var)
+end
+
+function sync_from_mcm()
+	local c = axr_main and axr_main.config
+	if not c then return end
+	for var in pairs(VARS) do
+		c:w_value("options", PATH .. var, mcm_value(var))
+	end
+end
+
+local function sss_apply()
+	if ssfx_upscalers and ssfx_upscalers.on_option_change then
+		local ok, err = pcall(ssfx_upscalers.on_option_change)
+		if not ok then log("! apply: %s", tostring(err)) end
+	end
+end
+
+function push_to_mcm()
+	local c = axr_main and axr_main.config
+	if not c then return end
+	for var, typ in pairs(VARS) do
+		local v = c:r_value("options", PATH .. var, typ)
+		if v ~= nil then
+			if ui_mcm and ui_mcm.set then pcall(ui_mcm.set, MCM_PATH .. var .. "_mcm", v)
+			else c:w_value("mcm", MCM_PATH .. var .. "_mcm", v) end
+		end
+	end
+	c:save()
+	dirty = true
+end
+
+local function opt(id, t)
+	t.id = "rz_sssu_" .. id
+	t.def = { mcm_value, id }
+	t.functor = { push_to_mcm }
+	return t
+end
+
+ITEMS = {
+	{ id = "rz_sssu_line", type = "line" },
+	{ id = "rz_sssu_title", type = "title", text = "ui_mm_title_rz_sss_upscalers", clr = { 255, 240, 195, 80 } },
+	{ id = "rz_sssu_desc", type = "desc", text = "ui_mm_desc_rz_sss_upscalers" },
+	opt("upscaler", { type = "list", val = 2, content = { { 1, "rz_sssu_off" }, { 2, "rz_sssu_dlss" }, { 3, "rz_sssu_fsr" } } }),
+	opt("resolution", { type = "list", val = 2, content = { { 1, "rz_sssu_native" }, { 2, "rz_sssu_quality" }, { 3, "rz_sssu_balanced" }, { 4, "rz_sssu_performance" }, { 5, "rz_sssu_ultra" } } }),
+	opt("dlsspreset", { type = "list", val = 2, content = { { 0, "rz_sssu_p_default" }, { 6, "rz_sssu_p_f" }, { 10, "rz_sssu_p_j" }, { 11, "rz_sssu_p_k" }, { 12, "rz_sssu_p_l" }, { 13, "rz_sssu_p_m" } } }),
+	opt("automipmap", { type = "check", val = 1 }),
+	opt("sharpness", { type = "track", val = 2, min = 0, max = 2, step = 0.1 }),
+}
+
+local function add_group()
+	local opts = ui_options and ui_options.options
+	if type(opts) ~= "table" then return false end
+	for _, top in ipairs(opts) do
+		if top.id == "video" and type(top.gr) == "table" then
+			for _, sub in ipairs(top.gr) do
+				if sub.id == "basic" and type(sub.gr) == "table" then
+					local at = #sub.gr + 1
+					for i, o in ipairs(sub.gr) do
+						if o.id == ITEMS[1].id then return false end
+						if o.id == "lighting" then at = i + 1 end
+					end
+					for k, o in ipairs(ITEMS) do table.insert(sub.gr, at + k - 1, o) end
+					return true
+				end
+			end
+			return false
+		end
+	end
+	return false
+end
+
+local function on_mcm_change()
+	sync_from_mcm()
+	if not (level and level.present and level.present()) then sss_apply() end
+end
+
+local function patch()
+	if patched then return end
+	if not (has_script("ssfx_upscalers") and has_script("ssfx_001_mcm")) then return end
+	if not (ui_options and ui_options.init_opt_base and ui_options.init_opt_coder) then return end
+	patched = true
+
+	local base = ui_options.init_opt_base
+	ui_options.init_opt_base = function(...)
+		local r = base(...)
+		if add_group() then ui_options.init_opt_coder() end
+		sync_from_mcm()
+		return r
+	end
+	if #ui_options.options > 0 and add_group() then ui_options.init_opt_coder() end
+	sync_from_mcm()
+
+	local cls = ui_options.UIOptions
+	if cls and cls.Reset_opt then
+		local reset = cls.Reset_opt
+		cls.Reset_opt = function(self, ...)
+			pcall(sync_from_mcm)
+			return reset(self, ...)
+		end
+	end
+	if cls and cls.On_Accept then
+		local accept = cls.On_Accept
+		cls.On_Accept = function(self, ...)
+			dirty = false
+			local r = accept(self, ...)
+			if dirty and not (level and level.present and level.present()) then sss_apply() end
+			dirty = false
+			return r
+		end
+	end
+
+	RegisterScriptCallback("on_option_change", sync_from_mcm)
+	if rezone_core and rezone_core.has_callback then
+		for _, cb in ipairs({ "mcm_option_change", "mcm_option_reset", "mcm_option_restore_default" }) do
+			if rezone_core.has_callback(cb) then RegisterScriptCallback(cb, on_mcm_change) end
+		end
+	end
+	log("upscalery pridany do Nastaveni > Video")
+end
+
+function on_xml_read()
+	local ok, err = pcall(patch)
+	if not ok then log("! %s", tostring(err)) end
+end

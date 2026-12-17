@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="ui_mm_title_rz_sss_upscalers">
+		<text>Screen Space Shaders - апскейлеры (DLSS / FSR)</text>
+	</string>
+	<string id="ui_mm_desc_rz_sss_upscalers">
+		<text>DLSS и FSR из мода Screen Space Shaders - те же настройки, что в MCM > Screen Space Shaders > Upscalers. Если в ваших exes есть свой FSR или DLSS, включайте только один из них.</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_upscaler">
+		<text>Апскейлер</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_upscaler_desc">
+		<text>Какой апскейлер использовать. Для DLSS нужна видеокарта NVIDIA. При включённом апскейлере TAA отключается автоматически, сглаживание делает апскейлер. С включённым MSAA апскейлеры не работают.</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_resolution">
+		<text>Разрешение рендеринга</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_resolution_desc">
+		<text>Базовое разрешение рендеринга (100% - 33%). Производительность и Ультра производительность рекомендуются для 4K.</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_dlsspreset">
+		<text>Пресет DLSS</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_dlsspreset_desc">
+		<text>Только для DLSS. По умолчанию выбирает драйвер. Пресеты L и M тяжелы для старых видеокарт (30 серия и старше).</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_automipmap">
+		<text>Авто mip-map bias</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_automipmap_desc">
+		<text>Подстраивает резкость текстур под выбранное разрешение рендеринга.</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_sharpness">
+		<text>Резкость</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_sharpness_desc">
+		<text>Повышение резкости после апскейлинга.</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_off">
+		<text>Выкл.</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_dlss">
+		<text>DLSS</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_fsr">
+		<text>FSR</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_native">
+		<text>DLAA/NativeAA [100%]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_quality">
+		<text>Качество [66%]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_balanced">
+		<text>Баланс [58%]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_performance">
+		<text>Производительность [50%]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_ultra">
+		<text>Ультра производительность [33%]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_p_default">
+		<text>По умолчанию [драйвер]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_p_f">
+		<text>Пресет F [CNN]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_p_j">
+		<text>Пресет J [Transformer]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_p_k">
+		<text>Пресет K [Transformer]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_p_l">
+		<text>Пресет L [Transformer 2 пок.]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_p_m">
+		<text>Пресет M [Transformer 2 пок.]</text>
+	</string>
+</string_table>

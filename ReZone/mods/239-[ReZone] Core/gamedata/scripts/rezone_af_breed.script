@@ -306,14 +306,36 @@ local function pos_args(args)
 	return t[1], vector():set(tonumber(t[2]) or 0, tonumber(t[3]) or 0, tonumber(t[4]) or 0)
 end
 
+local function dead(se)
+	if not se.alive then return false end
+	local ok, a = pcall(se.alive, se)
+	return ok and a == false
+end
+
+local function revive(b)
+	local id = get_story_object_id and get_story_object_id(b.id)
+	local se = id and alife_object(id)
+	if se and not dead(se) then return false end
+	if se then
+		local npc = level.object_by_id(id)
+		if npc and npc:position():distance_to(db.actor:position()) < 60 then return true end
+		alife_release(se)
+	end
+	disable_info(FLAG .. b.id)
+	moving[b.id] = time_global() + 1000
+	log("obnova %s", b.id)
+	return true
+end
+
 local function relocate(b, args)
 	local lname, pos = pos_args(args)
 	if lname ~= level.name() or moving[b.id] then return end
+	if revive(b) then return true end
 	local key = string.format("rz_brd_at_%s_%d_%d", b.id, math.floor(pos.x), math.floor(pos.z))
 	if has_alife_info(key) then return end
 	local id = get_story_object_id and get_story_object_id(b.id)
 	local se = id and alife_object(id)
-	if not se then give_info(key) return end
+	if not se then return end
 	local here = alife():level_name(game_graph():vertex(se.m_game_vertex_id):level_id()) == lname
 	if here and se.position:distance_to(pos) < 5 then give_info(key) return end
 	local npc = level.object_by_id(id)

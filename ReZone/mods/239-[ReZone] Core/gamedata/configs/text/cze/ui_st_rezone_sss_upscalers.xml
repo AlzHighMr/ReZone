@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="windows-1250"?>
+<string_table>
+	<string id="ui_mm_title_rz_sss_upscalers">
+		<text>Screen Space Shaders – upscalery (DLSS / FSR)</text>
+	</string>
+	<string id="ui_mm_desc_rz_sss_upscalers">
+		<text>DLSS a FSR z modu Screen Space Shaders – stejné nastavení jako v MCM › Screen Space Shaders › Upscalers. Pokud máš exes s vlastním FSR nebo DLSS, zapni jen jeden z nich.</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_upscaler">
+		<text>Upscaler</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_upscaler_desc">
+		<text>Který upscaler použít. DLSS potřebuje grafiku NVIDIA. Se zapnutým upscalerem se TAA samo vypne a vyhlazování dělá upscaler. Se zapnutým MSAA upscaler nefunguje.</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_resolution">
+		<text>Rozlišení vykreslování</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_resolution_desc">
+		<text>Základní rozlišení vykreslování (100 % až 33 %). Výkon a Ultra výkon jsou určené pro 4K.</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_dlsspreset">
+		<text>Předvolba DLSS</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_dlsspreset_desc">
+		<text>Platí jen pro DLSS. Výchozí nechá volbu na ovladači. Předvolby L a M jsou náročné pro starší grafiky (řada 30 a starší).</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_automipmap">
+		<text>Automatický mip-map bias</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_automipmap_desc">
+		<text>Upraví ostrost textur podle zvoleného rozlišení vykreslování.</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_sharpness">
+		<text>Ostrost</text>
+	</string>
+	<string id="ui_mm_video_basic_rz_sssu_sharpness_desc">
+		<text>Doostření obrazu po upscalingu.</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_off">
+		<text>Vypnuto</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_dlss">
+		<text>DLSS</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_fsr">
+		<text>FSR</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_native">
+		<text>DLAA/NativeAA [100 %]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_quality">
+		<text>Kvalita [66 %]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_balanced">
+		<text>Vyvážený [58 %]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_performance">
+		<text>Výkon [50 %]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_ultra">
+		<text>Ultra výkon [33 %]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_p_default">
+		<text>Výchozí [podle ovladače]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_p_f">
+		<text>Preset F [CNN]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_p_j">
+		<text>Preset J [Transformer]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_p_k">
+		<text>Preset K [Transformer]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_p_l">
+		<text>Preset L [Transformer 2. gen.]</text>
+	</string>
+	<string id="ui_mm_lst_rz_sssu_p_m">
+		<text>Preset M [Transformer 2. gen.]</text>
+	</string>
+</string_table>
