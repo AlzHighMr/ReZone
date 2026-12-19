@@ -112,12 +112,6 @@ local function actor_on_update()
 	check()
 end
 
-function Kind(sec)
-	load_classes()
-	local base = bare_artefact(sec)
-	return base and CLASS[base] or nil
-end
-
 function on_game_start()
 	RegisterScriptCallback("actor_on_update", actor_on_update)
 end

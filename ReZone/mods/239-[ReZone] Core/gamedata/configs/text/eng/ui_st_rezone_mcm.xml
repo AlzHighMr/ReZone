@@ -24,18 +24,6 @@
 	<string id="ui_mcm_menu_rz_debug">
 		<text>Debug</text>
 	</string>
-	<string id="ui_mcm_rz_link_open">
-		<text>Open settings &gt;&gt;</text>
-	</string>
-	<string id="ui_mcm_rz_link_open_desc">
-		<text>Jumps to that mod's MCM page.</text>
-	</string>
-	<string id="ui_mcm_rz_link_value">
-		<text>Value</text>
-	</string>
-	<string id="ui_mcm_rz_link_value_desc">
-		<text>Changes the original mod's setting directly.</text>
-	</string>
 	<string id="ui_mcm_rz_pdmg_title">
 		<text>Player damage</text>
 	</string>
@@ -499,7 +487,7 @@
 		<text>Damage preset</text>
 	</string>
 	<string id="ui_mcm_rz_ball_preset_desc">
-		<text>How your shots on NPCs are calculated and also the profile of the suits you wear. Easy = like Call of Pripyat (default), Medium = slightly softer NPCs like Anomaly, Hard = lethal headshots and armor breaking. The suit profile applies after loading a save.</text>
+		<text>How your shots on NPCs are calculated. Easy = like Call of Pripyat (default), Medium = slightly softer NPCs like Anomaly, Hard = lethal headshots.</text>
 	</string>
 	<string id="ui_mcm_lst_rz_ball_cop">
 		<text>Easy (Call of Pripyat)</text>
@@ -540,12 +528,6 @@
 	<string id="ui_mcm_rz_ball_helmets_desc">
 		<text>Off = like vanilla: closed suits (SEVA, exo, Nosorog...) have no helmet slot again, full mask protection and the head protected by the suit itself. Helmets for other suits stay. Applies after loading a save.</text>
 	</string>
-	<string id="ui_mcm_rz_ball_helm_drop">
-		<text>Closed suits drop a helmet</text>
-	</string>
-	<string id="ui_mcm_rz_ball_helm_drop_desc">
-		<text>A dead stalker in a closed suit (SEVA, exo, ...) also drops the matching helmet when his model has no separate one. Same drop rules as the suit. List: configs\rezone\helmets.ltx.</text>
-	</string>
 	<string id="ui_mcm_lst_rz_pd_cop">
 		<text>Easy (Call of Pripyat)</text>
 	</string>
@@ -583,7 +565,7 @@
 		<text>Game preset</text>
 	</string>
 	<string id="ui_mcm_rz_master_desc">
-		<text>Custom = nothing changes, your settings on the individual pages apply.\n\nEasy (Call of Pripyat): CoP ballistics and armor, realistic head hits, low wear of suits (0.25), weapons and parts (0.5) and plates (0.6), CoP player damage (bullets x0.4, anomalies x0.75, radiation x0.75), mutants hit 15 % softer, NPCs see you worse through vegetation (stalkers 0.5, mutants 0.15), weaker artefact penalties, more ammo materials, traders buy from 40 % condition, CoP field artefacts, no strong stalkers early on, EFTH difficulty Call of Pripyat. Zone population: Calm Zone.\n\nMedium (Anomaly): Anomaly ballistics and armor, bullets x0.6, suit wear 0.5, weapons and parts unchanged, vanilla Anomaly prices, mildly limited trader stock, traders buy from 60 % condition, vanilla mutants and artefact penalties, NPCs see you a bit worse through vegetation, Anomaly field artefacts, no strong stalkers early on, EFTH difficulty Normal. Zone population: Living Zone.\n\nHard (Hardcore): bullets x1.2 and everything else stronger, stalkers 20 % and mutants 30 % tougher, mutants hit 25 % harder, lethal headshots and armor breaking, full suit wear, faster weapon (1.3) and plate (1.2) wear, stronger artefact penalties, limited stock, traders buy from 75 % condition, little usable loot and materials, NPCs see you like in Anomaly, Hardcore field artefacts, EFTH difficulty Hardcore. Zone population: Dangerous Zone.</text>
+		<text>Custom = nothing changes, your settings on the individual pages apply.\n\nEasy (Call of Pripyat): CoP ballistics, realistic head hits, low wear of suits (0.25), weapons and parts (0.5) and plates (0.6), CoP player damage (bullets x0.4, anomalies x0.75, radiation x0.75), mutants hit 15 % softer, NPCs see you worse through vegetation (stalkers 0.5, mutants 0.15), weaker artefact penalties, more ammo materials, traders buy from 40 % condition, CoP field artefacts, no strong stalkers early on, EFTH difficulty Call of Pripyat. Zone population: Calm Zone.\n\nMedium (Anomaly): Anomaly ballistics, bullets x0.6, other player damage x0.9, mutants hit 10 % softer, suit wear 0.5 and plate wear 0.8, weapons and parts unchanged, vanilla Anomaly prices, mildly limited trader stock, traders buy from 60 % condition, vanilla artefact penalties, NPCs see you a bit worse through vegetation, Anomaly field artefacts, no strong stalkers early on, EFTH difficulty Normal. Zone population: Living Zone.\n\nHard (Hardcore): player damage, stalker and mutant toughness and mutant damage like vanilla Anomaly, lethal headshots, suit wear 0.75, plate wear 1.0, faster weapon wear (1.3), vanilla artefact penalties, limited stock, traders buy from 75 % condition, little usable loot and materials, NPCs see you like in Anomaly, Hardcore field artefacts, EFTH difficulty Hardcore. Zone population: Dangerous Zone.\n\nIn every preset you take less punishment than in vanilla Anomaly and your shots never deal less damage than in vanilla.</text>
 	</string>
 	<string id="ui_mcm_lst_rz_master_custom">
 		<text>Custom (manual)</text>
@@ -1035,14 +1017,11 @@
 	<string id="ui_mcm_rz_ball_dis_yield_desc">
 		<text>How much disassembled ammo gives back - a share of exactly the items it is crafted from in the workshop (0.5 = half). E.g. Dragon's Breath returns buckshot shells plus fire and star powder, not generic parts. Ammo without a recipe is disassembled the old way.</text>
 	</string>
-<string id="ui_mcm_rz_ball_mut_link">
-		<text>Mutant toughness is on the next page, Mutant toughness.</text>
-	</string>
 	<string id="ui_mcm_rz_ball_enabled">
 		<text>Enable ReZone ballistics</text>
 	</string>
 	<string id="ui_mcm_rz_ball_enabled_desc">
-		<text>Off = damage from your bullets is calculated by the game like vanilla Anomaly. Ammo and outfit data (penetration classes, outfit profile) and special ammo effects stay.</text>
+		<text>Off = damage from your bullets is calculated by the game like vanilla Anomaly. Ammo data (penetration classes) and special ammo effects stay.</text>
 	</string>
 	<string id="ui_mcm_rz_trade_enabled">
 		<text>Enable trade settings</text>
@@ -1077,12 +1056,6 @@
 	<string id="ui_mcm_rz_ranks_note">
 		<text>Delete the standalone rank150k mod - ReZone replaces it.</text>
 	</string>
-	<string id="ui_mcm_rz_ball_pl_enabled">
-		<text>Plate wear from hits</text>
-	</string>
-	<string id="ui_mcm_rz_ball_pl_enabled_desc">
-		<text>Plates on the belt lose condition according to hit power and type. Off = condition does not change.</text>
-	</string>
 	<string id="ui_mcm_rz_ball_pl_wear">
 		<text>Plate wear rate</text>
 	</string>
@@ -1094,12 +1067,6 @@
 	</string>
 	<string id="st_rz_plate_one">
 		<text>You already wear a plate – a second one does not fit the carrier.</text>
-	</string>
-	<string id="ui_mcm_rz_ball_pl_one">
-		<text>One plate only</text>
-	</string>
-	<string id="ui_mcm_rz_ball_pl_one_desc">
-		<text>Only one plate (kevlar, steel, polymer, ceramic, improvised) can be on the belt. Extra ones go back to the backpack. Without this, plate protection stacks and several plates make the player almost immortal.</text>
 	</string>
 	<string id="st_rz_mech_no_tools">
 		<text>The mechanic does not have the tools for this repair. Bring him: %s.</text>
@@ -1317,12 +1284,6 @@
 	<string id="ui_mcm_rz_ball_head_kill_desc">
 		<text>A hit to the head, eyes or jaw of an NPC without a helmet kills in one shot (a bandana, respirator or gas mask does not protect). Helmets reduce head hits by protection: science suit barely, tactical helmet by about a third, exo and heavier by half or more, so you need more shots. Does not apply to your companions. A hit to the face (eyes, jaw or forehead from the front) gets through a helmet more easily than a hit from the side or the back: the visor and face part protect only about 60 %.</text>
 	</string>
-	<string id="ui_mcm_rz_ball_ricochet">
-		<text>Metal ricochet off your armor</text>
-	</string>
-	<string id="ui_mcm_rz_ball_ricochet_desc">
-		<text>When a bullet hits you and fails to penetrate your hard armor (heavy suit, exo, heavy helmet on the head), you hear a metal ricochet like when shooting an NPC in exo. Takes suit condition and bullet penetration into account.</text>
-	</string>
 	<string id="ui_mcm_rz_trade_supply_step">
 		<text>Goodwill per supply level</text>
 	</string>
@@ -1499,5 +1460,65 @@
 	</string>
 	<string id="ui_mcm_rz_loot_o_legend_max">
 		<text>Legend - max</text>
+	</string>
+	<string id="st_rz_br">
+		<text>Protection class</text>
+	</string>
+	<string id="st_rz_br_head">
+		<text>%s, head %s</text>
+	</string>
+	<string id="ui_mcm_rz_ball_br_info">
+		<text>BR1–BR6 classes on suits, helmets and ammo: ammo defeats a lower class, never a higher one, and against the same class the exact value and suit wear decide. Wear lowers a suit's class. NPCs get armor from the suit and helmet they wear, so the same classes apply to them as to you. A plate on your belt raises your torso class by one (up to its maximum) while it has at least 20% condition.</text>
+	</string>
+	<string id="ui_mcm_rz_ball_bleed">
+		<text>Armor and caliber decide bleeding</text>
+	</string>
+	<string id="ui_mcm_rz_ball_bleed_desc">
+		<text>A bullet that does not penetrate your suit or helmet causes no bleeding (like in Call of Pripyat). Penetrating hits bleed by ammo class: buckshot and pistols lightly, rifle rounds normally, big calibers (BR5–BR6) harder.</text>
+	</string>
+	<string id="st_rz_br_drop">
+		<text>Class drop</text>
+	</string>
+	<string id="st_rz_br_drop_txt">
+		<text>below %d%% to %s</text>
+	</string>
+	<string id="st_rz_br_plated">
+		<text>%s with plate</text>
+	</string>
+	<string id="st_rz_br_plate">
+		<text>Plate</text>
+	</string>
+	<string id="st_rz_br_plate_txt">
+		<text>+1 torso class, up to %s</text>
+	</string>
+	<string id="st_rz_br_plate_off">
+		<text>inactive below %d%%</text>
+	</string>
+	<string id="st_rz_br_up">
+		<text>Torso class: %s -&gt; %s</text>
+	</string>
+	<string id="st_rz_br_up_now">
+		<text>Torso class: %s</text>
+	</string>
+	<string id="st_rz_br_up_add">
+		<text>Torso armor +%.2f</text>
+	</string>
+	<string id="st_rz_enemy_br">
+		<text>[%s]</text>
+	</string>
+	<string id="ui_mcm_rz_ball_enemy_br">
+		<text>Enemy class at health bar</text>
+	</string>
+	<string id="ui_mcm_rz_ball_enemy_br_desc">
+		<text>After a hit, shows the enemy's torso protection class next to the name, plus the head class if they wear a helmet.</text>
+	</string>
+	<string id="ui_mcm_rz_ball_nopen_snd">
+		<text>Non-penetration sound</text>
+	</string>
+	<string id="ui_mcm_rz_ball_nopen_snd_desc">
+		<text>When your bullet fails to penetrate an NPC's armor or helmet, you hear a dull metallic deflection.</text>
+	</string>
+	<string id="st_rz_br_up_name">
+		<text>Torso class</text>
 	</string>
 </string_table>

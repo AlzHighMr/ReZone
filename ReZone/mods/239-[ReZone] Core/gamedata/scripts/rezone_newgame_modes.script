@@ -18,11 +18,6 @@ local function storage()
 	return alife_storage_manager and alife_storage_manager.get_state()
 end
 
-function is_blackroad()
-	local m = storage()
-	return (m and m.enable_blackroad_mode) or cfg_get(KEY_BR)
-end
-
 function is_treasurehunt()
 	local m = storage()
 	if m and m.enable_treasurehunt_mode then return true end

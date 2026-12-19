@@ -1,0 +1,5 @@
+function upgrade_br(param, name)
+	if not param or param == "" then return "" end
+	local ok, r = pcall(function() return rezone_armor.upgrade_br(param, name) end)
+	return ok and type(r) == "string" and r or ""
+end

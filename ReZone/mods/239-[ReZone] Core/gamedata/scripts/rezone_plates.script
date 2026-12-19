@@ -14,6 +14,14 @@ WEAR = {
 }
 local MIN_COND = 0.01
 
+CAP = {
+	af_kevlar = 2, af_kevlar_up = 3, fieldcraft_plate_attch = 3,
+	af_plates = 4, af_polymer = 4,
+	af_plates_up = 5, af_polymer_up = 5, af_ceramic = 5,
+	af_ceramic_up = 6,
+}
+BR_COND = 0.2
+
 local on, mult, one = true, 1, true
 local KEY = {}
 
@@ -75,6 +83,15 @@ local function check_belt()
 			seen = true
 		end
 	end)
+end
+
+function active()
+	if not (on and db.actor) then return nil end
+	local found
+	db.actor:iterate_belt(function(_, obj)
+		if not found and CAP[obj:section()] and obj:condition() >= BR_COND then found = obj end
+	end)
+	return found
 end
 
 local registered = false

@@ -1,4 +1,4 @@
-VERSION = "2.7.40"
+VERSION = "2.7.45"
 
 ROOT = "rezone"
 TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_other"
@@ -93,6 +93,11 @@ local function gp_ballistics()
 		desc("dh", "ui_mcm_rz_ball_helm_info", CLR_IMP),
 		check("head_kill", true, "rz_ball_head_kill"),
 		check("helmets", false, "rz_ball_helmets"),
+		line("l_br"),
+		desc("br", "ui_mcm_rz_ball_br_info"),
+		check("bleed_stop", true, "rz_ball_bleed"),
+		check("enemy_br", true, "rz_ball_enemy_br"),
+		check("nopen_snd", true, "rz_ball_nopen_snd"),
 	}
 	return page("rz_ball", gr)
 end

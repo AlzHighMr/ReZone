@@ -11,9 +11,9 @@ end
 
 PRESETS = {
 
-	[0] = { name = "cop",      curve = "cop",    tough = 1.00, blunt_min = 0.10, bones = "vanilla", degrade = false },
-	[1] = { name = "trilogy",  curve = "cop",    tough = 0.85, blunt_min = 0.18, bones = "vanilla", degrade = false },
-	[2] = { name = "hardcore", curve = "smooth", tough = 1.00, blunt_min = 0.12, bones = "lethal",  degrade = true  },
+	[0] = { name = "cop",      curve = "cop",    tough = 1.00, blunt_min = 0.10, bones = "vanilla" },
+	[1] = { name = "trilogy",  curve = "cop",    tough = 0.85, blunt_min = 0.18, bones = "vanilla" },
+	[2] = { name = "hardcore", curve = "smooth", tough = 1.00, blunt_min = 0.12, bones = "lethal" },
 }
 function preset()
 	return PRESETS[tonumber(cfg("preset")) or 0] or PRESETS[0]
@@ -102,6 +102,39 @@ local function prot_sect(npc)
 	return s
 end
 
+local gear_by_vis = {}
+function reset_gear() gear_by_vis = {} end
+
+function npc_gear(npc)
+	local vis = npc:get_visual_name() or ""
+	local g = gear_by_vis[vis]
+	if g == nil then
+		g = false
+		local dm = death_manager
+		local ok, t = pcall(dm and dm.get_outfit_by_npc_visual, vis)
+		local o = ok and type(t) == "table" and t[1]
+		if o and ini_sys:section_exist(o) and SYS_GetParam(0, o, "bones_koeff_protection") then
+			local h = t[2]
+			if not (h and h ~= "" and ini_sys:section_exist(h) and SYS_GetParam(0, h, "bones_koeff_protection")) then h = nil end
+			g = { o, h }
+		end
+		gear_by_vis[vis] = g
+	end
+	return g or nil
+end
+
+local function gear_armor(npc, bone_id)
+	local g = npc_gear(npc)
+	if not (g and rezone_armor and rezone_armor.item_armor) then return nil end
+	local name = BONE[bone_id] or "bip01_spine"
+	local a = rezone_armor.item_armor(nil, g[1], name)
+	if HEAD[bone_id] then
+		if g[2] then a = max(a, rezone_armor.item_armor(nil, g[2], name)) end
+		if a < NO_HELMET then return nil end
+	end
+	return a
+end
+
 function npc_armor(npc, bone_id)
 	local sect = prot_sect(npc)
 	local c = prot_cache[sect]
@@ -117,18 +150,22 @@ function npc_armor(npc, bone_id)
 		a = tonumber(str_explode(s, ",")[2]) or 0
 		c[bone_id] = a
 	end
+	local ok, g = pcall(gear_armor, npc, bone_id)
+	if ok and g then a = g end
 	return a, c.frac
+end
+
+function npc_br(npc)
+	if not (rezone_armor and rezone_armor.armor_br) then return nil end
+	local body = rezone_armor.armor_br(npc_armor(npc, 11))
+	local head = npc_armor(npc, 15)
+	return body, head >= NO_HELMET and rezone_armor.armor_br(head) or nil
 end
 
 function set_armor(npc, bone_id, value)
 	local id = npc:id()
 	worn[id] = worn[id] or {}
 	worn[id][bone_id] = clamp(value, 0, 1)
-end
-
-function npc_frac(npc)
-	local _, frac = npc_armor(npc, 11)
-	return frac or 0.15
 end
 
 function mutant_skin(npc)
@@ -221,6 +258,37 @@ local function companion(npc)
 	return sq and axr_companions and axr_companions.companion_squads and axr_companions.companion_squads[sq.id] and true or false
 end
 
+local mfrac_cache = {}
+local function monster_frac(npc)
+	local sec = npc:section()
+	local v = mfrac_cache[sec]
+	if v == nil then
+		local p = SYS_GetParam(0, sec, "protections_sect")
+		v = p and SYS_GetParam(2, p, "hit_fraction_monster") or 0.1
+		mfrac_cache[sec] = v
+	end
+	return v
+end
+
+local function vanilla_power(a, ctx, base, dm, human)
+	local kh = SYS_GetParam(2, a.sec, "k_hit") or 1
+	local kap = (SYS_GetParam(2, a.sec, "k_ap") or 0) * (ctx.wpn and SYS_GetParam(2, ctx.wpn:section(), "ap_modifier") or 1)
+	local armor = ctx.armor or 0
+	local f
+	if human then
+		local frac = ctx.frac or 0.15
+		local aps = SYS_GetParam(2, prot_sect(ctx.npc), "ap_scale") or 1
+		if armor <= 0.001 then f = 1
+		elseif kap > armor then f = clamp((kap - armor) / (kap * math.max(aps, 0.01)), frac, 1)
+		else f = frac end
+	else
+		local frac = monster_frac(ctx.npc)
+		f = (armor > 0.001 and kap > armor) and max((kap - armor) / kap, frac) or frac
+	end
+	local bm = human and bone_mult(ctx.bone, "vanilla") or 1
+	return base * kh * f * bm * dm
+end
+
 function compute(npc, s_hit, bone_id, human)
 	if s_hit.type ~= hit.fire_wound or (s_hit.power or 0) >= 50 then return end
 	local shooter = s_hit.draftsman
@@ -279,6 +347,8 @@ function compute(npc, s_hit, bone_id, human)
 	end
 	ctx.pen_mult = pm
 	ctx.penetrated = ctx.ap >= (human and armor or ctx.armor)
+	ctx.kap = (SYS_GetParam(2, a.sec, "k_ap") or 0) * (SYS_GetParam(2, wsec, "ap_modifier") or 1)
+	ctx.br_stop = human and armor > 0.001 and ctx.kap <= armor or false
 
 	local hp = a.hp or 1
 	if hp > 1 then
@@ -289,11 +359,9 @@ function compute(npc, s_hit, bone_id, human)
 	if ctx.force_full then pm = 1 end
 	local exo = human and exo_mult(npc, bone_id) or 1
 	s_hit.power = base * a.hit * (ctx.no_falloff and 1 or dm) * vel * ctx.mult * pm * hp * exo * ctx.extra / max(tough, 0.1)
+	local vp = vanilla_power(a, ctx, base, ctx.no_falloff and 1 or dm, human)
+	if s_hit.power < vp then s_hit.power = vp end
 	ctx.power = s_hit.power
-
-	if human and p.degrade and not ctx.penetrated and ctx.armor > 0 then
-		set_armor(npc, bone_id, ctx.armor - a.ap * 0.35)
-	end
 
 	rezone_ammo_fx.post(ctx)
 	if head_rules and ctx.armor < NO_HELMET and s_hit.power > 0.01 and not companion(npc) then
@@ -301,6 +369,23 @@ function compute(npc, s_hit, bone_id, human)
 		ctx.power = s_hit.power
 	end
 	return ctx
+end
+
+local DEFLECT = { "rezone\\armor_deflect_01", "rezone\\armor_deflect_02", "rezone\\armor_deflect_03" }
+local DEFLECT_ALT = "material\\bullet\\collide\\metal0%dgr"
+local deflect_t = 0
+function deflect_sound(ctx)
+	if cfg("nopen_snd") == false or not ctx.human or (ctx.armor or 0) < NO_HELMET then return end
+	local now = time_global()
+	if now - deflect_t < 90 then return end
+	deflect_t = now
+	local f = DEFLECT[random(#DEFLECT)]
+	if not rezone_core.sound_exists(f) then f = string.format(DEFLECT_ALT, random(5)) end
+	local snd = rezone_core.sound_exists(f) and xr_sound.get_safe_sound_object(f)
+	if snd then
+		snd:play(db.actor, 0, sound_object.s2d)
+		snd.volume = 0.8
+	end
 end
 
 local flags = { ret_value = true }
@@ -325,7 +410,7 @@ local function stalker_cb(npc, s_hit, bone_id)
 	end
 	SendScriptCallback("npc_on_before_hit", npc, s_hit, bone_id, flags)
 	if flags.ret_value and ctx and s_hit.type == hit.fire_wound then
-
+		if ctx.br_stop then pcall(deflect_sound, ctx) end
 		npc:set_health_ex(npc.health - s_hit.power)
 		s_hit.power = 0.0001
 	end
@@ -366,7 +451,11 @@ local function actor_ricochet(s_hit, bone_id)
 	local name = BONE[bone_id] or "bip01_spine"
 	local armor = slot_armor(7, name)
 	if HEAD[bone_id] then armor = max(armor, slot_armor(12, name)) end
-	if armor < 0.3 or (s_hit.ap or 0) >= armor then return end
+	local P = rezone_plates
+	local plate = (bone_id == 11 or bone_id == 12 or bone_id == 13) and P and P.active and P.active()
+	if plate and rezone_armor.plate_raise then armor = rezone_armor.plate_raise(armor, P.CAP[plate:section()]) end
+	local ap = rezone_armor and rezone_armor.bullet_ap and rezone_armor.bullet_ap(s_hit) or 0
+	if armor < 0.3 or ap > armor then return end
 	rico_t = now
 	local f = "material\\bullet\\collide\\metall" .. RICO[random(#RICO)] .. "gr"
 	if not rezone_core.sound_exists(f) then f = "material\\bullet\\collide\\metall01gr" end

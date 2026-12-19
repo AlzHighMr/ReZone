@@ -121,6 +121,8 @@ function hbar(bi,id)
 
         elseif (IsStalker and IsStalker(nil,cls)) then
             text = obj:character_name() or ""
+            local br = rezone_armor and rezone_armor.enemy_br_text and rezone_armor.enemy_br_text(obj)
+            if br then text = text .. "  " .. br end
 
         elseif (IsMonster and IsMonster(nil,cls)) then
 

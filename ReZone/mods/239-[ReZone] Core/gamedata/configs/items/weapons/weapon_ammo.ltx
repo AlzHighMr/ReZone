@@ -1206,6 +1206,7 @@ wm_size         = 0.042
 tier                                     = 4
 
 [ammo_12x70_buck]:ammo_base
+k_hit = 0.27
 GroupControlSection	= spawn_group
 discovery_dependency =
 $spawn			= "weapons\ammo\ammo_12x70_buck"
@@ -1229,7 +1230,7 @@ inv_name_short		                     = ammo_new_12x70_buck_s
 k_dist			= 1
 k_disp			= 5.9
 k_impulse		= 0.50
-k_ap			= 0.15
+k_ap			= 0.03
 k_air_resistance = 2.0
 buck_shot		= 12
 
@@ -1240,6 +1241,7 @@ wm_size         = 0.022
 tier                                     = 2
 
 [ammo_12x70_buck_bad]:ammo_12x70_buck
+k_hit = 0.342
 
 box_size		= 10
 cost = 1300
@@ -1333,6 +1335,7 @@ k_bullet_speed	= 1.2
 tier                                     = 2
 
 [ammo_12x76_dart]:ammo_base
+k_hit = 0.175
 GroupControlSection	= spawn_group
 discovery_dependency =
 $spawn			= "weapons\ammo\ammo_12x76_zhekan"
@@ -1370,6 +1373,7 @@ wm_size         = 0.05
 tier                                     = 2
 
 [ammo_12x76_dart_bad]:ammo_12x76_dart
+k_hit = 0.166
 
 box_size		= 10
 cost = 3300
@@ -2360,6 +2364,8 @@ wm_size         	= 1
 k_air_resistance 	= 1
 
 [ammo_12x70_buck_self]:ammo_12x70_buck
+k_ap = 0.03
+k_hit = 0.247
 
 [ammo_12x76_bull]:ammo_base
 GroupControlSection	= spawn_group
@@ -3119,8 +3125,11 @@ snd_on_take								 = other
 [ammo_9x39_pab9_verybad]:ammo_9x39_pab9
 [ammo_9x39_ap_verybad]:ammo_9x39_ap
 [ammo_12x70_buck_verybad]:ammo_12x70_buck
+k_ap = 0.02
+k_hit = 0.243
 [ammo_12x76_zhekan_verybad]:ammo_12x76_zhekan
 [ammo_12x76_dart_verybad]:ammo_12x76_dart
+k_hit = 0.15
 [ammo_7.62x39_fmj_verybad]:ammo_7.62x39_fmj
 [ammo_7.62x39_ap_verybad]:ammo_7.62x39_ap
 [ammo_7.92x33_fmj_verybad]:ammo_7.92x33_fmj

@@ -183,13 +183,6 @@ function mcm_has(path)
 	return false
 end
 
-function foreign_get(path)
-	if not in_game() then return mcm_raw(path, nil) end
-	if mcm_ready() and mcm_has(path) then
-		return ui_mcm.get(path)
-	end
-end
-
 local species_cache = {}
 local sp_ini, sp_known = nil, nil
 

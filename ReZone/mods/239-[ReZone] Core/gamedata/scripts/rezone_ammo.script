@@ -37,7 +37,7 @@ local function patch_names()
 end
 
 function stat_damage(obj, sec) return floor(100 * (aval(sec, "hit") or SYS_GetParam(2, sec, "k_hit") or 1)) end
-function stat_ap(obj, sec) return aval(sec, "ap") or 0 end
+function stat_ap(obj, sec) return 1 end
 function stat_hp(obj, sec) local h = aval(sec, "hp") or 1 return h > 1.01 and floor(100 * (h - 1)) or 0 end
 function stat_pellets(obj, sec) local p = SYS_GetParam(2, sec, "buck_shot") or 1 return p > 2 and p or 0 end
 function stat_radius(obj, sec) return aval(sec, "radius") or 0 end
@@ -104,7 +104,7 @@ local function patch_stats()
 			local s = self.stats[i]
 			local cap = s.cap and s.cap:GetText()
 			if cap == cap_ap then
-				s.txt:SetText(tag == "chaos" and "I-V" or gc("st_prop_armor_" .. clamp(floor((aval(sec, "ap") or 0) * 20), 0, 7)))
+				s.txt:SetText(tag == "chaos" and "BR1-BR5" or rezone_armor.ammo_br_text(sec))
 			elseif cap == cap_tag and tag then
 				s.txt:SetText(gc("st_ballistics_" .. tag))
 			elseif cap == cap_hit and tag == "chaos" then

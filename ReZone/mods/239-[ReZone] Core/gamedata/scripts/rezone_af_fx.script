@@ -75,10 +75,6 @@ function Poison(seconds, strength)
 	poison.next_drip = 0
 end
 
-function IsPoisoned()
-	return time_global() < poison.until_t
-end
-
 local DRIP_ZONES = { { 4, 150 }, { 874, 1020 } }
 
 local function start_drip(i, strength)

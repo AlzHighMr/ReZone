@@ -1,12 +1,12 @@
 local core = rezone_core
 
-local PATH = rezone_mcm.path("rz_ball") .. "/preset"
 local PATH_HELM = rezone_mcm.path("rz_ball") .. "/helmets"
-local NAMES = { [0] = "cop", [1] = "trilogy", [2] = "hardcore" }
+local PATH_BLEED = rezone_mcm.path("rz_ball") .. "/bleed_stop"
+local PATH_ENEMY = rezone_mcm.path("rz_ball") .. "/enemy_br"
 
 local MARK_SEC, MARK_KEY = "exo_outfit", "rz_armor_profile"
 local function applied_get()
-	return ini_sys and ini_sys:r_string_ex(MARK_SEC, MARK_KEY) or "cop"
+	return ini_sys and ini_sys:r_string_ex(MARK_SEC, MARK_KEY) or "open"
 end
 
 local warned = false
@@ -35,12 +35,11 @@ local function write_file(file)
 	return n, bad
 end
 
-local function apply(name, helm)
-	local key = name .. (helm and "" or "|closed")
-	local applied = applied_get()
-	if key == applied then return end
+local function apply(helm)
+	local key = helm and "open" or "closed"
+	if key == applied_get() then return end
 	if not can_write() then
-		if not warned then core.warn("obleky: tato verze exe neumi menit hodnoty za behu (chybi modded exes) - zustava profil CoP") end
+		if not warned then core.warn("obleky: tato verze exe neumi menit hodnoty za behu (chybi modded exes) - uzavrene obleky zustavaji s helmou") end
 		warned = true
 		return
 	end
@@ -48,27 +47,493 @@ local function apply(name, helm)
 	ini_sys:set_readonly(false)
 	ini_sys:set_override_names(true)
 	local ok, err = pcall(function()
-
-		if not (name == "cop" and applied == "cop") then
-			local a, b = write_file("rezone\\armor_" .. name .. ".ltx"); n, bad = n + a, bad + b
-		end
-		if not helm then
-			local a, b = write_file("rezone\\armor_" .. name .. "_closed.ltx"); n, bad = n + a, bad + b
-		end
+		n, bad = write_file(helm and "rezone\\armor_open.ltx" or "rezone\\armor_closed.ltx")
 		ini_sys:w_string(MARK_SEC, MARK_KEY, key, "")
 	end)
 	ini_sys:set_override_names(false)
 	ini_sys:set_readonly(true)
 	if not ok then core.warn("obleky: %s", tostring(err)) end
-	core.log("obleky: profil %s, helmy %s (%d hodnot, %d chyb) - plati pro obleky nactene od ted", name, helm and "zapnute" or "vypnute", n, bad)
+	core.log("obleky: helmy %s (%d hodnot, %d chyb) - plati pro obleky nactene od ted", helm and "zapnute" or "vypnute", n, bad)
+end
+
+local closed = nil
+
+local function load_table()
+	closed = {}
+	local ini = ini_file("rezone\\helmets.ltx")
+	if not (ini and ini:section_exist("closed_suits")) then return end
+	for i = 0, ini:line_count("closed_suits") - 1 do
+		local _, k, v = ini:r_line_ex("closed_suits", i, "", "")
+		if k and v and v ~= "" and ini_sys:section_exist(v) then closed[k] = v end
+	end
+end
+
+function helmet_for(outfit)
+	if not closed then load_table() end
+	return outfit and closed[outfit]
+end
+
+local function patch_drop()
+	local dm = death_manager
+	if not (dm and dm.get_outfit_by_visual) then
+		core.warn("helmy: death_manager.get_outfit_by_visual chybi, drop helem z uzavrenych obleku nefunguje")
+		return
+	end
+	local orig = dm.get_outfit_by_visual
+	dm.get_outfit_by_visual = function(visual, ...)
+		local tbl = orig(visual, ...)
+		if tbl and tbl[1] and (not tbl[2] or tbl[2] == "") and core.get(PATH_HELM) == true then
+			local h = helmet_for(tbl[1])
+			if h then
+				local t = { tbl[1], h }
+				for i = 3, #tbl do t[i] = tbl[i] end
+				return t
+			end
+		end
+		return tbl
+	end
+end
+
+BR_T = { 0.05, 0.12, 0.20, 0.35, 0.48, 0.65 }
+
+function armor_br(a)
+	local n = 0
+	for i = 1, #BR_T do if (a or 0) >= BR_T[i] - 0.000001 then n = i end end
+	return n
+end
+
+function ammo_br(ap)
+	local n = 0
+	for i = 1, #BR_T do if (ap or 0) > BR_T[i] + 0.000001 then n = i end end
+	return n
+end
+
+local function gc(id) return game.translate_string(id) end
+
+function br_text(n)
+	return n > 0 and ("BR" .. n) or gc("st_prop_armor_0")
+end
+
+local bone_cache = {}
+local function sect_bone(sect, bone)
+	if not sect or sect == "" then return 0 end
+	local key = sect .. "|" .. bone
+	local v = bone_cache[key]
+	if v == nil then
+		local s = SYS_GetParam(0, sect, bone)
+		v = s and tonumber(str_explode(s, ",")[2]) or 0
+		bone_cache[key] = v
+	end
+	return v
+end
+
+local function upgrade_add(obj, bone)
+	if not obj then return 0 end
+	local add = 0
+	for _, up in pairs(utils_item.get_upgrades_installed(obj) or {}) do
+		local s = ini_sys:r_string_ex(up, "section")
+		local a = s and ini_sys:r_string_ex(s, "bones_koeff_protection_add")
+		if a then add = add + sect_bone(a, bone) end
+	end
+	return add
+end
+
+function full_armor(obj, sec, bone)
+	sec = sec or (obj and obj:section())
+	if not sec then return 0 end
+	return sect_bone(SYS_GetParam(0, sec, "bones_koeff_protection"), bone) + upgrade_add(obj, bone)
+end
+
+function item_armor(obj, sec, bone)
+	local a = full_armor(obj, sec, bone)
+	if obj then a = a * clamp(obj:condition(), 0, 1) end
+	return a
+end
+
+function plate_raise(a, cap)
+	local br = armor_br(a)
+	local n = math.min(br + 1, cap or 0)
+	if n > br then return math.max(a, BR_T[n]) end
+	return a
+end
+
+local function plates()
+	return rezone_plates and rezone_plates.CAP and rezone_plates
+end
+
+local function active_plate()
+	local P = plates()
+	return P and P.active and P.active()
+end
+
+function ammo_ap(sec, wpn)
+	local ap = sec and SYS_GetParam(2, sec, "k_ap")
+	if not ap then return nil end
+	return ap * (wpn and SYS_GetParam(2, wpn:section(), "ap_modifier") or 1)
+end
+
+function ammo_br_text(sec)
+	return br_text(ammo_br(ammo_ap(sec)))
+end
+
+function bullet_ap(s_hit)
+	local w = s_hit and s_hit.weapon_id and level.object_by_id(s_hit.weapon_id)
+	if not (w and IsWeapon(w)) then return nil end
+	local list = utils_item.get_ammo(nil, w:id())
+	local ok, t = pcall(w.get_ammo_type, w)
+	local sec = list and ok and t and list[t + 1]
+	return ammo_ap(sec, w)
+end
+
+local function is_helmet(sec)
+	return IsItem("helmet", sec) and true or false
+end
+
+local function worn_outfit(obj)
+	local o = obj and db.actor and db.actor:item_in_slot(7)
+	return o and o:id() == obj:id()
+end
+
+local function body_text(obj, sec)
+	local a = item_armor(obj, sec, "bip01_spine")
+	local txt = br_text(armor_br(a))
+	if worn_outfit(obj) then
+		local plate = active_plate()
+		if plate then
+			local r = plate_raise(a, plates().CAP[plate:section()])
+			if r > a then txt = string.format(gc("st_rz_br_plated"), br_text(armor_br(r))) end
+		end
+	end
+	return txt
+end
+
+function item_br_text(obj, sec)
+	sec = sec or (obj and obj:section())
+	if not sec then return "" end
+	if is_helmet(sec) then return br_text(armor_br(item_armor(obj, sec, "bip01_head"))) end
+	local body = body_text(obj, sec)
+	local head = item_armor(obj, sec, "bip01_head")
+	if head > 0.001 then return string.format(gc("st_rz_br_head"), body, br_text(armor_br(head))) end
+	return body
+end
+
+function drop_info(obj, sec)
+	sec = sec or (obj and obj:section())
+	if not sec then return nil end
+	local bone = is_helmet(sec) and "bip01_head" or "bip01_spine"
+	local full = full_armor(obj, sec, bone)
+	if full <= 0.001 then return nil end
+	local cond = obj and clamp(obj:condition(), 0, 1) or 1
+	local br = armor_br(full * cond)
+	if br <= 0 then return nil end
+	return math.ceil(BR_T[br] / full * 100 - 0.000001), br - 1
+end
+
+function item_drop_text(obj, sec)
+	local at, to = drop_info(obj, sec)
+	if not at then return "" end
+	return string.format(gc("st_rz_br_drop_txt"), at, br_text(to))
+end
+
+function plate_text(obj, sec)
+	sec = sec or (obj and obj:section())
+	local P = plates()
+	local cap = P and sec and P.CAP[sec]
+	if not cap then return "" end
+	if obj and obj:condition() < P.BR_COND then
+		return string.format(gc("st_rz_br_plate_off"), math.floor(P.BR_COND * 100 + 0.5))
+	end
+	return string.format(gc("st_rz_br_plate_txt"), br_text(cap))
+end
+
+function stat_br(obj, sec)
+	sec = sec or (obj and obj:section())
+	if not sec then return nil end
+	local bone = is_helmet(sec) and "bip01_head" or "bip01_spine"
+	if not SYS_GetParam(0, sec, "bones_koeff_protection") then return nil end
+	return 100 + armor_br(item_armor(obj, sec, bone))
+end
+
+function stat_br_drop(obj, sec)
+	sec = sec or (obj and obj:section())
+	if not (sec and SYS_GetParam(0, sec, "bones_koeff_protection")) then return nil end
+	return drop_info(obj, sec) and 1 or nil
+end
+
+function stat_br_plate(obj, sec)
+	sec = sec or (obj and obj:section())
+	local P = plates()
+	return P and sec and P.CAP[sec] and 1 or nil
+end
+
+local function row(index, name, fn)
+	return { index = index, typ = "float", name = name, icon_p = "ui_am_propery_01", icon_n = "", track = false, magnitude = 1,
+	         unit = "", compare = false, sign = false, show_always = true, value_functor = { "rezone_armor", fn } }
+end
+
+local ROWS = {
+	{ cap = "st_rz_br", fn = item_br_text },
+	{ cap = "st_rz_br_drop", fn = item_drop_text },
+	{ cap = "st_rz_br_plate", fn = plate_text },
+}
+
+local function count(t)
+	local n = 0
+	for _ in pairs(t) do n = n + 1 end
+	return n
+end
+
+local ui_patched = false
+local function patch_ui()
+	local U = utils_ui
+	if ui_patched or not (U and U.prepare_stats_table and U.UIInfoItem and U.UIInfoItem.Sync_Finale) then return end
+	ui_patched = true
+	local prep = U.prepare_stats_table
+	function U.prepare_stats_table(...)
+		local r = prep(...)
+		local o = U.stats_table and U.stats_table["outfit"]
+		if o and not o.rz_br then
+			o.rz_br = row(0, "st_rz_br", "stat_br")
+			if count(o) < 16 then o.rz_br_drop = row(0.5, "st_rz_br_drop", "stat_br_drop") end
+		end
+		local f = U.stats_table and U.stats_table["artefact"]
+		if f and not f.rz_br_plate then f.rz_br_plate = row(0, "st_rz_br_plate", "stat_br_plate") end
+		return r
+	end
+	local finale = U.UIInfoItem.Sync_Finale
+	function U.UIInfoItem:Sync_Finale(...)
+		local r = finale(self, ...)
+		local sec = self.section
+		if sec and self.stats then
+			local obj
+			for _, rw in ipairs(ROWS) do
+				local cap = gc(rw.cap)
+				for i = 1, #self.stats do
+					local st = self.stats[i]
+					if st.cap and st.txt and st.cap:GetText() == cap then
+						obj = obj or (self.id and level.object_by_id(self.id)) or false
+						local ok, txt = pcall(rw.fn, obj or nil, sec)
+						if ok and txt and txt ~= "" then st.txt:SetText(txt) end
+						break
+					end
+				end
+			end
+		end
+		return r
+	end
+end
+
+local upg_item = nil
+
+local function on_mode(mode)
+	if mode ~= 3 then upg_item = nil end
+end
+
+local function hook_upgrades()
+	local iu = inventory_upgrades
+	if not (iu and iu.can_upgrade_item) or iu.rz_br_hooked then return end
+	iu.rz_br_hooked = true
+	local orig = iu.can_upgrade_item
+	iu.can_upgrade_item = function(item_name, mechanic, ...)
+		local ok, obj = pcall(function()
+			local m = ActorMenu and ActorMenu.get_actor_menu and ActorMenu.get_actor_menu()
+			return m and m:get_drag_item()
+		end)
+		upg_item = ok and obj and obj:section() == item_name and obj:id() or nil
+		return orig(item_name, mechanic, ...)
+	end
+end
+
+local function installed_sects(obj)
+	local t = {}
+	for _, up in pairs(utils_item.get_upgrades_installed(obj) or {}) do
+		local s = ini_sys:r_string_ex(up, "section")
+		if s then t[s] = true end
+	end
+	return t
+end
+
+function upgrade_br(param, name)
+	local add, list = 0, {}
+	for s in string.gmatch(param or "", "[^,%s]+") do
+		list[#list + 1] = s
+		local a = ini_sys:section_exist(s) and ini_sys:r_string_ex(s, "bones_koeff_protection_add")
+		if a then add = add + sect_bone(a, "bip01_spine") end
+	end
+	if add <= 0.0001 then return "" end
+	local obj = upg_item and level.object_by_id(upg_item)
+	if not (obj and SYS_GetParam(0, obj:section(), "bones_koeff_protection")) or is_helmet(obj:section()) then
+		return string.format(gc("st_rz_br_up_add"), add)
+	end
+	local base = full_armor(obj, nil, "bip01_spine")
+	local inst = installed_sects(obj)
+	local all = true
+	for _, s in ipairs(list) do if not inst[s] then all = false end end
+	if all then return string.format(gc("st_rz_br_up_now"), br_text(armor_br(base))) end
+	return string.format(gc("st_rz_br_up"), br_text(armor_br(base)), br_text(armor_br(base + add)))
+end
+
+function enemy_br_text(npc)
+	if core.get(PATH_ENEMY) == false then return nil end
+	local RB = rezone_ballistics
+	if not (RB and RB.npc_br and npc) then return nil end
+	local ok, body, head = pcall(RB.npc_br, npc)
+	if not (ok and body) then return nil end
+	local txt = br_text(body)
+	if head then txt = string.format(gc("st_rz_br_head"), txt, br_text(head)) end
+	return string.format(gc("st_rz_enemy_br"), txt)
+end
+
+local BONE_HEAD = { bip01_head = true, bip01_neck = true, eye_left = true, eye_right = true, eyelid_1 = true, jaw_1 = true }
+local PLATE_BONES = { [11] = true, [12] = true, [13] = true }
+local BLEED_BR = { [0] = 0.7, 0.75, 0.85, 0.95, 1.0, 1.2, 1.4 }
+
+local function layer(obj, cast, bone_id, name)
+	local ba, hf
+	local c = obj[cast] and obj[cast](obj)
+	if c then
+		local ok1, v1 = pcall(c.GetBoneArmor, c, bone_id)
+		local ok2, v2 = pcall(c.get_HitFracActor, c)
+		if ok1 and type(v1) == "number" then ba = v1 end
+		if ok2 and type(v2) == "number" then hf = v2 end
+	end
+	ba = ba or full_armor(obj, nil, name)
+	hf = hf or SYS_GetParam(2, obj:section(), "hit_fraction_actor") or 0.5
+	local bs = SYS_GetParam(0, obj:section(), "bones_koeff_protection")
+	local aps = bs and SYS_GetParam(2, bs, "ap_scale") or 1
+	return ba * clamp(obj:condition(), 0, 1), hf, aps
+end
+
+function pass_frac(ap, a, hf, aps)
+	if a <= 0 then return 1 end
+	if ap <= a then return hf end
+	return clamp((ap - a) / (ap * math.max(aps, 0.01)), hf, 1)
+end
+
+local bleed_on = true
+local BLEED_K, MIN_WOUND = nil, nil
+local pend = nil
+
+local function bleed_consts()
+	if not BLEED_K then
+		BLEED_K = math.max(SYS_GetParam(2, "actor_condition", "bleed_speed_k") or 1, 0.01)
+		MIN_WOUND = SYS_GetParam(2, "actor_condition", "min_wound_size") or 0.0064
+	end
+	return BLEED_K, MIN_WOUND
+end
+
+local function wound_types(a, K)
+	local e = 0.00001
+	local b1 = a.bleeding or 0
+	a.bleeding = -e
+	local n = ((a.bleeding or 0) - b1) / (K * e)
+	a.bleeding = e
+	return math.floor(n + 0.5)
+end
+
+local function step_bleeding(a, K, mw, delta)
+	local n = wound_types(a, K)
+	if n < 1 then return 0 end
+	local size = delta / K / n
+	if size < 0 then
+		a.bleeding = -size
+	else
+		local step = mw * 0.9
+		local left, guard = size, 0
+		while left > 0.0000001 and guard < 64 do
+			local x = math.min(step, left)
+			a.bleeding = -x
+			left = left - x
+			guard = guard + 1
+		end
+	end
+	return n
+end
+
+function change_bleeding(a, delta)
+	local K, mw = bleed_consts()
+	local target = math.max((a.bleeding or 0) + delta, 0)
+	local n = 0
+	for _ = 1, 4 do
+		local diff = target - (a.bleeding or 0)
+		if math.abs(diff) < 0.000002 then break end
+		local m = step_bleeding(a, K, mw, diff)
+		if m < 1 then break end
+		n = math.max(n, m)
+	end
+	return n
+end
+
+local function bleed_update()
+	UnregisterScriptCallback("actor_on_update", bleed_update)
+	local q = pend
+	pend = nil
+	local a = db.actor
+	if not (q and a and a:alive()) or q.all <= 0 then return end
+	local d = (a.bleeding or 0) - q.b0
+	if d <= 0 then return end
+	local want = d * q.kw / q.all
+	if math.abs(want - d) < 0.000001 then return end
+	local n = change_bleeding(a, want - d)
+	core.log("krvaceni: %.4f -> %.4f (%d ran)", d, want, n)
+end
+
+local function actor_on_before_hit(s_hit, bone_id, flags)
+	if not (s_hit and s_hit.type == hit.fire_wound and (s_hit.power or 0) > 0) then return end
+	if flags and flags.ret_value == false then return end
+	local who = s_hit.draftsman
+	if who and who:id() == AC_ID then return end
+	local a = db.actor
+	if not a then return end
+	local ap = bullet_ap(s_hit)
+	if not ap then return end
+	local B = rezone_ballistics and rezone_ballistics.BONE
+	local name = B and B[bone_id] or "bip01_spine"
+	local outfit, helm = a:item_in_slot(7), a:item_in_slot(12)
+	local p0 = s_hit.power
+	local arm, ff = 0, 1
+	if outfit then
+		local oa, ohf, aps = layer(outfit, "cast_CustomOutfit", bone_id, name)
+		arm, ff = oa, pass_frac(ap, oa, ohf, aps)
+		local plate = PLATE_BONES[bone_id] and active_plate()
+		if plate then
+			local ra = plate_raise(oa, plates().CAP[plate:section()])
+			if ra > oa then
+				local f1 = pass_frac(ap, ra, ohf, aps)
+				if ff > 0 then s_hit.power = s_hit.power * f1 / ff end
+				arm, ff = ra, f1
+			end
+		end
+	end
+	if helm and BONE_HEAD[name] then
+		local ha, hhf, haps = layer(helm, "cast_Helmet", bone_id, name)
+		ff = ff * pass_frac(ap, ha, hhf, haps)
+		if ha > arm then arm = ha end
+	end
+	if not bleed_on then return end
+	if not pend then
+		pend = { b0 = a.bleeding or 0, kw = 0, all = 0 }
+		RegisterScriptCallback("actor_on_update", bleed_update)
+	end
+	local w = p0 * ff
+	pend.all = pend.all + w
+	if not (arm > 0.001 and ap <= arm) then
+		pend.kw = pend.kw + w * (BLEED_BR[ammo_br(ap)] or 1)
+	end
 end
 
 function load()
-	local v = tonumber(core.get(PATH)) or 0
-	apply(NAMES[v] or "cop", core.get(PATH_HELM) == true)
+	apply(core.get(PATH_HELM) == true)
+	bleed_on = core.get(PATH_BLEED) ~= false
+	if rezone_ballistics and rezone_ballistics.reset_gear then rezone_ballistics.reset_gear() end
 end
 
 function on_game_start()
+	patch_drop()
+	patch_ui()
+	hook_upgrades()
+	RegisterScriptCallback("actor_on_before_hit", actor_on_before_hit)
+	RegisterScriptCallback("ActorMenu_on_mode_changed", on_mode)
 	core.on_change(load)
 	load()
 end

@@ -50,16 +50,6 @@ function Inject()
 	return true
 end
 
-function GetPerk(sec)
-	for _, f in ipairs(FAMILIES) do
-		local top = f.members[#f.members]
-		if (sec == top) or (string.find(sec, "^" .. top .. "_brd_")) then return f.perk end
-		for _, m in ipairs(f.members) do
-			if (sec == m .. "_brd_tier3") then return f.perk end
-		end
-	end
-end
-
 function on_game_start()
 	Inject()
 

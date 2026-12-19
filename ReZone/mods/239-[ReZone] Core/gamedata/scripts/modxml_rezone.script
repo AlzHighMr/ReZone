@@ -14,5 +14,13 @@ function on_xml_read()
 				xml_obj:insertFromXMLString("<actor_dialog>rz_breed_dialog</actor_dialog>", res[1])
 			end
 		end
+		if rezone_mod_ranks and rezone_mod_ranks.xml_hook then rezone_mod_ranks.xml_hook(xml_file_name, xml_obj) end
+		if string.find(xml_file_name, "ui_mm_main", 1, true) then
+			pcall(function() rezone_story_menu.hook_main_menu() end)
+		end
 	end)
+	RegisterScriptCallback("on_specific_character_init", function(character_id, data)
+		if rezone_mod_ranks and rezone_mod_ranks.char_init then rezone_mod_ranks.char_init(character_id, data) end
+	end)
+	pcall(function() rezone_story_menu.hook_main_menu() end)
 end
