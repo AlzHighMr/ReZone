@@ -331,13 +331,14 @@ local function relocate(b, args)
 	local lname, pos = pos_args(args)
 	if lname ~= level.name() or moving[b.id] then return end
 	if revive(b) then return true end
-	local key = string.format("rz_brd_at_%s_%d_%d", b.id, math.floor(pos.x), math.floor(pos.z))
+	local key = string.format("rz_brd_at_%s_%d_%d", b.id, math.floor(pos.x * 10), math.floor(pos.z * 10))
 	if has_alife_info(key) then return end
 	local id = get_story_object_id and get_story_object_id(b.id)
 	local se = id and alife_object(id)
 	if not se then return end
 	local here = alife():level_name(game_graph():vertex(se.m_game_vertex_id):level_id()) == lname
-	if here and se.position:distance_to(pos) < 5 then give_info(key) return end
+	local dx, dz = se.position.x - pos.x, se.position.z - pos.z
+	if here and dx * dx + dz * dz < 0.04 then give_info(key) return end
 	local npc = level.object_by_id(id)
 	if npc and npc:position():distance_to(db.actor:position()) < 60 then return true end
 	give_info(key)
@@ -414,21 +415,33 @@ local function actor_on_update()
 end
 
 local GREET = { esc_stalker_breeder = "characters_voice\\rezone\\Semjon_meet" }
-local VISUAL = { esc_stalker_breeder = "actors\\rezone\\rz_semjon" }
+local VISUAL = {
+	esc_stalker_breeder = "actors\\rezone\\rz_semjon",
+	bar_stalker_breeder = "actors\\stalker_ucheniy\\stalker_ucheniy_1",
+	jup_ecolog_breeder = "actors\\ucheniy\\ucheniy_1_strong",
+}
+local function vis_norm(v)
+	v = string.lower(string.gsub(v or "", "/", "\\"))
+	v = string.gsub(v, "%.ogf$", "")
+	return (string.gsub(v, "^.*actors\\", ""))
+end
 local greet_next, greet_armed = 0, {}
 local function greet_update()
 	local t = time_global()
 	if t < greet_next then return end
 	greet_next = t + 300
 	local apos = db.actor:position()
+	for sid, vis in pairs(VISUAL) do
+		local id = get_story_object_id(sid)
+		local npc = id and level.object_by_id(id)
+		if npc and npc:alive() and npc.set_visual_name then
+			if vis_norm(npc:get_visual_name()) ~= vis_norm(vis) then npc:set_visual_name(vis) end
+		end
+	end
 	for sid, path in pairs(GREET) do
 		local id = get_story_object_id(sid)
 		local npc = id and level.object_by_id(id)
 		if npc and npc:alive() then
-			local vis = VISUAL[sid]
-			if vis and npc.set_visual_name and not string.find(string.lower(npc:get_visual_name() or ""), "rz_semjon", 1, true) then
-				npc:set_visual_name(vis)
-			end
 			local d = npc:position():distance_to_sqr(apos)
 			if d > 100 then
 				greet_armed[sid] = true

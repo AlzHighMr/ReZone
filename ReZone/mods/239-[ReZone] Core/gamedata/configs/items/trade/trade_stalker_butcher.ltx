@@ -7,7 +7,7 @@ buy_condition                            = trade_generic_buy
 buy_item_condition_factor                = 0.80
 buy_item_exponent = 2.25
 sell_item_exponent = 0.75
-buy_supplies                             = supplies_generic
+buy_supplies                             = {=actor_goodwill_ge(stalker:500)} supplies_2, supplies_generic
 price_profile                            = default
 sell_condition                           = trade_generic_sell
 discounts = discount_butcher
@@ -117,3 +117,4 @@ mutant_part_lurker_meat        = 2.5, 2.5
 
 [supplies_generic]:common_stock,rz_butcher
 
+[supplies_2]:supplies_generic,rz_butcher_t2

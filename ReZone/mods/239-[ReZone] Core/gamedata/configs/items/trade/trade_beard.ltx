@@ -5,7 +5,7 @@
 [trader]
 buy_condition = trade_generic_buy
 sell_condition = trade_generic_sell
-buy_supplies = supplies_1
+buy_supplies = {=actor_goodwill_ge(stalker:500)} supplies_2, supplies_1
 buy_item_condition_factor = 0.90
 buy_item_exponent = 2.25
 sell_item_exponent = 0.75
@@ -64,4 +64,6 @@ hide_psysucker                              = 0.3, 0.3
 [trade_generic_sell]:supplier
 
 [supplies_1]:common_stock,rz_barman_t1
+
+[supplies_2]:supplies_1
 wpn_ak74m_beard                   = 3, 1
