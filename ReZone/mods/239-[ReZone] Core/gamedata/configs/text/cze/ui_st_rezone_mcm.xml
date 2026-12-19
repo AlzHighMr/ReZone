@@ -519,15 +519,6 @@
 	<string id="ui_mcm_rz_ball_wear_desc">
 		<text>Kolik stavu ztratí oblek nebo helma pøi zásahu (1 = vanilla, 0.33 = tøikrát pomaleji, 0 = vùbec). Nahrazuje DLTX armor_degradation_reduction – ten smaž, jinak se to násobí. Projeví se po naètení hry.</text>
 	</string>
-	<string id="ui_mcm_rz_ball_helm_info">
-		<text>Mod Separated Helmets už nepotøebuješ – ReZone helmy obsahuje.</text>
-	</string>
-	<string id="ui_mcm_rz_ball_helmets">
-		<text>Zapnout ReZone helmy</text>
-	</string>
-	<string id="ui_mcm_rz_ball_helmets_desc">
-		<text>Vypnuto = jako vanilla: uzavøené obleky (SEVA, exo, Nosorog...) zase bez slotu na helmu, s plnou ochranou masky a hlavou chránìnou samotným oblekem. Helmy pro ostatní obleky zùstávají. Projeví se po naètení hry.</text>
-	</string>
 	<string id="ui_mcm_lst_rz_pd_cop">
 		<text>Lehká (Call of Pripyat)</text>
 	</string>
@@ -580,7 +571,7 @@
 		<text>Tìžká (Hardcore)</text>
 	</string>
 	<string id="ui_mcm_rz_master_note">
-		<text>Ceny, helmy, efekty, HUD a skrýše pøedvolba nemìní.</text>
+		<text>Ceny, efekty, HUD a skrýše pøedvolba nemìní.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_fx">
 		<text>Efekty</text>
@@ -1520,5 +1511,8 @@
 	</string>
 	<string id="st_rz_br_up_name">
 		<text>Tøída trupu</text>
+	</string>
+	<string id="st_rz_helmet_ruck">
+		<text>Oblek má vlastní helmu, helma je v batohu.</text>
 	</string>
 </string_table>

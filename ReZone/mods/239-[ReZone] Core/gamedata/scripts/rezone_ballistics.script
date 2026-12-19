@@ -103,8 +103,6 @@ local function prot_sect(npc)
 end
 
 local gear_by_vis = {}
-function reset_gear() gear_by_vis = {} end
-
 function npc_gear(npc)
 	local vis = npc:get_visual_name() or ""
 	local g = gear_by_vis[vis]

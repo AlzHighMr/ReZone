@@ -516,15 +516,6 @@
 	<string id="ui_mcm_rz_ball_wear_desc">
 		<text>Сколько состояния теряет костюм или шлем при попадании (1 = ваниль, 0.33 = втрое медленнее, 0 = не теряет). Заменяет DLTX armor_degradation_reduction - удали его, иначе значения перемножатся. Действует после загрузки сохранения.</text>
 	</string>
-	<string id="ui_mcm_rz_ball_helm_info">
-		<text>Мод Separated Helmets больше не нужен - шлемы уже есть в ReZone.</text>
-	</string>
-	<string id="ui_mcm_rz_ball_helmets">
-		<text>Включить шлемы ReZone</text>
-	</string>
-	<string id="ui_mcm_rz_ball_helmets_desc">
-		<text>Выкл = как в ваниле: закрытые костюмы (СЕВА, экзо, Носорог...) снова без слота шлема, с полной защитой маски и головой под защитой самого костюма. Шлемы для остальных костюмов остаются. Действует после загрузки сохранения.</text>
-	</string>
 	<string id="ui_mcm_lst_rz_pd_cop">
 		<text>Лёгкая (Зов Припяти)</text>
 	</string>
@@ -577,7 +568,7 @@
 		<text>Тяжёлая (Хардкор)</text>
 	</string>
 	<string id="ui_mcm_rz_master_note">
-		<text>Цены, шлемы, эффекты, HUD и тайники пресет не меняет.</text>
+		<text>Цены, эффекты, HUD и тайники пресет не меняет.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_fx">
 		<text>Эффекты</text>
@@ -1496,5 +1487,8 @@
 	</string>
 	<string id="st_rz_br_up_name">
 		<text>Класс торса</text>
+	</string>
+	<string id="st_rz_helmet_ruck">
+		<text>У костюма встроенный шлем, шлем убран в рюкзак.</text>
 	</string>
 </string_table>

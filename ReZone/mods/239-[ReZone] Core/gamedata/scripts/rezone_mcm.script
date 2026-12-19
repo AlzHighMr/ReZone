@@ -1,4 +1,4 @@
-VERSION = "2.7.45"
+VERSION = "2.7.46"
 
 ROOT = "rezone"
 TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_other"
@@ -90,9 +90,8 @@ local function gp_ballistics()
 		track("wear", 0.33, 0, 2, 0.01, "rz_ball_wear"),
 		line("l_pl"),
 		track("pl_wear", 1, 0, 3, 0.05, "rz_ball_pl_wear"),
-		desc("dh", "ui_mcm_rz_ball_helm_info", CLR_IMP),
+		line("l_hd"),
 		check("head_kill", true, "rz_ball_head_kill"),
-		check("helmets", false, "rz_ball_helmets"),
 		line("l_br"),
 		desc("br", "ui_mcm_rz_ball_br_info"),
 		check("bleed_stop", true, "rz_ball_bleed"),
@@ -638,14 +637,6 @@ local function migrate_off()
 	c:save()
 end
 
-local function migrate_helm()
-	local c = axr_main and axr_main.config
-	if not c or c:r_value("rezone_internal", "helm_v2666", 1, false) then return end
-	c:w_value("mcm", path("rz_ball") .. "/helmets", false)
-	c:w_value("rezone_internal", "helm_v2666", true)
-	c:save()
-end
-
 local RES_MOVE = { { "rz_pdmg", "rz_pdmg", nil }, { "rz_muthp", "rz_muthp", nil }, { "rz_ball", "rz_sthp", "^st_" } }
 function migrate_resist()
 	local c = axr_main and axr_main.config
@@ -709,7 +700,6 @@ function build_tree()
 	}
 	pcall(migrate_tabs, tabs)
 	pcall(migrate_sthp)
-	pcall(migrate_helm)
 	pcall(migrate_resist)
 	pcall(migrate_loot)
 	pcall(migrate_af)

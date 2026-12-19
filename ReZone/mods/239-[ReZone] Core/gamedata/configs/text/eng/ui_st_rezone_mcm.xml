@@ -519,15 +519,6 @@
 	<string id="ui_mcm_rz_ball_wear_desc">
 		<text>How much condition a suit or helmet loses when hit (1 = vanilla, 0.33 = three times slower, 0 = none). Replaces the armor_degradation_reduction DLTX - delete it, otherwise it multiplies. Applies after loading a save.</text>
 	</string>
-	<string id="ui_mcm_rz_ball_helm_info">
-		<text>You no longer need the Separated Helmets mod - ReZone includes helmets.</text>
-	</string>
-	<string id="ui_mcm_rz_ball_helmets">
-		<text>Enable ReZone helmets</text>
-	</string>
-	<string id="ui_mcm_rz_ball_helmets_desc">
-		<text>Off = like vanilla: closed suits (SEVA, exo, Nosorog...) have no helmet slot again, full mask protection and the head protected by the suit itself. Helmets for other suits stay. Applies after loading a save.</text>
-	</string>
 	<string id="ui_mcm_lst_rz_pd_cop">
 		<text>Easy (Call of Pripyat)</text>
 	</string>
@@ -580,7 +571,7 @@
 		<text>Hard (Hardcore)</text>
 	</string>
 	<string id="ui_mcm_rz_master_note">
-		<text>Prices, helmets, effects, HUD and stashes are never changed by a preset.</text>
+		<text>Prices, effects, HUD and stashes are never changed by a preset.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_fx">
 		<text>Effects</text>
@@ -1520,5 +1511,8 @@
 	</string>
 	<string id="st_rz_br_up_name">
 		<text>Torso class</text>
+	</string>
+	<string id="st_rz_helmet_ruck">
+		<text>This suit has a built-in helmet, your helmet is in the backpack.</text>
 	</string>
 </string_table>
