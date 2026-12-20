@@ -89,7 +89,7 @@ local function registered(name, f)
 		end
 	end
 	if not icp then return nil end
-	return icp[name] ~= nil and icp[name][f] == true
+	return icp[name] ~= nil and icp[name][f] ~= nil
 end
 
 local function enter()
