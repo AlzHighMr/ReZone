@@ -1,4 +1,4 @@
-VERSION = "2.7.60"
+VERSION = "2.7.61"
 
 ROOT = "rezone"
 TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_other"
@@ -398,6 +398,9 @@ local function ot_pda()
 		check("corpses", true, "rz_pda_corpses"),
 		check("corpses_keep", false, "rz_pda_corpses_keep"),
 		desc("n", "ui_mcm_rz_pda_note", CLR_IMP),
+		line("l2"),
+		{ id = "news_style", type = "radio_h", val = 2, def = 1, hint = "rz_pda_news_style",
+		  content = { { 1, "rz_news_rezone" }, { 2, "rz_news_vanilla" } } },
 	})
 end
 
