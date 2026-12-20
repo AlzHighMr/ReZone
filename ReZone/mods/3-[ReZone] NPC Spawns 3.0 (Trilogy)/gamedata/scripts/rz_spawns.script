@@ -465,6 +465,35 @@ function add_jobs(smart)
 	end
 	return n
 end
+local function cover_ok(name)
+	local t = se_smart_cover and se_smart_cover.registered_smartcovers
+	if type(t) ~= "table" then return true end
+	return t[name] ~= nil
+end
+function guard_covers(smart)
+	local jobs = smart and smart.stalker_jobs
+	if type(jobs) ~= "table" then return 0 end
+	local n = 0
+	for _, job in ipairs(jobs) do
+		if type(job) == "table" and job.exclusive and not job.rz_cover and job.ltx and job.section
+			and gulag_general.get_job_type(job) == "smartcover_job" then
+			local act = job.ltx:r_string_ex(job.section, "active")
+			local name = act and job.ltx:r_string_ex(act, "cover_name")
+			if name and not cover_ok(name) then
+				local orig = job.precondition_function
+				job.rz_cover = name
+				job.precondition_function = function(se_obj, sm, jb, npc_info)
+					if not cover_ok(name) then return false end
+					if orig then return orig(se_obj, sm, jb, npc_info) end
+					return true
+				end
+				n = n + 1
+				log("%s: job %s ceka na kryt %s, ktery ve hre neni", smart:name(), job.section, name)
+			end
+		end
+	end
+	return n
+end
 local function hook_jobs()
 	if not (gulag_general and not rawget(gulag_general, "__rz_spawns")) then return end
 	rawset(gulag_general, "__rz_spawns", true)
@@ -472,6 +501,8 @@ local function hook_jobs()
 	gulag_general.load_job = function(smart, debug_save, ...)
 		local r = orig(smart, debug_save, ...)
 		if not debug_save then
+			local okc, ec = pcall(guard_covers, smart)
+			if not okc then log("kryty %s: %s", smart and smart:name() or "?", tostring(ec)) end
 			local ok, e = pcall(add_jobs, smart)
 			if not ok then log("joby %s: %s", smart and smart:name() or "?", tostring(e)) end
 		end
