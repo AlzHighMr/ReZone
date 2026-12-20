@@ -1,0 +1,15 @@
+; ReZone NPC Spawns 3.0 - zmeny oproti Anomaly (DLTX)
+![smart_terrain]
+respawn_params = respawn@gar_smart_terrain_8_5_rz
+
+[respawn@gar_smart_terrain_8_5_rz]
+spawn_all_hard_c_2_1_rz
+spawn_all_worst_c_2_2_rz
+
+[spawn_all_hard_c_2_1_rz]
+spawn_squads = simulation_fracture, simulation_fracture, simulation_lurker, simulation_snork_2_3, simulation_snork_2_3, simulation_bloodsucker, simulation_psysucker, simulation_psy_dog, simulation_poltergeist_tele, simulation_karlik, simulation_burer, simulation_controller
+spawn_num = {!actor_week_in_zone(2)} 1, {=actor_week_in_zone(2)} 0
+
+[spawn_all_worst_c_2_2_rz]
+spawn_squads = simulation_respawn_weak, simulation_respawn_normal, simulation_respawn_flying, simulation_respawn_mix, simulation_chimera, simulation_gigant, simulation_psy_dog_squad, simulation_poltergeist, simulation_karlik, simulation_burer, simulation_controller
+spawn_num = {=actor_week_in_zone(2)} 1, {!actor_week_in_zone(2)} 0

@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="windows-1250"?>
+<w>
+	<rz_craft>
+		<back x="0" y="0" width="1024" height="768" stretch="1"><texture r="6" g="6" b="6" a="240">ui_inGame2_workshop_line</texture></back>
+		<col_a x="16" y="56" width="160" height="656" stretch="1"><texture r="24" g="24" b="22" a="235">ui_inGame2_workshop_line</texture></col_a>
+		<col_b x="184" y="56" width="468" height="656" stretch="1"><texture r="24" g="24" b="22" a="235">ui_inGame2_workshop_line</texture></col_b>
+		<col_c x="660" y="56" width="348" height="656" stretch="1"><texture r="24" g="24" b="22" a="235">ui_inGame2_workshop_line</texture></col_c>
+		<col_ab x="16" y="56" width="468" height="656" stretch="1"><texture r="24" g="24" b="22" a="235">ui_inGame2_workshop_line</texture></col_ab>
+		<col_cd x="492" y="56" width="516" height="656" stretch="1"><texture r="24" g="24" b="22" a="235">ui_inGame2_workshop_line</texture></col_cd>
+		<head_bg x="0" y="0" width="1024" height="46" stretch="1"><texture r="14" g="14" b="13" a="250">ui_inGame2_workshop_line</texture></head_bg>
+		<head_line x="0" y="46" width="1024" height="1" stretch="1"><texture r="95" g="92" b="80" a="255">ui_inGame2_workshop_line</texture></head_line>
+		<title x="24" y="10" width="170" height="26"><text font="letterica18" r="230" g="215" b="180" align="l" vert_align="c" complex_mode="1"/></title>
+		<btn_tab_craft x="200" y="12" width="100" height="22" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_tab_craft</text></btn_tab_craft>
+		<btn_tab_repair x="306" y="12" width="100" height="22" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_tab_repair</text></btn_tab_repair>
+		<btn_tab_upgrade x="412" y="12" width="100" height="22" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_tab_upgrade</text></btn_tab_upgrade>
+		<btn_help x="530" y="12" width="100" height="22" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_help</text></btn_help>
+		<tab_mark x="204" y="36" width="92" height="2" stretch="1"><texture r="230" g="215" b="180" a="255">ui_inGame2_workshop_line</texture></tab_mark>
+		<ws_info x="650" y="5" width="322" height="18"><text font="letterica16" r="170" g="168" b="160" align="l" vert_align="c" complex_mode="1"/></ws_info>
+		<kits x="650" y="23" width="322" height="18"><text font="letterica16" r="170" g="168" b="160" align="l" vert_align="c" complex_mode="1"/></kits>
+		<btn_close x="980" y="11" width="30" height="24" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica18" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_close_x</text></btn_close>
+		<cap_cat x="24" y="62" width="148" height="20"><text font="letterica16" r="150" g="148" b="140" align="l" vert_align="c" complex_mode="1"/></cap_cat>
+		<list_cat x="20" y="86" width="152" height="620" item_height="40" can_select="1" always_show_scroll="0"><font font="letterica16" r="200" g="200" b="190"/></list_cat>
+		<cap_search x="192" y="61" width="52" height="24"><text font="letterica16" r="150" g="148" b="140" align="l" vert_align="c" complex_mode="1"/></cap_search>
+		<search x="246" y="60" width="398" height="24" stretch="1"><text x="6" font="letterica16" r="230" g="215" b="180" vert_align="c" align="l"/><texture>ui_inGame2_edit_box_2</texture></search>
+		<btn_f_all x="192" y="90" width="148" height="20" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_f_all</text></btn_f_all>
+		<btn_f_can x="344" y="90" width="148" height="20" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_f_can</text></btn_f_can>
+		<btn_f_near x="496" y="90" width="148" height="20" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_f_near</text></btn_f_near>
+		<cap_count x="192" y="114" width="452" height="18"><text font="letterica16" r="150" g="148" b="140" align="l" vert_align="c" complex_mode="1"/></cap_count>
+		<grid_hit x="190" y="136" width="460" height="572" stretch="1"></grid_hit>
+		<grid x="190" y="136" width="460" height="572" right_ident="0" left_ident="0" top_indent="0" bottom_indent="0" vert_interval="0" always_show_scroll="0"/>
+		<prev_box x="668" y="64" width="112" height="84" stretch="1"><texture>ui_inGame2_workshop_item_window_clean</texture></prev_box>
+		<prev_ico x="668" y="64" width="112" height="84" stretch="1"></prev_ico>
+		<sel_name x="788" y="62" width="212" height="24"><text font="letterica18" r="230" g="215" b="180" align="l" vert_align="t" complex_mode="1"/></sel_name>
+		<sel_stats x="788" y="88" width="212" height="60"><text font="letterica16" r="185" g="182" b="170" align="l" vert_align="t" complex_mode="1"/></sel_stats>
+		<sel_desc x="668" y="154" width="332" height="66"><text font="letterica16" r="150" g="148" b="140" align="l" vert_align="t" complex_mode="1"/></sel_desc>
+		<cap_req x="668" y="224" width="336" height="20"><text font="letterica16" r="150" g="148" b="140" align="l" vert_align="c" complex_mode="1"/></cap_req>
+		<req_1_box x="668" y="248" width="48" height="46" stretch="1"><texture>ui_inGame2_workshop_item_window_clean</texture></req_1_box>
+		<req_1_ico x="668" y="248" width="48" height="46" stretch="1"></req_1_ico>
+		<req_1_name x="722" y="248" width="222" height="18"><text font="letterica16" r="200" g="200" b="190" align="l" vert_align="c" complex_mode="0"/></req_1_name>
+		<req_1_num x="946" y="248" width="54" height="18"><text font="letterica16" r="200" g="200" b="190" align="r" vert_align="c" complex_mode="1"/></req_1_num>
+		<req_1_hint x="722" y="266" width="278" height="38"><text font="letterica16" r="130" g="128" b="120" align="l" vert_align="t" complex_mode="1"/></req_1_hint>
+		<req_1_hit x="668" y="248" width="332" height="54" stretch="1"><text font="letterica16" align="c"/></req_1_hit>
+		<req_2_box x="668" y="304" width="48" height="46" stretch="1"><texture>ui_inGame2_workshop_item_window_clean</texture></req_2_box>
+		<req_2_ico x="668" y="304" width="48" height="46" stretch="1"></req_2_ico>
+		<req_2_name x="722" y="304" width="222" height="18"><text font="letterica16" r="200" g="200" b="190" align="l" vert_align="c" complex_mode="0"/></req_2_name>
+		<req_2_num x="946" y="304" width="54" height="18"><text font="letterica16" r="200" g="200" b="190" align="r" vert_align="c" complex_mode="1"/></req_2_num>
+		<req_2_hint x="722" y="322" width="278" height="38"><text font="letterica16" r="130" g="128" b="120" align="l" vert_align="t" complex_mode="1"/></req_2_hint>
+		<req_2_hit x="668" y="304" width="332" height="54" stretch="1"><text font="letterica16" align="c"/></req_2_hit>
+		<req_3_box x="668" y="360" width="48" height="46" stretch="1"><texture>ui_inGame2_workshop_item_window_clean</texture></req_3_box>
+		<req_3_ico x="668" y="360" width="48" height="46" stretch="1"></req_3_ico>
+		<req_3_name x="722" y="360" width="222" height="18"><text font="letterica16" r="200" g="200" b="190" align="l" vert_align="c" complex_mode="0"/></req_3_name>
+		<req_3_num x="946" y="360" width="54" height="18"><text font="letterica16" r="200" g="200" b="190" align="r" vert_align="c" complex_mode="1"/></req_3_num>
+		<req_3_hint x="722" y="378" width="278" height="38"><text font="letterica16" r="130" g="128" b="120" align="l" vert_align="t" complex_mode="1"/></req_3_hint>
+		<req_3_hit x="668" y="360" width="332" height="54" stretch="1"><text font="letterica16" align="c"/></req_3_hit>
+		<req_4_box x="668" y="416" width="48" height="46" stretch="1"><texture>ui_inGame2_workshop_item_window_clean</texture></req_4_box>
+		<req_4_ico x="668" y="416" width="48" height="46" stretch="1"></req_4_ico>
+		<req_4_name x="722" y="416" width="222" height="18"><text font="letterica16" r="200" g="200" b="190" align="l" vert_align="c" complex_mode="0"/></req_4_name>
+		<req_4_num x="946" y="416" width="54" height="18"><text font="letterica16" r="200" g="200" b="190" align="r" vert_align="c" complex_mode="1"/></req_4_num>
+		<req_4_hint x="722" y="434" width="278" height="38"><text font="letterica16" r="130" g="128" b="120" align="l" vert_align="t" complex_mode="1"/></req_4_hint>
+		<req_4_hit x="668" y="416" width="332" height="54" stretch="1"><text font="letterica16" align="c"/></req_4_hit>
+		<req_5_box x="668" y="472" width="48" height="46" stretch="1"><texture>ui_inGame2_workshop_item_window_clean</texture></req_5_box>
+		<req_5_ico x="668" y="472" width="48" height="46" stretch="1"></req_5_ico>
+		<req_5_name x="722" y="472" width="222" height="18"><text font="letterica16" r="200" g="200" b="190" align="l" vert_align="c" complex_mode="0"/></req_5_name>
+		<req_5_num x="946" y="472" width="54" height="18"><text font="letterica16" r="200" g="200" b="190" align="r" vert_align="c" complex_mode="1"/></req_5_num>
+		<req_5_hint x="722" y="490" width="278" height="38"><text font="letterica16" r="130" g="128" b="120" align="l" vert_align="t" complex_mode="1"/></req_5_hint>
+		<req_5_hit x="668" y="472" width="332" height="54" stretch="1"><text font="letterica16" align="c"/></req_5_hit>
+		<req_6_box x="668" y="528" width="48" height="46" stretch="1"><texture>ui_inGame2_workshop_item_window_clean</texture></req_6_box>
+		<req_6_ico x="668" y="528" width="48" height="46" stretch="1"></req_6_ico>
+		<req_6_name x="722" y="528" width="222" height="18"><text font="letterica16" r="200" g="200" b="190" align="l" vert_align="c" complex_mode="0"/></req_6_name>
+		<req_6_num x="946" y="528" width="54" height="18"><text font="letterica16" r="200" g="200" b="190" align="r" vert_align="c" complex_mode="1"/></req_6_num>
+		<req_6_hint x="722" y="546" width="278" height="38"><text font="letterica16" r="130" g="128" b="120" align="l" vert_align="t" complex_mode="1"/></req_6_hint>
+		<req_6_hit x="668" y="528" width="332" height="54" stretch="1"><text font="letterica16" align="c"/></req_6_hit>
+		<req_line x="668" y="590" width="332" height="1" stretch="1"><texture r="95" g="92" b="80" a="255">ui_inGame2_workshop_line</texture></req_line>
+		<cap_qty x="668" y="598" width="70" height="22"><text font="letterica16" r="150" g="148" b="140" align="l" vert_align="c" complex_mode="1"/></cap_qty>
+		<btn_minus x="740" y="598" width="26" height="22" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_minus</text></btn_minus>
+		<qty x="768" y="598" width="40" height="22"><text font="letterica18" r="200" g="200" b="190" align="c" vert_align="c" complex_mode="1"/></qty>
+		<btn_plus x="810" y="598" width="26" height="22" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_plus</text></btn_plus>
+		<btn_max x="840" y="598" width="48" height="22" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_max</text></btn_max>
+		<btn_pin x="896" y="598" width="104" height="22" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_pin</text></btn_pin>
+		<btn_craft x="668" y="628" width="332" height="30" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica18" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_btn</text></btn_craft>
+		<reason x="668" y="664" width="332" height="44"><text font="letterica16" r="185" g="182" b="170" align="l" vert_align="t" complex_mode="1"/></reason>
+		<tile_row x="0" y="0" width="444" height="122" stretch="1"></tile_row>
+		<tile_sel x="0" y="0" width="108" height="118" stretch="1"><texture r="150" g="142" b="112" a="255">ui_inGame2_workshop_line</texture></tile_sel>
+		<tile_box x="1" y="1" width="106" height="116" stretch="1"><texture>ui_inGame2_workshop_item_window_clean</texture></tile_box>
+		<tile_ico x="6" y="6" width="96" height="44" stretch="1"></tile_ico>
+		<tile_name x="4" y="53" width="100" height="57"><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="t" complex_mode="1"/></tile_name>
+		<tile_bar x="5" y="113" width="98" height="2" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></tile_bar>
+		<tile_btn x="0" y="0" width="108" height="118" stretch="1"><text font="letterica16" align="c"/></tile_btn>
+		<rp_col_a x="16" y="56" width="312" height="656" stretch="1"><texture r="24" g="24" b="22" a="235">ui_inGame2_workshop_line</texture></rp_col_a>
+		<rp_col_b x="336" y="56" width="260" height="656" stretch="1"><texture r="24" g="24" b="22" a="235">ui_inGame2_workshop_line</texture></rp_col_b>
+		<rp_col_c x="604" y="56" width="404" height="656" stretch="1"><texture r="24" g="24" b="22" a="235">ui_inGame2_workshop_line</texture></rp_col_c>
+		<rp_cap_items x="24" y="62" width="300" height="20"><text font="letterica16" r="150" g="148" b="140" align="l" vert_align="c" complex_mode="1"/></rp_cap_items>
+		<rp_list x="20" y="86" width="304" height="620" item_height="50" can_select="1" always_show_scroll="0"><font font="letterica16" r="200" g="200" b="190"/></rp_list>
+		<rp_name x="344" y="62" width="244" height="24"><text font="letterica18" r="230" g="215" b="180" align="c" vert_align="c" complex_mode="1"/></rp_name>
+		<rp_prev_box x="344" y="92" width="244" height="150" stretch="1"><texture>ui_inGame2_workshop_item_window_clean</texture></rp_prev_box>
+		<rp_prev_ico x="344" y="92" width="244" height="150" stretch="1"></rp_prev_ico>
+		<rp_cond x="344" y="248" width="244" height="46"><text font="letterica18" r="200" g="200" b="190" align="c" vert_align="c" complex_mode="1"/></rp_cond>
+		<rp_kit_box x="344" y="302" width="52" height="50" stretch="1"><texture>ui_inGame2_workshop_item_window_clean</texture></rp_kit_box>
+		<rp_kit_ico x="344" y="302" width="52" height="50" stretch="1"></rp_kit_ico>
+		<rp_kit_name x="402" y="302" width="186" height="36"><text font="letterica16" r="200" g="200" b="190" align="l" vert_align="t" complex_mode="1"/></rp_kit_name>
+		<rp_kit_num x="402" y="336" width="186" height="18"><text font="letterica16" r="130" g="128" b="120" align="l" vert_align="c" complex_mode="1"/></rp_kit_num>
+		<rp_desc x="344" y="364" width="244" height="186"><text font="letterica16" r="150" g="148" b="140" align="l" vert_align="t" complex_mode="1"/></rp_desc>
+		<rp_all x="344" y="560" width="244" height="28" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_rp_all</text></rp_all>
+		<rp_btn x="344" y="598" width="244" height="30" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica18" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_rp_btn</text></rp_btn>
+		<rp_reason x="344" y="634" width="244" height="72"><text font="letterica16" r="185" g="182" b="170" align="l" vert_align="t" complex_mode="1"/></rp_reason>
+		<rp_cap_parts x="612" y="62" width="392" height="20"><text font="letterica16" r="150" g="148" b="140" align="l" vert_align="c" complex_mode="1"/></rp_cap_parts>
+		<rp_p1_box x="612" y="86" width="52" height="50" stretch="1"><texture>ui_inGame2_workshop_item_window_clean</texture></rp_p1_box>
+		<rp_p1_ico x="612" y="86" width="52" height="50" stretch="1"></rp_p1_ico>
+		<rp_p1_num x="610" y="136" width="56" height="16"><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c" complex_mode="1"/></rp_p1_num>
+		<rp_p1_name x="672" y="86" width="332" height="20"><text font="letterica16" r="200" g="200" b="190" align="l" vert_align="t" complex_mode="1"/></rp_p1_name>
+		<rp_p1_hint x="672" y="108" width="332" height="46"><text font="letterica16" r="130" g="128" b="120" align="l" vert_align="t" complex_mode="1"/></rp_p1_hint>
+		<rp_p1_btn x="672" y="158" width="180" height="22" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_rp_swap</text></rp_p1_btn>
+		<rp_p2_box x="612" y="188" width="52" height="50" stretch="1"><texture>ui_inGame2_workshop_item_window_clean</texture></rp_p2_box>
+		<rp_p2_ico x="612" y="188" width="52" height="50" stretch="1"></rp_p2_ico>
+		<rp_p2_num x="610" y="238" width="56" height="16"><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c" complex_mode="1"/></rp_p2_num>
+		<rp_p2_name x="672" y="188" width="332" height="20"><text font="letterica16" r="200" g="200" b="190" align="l" vert_align="t" complex_mode="1"/></rp_p2_name>
+		<rp_p2_hint x="672" y="210" width="332" height="46"><text font="letterica16" r="130" g="128" b="120" align="l" vert_align="t" complex_mode="1"/></rp_p2_hint>
+		<rp_p2_btn x="672" y="260" width="180" height="22" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_rp_swap</text></rp_p2_btn>
+		<rp_p3_box x="612" y="290" width="52" height="50" stretch="1"><texture>ui_inGame2_workshop_item_window_clean</texture></rp_p3_box>
+		<rp_p3_ico x="612" y="290" width="52" height="50" stretch="1"></rp_p3_ico>
+		<rp_p3_num x="610" y="340" width="56" height="16"><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c" complex_mode="1"/></rp_p3_num>
+		<rp_p3_name x="672" y="290" width="332" height="20"><text font="letterica16" r="200" g="200" b="190" align="l" vert_align="t" complex_mode="1"/></rp_p3_name>
+		<rp_p3_hint x="672" y="312" width="332" height="46"><text font="letterica16" r="130" g="128" b="120" align="l" vert_align="t" complex_mode="1"/></rp_p3_hint>
+		<rp_p3_btn x="672" y="362" width="180" height="22" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_rp_swap</text></rp_p3_btn>
+		<rp_p4_box x="612" y="392" width="52" height="50" stretch="1"><texture>ui_inGame2_workshop_item_window_clean</texture></rp_p4_box>
+		<rp_p4_ico x="612" y="392" width="52" height="50" stretch="1"></rp_p4_ico>
+		<rp_p4_num x="610" y="442" width="56" height="16"><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c" complex_mode="1"/></rp_p4_num>
+		<rp_p4_name x="672" y="392" width="332" height="20"><text font="letterica16" r="200" g="200" b="190" align="l" vert_align="t" complex_mode="1"/></rp_p4_name>
+		<rp_p4_hint x="672" y="414" width="332" height="46"><text font="letterica16" r="130" g="128" b="120" align="l" vert_align="t" complex_mode="1"/></rp_p4_hint>
+		<rp_p4_btn x="672" y="464" width="180" height="22" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_rp_swap</text></rp_p4_btn>
+		<rp_p5_box x="612" y="494" width="52" height="50" stretch="1"><texture>ui_inGame2_workshop_item_window_clean</texture></rp_p5_box>
+		<rp_p5_ico x="612" y="494" width="52" height="50" stretch="1"></rp_p5_ico>
+		<rp_p5_num x="610" y="544" width="56" height="16"><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c" complex_mode="1"/></rp_p5_num>
+		<rp_p5_name x="672" y="494" width="332" height="20"><text font="letterica16" r="200" g="200" b="190" align="l" vert_align="t" complex_mode="1"/></rp_p5_name>
+		<rp_p5_hint x="672" y="516" width="332" height="46"><text font="letterica16" r="130" g="128" b="120" align="l" vert_align="t" complex_mode="1"/></rp_p5_hint>
+		<rp_p5_btn x="672" y="566" width="180" height="22" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_rp_swap</text></rp_p5_btn>
+		<rp_p6_box x="612" y="596" width="52" height="50" stretch="1"><texture>ui_inGame2_workshop_item_window_clean</texture></rp_p6_box>
+		<rp_p6_ico x="612" y="596" width="52" height="50" stretch="1"></rp_p6_ico>
+		<rp_p6_num x="610" y="646" width="56" height="16"><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c" complex_mode="1"/></rp_p6_num>
+		<rp_p6_name x="672" y="596" width="332" height="20"><text font="letterica16" r="200" g="200" b="190" align="l" vert_align="t" complex_mode="1"/></rp_p6_name>
+		<rp_p6_hint x="672" y="618" width="332" height="46"><text font="letterica16" r="130" g="128" b="120" align="l" vert_align="t" complex_mode="1"/></rp_p6_hint>
+		<rp_p6_btn x="672" y="668" width="180" height="22" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica16" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_rp_swap</text></rp_p6_btn>
+		<up_cap_items x="24" y="62" width="456" height="20"><text font="letterica16" r="150" g="148" b="140" align="l" vert_align="c" complex_mode="1"/></up_cap_items>
+		<up_list x="20" y="86" width="460" height="620" item_height="50" can_select="1" always_show_scroll="0"><font font="letterica16" r="200" g="200" b="190"/></up_list>
+		<up_name x="500" y="62" width="500" height="24"><text font="letterica18" r="230" g="215" b="180" align="l" vert_align="c" complex_mode="1"/></up_name>
+		<up_prev_box x="500" y="90" width="200" height="92" stretch="1"><texture>ui_inGame2_workshop_item_window_clean</texture></up_prev_box>
+		<up_prev_ico x="500" y="90" width="200" height="92" stretch="1"></up_prev_ico>
+		<up_stats x="710" y="90" width="290" height="92"><text font="letterica16" r="185" g="182" b="170" align="l" vert_align="t" complex_mode="1"/></up_stats>
+		<up_line_1 x="500" y="190" width="500" height="1" stretch="1"><texture r="95" g="92" b="80" a="255">ui_inGame2_workshop_line</texture></up_line_1>
+		<up_tier_1_cap x="512" y="194" width="158" height="18"><text font="letterica16" r="150" g="148" b="140" align="c" vert_align="c" complex_mode="1"/></up_tier_1_cap>
+		<up_tier_1_kit x="512" y="212" width="158" height="18"><text font="letterica16" r="150" g="148" b="140" align="c" vert_align="c" complex_mode="1"/></up_tier_1_kit>
+		<up_tier_1 x="512" y="234" width="158" height="248" stretch="1"><texture r="36" g="36" b="33" a="200">ui_inGame2_workshop_line</texture></up_tier_1>
+		<up_tier_2_cap x="672" y="194" width="158" height="18"><text font="letterica16" r="150" g="148" b="140" align="c" vert_align="c" complex_mode="1"/></up_tier_2_cap>
+		<up_tier_2_kit x="672" y="212" width="158" height="18"><text font="letterica16" r="150" g="148" b="140" align="c" vert_align="c" complex_mode="1"/></up_tier_2_kit>
+		<up_tier_2 x="672" y="234" width="158" height="248" stretch="1"><texture r="36" g="36" b="33" a="200">ui_inGame2_workshop_line</texture></up_tier_2>
+		<up_tier_3_cap x="832" y="194" width="158" height="18"><text font="letterica16" r="150" g="148" b="140" align="c" vert_align="c" complex_mode="1"/></up_tier_3_cap>
+		<up_tier_3_kit x="832" y="212" width="158" height="18"><text font="letterica16" r="150" g="148" b="140" align="c" vert_align="c" complex_mode="1"/></up_tier_3_kit>
+		<up_tier_3 x="832" y="234" width="158" height="248" stretch="1"><texture r="36" g="36" b="33" a="200">ui_inGame2_workshop_line</texture></up_tier_3>
+		<up_n1_1_btn x="516" y="238" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n1_1_btn>
+		<up_n1_1_frm x="516" y="238" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n1_1_frm>
+		<up_n1_1_in x="518" y="240" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n1_1_in>
+		<up_n1_1_pic x="520" y="242" width="64" height="36" stretch="1"></up_n1_1_pic>
+		<up_n1_2_btn x="596" y="238" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n1_2_btn>
+		<up_n1_2_frm x="596" y="238" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n1_2_frm>
+		<up_n1_2_in x="598" y="240" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n1_2_in>
+		<up_n1_2_pic x="600" y="242" width="64" height="36" stretch="1"></up_n1_2_pic>
+		<up_n1_3_btn x="676" y="238" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n1_3_btn>
+		<up_n1_3_frm x="676" y="238" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n1_3_frm>
+		<up_n1_3_in x="678" y="240" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n1_3_in>
+		<up_n1_3_pic x="680" y="242" width="64" height="36" stretch="1"></up_n1_3_pic>
+		<up_n1_4_btn x="756" y="238" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n1_4_btn>
+		<up_n1_4_frm x="756" y="238" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n1_4_frm>
+		<up_n1_4_in x="758" y="240" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n1_4_in>
+		<up_n1_4_pic x="760" y="242" width="64" height="36" stretch="1"></up_n1_4_pic>
+		<up_n1_5_btn x="836" y="238" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n1_5_btn>
+		<up_n1_5_frm x="836" y="238" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n1_5_frm>
+		<up_n1_5_in x="838" y="240" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n1_5_in>
+		<up_n1_5_pic x="840" y="242" width="64" height="36" stretch="1"></up_n1_5_pic>
+		<up_n1_6_btn x="916" y="238" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n1_6_btn>
+		<up_n1_6_frm x="916" y="238" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n1_6_frm>
+		<up_n1_6_in x="918" y="240" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n1_6_in>
+		<up_n1_6_pic x="920" y="242" width="64" height="36" stretch="1"></up_n1_6_pic>
+		<up_n2_1_btn x="516" y="286" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n2_1_btn>
+		<up_n2_1_frm x="516" y="286" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n2_1_frm>
+		<up_n2_1_in x="518" y="288" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n2_1_in>
+		<up_n2_1_pic x="520" y="290" width="64" height="36" stretch="1"></up_n2_1_pic>
+		<up_n2_2_btn x="596" y="286" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n2_2_btn>
+		<up_n2_2_frm x="596" y="286" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n2_2_frm>
+		<up_n2_2_in x="598" y="288" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n2_2_in>
+		<up_n2_2_pic x="600" y="290" width="64" height="36" stretch="1"></up_n2_2_pic>
+		<up_n2_3_btn x="676" y="286" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n2_3_btn>
+		<up_n2_3_frm x="676" y="286" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n2_3_frm>
+		<up_n2_3_in x="678" y="288" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n2_3_in>
+		<up_n2_3_pic x="680" y="290" width="64" height="36" stretch="1"></up_n2_3_pic>
+		<up_n2_4_btn x="756" y="286" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n2_4_btn>
+		<up_n2_4_frm x="756" y="286" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n2_4_frm>
+		<up_n2_4_in x="758" y="288" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n2_4_in>
+		<up_n2_4_pic x="760" y="290" width="64" height="36" stretch="1"></up_n2_4_pic>
+		<up_n2_5_btn x="836" y="286" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n2_5_btn>
+		<up_n2_5_frm x="836" y="286" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n2_5_frm>
+		<up_n2_5_in x="838" y="288" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n2_5_in>
+		<up_n2_5_pic x="840" y="290" width="64" height="36" stretch="1"></up_n2_5_pic>
+		<up_n2_6_btn x="916" y="286" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n2_6_btn>
+		<up_n2_6_frm x="916" y="286" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n2_6_frm>
+		<up_n2_6_in x="918" y="288" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n2_6_in>
+		<up_n2_6_pic x="920" y="290" width="64" height="36" stretch="1"></up_n2_6_pic>
+		<up_n3_1_btn x="516" y="334" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n3_1_btn>
+		<up_n3_1_frm x="516" y="334" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n3_1_frm>
+		<up_n3_1_in x="518" y="336" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n3_1_in>
+		<up_n3_1_pic x="520" y="338" width="64" height="36" stretch="1"></up_n3_1_pic>
+		<up_n3_2_btn x="596" y="334" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n3_2_btn>
+		<up_n3_2_frm x="596" y="334" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n3_2_frm>
+		<up_n3_2_in x="598" y="336" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n3_2_in>
+		<up_n3_2_pic x="600" y="338" width="64" height="36" stretch="1"></up_n3_2_pic>
+		<up_n3_3_btn x="676" y="334" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n3_3_btn>
+		<up_n3_3_frm x="676" y="334" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n3_3_frm>
+		<up_n3_3_in x="678" y="336" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n3_3_in>
+		<up_n3_3_pic x="680" y="338" width="64" height="36" stretch="1"></up_n3_3_pic>
+		<up_n3_4_btn x="756" y="334" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n3_4_btn>
+		<up_n3_4_frm x="756" y="334" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n3_4_frm>
+		<up_n3_4_in x="758" y="336" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n3_4_in>
+		<up_n3_4_pic x="760" y="338" width="64" height="36" stretch="1"></up_n3_4_pic>
+		<up_n3_5_btn x="836" y="334" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n3_5_btn>
+		<up_n3_5_frm x="836" y="334" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n3_5_frm>
+		<up_n3_5_in x="838" y="336" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n3_5_in>
+		<up_n3_5_pic x="840" y="338" width="64" height="36" stretch="1"></up_n3_5_pic>
+		<up_n3_6_btn x="916" y="334" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n3_6_btn>
+		<up_n3_6_frm x="916" y="334" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n3_6_frm>
+		<up_n3_6_in x="918" y="336" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n3_6_in>
+		<up_n3_6_pic x="920" y="338" width="64" height="36" stretch="1"></up_n3_6_pic>
+		<up_n4_1_btn x="516" y="382" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n4_1_btn>
+		<up_n4_1_frm x="516" y="382" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n4_1_frm>
+		<up_n4_1_in x="518" y="384" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n4_1_in>
+		<up_n4_1_pic x="520" y="386" width="64" height="36" stretch="1"></up_n4_1_pic>
+		<up_n4_2_btn x="596" y="382" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n4_2_btn>
+		<up_n4_2_frm x="596" y="382" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n4_2_frm>
+		<up_n4_2_in x="598" y="384" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n4_2_in>
+		<up_n4_2_pic x="600" y="386" width="64" height="36" stretch="1"></up_n4_2_pic>
+		<up_n4_3_btn x="676" y="382" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n4_3_btn>
+		<up_n4_3_frm x="676" y="382" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n4_3_frm>
+		<up_n4_3_in x="678" y="384" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n4_3_in>
+		<up_n4_3_pic x="680" y="386" width="64" height="36" stretch="1"></up_n4_3_pic>
+		<up_n4_4_btn x="756" y="382" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n4_4_btn>
+		<up_n4_4_frm x="756" y="382" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n4_4_frm>
+		<up_n4_4_in x="758" y="384" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n4_4_in>
+		<up_n4_4_pic x="760" y="386" width="64" height="36" stretch="1"></up_n4_4_pic>
+		<up_n4_5_btn x="836" y="382" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n4_5_btn>
+		<up_n4_5_frm x="836" y="382" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n4_5_frm>
+		<up_n4_5_in x="838" y="384" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n4_5_in>
+		<up_n4_5_pic x="840" y="386" width="64" height="36" stretch="1"></up_n4_5_pic>
+		<up_n4_6_btn x="916" y="382" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n4_6_btn>
+		<up_n4_6_frm x="916" y="382" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n4_6_frm>
+		<up_n4_6_in x="918" y="384" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n4_6_in>
+		<up_n4_6_pic x="920" y="386" width="64" height="36" stretch="1"></up_n4_6_pic>
+		<up_n5_1_btn x="516" y="430" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n5_1_btn>
+		<up_n5_1_frm x="516" y="430" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n5_1_frm>
+		<up_n5_1_in x="518" y="432" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n5_1_in>
+		<up_n5_1_pic x="520" y="434" width="64" height="36" stretch="1"></up_n5_1_pic>
+		<up_n5_2_btn x="596" y="430" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n5_2_btn>
+		<up_n5_2_frm x="596" y="430" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n5_2_frm>
+		<up_n5_2_in x="598" y="432" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n5_2_in>
+		<up_n5_2_pic x="600" y="434" width="64" height="36" stretch="1"></up_n5_2_pic>
+		<up_n5_3_btn x="676" y="430" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n5_3_btn>
+		<up_n5_3_frm x="676" y="430" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n5_3_frm>
+		<up_n5_3_in x="678" y="432" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n5_3_in>
+		<up_n5_3_pic x="680" y="434" width="64" height="36" stretch="1"></up_n5_3_pic>
+		<up_n5_4_btn x="756" y="430" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n5_4_btn>
+		<up_n5_4_frm x="756" y="430" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n5_4_frm>
+		<up_n5_4_in x="758" y="432" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n5_4_in>
+		<up_n5_4_pic x="760" y="434" width="64" height="36" stretch="1"></up_n5_4_pic>
+		<up_n5_5_btn x="836" y="430" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n5_5_btn>
+		<up_n5_5_frm x="836" y="430" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n5_5_frm>
+		<up_n5_5_in x="838" y="432" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n5_5_in>
+		<up_n5_5_pic x="840" y="434" width="64" height="36" stretch="1"></up_n5_5_pic>
+		<up_n5_6_btn x="916" y="430" width="72" height="44" stretch="1"><texture>ui_button_upgr</texture></up_n5_6_btn>
+		<up_n5_6_frm x="916" y="430" width="72" height="44" stretch="1"><texture r="255" g="255" b="255" a="255">ui_inGame2_workshop_line</texture></up_n5_6_frm>
+		<up_n5_6_in x="918" y="432" width="68" height="40" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_n5_6_in>
+		<up_n5_6_pic x="920" y="434" width="64" height="36" stretch="1"></up_n5_6_pic>
+		<up_leg_1_bar x="500" y="491" width="12" height="12" stretch="1"><texture r="120" g="205" b="95" a="255">ui_inGame2_workshop_line</texture></up_leg_1_bar>
+		<up_leg_1_in x="502" y="493" width="8" height="8" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_leg_1_in>
+		<up_leg_1 x="517" y="488" width="106" height="18"><text font="letterica16" r="120" g="205" b="95" align="l" vert_align="c" complex_mode="1"/></up_leg_1>
+		<up_leg_2_bar x="625" y="491" width="12" height="12" stretch="1"><texture r="235" g="225" b="200" a="255">ui_inGame2_workshop_line</texture></up_leg_2_bar>
+		<up_leg_2_in x="627" y="493" width="8" height="8" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_leg_2_in>
+		<up_leg_2 x="642" y="488" width="106" height="18"><text font="letterica16" r="235" g="225" b="200" align="l" vert_align="c" complex_mode="1"/></up_leg_2>
+		<up_leg_3_bar x="750" y="491" width="12" height="12" stretch="1"><texture r="110" g="110" b="104" a="255">ui_inGame2_workshop_line</texture></up_leg_3_bar>
+		<up_leg_3_in x="752" y="493" width="8" height="8" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_leg_3_in>
+		<up_leg_3 x="767" y="488" width="106" height="18"><text font="letterica16" r="110" g="110" b="104" align="l" vert_align="c" complex_mode="1"/></up_leg_3>
+		<up_leg_4_bar x="875" y="491" width="12" height="12" stretch="1"><texture r="200" g="70" b="55" a="255">ui_inGame2_workshop_line</texture></up_leg_4_bar>
+		<up_leg_4_in x="877" y="493" width="8" height="8" stretch="1"><texture r="14" g="14" b="13" a="255">ui_inGame2_workshop_line</texture></up_leg_4_in>
+		<up_leg_4 x="892" y="488" width="106" height="18"><text font="letterica16" r="200" g="70" b="55" align="l" vert_align="c" complex_mode="1"/></up_leg_4>
+		<up_line_2 x="500" y="512" width="500" height="1" stretch="1"><texture r="95" g="92" b="80" a="255">ui_inGame2_workshop_line</texture></up_line_2>
+		<up_sel_name x="500" y="516" width="500" height="22"><text font="letterica18" r="230" g="215" b="180" align="l" vert_align="c" complex_mode="1"/></up_sel_name>
+		<up_sel_desc x="500" y="542" width="240" height="128"><text font="letterica16" r="150" g="148" b="140" align="l" vert_align="t" complex_mode="1"/></up_sel_desc>
+		<up_sel_req x="750" y="542" width="250" height="128"><text font="letterica16" r="185" g="182" b="170" align="l" vert_align="t" complex_mode="1"/></up_sel_req>
+		<up_btn x="500" y="676" width="240" height="30" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica18" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_up_btn</text></up_btn>
+		<up_reason x="750" y="672" width="250" height="38"><text font="letterica16" r="185" g="182" b="170" align="l" vert_align="c" complex_mode="1"/></up_reason>
+		<foot_bg x="0" y="720" width="1024" height="48" stretch="1"><texture r="14" g="14" b="13" a="250">ui_inGame2_workshop_line</texture></foot_bg>
+		<foot_line x="0" y="720" width="1024" height="1" stretch="1"><texture r="95" g="92" b="80" a="255">ui_inGame2_workshop_line</texture></foot_line>
+		<keys x="24" y="734" width="720" height="20"><text font="letterica16" r="130" g="128" b="120" align="l" vert_align="c" complex_mode="1"/></keys>
+		<weight x="760" y="734" width="240" height="20"><text font="letterica16" r="170" g="168" b="160" align="r" vert_align="c" complex_mode="1"/></weight>
+		<help_bg x="16" y="56" width="992" height="656" stretch="1"><texture r="24" g="24" b="22" a="235">ui_inGame2_workshop_line</texture></help_bg>
+		<help_title x="152" y="74" width="720" height="28"><text font="letterica18" r="230" g="215" b="180" align="l" vert_align="c" complex_mode="1"/></help_title>
+		<help_line x="152" y="106" width="720" height="1" stretch="1"><texture r="95" g="92" b="80" a="255">ui_inGame2_workshop_line</texture></help_line>
+		<help_text x="152" y="118" width="720" height="540"><text font="letterica16" r="200" g="200" b="190" align="l" vert_align="t" complex_mode="1"/></help_text>
+		<help_back x="412" y="668" width="200" height="30" stretch="1"><texture>ui_button_ordinary</texture><text font="letterica18" r="200" g="200" b="190" align="c" vert_align="c">st_rz_craft_help_back</text></help_back>
+	</rz_craft>
+</w>

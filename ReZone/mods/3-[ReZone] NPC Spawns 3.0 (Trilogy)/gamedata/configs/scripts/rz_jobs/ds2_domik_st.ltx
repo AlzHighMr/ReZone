@@ -1,0 +1,73 @@
+; ReZone NPC Spawns 3.0 - joby s animacemi pro smart ds2_domik_st (pridava je rz_spawns.script, prior 16)
+; pozice overene na level.ai
+
+[logic@rz_ds2_domik_st_1]
+active = beh@rz_ds2_domik_st_1
+
+[beh@rz_ds2_domik_st_1]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 56000, smoking_stand | pos:291.9,-0.398,-189 look:294.9,0.602,-189
+pt2 = 26000, fold_arms | pos:291.9,-0.398,-189 look:294.9,0.602,-189
+pt3 = 57000, sit_korta | pos:291.9,-0.398,-189 look:294.9,0.602,-189
+pt4 = 37000, sit_knee | pos:291.9,-0.398,-189 look:294.9,0.602,-189
+pt5 = 32000, use_pda | pos:291.9,-0.398,-189 look:294.9,0.602,-189
+pt6 = 24000, eat_bread | pos:291.9,-0.398,-189 look:294.9,0.602,-189
+
+[logic@rz_ds2_domik_st_2]
+active = beh@rz_ds2_domik_st_2
+
+[beh@rz_ds2_domik_st_2]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 46000, smoking_stand | pos:289.1,-0.528,-190.4 look:270.651,0.972,-207.271
+pt2 = 41000, guard_chasovoy | pos:289.1,-0.528,-190.4 look:270.651,0.972,-207.271
+pt3 = 33000, guard | pos:289.1,-0.528,-190.4 look:270.651,0.972,-207.271
+pt4 = 26000, fold_arms | pos:289.1,-0.528,-190.4 look:270.651,0.972,-207.271
+pt5 = 46000, guard | pos:289.1,-0.528,-190.4 look:270.651,0.972,-207.271
+
+[logic@rz_ds2_domik_st_3]
+active = beh@rz_ds2_domik_st_3
+
+[beh@rz_ds2_domik_st_3]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 35000, sit_ass_drink_vodka | pos:286.3,-0.658,-188.3 look:290.461,0.342,-189.155
+pt2 = 34000, use_pda | pos:286.3,-0.658,-188.3 look:290.461,0.342,-189.155
+pt3 = 16000, smeh | pos:286.3,-0.658,-188.3 look:290.461,0.342,-189.155
+pt4 = 34000, sit_ass_drink_vodka | pos:286.3,-0.658,-188.3 look:290.461,0.342,-189.155
+pt5 = 22000, fold_arms | pos:286.3,-0.658,-188.3 look:290.461,0.342,-189.155
+pt6 = 30000, drink_vodka_stand | pos:286.3,-0.658,-188.3 look:290.461,0.342,-189.155

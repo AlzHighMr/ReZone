@@ -1,0 +1,2097 @@
+local XML_FILE = "ui_rz_craft.xml"
+local DEFAULT_NOTES = { recipe_basic_0 = true, recipe_advanced_0 = true, recipe_expert_0 = true, recipe_drug_0 = true, recipe_ammo_0 = true }
+local MAX_QTY = 50
+local REFRESH_DELAY = 0.25
+local ICON_GROW = 1.6
+
+local GUI = nil
+local PINNED = {}
+local SRC = nil
+local hooked = false
+local last_mode = "craft"
+
+local CLR = {
+	hi   = { 255, 235, 225, 200 },
+	txt  = { 255, 200, 200, 190 },
+	dim  = { 255, 150, 148, 140 },
+	mute = { 255, 105, 104, 98 },
+	ok   = { 255, 120, 205, 95 },
+	warn = { 255, 230, 185, 75 },
+	bad  = { 255, 225, 85, 65 },
+}
+
+local STATE_CLR = {
+	inst = { 255, 120, 205, 95 },
+	can = { 255, 235, 225, 200 },
+	locked = { 255, 110, 110, 104 },
+	blocked = { 255, 200, 70, 55 },
+}
+
+local function argb(c)
+	return GetARGB(c[1], c[2], c[3], c[4])
+end
+
+local function code(c)
+	return string.format("%%c[%d,%d,%d,%d]", c[1], c[2], c[3], c[4])
+end
+
+local function tr(id, ...)
+	local s = game.translate_string(id)
+	if select("#", ...) > 0 then
+		return string.format(s, ...)
+	end
+	return s
+end
+
+local function log(fmt, ...)
+	if rezone_core and rezone_core.dbg then rezone_core.dbg("[ReZone Craft UI] " .. fmt, ...) end
+end
+
+function enabled()
+	if not (rezone_core and rezone_core.get and rezone_mcm and rezone_mcm.path) then return true end
+	local v = rezone_core.get(rezone_mcm.path("rz_craft") .. "/craft_ui")
+	return v ~= false
+end
+
+local function sec_name(sec)
+	return (sec and ui_item.get_sec_name(sec)) or sec or ""
+end
+
+local function cond_clr(p)
+	if p <= 25 then return CLR.bad end
+	if p <= 50 then return CLR.warn end
+	if p <= 75 then return { 255, 220, 215, 110 } end
+	return CLR.ok
+end
+
+local function known(rsp)
+	if not rsp then return false end
+	if DEFAULT_NOTES[rsp] then return true end
+	return ui_pda_encyclopedia_tab.is_unlocked_note("encyclopedia__notes_" .. rsp) and true or false
+end
+
+local function fit_tex(st, box, texture, x, y, w, h, maxs)
+	if not (st and texture and w and h and w > 0 and h > 0) then
+		if st then st:Show(false) end
+		return
+	end
+	st:InitTexture(texture)
+	st:SetTextureRect(Frect():set(x, y, x + w, y + h))
+	st:SetStretchTexture(true)
+	local kx = utils_xml.is_widescreen() and utils_xml.screen_ratio() or 1
+	local ww, hh = w * kx, h
+	local s = math.min((box.w - 6) / ww, (box.h - 6) / hh, maxs or 1)
+	ww, hh = ww * s, hh * s
+	st:SetWndSize(vector2():set(ww, hh))
+	st:SetWndPos(vector2():set(box.x + (box.w - ww) / 2, box.y + (box.h - hh) / 2))
+	st:Show(true)
+end
+
+local function fit_icon(st, box, sec, maxs)
+	if not (st and sec and ini_sys:section_exist(sec)) then
+		if st then st:Show(false) end
+		return
+	end
+	local a = utils_xml.get_item_axis(sec)
+	if not (a and a.w and a.h) then
+		st:Show(false)
+		return
+	end
+	fit_tex(st, box, utils_xml.get_icons_texture(sec), a.x1, a.y1, a.w, a.h, maxs)
+end
+
+local function fit_preview(st, box, sec, obj)
+	if not (sec and ini_sys:section_exist(sec)) then
+		if st then st:Show(false) end
+		return
+	end
+	local x = ini_sys:r_float_ex(sec, "upgr_icon_x")
+	local y = ini_sys:r_float_ex(sec, "upgr_icon_y")
+	local w = ini_sys:r_float_ex(sec, "upgr_icon_width")
+	local h = ini_sys:r_float_ex(sec, "upgr_icon_height")
+	if x and y and w and h and w > 0 and h > 0 then
+		local path = ini_sys:r_string_ex(sec, "upgr_icon_path")
+		if not path then
+			path = ((obj and IsWeapon(obj)) or ini_sys:r_string_ex(sec, "ammo_class")) and "ui\\ui_actor_weapons" or "ui\\ui_actor_armor"
+		end
+		fit_tex(st, box, path, x, y, w, h, 1.25)
+		return
+	end
+	fit_icon(st, box, sec, ICON_GROW)
+end
+
+local function box_of(w)
+	local p = w:GetWndPos()
+	return { x = p.x, y = p.y, w = w:GetWidth(), h = w:GetHeight() }
+end
+
+local function cut(s, n)
+	if not s or #s <= n then return s or "" end
+	local c = string.sub(s, 1, n)
+	local sp = string.find(c, " [^ ]*$")
+	if sp and sp > n * 0.6 then c = string.sub(c, 1, sp - 1) end
+	return c .. "..."
+end
+
+local function snap(s, n)
+	local c = string.sub(s, 1, n)
+	local sp = string.find(c, " [^ ]*$")
+	if sp and sp > n * 0.5 then c = string.sub(c, 1, sp - 1) end
+	c = string.gsub(c, "[%s,;:%-%(/\\]+$", "")
+	return c .. "..."
+end
+
+local function flat(s)
+	s = string.gsub(s or "", "%%c%[[^%]]*%]", "")
+	s = string.gsub(s, "\\n", " ")
+	s = string.gsub(s, "[\r\n]", " ")
+	s = string.gsub(s, "%s%s+", " ")
+	return (string.gsub(s, "^%s+", ""))
+end
+
+local function text_height(m, s)
+	local h = 0
+	if m then pcall(function() m:SetText(s) m:AdjustHeightToText() h = m:GetHeight() end) end
+	return h
+end
+
+local fit_cache = {}
+local function fit_lines(m, s, maxl, fb)
+	s = s or ""
+	local wk = 0
+	if m then pcall(function() wk = m:GetWidth() end) end
+	local key = maxl .. "|" .. tostring(wk) .. "|" .. s
+	local hit = fit_cache[key]
+	if hit then return hit end
+	local res
+	local ok = m and pcall(function()
+		m:SetText("Ag")
+		m:AdjustHeightToText()
+		local one = m:GetHeight()
+		if not (one and one > 0) then error("no metrics") end
+		local lim = one * (maxl + 0.5)
+		local function fits(x)
+			m:SetText(x)
+			m:AdjustHeightToText()
+			return m:GetHeight() <= lim
+		end
+		if fits(s) then
+			if maxl >= 2 and m:GetHeight() > one * 1.5 then
+				local a, p = string.match(s, "^(.-)%s+(%b())$")
+				if a and a ~= "" then
+					local lim0 = lim
+					lim = one * 1.5
+					if fits(a) and fits(p) then res = a .. "\\n" .. p end
+					lim = lim0
+				end
+			end
+			res = res or s
+			return
+		end
+		local lo, hi, best = 1, #s - 1, nil
+		while lo <= hi do
+			local mid = math.floor((lo + hi) / 2)
+			if fits(string.sub(s, 1, mid) .. "...") then
+				best = mid
+				lo = mid + 1
+			else
+				hi = mid - 1
+			end
+		end
+		res = best and snap(s, best) or cut(s, 10)
+	end)
+	if not (ok and res) then res = cut(s, fb or (maxl * 11)) end
+	fit_cache[key] = res
+	return res
+end
+
+function load_recipes()
+	local ic = itms_manager.ini_craft
+	local ach = (game_achievements and game_achievements.has_achievement("artificer_eagerness")) and 1 or 0
+	local cats = {}
+	local ind = 1
+	while ic:section_exist(tostring(ind)) do
+		local idx = tostring(ind)
+		local cat = { idx = ind, title = idx, list = {} }
+		for i = 0, (ic:line_count(idx) or 0) - 1 do
+			local _, id, value = ic:r_line(idx, i, "", "")
+			if id == "title" then
+				cat.title = value
+			elseif id and #id > 2 then
+				local sec = string.sub(id, 3)
+				local t = str_explode(value or "", ",")
+				if ini_sys:section_exist(sec) and (#t == 6 or #t == 8 or #t == 10) then
+					local e = { cat = ind, sec = sec, tool = tonumber(t[1]) or 1, rsp = t[2], comps = {} }
+					for k = 3, #t - 1, 2 do
+						local cs, amt = t[k], tonumber(t[k + 1])
+						if cs and amt and ini_sys:section_exist(cs) then
+							e.comps[#e.comps + 1] = { cs, (amt > 4) and (amt - ach) or amt }
+						end
+					end
+					e.name = sec_name(sec)
+					e.key = sec .. "|" .. tostring(value):gsub("%s", "")
+					cat.list[#cat.list + 1] = e
+				end
+			end
+		end
+		cats[#cats + 1] = cat
+		ind = ind + 1
+	end
+	return cats
+end
+
+local function build_sources()
+	SRC = {}
+	local ini = itms_manager.ini_parts
+	if not ini then return end
+	for _, list in ipairs({ "nor_parts_list", "con_parts_list" }) do
+		if ini:section_exist(list) then
+			for i = 0, (ini:line_count(list) or 0) - 1 do
+				local _, k, v = ini:r_line(list, i, "", "")
+				if k and v and ini_sys:section_exist(k) then
+					for _, p in ipairs(str_explode(v, ",")) do
+						if p ~= "" then
+							SRC[p] = SRC[p] or {}
+							SRC[p][k] = true
+						end
+					end
+				end
+			end
+		end
+	end
+end
+
+function sources_of(sec, limit)
+	if not SRC then build_sources() end
+	local t = SRC[sec]
+	if not t then return nil end
+	local arr = {}
+	for k in pairs(t) do
+		arr[#arr + 1] = { k = k, c = ini_sys:r_float_ex(k, "cost") or 0 }
+	end
+	table.sort(arr, function(a, b)
+		if a.c ~= b.c then return a.c < b.c end
+		return a.k < b.k
+	end)
+	local out, seen = {}, {}
+	for _, v in ipairs(arr) do
+		local n = sec_name(v.k)
+		local key = ini_sys:r_string_ex(v.k, "inv_name")
+		local raw = key ~= nil and n == key and string.find(key, "_", 1, true) ~= nil
+		if n ~= "" and not seen[n] and not raw then
+			seen[n] = true
+			out[#out + 1] = n
+			if #out >= (limit or 2) then break end
+		end
+	end
+	if #out == 0 then return nil end
+	return table.concat(out, ", ")
+end
+
+function scan_inventory()
+	local inv = { cnt = {}, items = {}, full = {}, total = {} }
+	db.actor:iterate_inventory(function(_, item)
+		local s = item:section()
+		inv.items[s] = (inv.items[s] or 0) + 1
+		if IsItem("ammo", s) then
+			local n, box = item:ammo_get_count(), item:ammo_box_size()
+			inv.total[s] = (inv.total[s] or 0) + n
+			if n >= box then inv.full[s] = (inv.full[s] or 0) + 1 end
+		else
+			local u = IsItem("multiuse", nil, item) and item:get_remaining_uses() or 1
+			inv.cnt[s] = (inv.cnt[s] or 0) + u
+		end
+	end, nil)
+	return inv
+end
+
+local function have(inv, sec)
+	if IsItem("ammo", sec) then return inv.full[sec] or 0 end
+	return inv.cnt[sec] or 0
+end
+
+function evaluate(e, inv, kits)
+	local miss, maxn = 0, MAX_QTY
+	for _, c in ipairs(e.comps) do
+		local h = have(inv, c[1])
+		if h < c[2] then miss = miss + 1 end
+		maxn = math.min(maxn, math.floor(h / c[2]))
+	end
+	e.miss = miss
+	e.max = math.max(0, maxn)
+	e.known = known(e.rsp)
+	e.kit = kits[e.tool] and true or false
+	if not e.known then
+		e.state = 4
+	elseif not e.kit then
+		e.state = 3
+	elseif miss > 0 or e.max < 1 then
+		e.state = 2
+	else
+		e.state = 1
+	end
+	return e.state
+end
+
+local function collect(sec, amount, used)
+	local ids, remain, count = {}, nil, 0
+	local found = {}
+	local is_ammo = IsItem("ammo", sec)
+	db.actor:iterate_inventory(function(_, item)
+		local id = item:id()
+		if item:section() == sec and not used[id] then
+			if is_ammo then
+				if item:ammo_get_count() >= item:ammo_box_size() then
+					found[#found + 1] = { id = id, cnt = 1 }
+				end
+			else
+				local u = IsItem("multiuse", nil, item) and item:get_remaining_uses() or 1
+				if u and u > 0 then found[#found + 1] = { id = id, cnt = u } end
+			end
+		end
+	end, nil)
+	for _, f in ipairs(found) do
+		count = count + f.cnt
+		if count <= amount then
+			ids[#ids + 1] = f.id
+		end
+		if count == amount then break end
+		if count > amount then
+			remain = { id = f.id, cnt = f.cnt - (count - amount) }
+			break
+		end
+	end
+	if count < amount then return nil end
+	return ids, remain
+end
+
+function craft_once(e, used)
+	local plan = {}
+	for i, c in ipairs(e.comps) do
+		local ids, remain = collect(c[1], c[2], used)
+		if not ids then return false end
+		plan[i] = { ids = ids, remain = remain }
+	end
+	for _, p in ipairs(plan) do
+		for _, id in ipairs(p.ids) do
+			used[id] = true
+			alife_release_id(id)
+		end
+		if p.remain then
+			local obj = level.object_by_id(p.remain.id)
+			if obj and p.remain.cnt > 0 then
+				local left = utils_item.discharge(obj, p.remain.cnt)
+				if left == 0 then used[p.remain.id] = true end
+			end
+		end
+	end
+	local box = IsItem("ammo", e.sec)
+	if box then
+		alife_create_item(e.sec, db.actor, { ammo = box })
+		if rezone_ammo and rezone_ammo.craft_extra then rezone_ammo.craft_extra(e.sec, box) end
+	else
+		alife_create_item(e.sec, db.actor)
+	end
+	game_statistics.increment_statistic("items_crafted")
+	return true
+end
+
+local function out_amount(sec)
+	if IsItem("ammo", sec) then return 1 end
+	if IsItem("multiuse", sec) then return math.max(1, ini_sys:r_float_ex(sec, "max_uses") or 1) end
+	return 1
+end
+
+function chain_plan(e, inv, makers)
+	if not (e and e.state == 2 and e.known and e.kit and makers) then return nil end
+	local sim = { cnt = {}, full = {} }
+	for k, v in pairs(inv.cnt or {}) do sim.cnt[k] = v end
+	for k, v in pairs(inv.full or {}) do sim.full[k] = v end
+	local function get(sec)
+		if IsItem("ammo", sec) then return sim.full[sec] or 0 end
+		return sim.cnt[sec] or 0
+	end
+	local function take(sec, n)
+		if IsItem("ammo", sec) then sim.full[sec] = (sim.full[sec] or 0) - n else sim.cnt[sec] = (sim.cnt[sec] or 0) - n end
+	end
+	local short = {}
+	for _, c in ipairs(e.comps) do
+		local h = get(c[1])
+		take(c[1], math.min(h, c[2]))
+		if h < c[2] then short[#short + 1] = { sec = c[1], n = c[2] - h } end
+	end
+	if #short == 0 then return nil end
+	local plan = {}
+	for _, d in ipairs(short) do
+		local done = false
+		for _, r in ipairs(makers[d.sec] or {}) do
+			if r ~= e and r.known and r.kit then
+				local k = math.ceil(d.n / out_amount(d.sec))
+				local ok = true
+				for _, c in ipairs(r.comps) do
+					if c[1] == e.sec or get(c[1]) < c[2] * k then
+						ok = false
+						break
+					end
+				end
+				if ok then
+					for _, c in ipairs(r.comps) do take(c[1], c[2] * k) end
+					plan[#plan + 1] = { e = r, n = k, sec = d.sec }
+					done = true
+					break
+				end
+			end
+		end
+		if not done then return nil end
+	end
+	return plan
+end
+
+local function kit_for(sec)
+	local rt = ini_sys:r_string_ex(sec, "repair_type") or sec
+	for k, v in pairs(GetItemList("workshop")) do
+		if v[rt] then return k end
+	end
+	return nil
+end
+
+local function uses_of(sec)
+	local total, ids = 0, {}
+	if not sec then return 0, ids end
+	db.actor:iterate_inventory(function(_, item)
+		if item:section() == sec then
+			local u = IsItem("multiuse", nil, item) and item:get_remaining_uses() or 1
+			if u and u > 0 then
+				ids[#ids + 1] = { id = item:id(), uses = u }
+				total = total + u
+			end
+		end
+	end, nil)
+	return total, ids
+end
+
+local function spend(sec, n)
+	local _, ids = uses_of(sec)
+	table.sort(ids, function(a, b) return a.uses < b.uses end)
+	for _, it in ipairs(ids) do
+		if n <= 0 then break end
+		local obj = level.object_by_id(it.id)
+		if obj then
+			local k = math.min(n, it.uses)
+			utils_item.discharge(obj, k)
+			n = n - k
+		end
+	end
+end
+
+local function parent_sec(sec)
+	return ini_sys:r_string_ex(sec, "parent_section") or sec
+end
+
+function repair_items()
+	local t = {}
+	db.actor:iterate_inventory(function(_, obj)
+		if itms_manager.ini_parts:r_string_ex("con_parts_list", parent_sec(obj:section())) then
+			t[#t + 1] = obj
+		end
+	end, nil)
+	return t
+end
+
+function repair_info(obj)
+	local sec = obj:section()
+	local psec = parent_sec(sec)
+	local list = str_explode(itms_manager.ini_parts:r_string_ex("con_parts_list", psec) or "", ",")
+	local pcon = item_parts.get_parts_con(obj, nil, true) or {}
+	local rp = { id = obj:id(), sec = sec, psec = psec, cond = math.ceil(100 * obj:condition()), parts = {}, extra = {}, kit = kit_for(sec) }
+	for i, p in ipairs(list) do
+		if p ~= "na" and pcon[p] then
+			if i <= 6 then
+				rp.parts[#rp.parts + 1] = { sec = p, con = pcon[p] }
+			else
+				rp.extra[p] = pcon[p]
+			end
+		end
+	end
+	rp.kit_uses = uses_of(rp.kit)
+	local used = {}
+	for _, p in ipairs(rp.parts) do
+		local best = nil
+		db.actor:iterate_inventory(function(_, item)
+			if item:section() == p.sec and not used[item:id()] then
+				local c = math.ceil(item:condition() * 100)
+				if c > p.con and (not best or c > best.con) then best = { id = item:id(), con = c } end
+			end
+		end, nil)
+		p.spare = best
+		if best then used[best.id] = true end
+	end
+	return rp
+end
+
+local function repair_total(rp)
+	local tot, cnt = 0, 0
+	for _, p in ipairs(rp.parts) do
+		tot = tot + ((p.pick and p.spare) and p.spare.con or p.con)
+		cnt = cnt + 1
+	end
+	if cnt == 0 then return rp.cond end
+	return math.max(1, math.min(100, math.ceil(tot / cnt)))
+end
+
+local function repair_picks(rp)
+	local n = 0
+	for _, p in ipairs(rp.parts) do
+		if p.pick and p.spare then n = n + 1 end
+	end
+	return n
+end
+
+function do_repair(rp)
+	local obj = level.object_by_id(rp.id)
+	local n = repair_picks(rp)
+	if not obj or n == 0 or n > rp.kit_uses then return false end
+	local final = repair_total(rp)
+	local result = { [rp.psec] = final }
+	for k, v in pairs(rp.extra or {}) do result[k] = v end
+	for _, p in ipairs(rp.parts) do
+		if p.pick and p.spare then
+			p.con = p.spare.con
+			alife_release_id(p.spare.id)
+		end
+		result[p.sec] = p.con
+	end
+	spend(rp.kit, n)
+	obj:set_condition(final / 100)
+	item_parts.set_parts_con(rp.id, result)
+	return true
+end
+
+function upgrade_items()
+	local t = {}
+	db.actor:iterate_inventory(function(_, obj)
+		local u = ini_sys:r_string_ex(obj:section(), "upgrades")
+		if u and u ~= "" then t[#t + 1] = obj end
+	end, nil)
+	return t
+end
+
+local function tools_of(main, dbg)
+	local t = {}
+	if dbg then
+		local inf = setmetatable({}, { __index = function() return { [0] = 999 } end })
+		return inf
+	end
+	db.actor:iterate_inventory(function(_, obj)
+		local s = obj:section()
+		if IsItem("upgrade", s) or s == main then
+			t[s] = t[s] or {}
+			t[s][obj:id()] = utils_item.get_item_remaining_uses(obj) or 1
+		end
+	end, nil)
+	return t
+end
+
+local function tool_count(tools, sec)
+	local n = 0
+	if sec and tools[sec] then
+		for _, u in pairs(tools[sec]) do n = n + u end
+	end
+	return n
+end
+
+function upgrade_info(obj, dbg)
+	local up = { id = obj:id(), sec = obj:section(), cond = math.ceil(100 * obj:condition()) }
+	up.inst = utils_item.get_upgrades_installed(obj, nil, true) or {}
+	up.main = kit_for(up.sec)
+	up.tools = tools_of(up.main, dbg)
+	up.tree = utils_item.get_upgrades_tree(up.sec) or {}
+	up.total, up.done = 0, 0
+	for _, row in pairs(up.tree) do
+		for _, v in pairs(row) do
+			up.total = up.total + 1
+			if up.inst[v.section] then up.done = up.done + 1 end
+		end
+	end
+	return up
+end
+
+function upgrade_flags(up, row, col, kits)
+	local info = up.tree[row] and up.tree[row][col]
+	if not info then return nil end
+	local f = {}
+	f[1] = tool_count(up.tools, up.main) > 0
+	f[2] = tool_count(up.tools, info.tool) > 0
+	f[3] = kits[math.ceil(col / 2)] and true or false
+	if info.solo then
+		f[4] = true
+	else
+		local cg = (col % 2 == 1) and col + 1 or col - 1
+		local other = up.tree[row][cg]
+		f[4] = not (other and up.inst[other.section])
+	end
+	if col <= 2 then
+		f[5] = true
+	else
+		f[5] = false
+		for _, v in pairs(up.tree[row]) do
+			if v.effect and v.effect[info.section] and up.inst[v.section] then
+				f[5] = true
+				break
+			end
+		end
+	end
+	local state
+	if up.inst[info.section] then
+		state = "inst"
+	elseif not f[4] then
+		state = "blocked"
+	elseif f[1] and f[2] and f[3] and f[5] then
+		state = "can"
+	else
+		state = "locked"
+	end
+	return f, state, info
+end
+
+function do_upgrade(up, info, dbg)
+	local obj = level.object_by_id(up.id)
+	if not obj then return false end
+	if IsWeapon(obj) and not IsItem("fake_ammo_wpn", obj:section()) then
+		obj:force_unload_magazine(true)
+		if item_weapon and item_weapon.clear_cache then item_weapon.clear_cache(obj) end
+	end
+	inventory_upgrades.force_upgrade = true
+	obj:install_upgrade(info.section)
+	inventory_upgrades.force_upgrade = false
+	if not dbg then
+		spend(up.main, 1)
+		spend(info.tool, 1)
+	end
+	up.inst[info.section] = true
+	return true
+end
+
+
+class "rz_cat_row" (CUIListBoxItem)
+
+function rz_cat_row:__init(h, w, idx, title, can, total, sec) super(h)
+	self.idx = idx
+	self:GetTextItem():SetText("")
+	self:SetWndSize(vector2():set(w, h))
+	self.ico = self:AddIconField(1)
+	fit_icon(self.ico, { x = 1, y = 4, w = 30, h = h - 8 }, sec, 1)
+	self.nm = self:AddTextField("", 1)
+	self.nm:SetFont(GetFontLetterica16Russian())
+	self.nm:SetWndPos(vector2():set(36, 2))
+	self.nm:SetWndSize(vector2():set(w - 38, 18))
+	self.nm:SetEllipsis(true)
+	self.nm:SetText(title)
+	self.nm:SetTextColor(argb((can > 0) and CLR.hi or CLR.txt))
+	self.ct = self:AddTextField("", 1)
+	self.ct:SetFont(GetFontLetterica16Russian())
+	self.ct:SetWndPos(vector2():set(36, 20))
+	self.ct:SetWndSize(vector2():set(w - 38, 18))
+	self.ct:SetEllipsis(true)
+	self.ct:SetText(tr("st_rz_craft_cat_count", can, total))
+	self.ct:SetTextColor(argb((can > 0) and CLR.ok or CLR.mute))
+end
+
+
+class "rz_item_row" (CUIListBoxItem)
+
+function rz_item_row:__init(h, w, id, sec, name, sub, sub_clr) super(h)
+	self.obj_id = id
+	self:GetTextItem():SetText("")
+	self:SetWndSize(vector2():set(w, h))
+	self.ico = self:AddIconField(1)
+	fit_icon(self.ico, { x = 2, y = 2, w = 96, h = h - 4 }, sec, 1)
+	self.nm = self:AddTextField("", 1)
+	self.nm:SetFont(GetFontLetterica16Russian())
+	self.nm:SetWndPos(vector2():set(106, 2))
+	self.nm:SetWndSize(vector2():set(w - 110, 22))
+	self.nm:SetEllipsis(true)
+	self.nm:SetText(name)
+	self.nm:SetTextColor(argb(CLR.hi))
+	self.sb = self:AddTextField("", 1)
+	self.sb:SetFont(GetFontLetterica16Russian())
+	self.sb:SetWndPos(vector2():set(106, 24))
+	self.sb:SetWndSize(vector2():set(w - 110, 22))
+	self.sb:SetEllipsis(true)
+	self.sb:SetText(sub)
+	self.sb:SetTextColor(argb(sub_clr or CLR.dim))
+end
+
+
+class "UIRzCraft" (CUIScriptWnd)
+
+function UIRzCraft:__init() super()
+	self.mode = last_mode
+	self.cat = nil
+	self.sel = nil
+	self.filter = 1
+	self.qty = 1
+	self.last_search = ""
+	self.next_poll = 0
+	self.msg = nil
+	self.rp = nil
+	self.up = nil
+	self.up_node = nil
+	self:InitControls()
+	self:InitCallBacks()
+end
+
+function UIRzCraft:__finalize()
+end
+
+local INIT = {
+	s = "InitStatic",
+	t = "InitTextWnd",
+	b = "Init3tButton",
+	c = "InitCheck",
+	l = "InitListBox",
+	e = "InitEditBox",
+	f = "InitFrame",
+	fl = "InitFrameLine",
+	sv = "InitScrollView",
+}
+
+local REG = { b = true, c = true, l = true, e = true }
+
+function UIRzCraft:InitControls()
+	self:SetWndRect(Frect():set(0, 0, 1024, 768))
+	local xml = CScriptXmlInit()
+	self.xml = xml
+	xml:ParseFile(XML_FILE)
+	self.groups = {}
+	self.w = {}
+	for _, it in ipairs(rezone_craft_ui_layout.LIST) do
+		local kind, name, group = it[1], it[2], it[3]
+		local w = xml[INIT[kind]](xml, "rz_craft:" .. name, self)
+		if kind == "l" then w:ShowSelectedItem(true) end
+		if REG[kind] then self:Register(w, name) end
+		if group then
+			self.groups[group] = self.groups[group] or {}
+			local g = self.groups[group]
+			g[#g + 1] = w
+		end
+		self.w[name] = w
+	end
+	local W = self.w
+	self.measure = xml:InitTextWnd("rz_craft:tile_name", self)
+	self.measure:Show(false)
+	self.measure_desc = xml:InitTextWnd("rz_craft:sel_desc", self)
+	self.measure_desc:Show(false)
+	self.measure_up = xml:InitTextWnd("rz_craft:up_sel_desc", self)
+	self.measure_up:Show(false)
+	self.measure_name = xml:InitTextWnd("rz_craft:sel_name", self)
+	self.measure_name:Show(false)
+	self.measure_hint = xml:InitTextWnd("rz_craft:req_1_hint", self)
+	self.measure_hint:Show(false)
+	self.measure_rp = xml:InitTextWnd("rz_craft:rp_p1_hint", self)
+	self.measure_rp:Show(false)
+	self.measure_rp_name = xml:InitTextWnd("rz_craft:rp_p1_name", self)
+	self.measure_rp_name:Show(false)
+	for _, n in ipairs({
+		"title", "ws_info", "kits", "btn_close", "tab_mark", "list_cat", "search", "cap_count", "grid", "grid_hit",
+		"sel_name", "prev_box", "prev_ico", "sel_stats", "sel_desc", "btn_minus", "btn_plus", "btn_max",
+		"btn_craft", "btn_pin", "reason", "rp_cap_items", "rp_list", "rp_all", "rp_name", "rp_prev_box", "rp_prev_ico", "rp_cond",
+		"rp_kit_box", "rp_kit_ico", "rp_kit_name", "rp_kit_num", "rp_desc", "rp_btn", "rp_reason", "rp_cap_parts",
+		"up_cap_items", "up_list", "up_name", "up_prev_box", "up_prev_ico", "up_stats", "up_sel_name",
+		"up_sel_desc", "up_sel_req", "up_btn", "up_reason", "keys", "weight", "btn_help", "help_title", "help_text",
+	}) do
+		self[n] = W[n]
+	end
+	self.qty_txt = W.qty
+	local sp = W.sel_stats:GetWndPos()
+	self.stats_x = sp.x
+	self.name_y = W.sel_name:GetWndPos().y
+	self.tabs = { craft = W.btn_tab_craft, repair = W.btn_tab_repair, upgrade = W.btn_tab_upgrade }
+	self.btn_f = { W.btn_f_all, W.btn_f_can, W.btn_f_near }
+	self.prev_area = box_of(self.prev_box)
+	self.rp_prev_area = box_of(self.rp_prev_box)
+	self.rp_kit_area = box_of(self.rp_kit_box)
+	self.up_prev_area = box_of(self.up_prev_box)
+	self.req = {}
+	self.rp_p = {}
+	for i = 1, 6 do
+		local p = "req_" .. i
+		self.req[i] = { box = W[p .. "_box"], ico = W[p .. "_ico"], name = W[p .. "_name"], num = W[p .. "_num"], hint = W[p .. "_hint"], hit = W[p .. "_hit"] }
+		self.req[i].area = box_of(self.req[i].box)
+		p = "rp_p" .. i
+		self.rp_p[i] = { box = W[p .. "_box"], ico = W[p .. "_ico"], name = W[p .. "_name"], num = W[p .. "_num"], hint = W[p .. "_hint"], btn = W[p .. "_btn"] }
+		self.rp_p[i].area = box_of(self.rp_p[i].box)
+	end
+	self.up_n = {}
+	for r = 1, 5 do
+		self.up_n[r] = {}
+		for c = 1, 6 do
+			local p = "up_n" .. r .. "_" .. c
+			self.up_n[r][c] = { btn = W[p .. "_btn"], pic = W[p .. "_pic"], frm = W[p .. "_frm"], inn = W[p .. "_in"] }
+		end
+	end
+	self.rows = {}
+	self.tiles = {}
+	for i = 1, 6 do self.req[i].name:SetEllipsis(true) end
+	self.up_tiers = {}
+	for k = 1, 3 do
+		self.up_tiers[k] = { cap = W["up_tier_" .. k .. "_cap"], kit = W["up_tier_" .. k .. "_kit"] }
+	end
+	local leg = { "inst", "can", "locked", "blocked" }
+	for i = 1, 4 do
+		W["up_leg_" .. i]:SetText(tr("st_rz_craft_up_leg_" .. leg[i]))
+		W["up_leg_" .. i]:SetTextColor(argb(STATE_CLR[leg[i]]))
+		W["up_leg_" .. i .. "_bar"]:SetTextureColor(argb(STATE_CLR[leg[i]]))
+	end
+	self.title:SetText(tr("st_rz_craft_title"))
+	W.cap_cat:SetText(tr("st_rz_craft_categories"))
+	W.cap_search:SetText(tr("st_rz_craft_search"))
+	W.cap_req:SetText(tr("st_rz_craft_req"))
+	W.cap_qty:SetText(tr("st_rz_craft_qty"))
+	self.rp_cap_items:SetText(tr("st_rz_craft_rp_items"))
+	self.rp_cap_parts:SetText(tr("st_rz_craft_rp_parts"))
+	self.up_cap_items:SetText(tr("st_rz_craft_up_items"))
+	self.keys:SetText(code(CLR.dim) .. tr("st_rz_craft_keys"))
+
+	self.info = utils_ui.UIInfoItem(self, 400)
+	self.upgr_info = utils_ui.UIInfoUpgr(self, 400)
+end
+
+function UIRzCraft:InitCallBacks()
+	self:AddCallback("btn_tab_craft", ui_events.BUTTON_CLICKED, function() self:SetMode("craft") end, self)
+	self:AddCallback("btn_tab_repair", ui_events.BUTTON_CLICKED, function() self:SetMode("repair") end, self)
+	self:AddCallback("btn_tab_upgrade", ui_events.BUTTON_CLICKED, function() self:SetMode("upgrade") end, self)
+	self:AddCallback("btn_close", ui_events.BUTTON_CLICKED, function() self:Close() end, self)
+	self:AddCallback("btn_help", ui_events.BUTTON_CLICKED, function() self:ShowHelp(not self.help_on) end, self)
+	self:AddCallback("help_back", ui_events.BUTTON_CLICKED, function() self:ShowHelp(false) end, self)
+	self:AddCallback("list_cat", ui_events.LIST_ITEM_CLICKED, self.OnCategory, self)
+	self:AddCallback("btn_f_all", ui_events.BUTTON_CLICKED, function() self:SetFilter(1) end, self)
+	self:AddCallback("btn_f_can", ui_events.BUTTON_CLICKED, function() self:SetFilter(2) end, self)
+	self:AddCallback("btn_f_near", ui_events.BUTTON_CLICKED, function() self:SetFilter(3) end, self)
+	self:AddCallback("btn_minus", ui_events.BUTTON_CLICKED, function() self:SetQty(self.qty - 1) end, self)
+	self:AddCallback("btn_plus", ui_events.BUTTON_CLICKED, function() self:SetQty(self.qty + 1) end, self)
+	self:AddCallback("btn_max", ui_events.BUTTON_CLICKED, function() self:SetQty(MAX_QTY) end, self)
+	self:AddCallback("btn_craft", ui_events.BUTTON_CLICKED, self.DoCraft, self)
+	self:AddCallback("btn_pin", ui_events.BUTTON_CLICKED, self.TogglePin, self)
+	self:AddCallback("rp_list", ui_events.LIST_ITEM_CLICKED, self.OnRepairItem, self)
+	self:AddCallback("rp_btn", ui_events.BUTTON_CLICKED, self.DoRepair, self)
+	self:AddCallback("rp_all", ui_events.BUTTON_CLICKED, self.ToggleAllParts, self)
+	for i = 1, 6 do
+		self:AddCallback("req_" .. i .. "_hit", ui_events.BUTTON_CLICKED, function() self:OnReqClick(i) end, self)
+	end
+	for i = 1, 6 do
+		self:AddCallback("rp_p" .. i .. "_btn", ui_events.BUTTON_CLICKED, function() self:TogglePart(i) end, self)
+	end
+	self:AddCallback("up_list", ui_events.LIST_ITEM_CLICKED, self.OnUpgradeItem, self)
+	self:AddCallback("up_btn", ui_events.BUTTON_CLICKED, self.DoUpgrade, self)
+	for r = 1, 5 do
+		for c = 1, 6 do
+			self:AddCallback("up_n" .. r .. "_" .. c .. "_btn", ui_events.BUTTON_CLICKED, function() self:SelectNode(r, c) end, self)
+		end
+	end
+end
+
+function UIRzCraft:Reset(ws)
+	self.ws = ws
+	self.ws_was_shown = ws and ws.IsShown and ws:IsShown() or false
+	self.kits_state = (ws and ws.toolkits_state) or {}
+	self.kits_ws = (ws and ws.toolkits_workshop) or {}
+	self.dbg = ws and ws.dbg or false
+	self.cats = load_recipes()
+	self.result_cat = {}
+	self.makers = {}
+	for _, cat in ipairs(self.cats) do
+		for _, e in ipairs(cat.list) do
+			if not self.result_cat[e.sec] then self.result_cat[e.sec] = cat.title end
+			local m = self.makers[e.sec]
+			if not m then
+				m = {}
+				self.makers[e.sec] = m
+			end
+			m[#m + 1] = e
+		end
+	end
+	self.msg = nil
+	self.rp = nil
+	self.up = nil
+	self.up_node = nil
+	self.search:SetText("")
+	self.last_search = ""
+	self:Header()
+	self:SetMode(self.mode or "craft")
+end
+
+function UIRzCraft:SetMode(m)
+	self.mode = m
+	last_mode = m
+	self.help_on = false
+	self.btn_help:TextControl():SetTextColor(argb(CLR.txt))
+	local show = {
+		craft = { craft = true, p_craft = true },
+		repair = { repair = true, p_rp = true },
+		upgrade = { upgrade = true, p_list = true, p_cd = true },
+	}
+	local s = show[m] or show.craft
+	for g, list in pairs(self.groups) do
+		for _, w in ipairs(list) do w:Show(s[g] and true or false) end
+	end
+	for k, b in pairs(self.tabs) do
+		b:TextControl():SetTextColor(argb((k == m) and CLR.hi or CLR.mute))
+	end
+	local tb = self.tabs[m] or self.tabs.craft
+	local tp = tb:GetWndPos()
+	self.tab_mark:SetWndPos(vector2():set(tp.x + 4, self.tab_mark:GetWndPos().y))
+	self.tab_mark:SetWndSize(vector2():set(tb:GetWidth() - 8, self.tab_mark:GetHeight()))
+	self.info:Update()
+	self.upgr_info:Update()
+	if m == "repair" then
+		self:RefreshRepair()
+	elseif m == "upgrade" then
+		self:RefreshUpgrade()
+	else
+		self:Refresh()
+		self:SetFilter(self.filter)
+	end
+	self:Weight()
+end
+
+function UIRzCraft:ShowHelp(on)
+	if not on then
+		self:SetMode(self.mode or "craft")
+		return
+	end
+	self.help_on = true
+	for g, list in pairs(self.groups) do
+		for _, w in ipairs(list) do w:Show(g == "help") end
+	end
+	local m = self.mode or "craft"
+	self.help_title:SetText(tr("st_rz_craft_help_title_" .. m))
+	self.help_text:SetText(tr("st_rz_craft_help_" .. m))
+	self.btn_help:TextControl():SetTextColor(argb(CLR.hi))
+	self.info:Update()
+	self.upgr_info:Update()
+end
+
+function UIRzCraft:HintTargets()
+	if self.hint_list then return self.hint_list end
+	local W = self.w
+	local t = {
+		{ W.btn_tab_craft, "tab_craft" }, { W.btn_tab_repair, "tab_repair" }, { W.btn_tab_upgrade, "tab_upgrade" },
+		{ W.btn_help, "help" }, { W.btn_close, "close" }, { W.kits, "kits" }, { W.ws_info, "ws" }, { W.weight, "weight" },
+		{ W.list_cat, "cat" }, { W.search, "search" }, { W.btn_f_all, "f_all" }, { W.btn_f_can, "f_can" }, { W.btn_f_near, "f_near" },
+		{ W.grid_hit, "grid" }, { W.btn_minus, "qty" }, { W.btn_plus, "qty" }, { W.qty, "qty" }, { W.btn_max, "max" },
+		{ W.btn_pin, "pin" }, { W.btn_craft, "craft" },
+		{ W.rp_list, "rp_list" }, { W.rp_kit_box, "rp_kit" }, { W.rp_btn, "rp_btn" }, { W.rp_all, "rp_all" },
+		{ W.up_list, "up_list" }, { W.up_btn, "up_btn" },
+	}
+	for i = 1, 6 do
+		t[#t + 1] = { W["rp_p" .. i .. "_btn"], "rp_swap" }
+		t[#t + 1] = { W["req_" .. i .. "_box"], "req" }
+		t[#t + 1] = { W["req_" .. i .. "_hit"], "req" }
+	end
+	for k = 1, 3 do
+		t[#t + 1] = { W["up_tier_" .. k .. "_cap"], "up_tier" }
+		t[#t + 1] = { W["up_tier_" .. k .. "_kit"], "up_tier" }
+	end
+	for r = 1, 5 do
+		for c = 1, 6 do
+			t[#t + 1] = { W["up_n" .. r .. "_" .. c .. "_btn"], "up_node" }
+		end
+	end
+	self.hint_list = t
+	return t
+end
+
+function UIRzCraft:Hint()
+	local key = nil
+	for _, it in ipairs(self:HintTargets()) do
+		local w = it[1]
+		if w and w:IsShown() and w:IsCursorOverWindow() then
+			key = it[2]
+			break
+		end
+	end
+	if key == self.hint_key then return end
+	self.hint_key = key
+	if key then
+		self.keys:SetText(code(CLR.hi) .. tr("st_rz_craft_hint_" .. key))
+	else
+		self.keys:SetText(code(CLR.dim) .. tr("st_rz_craft_keys"))
+	end
+end
+
+function UIRzCraft:Header()
+	local ws = self.ws
+	local who
+	local mech = ws and ws.mechanic
+	if mech then
+		local obj = get_story_object(mech)
+		who = obj and obj:character_name() or nil
+	end
+	if who then
+		self.ws_info:SetText(tr("st_rz_craft_ws_mech", who))
+	else
+		self.ws_info:SetText(tr("st_rz_craft_ws_self"))
+	end
+	local parts = {}
+	for i = 1, 5 do
+		local c = self.kits_state[i] and CLR.ok or CLR.mute
+		parts[#parts + 1] = code(c) .. tr("st_rz_craft_kit_" .. i)
+	end
+	self.kits:SetText(code(CLR.dim) .. tr("st_rz_craft_kits") .. " " .. table.concat(parts, code(CLR.mute) .. ", "))
+end
+
+function UIRzCraft:Refresh(keep)
+	self.inv = scan_inventory()
+	for _, cat in ipairs(self.cats) do
+		cat.can = 0
+		for _, e in ipairs(cat.list) do
+			evaluate(e, self.inv, self.kits_state)
+			if e.state == 1 then cat.can = cat.can + 1 end
+		end
+	end
+	if self.sel then
+		local found = nil
+		for _, cat in ipairs(self.cats) do
+			for _, e in ipairs(cat.list) do
+				if e.key == self.sel.key and e.cat == self.sel.cat then found = e end
+			end
+		end
+		self.sel = found
+	end
+	self:BuildCategories()
+	self:BuildList(keep)
+	self:ShowDetail()
+	self:Weight()
+end
+
+function UIRzCraft:PinnedList()
+	local out = {}
+	for _, cat in ipairs(self.cats) do
+		for _, e in ipairs(cat.list) do
+			if PINNED[e.key] then out[#out + 1] = e end
+		end
+	end
+	return out
+end
+
+function UIRzCraft:BuildCategories()
+	local lst = self.list_cat
+	lst:RemoveAll()
+	local w, h = lst:GetWidth(), 40
+	local pos, sel_pos = 0, nil
+	local pins = self:PinnedList()
+	if #pins > 0 then
+		local can = 0
+		for _, e in ipairs(pins) do if e.state == 1 then can = can + 1 end end
+		lst:AddExistingItem(rz_cat_row(h, w, 0, tr("st_rz_craft_pinned"), can, #pins, pins[1].sec))
+		if self.cat == 0 then sel_pos = pos end
+		pos = pos + 1
+	elseif self.cat == 0 then
+		self.cat = nil
+	end
+	for i, cat in ipairs(self.cats) do
+		if #cat.list > 0 then
+			lst:AddExistingItem(rz_cat_row(h, w, i, tr(cat.title), cat.can, #cat.list, cat.list[1].sec))
+			if self.cat == nil then self.cat = i end
+			if self.cat == i then sel_pos = pos end
+			pos = pos + 1
+		end
+	end
+	if sel_pos then lst:SetSelectedIndex(sel_pos) end
+end
+
+function UIRzCraft:Source()
+	if self.cat == 0 then return self:PinnedList() end
+	local cat = self.cat and self.cats[self.cat]
+	return cat and cat.list or {}
+end
+
+local FOLD_SRC = { [138] = "s", [140] = "s", [141] = "t", [142] = "z", [143] = "z", [154] = "s", [156] = "s", [157] = "t", [158] = "z", [159] = "z", [163] = "l", [175] = "z", [179] = "l", [188] = "l", [190] = "l", [191] = "z", [192] = "r", [193] = "a", [196] = "a", [197] = "l", [198] = "c", [200] = "c", [201] = "e", [203] = "e", [204] = "e", [205] = "i", [207] = "d", [209] = "n", [210] = "n", [211] = "o", [212] = "o", [214] = "o", [216] = "r", [217] = "u", [218] = "u", [220] = "u", [221] = "y", [224] = "r", [225] = "a", [228] = "a", [229] = "l", [230] = "c", [232] = "c", [233] = "e", [235] = "e", [236] = "e", [237] = "i", [239] = "d", [241] = "n", [242] = "n", [243] = "o", [244] = "o", [246] = "o", [248] = "r", [249] = "u", [250] = "u", [252] = "u", [253] = "y" }
+local FOLD = {}
+for b, ch in pairs(FOLD_SRC) do FOLD[string.char(b)] = ch end
+
+function fold(s)
+	s = string.lower(s or "")
+	return (string.gsub(s, "[\128-\255]", FOLD))
+end
+
+function UIRzCraft:AllRecipes()
+	local out = {}
+	for _, cat in ipairs(self.cats) do
+		for _, e in ipairs(cat.list) do out[#out + 1] = e end
+	end
+	return out
+end
+
+local TILE_W, TILE_STEP, TILE_COLS = 108, 112, 4
+local ROW_H = 122
+
+function UIRzCraft:EnsureRows(n)
+	local xml = self.xml
+	while #self.rows < n do
+		local row = xml:InitStatic("rz_craft:tile_row", nil)
+		self.rows[#self.rows + 1] = row
+		for c = 0, TILE_COLS - 1 do
+			local k = #self.tiles + 1
+			local t = { k = k, x = c * TILE_STEP }
+			t.sel = xml:InitStatic("rz_craft:tile_sel", row)
+			t.box = xml:InitStatic("rz_craft:tile_box", row)
+			t.ico = xml:InitStatic("rz_craft:tile_ico", row)
+			t.name = xml:InitTextWnd("rz_craft:tile_name", row)
+			t.bar = xml:InitStatic("rz_craft:tile_bar", row)
+			t.btn = xml:Init3tButton("rz_craft:tile_btn", row)
+			for _, w in ipairs({ t.sel, t.box, t.name, t.bar, t.btn }) do
+				local p = w:GetWndPos()
+				w:SetWndPos(vector2():set(p.x + t.x, p.y))
+			end
+			local ip = t.ico:GetWndPos()
+			t.area = { x = ip.x + t.x, y = ip.y, w = t.ico:GetWidth(), h = t.ico:GetHeight() }
+			local name = "rz_tile_" .. k
+			self:Register(t.btn, name)
+			self:AddCallback(name, ui_events.BUTTON_CLICKED, function() self:OnTile(k) end, self)
+			self.tiles[k] = t
+		end
+	end
+end
+
+local STATE_TILE = {
+	[1] = { "ok", "hi" },
+	[2] = { "warn", "txt" },
+	[3] = { "mute", "mute" },
+	[4] = { "mute", "mute" },
+}
+
+function UIRzCraft:FillTile(t, e)
+	t.e = e
+	local vis = e ~= nil
+	for _, w in ipairs({ t.box, t.name, t.bar, t.btn }) do w:Show(vis) end
+	t.sel:Show(vis and self.sel == e)
+	if not vis then
+		t.ico:Show(false)
+		return
+	end
+	fit_icon(t.ico, t.area, e.sec, 1)
+	local st = STATE_TILE[e.state] or STATE_TILE[4]
+	t.name:SetText(fit_lines(self.measure, e.name, 3))
+	t.name:SetTextColor(argb(CLR[st[2]]))
+	t.bar:SetTextureColor(argb(CLR[st[1]]))
+end
+
+function UIRzCraft:MarkSelection()
+	for _, t in ipairs(self.tiles) do
+		t.sel:Show(t.e ~= nil and t.e == self.sel)
+	end
+end
+
+function UIRzCraft:BuildList(keep_scroll)
+	local q = fold(self.last_search)
+	local searching = q ~= ""
+	local src = searching and self:AllRecipes() or self:Source()
+	local rows = {}
+	local can = 0
+	for _, e in ipairs(src) do
+		local pass = true
+		if self.filter == 2 then
+			pass = e.state == 1
+		elseif self.filter == 3 then
+			pass = e.state == 1 or (e.state == 2 and e.miss <= 1)
+		end
+		if pass and searching then
+			e.fold = e.fold or fold(e.name)
+			pass = string.find(e.fold, q, 1, true) ~= nil
+		end
+		if pass then rows[#rows + 1] = e end
+		if e.state == 1 then can = can + 1 end
+	end
+	table.sort(rows, function(a, b)
+		if a.state ~= b.state then return a.state < b.state end
+		return a.name < b.name
+	end)
+	self.visible = rows
+	local nrows = math.ceil(#rows / TILE_COLS)
+	self:EnsureRows(nrows)
+	local pos = keep_scroll and self.grid:GetCurrentScrollPos() or nil
+	self.grid:Clear()
+	for r = 1, nrows do
+		self.grid:AddWindow(self.rows[r], false)
+	end
+	for k, t in ipairs(self.tiles) do
+		self:FillTile(t, rows[k])
+	end
+	if pos then
+		self.grid:SetScrollPos(math.max(self.grid:GetMinScrollPos(), math.min(pos, self.grid:GetMaxScrollPos())))
+	else
+		self.grid:ScrollToBegin()
+	end
+	if searching then
+		self.cap_count:SetText(code(CLR.dim) .. tr("st_rz_craft_found", #rows))
+		return
+	end
+	local title = (self.cat == 0) and tr("st_rz_craft_pinned") or (self.cat and self.cats[self.cat] and tr(self.cats[self.cat].title)) or ""
+	self.cap_count:SetText(code(CLR.dim) .. tr("st_rz_craft_count", title, can, #src) .. ((#rows ~= #src) and (code(CLR.mute) .. " " .. tr("st_rz_craft_shown", #rows)) or ""))
+end
+
+function UIRzCraft:OnTile(k)
+	local t = self.tiles[k]
+	local e = t and t.e
+	if not e then return end
+	if self.sel ~= e then
+		self.sel = e
+		self.qty = 1
+		self.msg = nil
+		utils_obj.play_sound("interface\\items\\inv_items_cloth_" .. tostring(math.random(2, 3)))
+	end
+	self:MarkSelection()
+	self:ShowDetail()
+end
+
+function UIRzCraft:OnCategory()
+	local it = self.list_cat:GetSelectedItem()
+	if not it then return end
+	if self.cat ~= it.idx then
+		self.cat = it.idx
+		utils_obj.play_sound("interface\\inv_page")
+	end
+	if self.last_search ~= "" then
+		self.search:SetText("")
+		self.last_search = ""
+	end
+	self:BuildList()
+end
+
+function UIRzCraft:SetFilter(n)
+	self.filter = n
+	for i = 1, 3 do
+		self.btn_f[i]:TextControl():SetTextColor(argb((i == n) and CLR.hi or CLR.mute))
+	end
+	self:BuildList()
+end
+
+function UIRzCraft:SetQty(n)
+	local e = self.sel
+	local cap = (e and e.state == 1) and math.max(1, math.min(e.max, MAX_QTY)) or 1
+	self.qty = math.max(1, math.min(n, cap))
+	self.qty_txt:SetText(tostring(self.qty))
+	self:UpdateButtons()
+end
+
+function UIRzCraft:UpdateButtons()
+	local e = self.sel
+	local ok = e and e.state == 1 and not self.busy
+	local chain = e and e.state == 2 and self.chain ~= nil and not self.busy
+	self.btn_craft:Enable((ok or chain) and true or false)
+	local label = tr("st_rz_craft_btn")
+	if chain then
+		label = tr("st_rz_craft_btn_chain")
+	elseif ok and self.qty > 1 then
+		label = tr("st_rz_craft_btn_n", self.qty)
+	end
+	self.btn_craft:TextControl():SetText(label)
+	self.btn_pin:Enable(e and true or false)
+	self.btn_pin:TextControl():SetText(tr((e and PINNED[e.key]) and "st_rz_craft_unpin" or "st_rz_craft_pin"))
+	local more = ok and e.max > 1
+	self.btn_minus:Enable(ok and self.qty > 1 or false)
+	self.btn_plus:Enable(more and self.qty < math.min(e.max, MAX_QTY) or false)
+	self.btn_max:Enable(more and true or false)
+end
+
+function UIRzCraft:ReqRow(i, sec, name, num, num_clr, hint)
+	local r = self.req[i]
+	r.sec = sec
+	local sh = name ~= nil
+	r.hit:Show(sh and sec ~= nil and self.makers ~= nil and self.makers[sec] ~= nil)
+	r.name:Show(sh)
+	r.num:Show(sh)
+	r.hint:Show(sh)
+	r.box:Show(sh and sec ~= nil)
+	if not (sh and sec) then
+		r.ico:Show(false)
+		if not sh then return end
+	else
+		fit_icon(r.ico, r.area, sec, 1)
+	end
+	r.name:SetText(name)
+	r.num:SetText(num or "")
+	r.num:SetTextColor(argb(num_clr or CLR.txt))
+	if hint and hint ~= "" and not string.find(hint, "%c[", 1, true) then
+		hint = fit_lines(self.measure_hint, hint, 2, 110)
+	end
+	r.hint:SetText(hint or "")
+end
+
+function UIRzCraft:ShowDetail()
+	local e = self.sel
+	if not e then
+		self.sel_name:SetText("")
+		self.prev_ico:Show(false)
+		self.sel_stats:SetText("")
+		self.sel_desc:SetText("")
+		for i = 1, 6 do self:ReqRow(i) end
+		self.reason:SetText(code(CLR.dim) .. tr("st_rz_craft_pick"))
+		self.qty = 1
+		self.qty_txt:SetText("1")
+		self:UpdateButtons()
+		return
+	end
+
+	local nm = fit_lines(self.measure_name, e.name, 2, 40)
+	self.sel_name:SetText(nm)
+	local nh = text_height(self.measure_name, nm)
+	if not (nh and nh > 0) then nh = 24 end
+	self.sel_stats:SetWndPos(vector2():set(self.stats_x, self.name_y + math.max(24, nh) + 2))
+	fit_preview(self.prev_ico, self.prev_area, e.sec)
+
+	local out
+	local box = IsItem("ammo", e.sec)
+	if box then
+		out = tr("st_rz_craft_out", box)
+	elseif IsItem("multiuse", e.sec) then
+		out = tr("st_rz_craft_out_uses", ini_sys:r_float_ex(e.sec, "max_uses") or 1)
+	else
+		out = tr("st_rz_craft_out", 1)
+	end
+	local wgt = ini_sys:r_float_ex(e.sec, "inv_weight") or 0
+	local cost = ini_sys:r_float_ex(e.sec, "cost") or 0
+	self.sel_stats:SetText(
+		code(CLR.txt) .. out .. code(CLR.dim) .. " · " .. code(CLR.txt) .. tr("st_rz_craft_have", self.inv.items[e.sec] or 0) .. " \\n" ..
+		code(CLR.dim) .. tr("st_rz_craft_weight", string.format("%.2f", wgt)) .. " · " .. tr("st_rz_craft_cost", tostring(math.floor(cost)))
+	)
+	local d = ini_sys:r_string_ex(e.sec, "description")
+	self.sel_desc:SetText(d and fit_lines(self.measure_desc, flat(game.translate_string(d)), 3, 200) or "")
+
+	self.chain = chain_plan(e, self.inv, self.makers)
+	local chained = {}
+	for _, step in ipairs(self.chain or {}) do chained[step.sec] = true end
+	local row = 0
+	for _, c in ipairs(e.comps) do
+		if row >= 4 then break end
+		row = row + 1
+		local h = have(self.inv, c[1])
+		local need = c[2]
+		local clr = (h >= need) and CLR.ok or ((h > 0) and CLR.warn or CLR.bad)
+		local hint = nil
+		if h < need then
+			local cat_title = self.result_cat[c[1]]
+			if chained[c[1]] then
+				hint = tr("st_rz_craft_src_chain")
+			elseif cat_title then
+				hint = tr("st_rz_craft_src_craft", tr(cat_title))
+			else
+				local src = sources_of(c[1], 2)
+				if src then hint = tr("st_rz_craft_src_dis", src) end
+			end
+		end
+		if IsItem("ammo", c[1]) then
+			hint = tr("st_rz_craft_full_boxes") .. (hint and (" / " .. hint) or "")
+		end
+		self:ReqRow(row, c[1], sec_name(c[1]), tostring(h) .. "/" .. tostring(need), clr, hint and (code(CLR.dim) .. hint) or "")
+	end
+
+	local kit = ui_workshop.workshop_toolkits[e.tool]
+	local khint
+	if self.kits_ws[e.tool] then
+		khint = tr("st_rz_craft_kit_ws")
+	elseif self.kits_state[e.tool] then
+		khint = tr("st_rz_craft_kit_own")
+	else
+		khint = tr("st_rz_craft_kit_none")
+	end
+	row = row + 1
+	self:ReqRow(row, kit, sec_name(kit), e.kit and "1/1" or "0/1", e.kit and CLR.ok or CLR.bad, code(CLR.dim) .. khint)
+
+	local rhint
+	if DEFAULT_NOTES[e.rsp] then
+		rhint = tr("st_rz_craft_rec_basic")
+	elseif e.known then
+		rhint = tr("st_rz_craft_rec_known")
+	else
+		rhint = tr("st_rz_craft_rec_unknown")
+	end
+	local ritem = e.rsp and ini_sys:section_exist(e.rsp)
+	local rname = ritem and sec_name(e.rsp) or tr("st_rz_craft_recipe")
+	row = row + 1
+	self:ReqRow(row, ritem and e.rsp or nil, rname, e.known and "1/1" or "0/1", e.known and CLR.ok or CLR.bad, code(CLR.dim) .. rhint)
+	for i = row + 1, 6 do self:ReqRow(i) end
+
+	self.reason:SetText(self.msg and (code(CLR.ok) .. self.msg) or "")
+	self:SetQty(self.qty)
+end
+
+function UIRzCraft:TogglePin()
+	local e = self.sel
+	if not e then return end
+	if PINNED[e.key] then
+		PINNED[e.key] = nil
+	else
+		PINNED[e.key] = true
+	end
+	utils_obj.play_sound("interface\\inv_slot")
+	self:BuildCategories()
+	self:BuildList(true)
+	self:UpdateButtons()
+end
+
+function UIRzCraft:Later(fn)
+	self.busy = true
+	CreateTimeEvent("rz_craft_ui", "refresh", REFRESH_DELAY, function()
+		self.busy = false
+		if self:IsShown() then fn() end
+		return true
+	end)
+end
+
+function UIRzCraft:DoCraft()
+	local e = self.sel
+	if self.busy or not e then return end
+	self.inv = scan_inventory()
+	evaluate(e, self.inv, self.kits_state)
+	if e.state == 2 then
+		self:DoChain(e)
+		return
+	end
+	if e.state ~= 1 then
+		self:ShowDetail()
+		return
+	end
+	local n = math.max(1, math.min(self.qty, e.max))
+	local used, made = {}, 0
+	for _ = 1, n do
+		if not craft_once(e, used) then break end
+		made = made + 1
+	end
+	if made > 0 then
+		actor_effects.play_item_fx("craft_dummy")
+		self.msg = tr("st_rz_craft_done", e.name, made)
+		log("vyrobeno %s x%d", e.sec, made)
+	end
+	self:Later(function()
+		self.qty = 1
+		self:Refresh(true)
+	end)
+	self:UpdateButtons()
+end
+
+function UIRzCraft:DoChain(e)
+	local plan = chain_plan(e, self.inv, self.makers)
+	if not plan then
+		self:ShowDetail()
+		return
+	end
+	local used = {}
+	for _, step in ipairs(plan) do
+		for _ = 1, step.n do
+			if not craft_once(step.e, used) then
+				self:Later(function() self:Refresh(true) end)
+				return
+			end
+		end
+	end
+	log("mezikroky pro %s: %d", e.sec, #plan)
+	local key, cat = e.key, e.cat
+	self.busy = true
+	self:UpdateButtons()
+	CreateTimeEvent("rz_craft_ui", "chain", REFRESH_DELAY, function()
+		self.busy = false
+		if not self:IsShown() then return true end
+		self:Refresh(true)
+		local m = self.sel
+		if m and m.key == key and m.cat == cat and m.state == 1 and craft_once(m, {}) then
+			actor_effects.play_item_fx("craft_dummy")
+			self.msg = tr("st_rz_craft_done_chain", m.name)
+		end
+		self:Later(function()
+			self.qty = 1
+			self:Refresh(true)
+		end)
+		self:UpdateButtons()
+		return true
+	end)
+end
+
+function UIRzCraft:OnReqClick(i)
+	local r = self.req[i]
+	local list = r and r.sec and self.makers and self.makers[r.sec]
+	if not (list and #list > 0) then return end
+	local best = nil
+	for _, m in ipairs(list) do
+		if not best or (m.state or 4) < (best.state or 4) then best = m end
+	end
+	self.cat = best.cat
+	if self.last_search ~= "" then
+		self.search:SetText("")
+		self.last_search = ""
+	end
+	self.filter = 1
+	for k = 1, 3 do
+		self.btn_f[k]:TextControl():SetTextColor(argb((k == 1) and CLR.hi or CLR.mute))
+	end
+	self.sel = best
+	self.qty = 1
+	self.msg = nil
+	self:BuildCategories()
+	self:BuildList()
+	self:ScrollTo(best)
+	self:MarkSelection()
+	self:ShowDetail()
+	utils_obj.play_sound("interface\\inv_page")
+end
+
+function UIRzCraft:ScrollTo(e)
+	for i, v in ipairs(self.visible or {}) do
+		if v == e then
+			local row = math.floor((i - 1) / TILE_COLS)
+			local pos = row * ROW_H
+			self.grid:SetScrollPos(math.max(self.grid:GetMinScrollPos(), math.min(pos, self.grid:GetMaxScrollPos())))
+			return
+		end
+	end
+end
+
+function UIRzCraft:ToggleAllParts()
+	local rp = self.rp
+	if not rp then return end
+	local free = {}
+	for _, p in ipairs(rp.parts) do
+		if p.spare and not p.pick then free[#free + 1] = p end
+	end
+	local picks = repair_picks(rp)
+	if #free == 0 or picks >= rp.kit_uses then
+		for _, p in ipairs(rp.parts) do p.pick = nil end
+	else
+		table.sort(free, function(a, b) return (a.spare.con - a.con) > (b.spare.con - b.con) end)
+		for _, p in ipairs(free) do
+			if picks >= rp.kit_uses then break end
+			p.pick = true
+			picks = picks + 1
+		end
+	end
+	utils_obj.play_sound("interface\\items\\inv_items_cloth_" .. tostring(math.random(2, 3)))
+	self.msg = nil
+	self:ShowRepair()
+end
+
+function UIRzCraft:RefreshRepair()
+	local lst = self.rp_list
+	lst:RemoveAll()
+	local w, h = lst:GetWidth(), 50
+	local items = repair_items()
+	local keep = self.rp and self.rp.id
+	local sel_pos = nil
+	table.sort(items, function(a, b) return a:condition() < b:condition() end)
+	for i, obj in ipairs(items) do
+		local p = math.ceil(100 * obj:condition())
+		lst:AddExistingItem(rz_item_row(h, w, obj:id(), obj:section(), sec_name(obj:section()), tr("st_rz_craft_rp_cond", p), cond_clr(p)))
+		if keep == obj:id() then sel_pos = i - 1 end
+	end
+	if sel_pos then lst:SetSelectedIndex(sel_pos) end
+	self.rp_cap_items:SetText(code(CLR.dim) .. tr("st_rz_craft_rp_items") .. code(CLR.mute) .. " (" .. #items .. ")")
+	local obj = keep and level.object_by_id(keep)
+	if obj and sel_pos then
+		local picks = {}
+		if self.rp and self.rp.keep_picks then
+			for i, p in ipairs(self.rp.parts) do picks[i] = p.pick end
+		end
+		self.rp = repair_info(obj)
+		for i, p in ipairs(self.rp.parts) do p.pick = picks[i] and p.spare and true or nil end
+	else
+		self.rp = nil
+	end
+	self:ShowRepair()
+end
+
+function UIRzCraft:OnRepairItem()
+	local it = self.rp_list:GetSelectedItem()
+	if not (it and it.obj_id) then return end
+	local obj = level.object_by_id(it.obj_id)
+	if not obj then return end
+	if not (self.rp and self.rp.id == it.obj_id) then
+		self.rp = repair_info(obj)
+		self.msg = nil
+		itms_manager.play_item_sound(obj)
+	end
+	self:ShowRepair()
+end
+
+function UIRzCraft:TogglePart(i)
+	local rp = self.rp
+	local p = rp and rp.parts[i]
+	if not (p and p.spare) then return end
+	if p.pick then
+		p.pick = nil
+	elseif repair_picks(rp) < rp.kit_uses then
+		p.pick = true
+	end
+	utils_obj.play_sound("interface\\items\\inv_items_cloth_" .. tostring(math.random(2, 3)))
+	self.msg = nil
+	self:ShowRepair()
+end
+
+function UIRzCraft:ShowRepair()
+	local rp = self.rp
+	if not rp then
+		self.rp_name:SetText("")
+		self.rp_prev_ico:Show(false)
+		self.rp_cond:SetText("")
+		self.rp_kit_box:Show(false)
+		self.rp_kit_ico:Show(false)
+		self.rp_kit_name:SetText("")
+		self.rp_kit_num:SetText("")
+		self.rp_desc:SetText(code(CLR.dim) .. tr("st_rz_craft_rp_intro"))
+		self.rp_btn:Enable(false)
+		self.rp_all:Enable(false)
+		self.rp_all:TextControl():SetText(tr("st_rz_craft_rp_all"))
+		self.rp_reason:SetText(self.msg and (code(CLR.ok) .. self.msg) or (code(CLR.dim) .. tr("st_rz_craft_rp_pick")))
+		for i = 1, 6 do self:PartRow(i) end
+		return
+	end
+	local obj = level.object_by_id(rp.id)
+	self.rp_name:SetText(sec_name(rp.sec))
+	fit_preview(self.rp_prev_ico, self.rp_prev_area, rp.sec, obj)
+	local picks = repair_picks(rp)
+	local after = repair_total(rp)
+	if picks > 0 then
+		self.rp_cond:SetText(code(cond_clr(rp.cond)) .. rp.cond .. " %" .. code(CLR.dim) .. "  >  " .. code(cond_clr(after)) .. after .. " %")
+	else
+		self.rp_cond:SetText(code(cond_clr(rp.cond)) .. tr("st_rz_craft_rp_cond", rp.cond))
+	end
+	self.rp_kit_box:Show(rp.kit ~= nil)
+	fit_icon(self.rp_kit_ico, self.rp_kit_area, rp.kit, 1)
+	self.rp_kit_name:SetText(rp.kit and sec_name(rp.kit) or tr("st_rz_craft_rp_nokit"))
+	local kc = (rp.kit_uses > 0) and ((rp.kit_uses >= picks) and CLR.ok or CLR.bad) or CLR.bad
+	self.rp_kit_num:SetText(code(kc) .. tr("st_rz_craft_rp_uses", rp.kit_uses, picks))
+	self.rp_desc:SetText(code(CLR.dim) .. tr("st_rz_craft_rp_intro"))
+	for i = 1, 6 do
+		local p = rp.parts[i]
+		if p then
+			self:PartRow(i, p, rp)
+		else
+			self:PartRow(i)
+		end
+	end
+	local r
+	if self.msg then
+		r = code(CLR.ok) .. self.msg
+	elseif #rp.parts == 0 then
+		r = code(CLR.dim) .. tr("st_rz_craft_rp_noparts")
+	elseif not rp.kit or rp.kit_uses == 0 then
+		r = code(CLR.bad) .. tr("st_rz_craft_rp_why_kit")
+	elseif picks == 0 then
+		local any = false
+		for _, p in ipairs(rp.parts) do if p.spare then any = true end end
+		r = any and (code(CLR.warn) .. tr("st_rz_craft_rp_choose")) or (code(CLR.dim) .. tr("st_rz_craft_rp_nospare"))
+	else
+		r = code(CLR.ok) .. tr("st_rz_craft_rp_ready", picks, after)
+	end
+	self.rp_reason:SetText(r)
+	self.rp_btn:Enable(picks > 0 and picks <= rp.kit_uses and not self.busy)
+	local free = 0
+	for _, p in ipairs(rp.parts) do
+		if p.spare and not p.pick then free = free + 1 end
+	end
+	local clear = picks > 0 and (free == 0 or picks >= rp.kit_uses)
+	self.rp_all:TextControl():SetText(tr(clear and "st_rz_craft_rp_none" or "st_rz_craft_rp_all"))
+	self.rp_all:Enable(not self.busy and (clear or (free > 0 and rp.kit_uses > picks)))
+end
+
+function UIRzCraft:PartRow(i, p, rp)
+	local r = self.rp_p[i]
+	r.sec = p and p.sec or nil
+	local sh = p ~= nil
+	r.box:Show(sh)
+	r.name:Show(sh)
+	r.num:Show(sh)
+	r.hint:Show(sh)
+	r.btn:Show(sh)
+	if not sh then
+		r.ico:Show(false)
+		return
+	end
+	fit_icon(r.ico, r.area, p.sec, 1)
+	local shown = (p.pick and p.spare) and p.spare.con or p.con
+	r.num:SetText(tostring(shown) .. " %")
+	r.num:SetTextColor(argb(cond_clr(shown)))
+	r.name:SetText(fit_lines(self.measure_rp_name, sec_name(p.sec), 1, 40))
+	if p.spare then
+		r.hint:SetText(code(CLR.dim) .. tr("st_rz_craft_rp_spare", p.spare.con))
+		if p.pick then
+			r.btn:TextControl():SetText(tr("st_rz_craft_rp_unswap"))
+			r.btn:Enable(not self.busy)
+		else
+			r.btn:TextControl():SetText(tr("st_rz_craft_rp_swap"))
+			r.btn:Enable(repair_picks(rp) < rp.kit_uses and not self.busy)
+		end
+	else
+		local s = sources_of(p.sec, 2)
+		r.hint:SetText(code(CLR.mute) .. tr("st_rz_craft_rp_nospare_part") .. (s and (" \\n" .. fit_lines(self.measure_rp, tr("st_rz_craft_src_dis", s), 1, 60)) or ""))
+		r.btn:TextControl():SetText(tr("st_rz_craft_rp_swap"))
+		r.btn:Enable(false)
+	end
+end
+
+function UIRzCraft:DoRepair()
+	local rp = self.rp
+	if self.busy or not rp then return end
+	rp.kit_uses = uses_of(rp.kit)
+	local n = repair_picks(rp)
+	local after = repair_total(rp)
+	if do_repair(rp) then
+		actor_effects.play_item_fx("craft_dummy")
+		self.msg = tr("st_rz_craft_rp_done", sec_name(rp.sec), after)
+		log("opraveno %s, dilu %d, stav %d", rp.sec, n, after)
+		for _, p in ipairs(rp.parts) do p.pick = nil end
+		rp.keep_picks = nil
+		self:Later(function() self:RefreshRepair() end)
+		self:ShowRepair()
+	end
+end
+
+function UIRzCraft:RefreshUpgrade()
+	local lst = self.up_list
+	lst:RemoveAll()
+	local w, h = lst:GetWidth(), 50
+	local items = upgrade_items()
+	local keep = self.up and self.up.id
+	local sel_pos = nil
+	for i, obj in ipairs(items) do
+		local info = upgrade_info(obj, self.dbg)
+		lst:AddExistingItem(rz_item_row(h, w, obj:id(), obj:section(), sec_name(obj:section()), tr("st_rz_craft_up_count", info.done, info.total), (info.done > 0) and CLR.ok or CLR.dim))
+		if keep == obj:id() then sel_pos = i - 1 end
+	end
+	if sel_pos then lst:SetSelectedIndex(sel_pos) end
+	self.up_cap_items:SetText(code(CLR.dim) .. tr("st_rz_craft_up_items") .. code(CLR.mute) .. " (" .. #items .. ")")
+	local obj = keep and level.object_by_id(keep)
+	if obj and sel_pos then
+		self.up = upgrade_info(obj, self.dbg)
+	else
+		self.up = nil
+		self.up_node = nil
+	end
+	self:ShowUpgrade()
+end
+
+function UIRzCraft:OnUpgradeItem()
+	local it = self.up_list:GetSelectedItem()
+	if not (it and it.obj_id) then return end
+	local obj = level.object_by_id(it.obj_id)
+	if not obj then return end
+	if not (self.up and self.up.id == it.obj_id) then
+		self.up = upgrade_info(obj, self.dbg)
+		self.up_node = nil
+		self.msg = nil
+		itms_manager.play_item_sound(obj)
+	end
+	self:ShowUpgrade()
+end
+
+function UIRzCraft:SelectNode(r, c)
+	local up = self.up
+	if up and up.tree[r] and up.tree[r][c] then
+		self.up_node = { r, c }
+		self.msg = nil
+		utils_obj.play_sound("interface\\inv_slot")
+	end
+	self:ShowUpgrade()
+end
+
+function UIRzCraft:ShowUpgrade()
+	local up = self.up
+	for r = 1, 5 do
+		for c = 1, 6 do
+			local n = self.up_n[r][c]
+			local info = up and up.tree[r] and up.tree[r][c]
+			n.btn:Show(info ~= nil)
+			n.pic:Show(info ~= nil)
+			n.frm:Show(info ~= nil)
+			n.inn:Show(info ~= nil)
+			if info then
+				local _, state = upgrade_flags(up, r, c, self.kits_state)
+				n.state = state
+				if info.icon then
+					n.pic:InitTexture(info.icon)
+					n.pic:SetStretchTexture(true)
+				end
+				n.pic:SetTextureColor(argb((state == "locked" or state == "blocked") and { 255, 120, 120, 120 } or { 255, 255, 255, 255 }))
+				local selected = self.up_node ~= nil and self.up_node[1] == r and self.up_node[2] == c
+				n.frm:SetTextureColor(argb(STATE_CLR[state]))
+				n.inn:SetTextureColor(argb(selected and { 255, 62, 58, 46 } or { 255, 14, 14, 13 }))
+				n.btn:SetCheck(selected)
+			end
+		end
+	end
+	for k = 1, 3 do
+		local t = self.up_tiers[k]
+		local own = self.kits_state[k] and true or false
+		t.cap:Show(up ~= nil)
+		t.kit:Show(up ~= nil)
+		t.cap:SetText(code(own and CLR.ok or CLR.mute) .. tr("st_rz_craft_up_tier", k))
+		t.kit:SetText(code(own and CLR.txt or CLR.mute) .. sec_name(ui_workshop.workshop_toolkits[k]))
+	end
+	if not up then
+		self.up_name:SetText("")
+		self.up_prev_ico:Show(false)
+		self.up_stats:SetText("")
+		self.up_sel_name:SetText("")
+		self.up_sel_desc:SetText(code(CLR.dim) .. tr("st_rz_craft_up_intro"))
+		self.up_sel_req:SetText("")
+		self.up_btn:Enable(false)
+		self.up_reason:SetText(self.msg and (code(CLR.ok) .. self.msg) or (code(CLR.dim) .. tr("st_rz_craft_up_pick")))
+		return
+	end
+	local obj = level.object_by_id(up.id)
+	self.up_name:SetText(sec_name(up.sec))
+	fit_preview(self.up_prev_ico, self.up_prev_area, up.sec, obj)
+	local mc = tool_count(up.tools, up.main)
+	local lines = {
+		code(cond_clr(up.cond)) .. tr("st_rz_craft_rp_cond", up.cond),
+		code(CLR.txt) .. tr("st_rz_craft_up_count", up.done, up.total),
+		code((mc > 0) and CLR.ok or CLR.bad) .. tr("st_rz_craft_up_main", up.main and sec_name(up.main) or "-", math.min(mc, 999)),
+	}
+	self.up_stats:SetText(table.concat(lines, " \\n"))
+
+	local node = self.up_node
+	local f, state, info
+	if node then f, state, info = upgrade_flags(up, node[1], node[2], self.kits_state) end
+	if not info then
+		self.up_sel_name:SetText("")
+		self.up_sel_desc:SetText(code(CLR.dim) .. tr("st_rz_craft_up_intro"))
+		self.up_sel_req:SetText("")
+		self.up_btn:Enable(false)
+		self.up_reason:SetText(self.msg and (code(CLR.ok) .. self.msg) or "")
+		return
+	end
+	self.up_sel_name:SetText(info.name and game.translate_string(info.name) or info.section)
+	self.up_sel_desc:SetText(info.desc and fit_lines(self.measure_up, flat(game.translate_string(info.desc)), 6, 300) or "")
+	local req = {}
+	local function line(ok, txt)
+		req[#req + 1] = code(ok and CLR.ok or CLR.bad) .. (ok and "+ " or "- ") .. txt
+	end
+	if state == "inst" then
+		req[1] = code(CLR.ok) .. tr("st_rz_craft_up_installed")
+	else
+		line(f[1], tr("st_rz_craft_up_req_main", up.main and sec_name(up.main) or "-"))
+		line(f[2], tr("st_rz_craft_up_req_tool", info.tool and sec_name(info.tool) or "-", math.min(tool_count(up.tools, info.tool), 999)))
+		line(f[3], tr("st_rz_craft_up_req_kit", sec_name(ui_workshop.workshop_toolkits[math.ceil(node[2] / 2)])))
+		line(f[4], tr("st_rz_craft_up_req_pair"))
+		line(f[5], tr("st_rz_craft_up_req_prev"))
+	end
+	self.up_sel_req:SetText(table.concat(req, " \\n"))
+	self.up_btn:Enable(state == "can" and not self.busy)
+	if self.msg then
+		self.up_reason:SetText(code(CLR.ok) .. self.msg)
+	else
+		self.up_reason:SetText("")
+	end
+end
+
+function UIRzCraft:DoUpgrade()
+	local up = self.up
+	local node = self.up_node
+	if self.busy or not (up and node) then return end
+	up.tools = tools_of(up.main, self.dbg)
+	local _, state, info = upgrade_flags(up, node[1], node[2], self.kits_state)
+	if state ~= "can" then
+		self:ShowUpgrade()
+		return
+	end
+	if do_upgrade(up, info, self.dbg) then
+		utils_obj.play_sound("interface\\inv_slot")
+		if not self.dbg then actor_effects.play_item_fx("craft_dummy") end
+		self.msg = tr("st_rz_craft_up_done", game.translate_string(info.name or info.section))
+		log("vylepseno %s: %s", up.sec, info.section)
+		self:Later(function() self:RefreshUpgrade() end)
+		self:ShowUpgrade()
+	end
+end
+
+function UIRzCraft:Weight()
+	local ok, txt = pcall(function()
+		local cur = db.actor:get_total_weight()
+		local mx = db.actor:get_actor_max_walk_weight()
+		local suit = db.actor:item_in_slot(7)
+		if suit and suit.get_additional_max_weight then mx = mx + suit:get_additional_max_weight() end
+		local bp = db.actor:item_in_slot(13)
+		if bp and bp.get_additional_max_weight then mx = mx + bp:get_additional_max_weight() end
+		return tr("st_rz_craft_carry", string.format("%.1f", cur), string.format("%.1f", mx))
+	end)
+	self.weight:SetText(ok and txt or "")
+end
+
+function UIRzCraft:HoverSec()
+	if self.mode == "craft" then
+		if self.sel then
+			for i = 1, 6 do
+				local r = self.req[i]
+				if r.sec and r.box:IsShown() and r.box:IsCursorOverWindow() then return r.sec end
+			end
+		end
+	elseif self.mode == "repair" then
+		local rp = self.rp
+		if rp then
+			if self.rp_prev_box:IsCursorOverWindow() then return rp.sec end
+			if rp.kit and self.rp_kit_box:IsShown() and self.rp_kit_box:IsCursorOverWindow() then return rp.kit end
+			for i = 1, 6 do
+				local r = self.rp_p[i]
+				if r.sec and r.box:IsShown() and r.box:IsCursorOverWindow() then return r.sec end
+			end
+		end
+	elseif self.mode == "upgrade" then
+		if self.up and self.up_prev_box:IsCursorOverWindow() then return self.up.sec end
+	end
+	return nil
+end
+
+function UIRzCraft:HoverUpgr()
+	if self.mode ~= "upgrade" or not self.up then return nil end
+	local up = self.up
+	for r = 1, 5 do
+		for c = 1, 6 do
+			local n = self.up_n[r][c]
+			local info = up.tree[r] and up.tree[r][c]
+			if info and n.pic:IsShown() and n.pic:IsCursorOverWindow() then
+				local f, state = upgrade_flags(up, r, c, self.kits_state)
+				local pre = ""
+				if state == "inst" then
+					pre = game.translate_string("st_upgr_installed")
+				elseif state ~= "can" then
+					local fmt = strformat or string.format
+					for i = 1, 5 do
+						if not f[i] then
+							local str = game.translate_string("st_ui_workshop_no_upgr_" .. i)
+							if i == 1 then
+								str = fmt(str, sec_name(up.main or ""))
+							elseif i == 2 then
+								str = fmt(str, sec_name(info.tool or ""))
+							end
+							pre = pre .. "\\n - " .. str
+						end
+					end
+					pre = game.translate_string("st_upgr_disable") .. pre
+				end
+				return info, state, pre
+			end
+		end
+	end
+	return nil
+end
+
+function UIRzCraft:Update()
+	CUIScriptWnd.Update(self)
+	self:Hint()
+	if self.help_on then
+		self.upgr_info:Update()
+		self.info:Update()
+		return
+	end
+	local now = time_global()
+	if self.mode == "craft" and now >= self.next_poll then
+		self.next_poll = now + 200
+		local t = self.search:GetText() or ""
+		if t ~= self.last_search then
+			self.last_search = t
+			self:BuildList()
+		end
+	end
+	local info, state, pre = self:HoverUpgr()
+	if info then
+		self.info:Update()
+		self.upgr_info:Update(info.section, pre, state == "inst")
+		return
+	end
+	self.upgr_info:Update()
+	local sec = self:HoverSec()
+	if sec then
+		self.info:Update(nil, sec)
+	else
+		self.info:Update()
+	end
+end
+
+function UIRzCraft:OnKeyboard(dik, action)
+	local res = CUIScriptWnd.OnKeyboard(self, dik, action)
+	if res == false and action == ui_events.WINDOW_KEY_PRESSED and dik == DIK_keys.DIK_ESCAPE then
+		if self.help_on then
+			self:ShowHelp(false)
+		else
+			self:Close()
+		end
+		return true
+	end
+	return res
+end
+
+function UIRzCraft:Close()
+	self.info:Update()
+	self.upgr_info:Update()
+	self:HideDialog()
+	Unregister_UI("UIRzCraft")
+	local ws = self.ws
+	if ws and self.ws_was_shown and ws:IsShown() then
+		ws:Close()
+	elseif device():is_paused() then
+		exec_console_cmd("main_menu off")
+	end
+end
+
+function open(ws, mode)
+	if not GUI then GUI = UIRzCraft() end
+	if GUI:IsShown() then return GUI end
+	if mode then GUI.mode = mode end
+	GUI:Reset(ws)
+	GUI:ShowDialog(true)
+	Register_UI("UIRzCraft", "rezone_craft_ui")
+	return GUI
+end
+
+function hook()
+	if hooked then return end
+	local W = ui_workshop
+	if not (W and W.UIWorkshop and W.get_workshop_ui) then return end
+	hooked = true
+	local orig_get = W.get_workshop_ui
+	W.get_workshop_ui = function(...)
+		if not enabled() then return orig_get(...) end
+		if GUI and GUI:IsShown() then return nil end
+		local ok, res = pcall(function(...)
+			if not W.GUI then W.GUI = W.UIWorkshop() end
+			local ws = W.GUI
+			if ws:IsShown() then return nil end
+			ws:Reset(...)
+			return open(ws)
+		end, ...)
+		if not ok then
+			log("! okno dilny: %s", tostring(res))
+			return orig_get(...)
+		end
+		return res
+	end
+	local orig_craft = W.UIWorkshop.OnButton_craft
+	W.UIWorkshop.OnButton_craft = function(self, ...)
+		if not enabled() then return orig_craft(self, ...) end
+		self:OnButton_state()
+		local ok, err = pcall(open, self, "craft")
+		if not ok then
+			log("! okno vyroby: %s", tostring(err))
+			return orig_craft(self, ...)
+		end
+	end
+end
+
+local function save_state(m_data)
+	local t = {}
+	for k, v in pairs(PINNED) do
+		if v then t[#t + 1] = k end
+	end
+	m_data.rz_craft_pins = t
+end
+
+local function load_state(m_data)
+	PINNED = {}
+	for _, k in ipairs(m_data.rz_craft_pins or {}) do PINNED[k] = true end
+end
+
+function on_game_start()
+	hook()
+	RegisterScriptCallback("save_state", save_state)
+	RegisterScriptCallback("load_state", load_state)
+end

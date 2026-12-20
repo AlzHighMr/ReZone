@@ -1,0 +1,49 @@
+; ReZone NPC Spawns 3.0 - joby s animacemi pro smart red_bridge_bandit_smart_skirmish (pridava je rz_spawns.script, prior 16)
+; pozice overene na level.ai
+
+[logic@rz_red_bridge_bandit_smart_skirmish_1]
+active = beh@rz_red_bridge_bandit_smart_skirmish_1
+
+[beh@rz_red_bridge_bandit_smart_skirmish_1]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 33000, eat_bread | pos:-164.5,0.167,-275.8 look:-161.5,1.167,-275.8
+pt2 = 63000, smoking_stand | pos:-164.5,0.167,-275.8 look:-161.5,1.167,-275.8
+pt3 = 47000, use_pda | pos:-164.5,0.167,-275.8 look:-161.5,1.167,-275.8
+pt4 = 64000, sit_korta | pos:-164.5,0.167,-275.8 look:-161.5,1.167,-275.8
+pt5 = 35000, use_pda | pos:-164.5,0.167,-275.8 look:-161.5,1.167,-275.8
+pt6 = 57000, smoking_stand | pos:-164.5,0.167,-275.8 look:-161.5,1.167,-275.8
+
+[logic@rz_red_bridge_bandit_smart_skirmish_2]
+active = beh@rz_red_bridge_bandit_smart_skirmish_2
+
+[beh@rz_red_bridge_bandit_smart_skirmish_2]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 43000, smoking_stand | pos:-167.3,0.137,-274.4 look:-182.265,1.637,-254.373
+pt2 = 27000, fold_arms | pos:-167.3,0.137,-274.4 look:-182.265,1.637,-254.373
+pt3 = 29000, binocular | pos:-167.3,0.137,-274.4 look:-182.265,1.637,-254.373
+pt4 = 34000, guard | pos:-167.3,0.137,-274.4 look:-182.265,1.637,-254.373
+pt5 = 17000, binocular | pos:-167.3,0.137,-274.4 look:-182.265,1.637,-254.373

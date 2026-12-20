@@ -1,0 +1,49 @@
+; ReZone NPC Spawns 3.0 - joby s animacemi pro smart aes_smart_terran_soldier2 (pridava je rz_spawns.script, prior 16)
+; pozice overene na level.ai
+
+[logic@rz_aes_smart_terran_soldier2_1]
+active = beh@rz_aes_smart_terran_soldier2_1
+
+[beh@rz_aes_smart_terran_soldier2_1]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 23000, eat_energy | pos:1019.2,-0.104,-15.4 look:1022.2,0.896,-15.4
+pt2 = 22000, fold_arms | pos:1019.2,-0.104,-15.4 look:1022.2,0.896,-15.4
+pt3 = 53000, smoking_stand | pos:1019.2,-0.104,-15.4 look:1022.2,0.896,-15.4
+pt4 = 25000, eat_energy | pos:1019.2,-0.104,-15.4 look:1022.2,0.896,-15.4
+pt5 = 21000, fold_arms | pos:1019.2,-0.104,-15.4 look:1022.2,0.896,-15.4
+pt6 = 25000, eat_energy | pos:1019.2,-0.104,-15.4 look:1022.2,0.896,-15.4
+
+[logic@rz_aes_smart_terran_soldier2_2]
+active = beh@rz_aes_smart_terran_soldier2_2
+
+[beh@rz_aes_smart_terran_soldier2_2]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 22000, fold_arms | pos:1016.4,-0.104,-14 look:1000.75,1.396,5.496
+pt2 = 29000, binocular | pos:1016.4,-0.104,-14 look:1000.75,1.396,5.496
+pt3 = 28000, fold_arms | pos:1016.4,-0.104,-14 look:1000.75,1.396,5.496
+pt4 = 26000, binocular | pos:1016.4,-0.104,-14 look:1000.75,1.396,5.496
+pt5 = 28000, fold_arms | pos:1016.4,-0.104,-14 look:1000.75,1.396,5.496

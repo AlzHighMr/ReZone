@@ -1,0 +1,1530 @@
+<?xml version="1.0" encoding="windows-1250"?>
+<string_table>
+	<string id="ui_mcm_menu_rezone">
+		<text>%c[pda_green]·  ReZone</text>
+	</string>
+	<string id="ui_mcm_menu_rz_econ">
+		<text>Economy</text>
+	</string>
+	<string id="ui_mcm_menu_rz_combat">
+		<text>Combat</text>
+	</string>
+	<string id="ui_mcm_menu_rz_world">
+		<text>World</text>
+	</string>
+	<string id="ui_mcm_menu_rz_other">
+		<text>Other</text>
+	</string>
+	<string id="ui_mcm_menu_rz_pdmg">
+		<text>Player damage</text>
+	</string>
+	<string id="ui_mcm_menu_rz_muthp">
+		<text>Mutant toughness</text>
+	</string>
+	<string id="ui_mcm_menu_rz_debug">
+		<text>Debug</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_title">
+		<text>Player damage</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_hits">
+		<text>By hit type</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_enabled">
+		<text>Enable ReZone damage system</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_enabled_desc">
+		<text>Master switch for this page.</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_preset">
+		<text>Preset</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_all">
+		<text>Overall multiplier</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_all_desc">
+		<text>Multiplies all hit types (presets don't change it).</text>
+	</string>
+	<string id="ui_mcm_rz_muthp_title">
+		<text>Mutant toughness</text>
+	</string>
+	<string id="ui_mcm_rz_muthp_enabled">
+		<text>Enable mutant toughness</text>
+	</string>
+	<string id="ui_mcm_rz_muthp_enabled_desc">
+		<text>Off = vanilla.</text>
+	</string>
+	<string id="ui_mcm_rz_muthp_all">
+		<text>All mutants</text>
+	</string>
+	<string id="ui_mcm_rz_muthp_all_desc">
+		<text>Stacks with species value.</text>
+	</string>
+	<string id="ui_mcm_rz_debug_title">
+		<text>Debug</text>
+	</string>
+	<string id="ui_mcm_rz_about">
+		<text>ReZone Core</text>
+	</string>
+	<string id="ui_mcm_rz_debug_debug">
+		<text>Debug log</text>
+	</string>
+	<string id="ui_mcm_rz_debug_debug_desc">
+		<text>Prints what ReZone does. Testing only.</text>
+	</string>
+	<string id="ui_mcm_rz_hit_fire_wound">
+		<text>Bullet (fire wound)</text>
+	</string>
+	<string id="ui_mcm_rz_hit_wound">
+		<text>Wound (cuts, claws)</text>
+	</string>
+	<string id="ui_mcm_rz_hit_strike">
+		<text>Strike</text>
+	</string>
+	<string id="ui_mcm_rz_hit_explosion">
+		<text>Explosion</text>
+	</string>
+	<string id="ui_mcm_rz_hit_burn">
+		<text>Burn</text>
+	</string>
+	<string id="ui_mcm_rz_hit_light_burn">
+		<text>Light burn</text>
+	</string>
+	<string id="ui_mcm_rz_hit_shock">
+		<text>Shock</text>
+	</string>
+	<string id="ui_mcm_rz_hit_chemical_burn">
+		<text>Chemical burn</text>
+	</string>
+	<string id="ui_mcm_rz_hit_radiation">
+		<text>Radiation – health drain</text>
+	</string>
+	<string id="ui_mcm_rz_hit_telepatic">
+		<text>Psy (telepathic)</text>
+	</string>
+	<string id="ui_mcm_rz_sp_dog">
+		<text>Blind dog</text>
+	</string>
+	<string id="ui_mcm_rz_sp_pseudodog">
+		<text>Pseudodog / psy dog</text>
+	</string>
+	<string id="ui_mcm_rz_sp_flesh">
+		<text>Flesh</text>
+	</string>
+	<string id="ui_mcm_rz_sp_boar">
+		<text>Boar</text>
+	</string>
+	<string id="ui_mcm_rz_sp_snork">
+		<text>Snork</text>
+	</string>
+	<string id="ui_mcm_rz_sp_tushkano">
+		<text>Tushkano</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rat">
+		<text>Rat</text>
+	</string>
+	<string id="ui_mcm_rz_sp_cat">
+		<text>Cat</text>
+	</string>
+	<string id="ui_mcm_rz_sp_zombie">
+		<text>Zombie</text>
+	</string>
+	<string id="ui_mcm_rz_sp_bloodsucker">
+		<text>Bloodsucker</text>
+	</string>
+	<string id="ui_mcm_rz_sp_psysucker">
+		<text>Psysucker</text>
+	</string>
+	<string id="ui_mcm_rz_sp_lurker">
+		<text>Lurker</text>
+	</string>
+	<string id="ui_mcm_rz_sp_fracture">
+		<text>Fracture</text>
+	</string>
+	<string id="ui_mcm_rz_sp_karlik">
+		<text>Karlik</text>
+	</string>
+	<string id="ui_mcm_rz_sp_burer">
+		<text>Burer</text>
+	</string>
+	<string id="ui_mcm_rz_sp_controller">
+		<text>Controller</text>
+	</string>
+	<string id="ui_mcm_rz_sp_poltergeist">
+		<text>Poltergeist</text>
+	</string>
+	<string id="ui_mcm_rz_sp_chimera">
+		<text>Chimera</text>
+	</string>
+	<string id="ui_mcm_rz_sp_pseudo_gigant">
+		<text>Pseudogiant</text>
+	</string>
+	<string id="ui_mcm_menu_rz_trade">
+		<text>Trade</text>
+	</string>
+	<string id="ui_mcm_rz_trade_title">
+		<text>Trading</text>
+	</string>
+	<string id="ui_mcm_menu_rz_prices">
+		<text>Prices</text>
+	</string>
+	<string id="ui_mcm_rz_prices_title">
+		<text>Trader prices</text>
+	</string>
+	<string id="ui_mcm_rz_prices_warn">
+		<text>Warning: Configurable Item Cost Modifiers is also enabled. Disable it, otherwise prices are multiplied twice.</text>
+	</string>
+	<string id="ui_mcm_rz_prices_enabled">
+		<text>Enable price changes</text>
+	</string>
+	<string id="ui_mcm_rz_prices_enabled_desc">
+		<text>Off = prices as without the mod (or by another mod).</text>
+	</string>
+	<string id="ui_mcm_rz_prices_preset">
+		<text>Preset</text>
+	</string>
+	<string id="ui_mcm_rz_prices_preset_desc">
+		<text>Sets the sliders below. You can tweak them afterwards.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_price_default">
+		<text>Default (vanilla)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_price_arty">
+		<text>More for artefacts and mutants</text>
+	</string>
+	<string id="ui_mcm_lst_rz_price_helmets">
+		<text>Helmets and outfits by class</text>
+	</string>
+	<string id="ui_mcm_lst_rz_price_guns">
+		<text>Weapons by class</text>
+	</string>
+	<string id="ui_mcm_lst_rz_price_all">
+		<text>All of them</text>
+	</string>
+	<string id="ui_mcm_rz_price_g_arty">
+		<text>Artefacts and mutants</text>
+	</string>
+	<string id="ui_mcm_rz_price_g_items">
+		<text>Gear and consumables</text>
+	</string>
+	<string id="ui_mcm_rz_price_g_armor">
+		<text>Helmets and outfits</text>
+	</string>
+	<string id="ui_mcm_rz_price_g_weap">
+		<text>Weapons and ammo</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_arty">
+		<text>Artefacts</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_mutant_belt">
+		<text>Mutant belt trophies</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_mutant_part">
+		<text>Mutant parts</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_backpack">
+		<text>Backpacks</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_device">
+		<text>Devices (detectors, PDA…)</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_food">
+		<text>Food and drinks</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_medical">
+		<text>Medicine</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_kit">
+		<text>Kits and tools</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_misc">
+		<text>Misc and junk</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_part">
+		<text>Parts</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_upgrade">
+		<text>Upgrades</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_helmet">
+		<text>Light helmets</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_helmet_medium">
+		<text>Medium helmets</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_helmet_heavy">
+		<text>Heavy helmets</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_light">
+		<text>Light outfits</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_medium">
+		<text>Medium outfits</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_sci">
+		<text>Scientific outfits</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_heavy">
+		<text>Heavy outfits and exos</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_melee">
+		<text>Melee</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_pistol">
+		<text>Pistols</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_smg">
+		<text>SMGs</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_shotgun">
+		<text>Shotguns</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_rifle">
+		<text>Rifles</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_sniper">
+		<text>Sniper rifles</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_misc">
+		<text>Weapon attachments</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_ammo">
+		<text>Ammo</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_explosive">
+		<text>Grenades and explosives</text>
+	</string>
+	<string id="ui_mcm_menu_rz_loot">
+		<text>Loot</text>
+	</string>
+	<string id="ui_mcm_rz_loot_title">
+		<text>Loot condition from bodies</text>
+	</string>
+	<string id="ui_mcm_rz_loot_enabled">
+		<text>Enable</text>
+	</string>
+	<string id="ui_mcm_rz_loot_enabled_desc">
+		<text>Off = condition by the game (death_generic.ltx).</text>
+	</string>
+	<string id="ui_mcm_rz_loot_preset">
+		<text>Preset</text>
+	</string>
+	<string id="ui_mcm_rz_loot_preset_desc">
+		<text>Sets the sliders below, tweak them afterwards.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_loot_vanilla">
+		<text>Vanilla Anomaly</text>
+	</string>
+	<string id="ui_mcm_lst_rz_loot_trilogy">
+		<text>Easy and Medium (usable gear)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_loot_hard">
+		<text>Hard (almost all for parts)</text>
+	</string>
+	<string id="ui_mcm_rz_loot_weapons">
+		<text>Weapons (condition %)</text>
+	</string>
+	<string id="ui_mcm_rz_loot_outfits">
+		<text>Outfits and helmets (condition %)</text>
+	</string>
+	<string id="ui_mcm_rz_loot_ammo">
+		<text>Ammo</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_zmin">
+		<text>Zombie - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_zmax">
+		<text>Zombie - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_zmin">
+		<text>Zombie - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_zmax">
+		<text>Zombie - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_ammo_desc">
+		<text>Multiplier of ammo found on bodies. 1.0 = vanilla.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_no_special">
+		<text>No special ammo</text>
+	</string>
+	<string id="ui_mcm_rz_loot_no_special_desc">
+		<text>"_bad" ammo becomes regular. With Arti ballistics / ReZone Ballistics "_bad" are special rounds (7N22, incendiary, HP...), so this removes them from loot.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_ammo_h">
+		<text>Ammo</text>
+	</string>
+	<string id="ui_mcm_menu_rz_pop">
+		<text>Starting ranks</text>
+	</string>
+	<string id="ui_mcm_rz_pop_title">
+		<text>Starting ranks</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl">
+		<text>Ranks on starting levels</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_enabled">
+		<text>No strong stalkers on starting levels</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_enabled_desc">
+		<text>Generic stalkers of all factions above the chosen rank (veterans and masters in heavy suits and exoskeletons) don't spawn on the selected levels - a weaker version of the same faction replaces them - and strong squads from other levels don't travel there. Those already there leave over time. Story characters, traders and mutants unchanged. Works even without ReZone population enabled.</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_max">
+		<text>Highest rank</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_max_desc">
+		<text>Up to which class generic stalkers may be on the selected levels.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pop_rl_max_1">
+		<text>Novice / trainee</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pop_rl_max_2">
+		<text>Experienced / professional</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pop_rl_max_3">
+		<text>Veteran / expert</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_bases">
+		<text>Exception for faction bases</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_bases_desc">
+		<text>Faction bases (e.g. Clear Sky in the Swamps) keep their strong members.</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_escape">
+		<text>Cordon</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_marsh">
+		<text>Great Swamps</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_darkscape">
+		<text>Darkscape</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_pole">
+		<text>Meadow</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_garbage">
+		<text>Garbage</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_agroprom">
+		<text>Agroprom</text>
+	</string>
+	<string id="ui_mcm_rz_trade_helmets">
+		<text>Helmets</text>
+	</string>
+	<string id="ui_mcm_rz_trade_helm_no_sell">
+		<text>Traders do not buy helmets</text>
+	</string>
+	<string id="ui_mcm_rz_trade_helm_no_sell_desc">
+		<text>You cannot sell them helmets. Works without Play like GAMMA too.</text>
+	</string>
+	<string id="ui_mcm_rz_trade_helm_no_buy">
+		<text>Traders do not sell helmets</text>
+	</string>
+	<string id="ui_mcm_rz_trade_helm_no_buy_desc">
+		<text>Helmets disappear from their offer (not deleted, back when turned off).</text>
+	</string>
+	<string id="ui_mcm_rz_stock_info">
+		<text>Trader stock (-1 = no limit)</text>
+	</string>
+	<string id="ui_mcm_rz_stock">
+		<text>Limit trader stock</text>
+	</string>
+	<string id="ui_mcm_rz_stock_desc">
+		<text>Applies at the next restock (vanilla every 24 h). Does not touch companions, what the trader wears, or quest items.</text>
+	</string>
+	<string id="ui_mcm_rz_st_guns">
+		<text>Rifles, SMGs, shotguns</text>
+	</string>
+	<string id="ui_mcm_rz_st_snipers">
+		<text>Sniper rifles</text>
+	</string>
+	<string id="ui_mcm_rz_st_pistols">
+		<text>Pistols</text>
+	</string>
+	<string id="ui_mcm_rz_st_melee">
+		<text>Knives</text>
+	</string>
+	<string id="ui_mcm_rz_st_explosives">
+		<text>Grenades and launcher rounds</text>
+	</string>
+	<string id="ui_mcm_rz_st_attach">
+		<text>Weapon attachments (scopes, silencers...)</text>
+	</string>
+	<string id="ui_mcm_rz_st_outfits">
+		<text>Outfits</text>
+	</string>
+	<string id="ui_mcm_rz_st_helmets">
+		<text>Helmets</text>
+	</string>
+	<string id="ui_mcm_rz_st_backpacks">
+		<text>Backpacks</text>
+	</string>
+	<string id="ui_mcm_rz_st_mags">
+		<text>Magazines</text>
+	</string>
+	<string id="ui_mcm_rz_st_food">
+		<text>Food and drinks</text>
+	</string>
+	<string id="ui_mcm_rz_st_meds">
+		<text>Medicine</text>
+	</string>
+	<string id="ui_mcm_rz_st_repair">
+		<text>Repair items and tools</text>
+	</string>
+	<string id="ui_mcm_rz_st_ammo">
+		<text>Ammo (% of boxes kept)</text>
+	</string>
+	<string id="ui_mcm_rz_st_random">
+		<text>Randomness (± % of the limit)</text>
+	</string>
+	<string id="ui_mcm_menu_rz_ball">
+		<text>Ballistics and toughness</text>
+	</string>
+	<string id="ui_mcm_rz_ball_title">
+		<text>ReZone ballistics and toughness</text>
+	</string>
+	<string id="ui_mcm_rz_ball_preset">
+		<text>Damage preset</text>
+	</string>
+	<string id="ui_mcm_rz_ball_preset_desc">
+		<text>How your shots on NPCs are calculated. Easy = like Call of Pripyat (default), Medium = slightly softer NPCs like Anomaly, Hard = lethal headshots.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_ball_cop">
+		<text>Easy (Call of Pripyat)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_ball_trilogy">
+		<text>Medium (Anomaly)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_ball_hardcore">
+		<text>Hard (Hardcore)</text>
+	</string>
+	<string id="ui_mcm_rz_ball_craft">
+		<text>Ammo materials and crafting</text>
+	</string>
+	<string id="ui_mcm_rz_ball_parts_loot">
+		<text>Ammo materials (amount)</text>
+	</string>
+	<string id="ui_mcm_rz_ball_parts_loot_desc">
+		<text>Casings, powder and bullets on bodies, in stashes and at traders (0 = none, 1 = default).</text>
+	</string>
+	<string id="ui_mcm_rz_ball_craft_yield">
+		<text>Ammo crafting yield</text>
+	</string>
+	<string id="ui_mcm_rz_ball_craft_yield_desc">
+		<text>How many boxes one craft of regular ammo gives (special ammo always 1).</text>
+	</string>
+	<string id="ui_mcm_rz_ball_wear">
+		<text>Suit and helmet wear</text>
+	</string>
+	<string id="ui_mcm_rz_ball_wear_desc">
+		<text>How much condition a suit or helmet loses when hit (1 = vanilla, 0.33 = three times slower, 0 = none). Replaces the armor_degradation_reduction DLTX - delete it, otherwise it multiplies. Applies after loading a save.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pd_cop">
+		<text>Easy (Call of Pripyat)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pd_normal">
+		<text>Normal (vanilla)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pd_trilogy">
+		<text>Medium (Anomaly)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pd_hardcore">
+		<text>Hard (Hardcore)</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_preset_desc">
+		<text>Sets all hit types at once, fine-tune afterwards.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_menu">
+		<text>Main menu</text>
+	</string>
+	<string id="ui_mcm_rz_menu_title">
+		<text>Main menu</text>
+	</string>
+	<string id="ui_mcm_rz_menu_note">
+		<text>Put .ogm videos into gamedata\textures\ui\rz_mm_bg\ (lower case, no spaces). New ones show up after restarting the game.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_main">
+		<text>Main</text>
+	</string>
+	<string id="ui_mcm_menu_rz_master">
+		<text>Game preset</text>
+	</string>
+	<string id="ui_mcm_rz_master_title">
+		<text>Game preset</text>
+	</string>
+	<string id="ui_mcm_rz_master">
+		<text>Game preset</text>
+	</string>
+	<string id="ui_mcm_rz_master_desc">
+		<text>Custom = nothing changes, your settings on the individual pages apply.\n\nEasy (Call of Pripyat): CoP ballistics, realistic head hits, low wear of suits (0.25), weapons and parts (0.5) and plates (0.6), CoP player damage (bullets x0.4, anomalies x0.75, radiation x0.75), mutants hit 15 % softer, NPCs see you worse through vegetation (stalkers 0.5, mutants 0.15), weaker artefact penalties, more ammo materials, traders buy from 40 % condition, CoP field artefacts, no strong stalkers early on, EFTH difficulty Call of Pripyat. Zone population: Calm Zone.\n\nMedium (Anomaly): Anomaly ballistics, bullets x0.6, other player damage x0.9, mutants hit 10 % softer, suit wear 0.5 and plate wear 0.8, weapons and parts unchanged, vanilla Anomaly prices, mildly limited trader stock, traders buy from 60 % condition, vanilla artefact penalties, NPCs see you a bit worse through vegetation, Anomaly field artefacts, no strong stalkers early on, EFTH difficulty Normal. Zone population: Living Zone.\n\nHard (Hardcore): player damage, stalker and mutant toughness and mutant damage like vanilla Anomaly, lethal headshots, suit wear 0.75, plate wear 1.0, faster weapon wear (1.3), vanilla artefact penalties, limited stock, traders buy from 75 % condition, little usable loot and materials, NPCs see you like in Anomaly, Hardcore field artefacts, EFTH difficulty Hardcore. Zone population: Dangerous Zone.\n\nIn every preset you take less punishment than in vanilla Anomaly and your shots never deal less damage than in vanilla.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_master_custom">
+		<text>Custom (manual)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_master_cop">
+		<text>Easy (Call of Pripyat)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_master_trilogy">
+		<text>Medium (Anomaly)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_master_hardcore">
+		<text>Hard (Hardcore)</text>
+	</string>
+	<string id="ui_mcm_rz_master_note">
+		<text>Prices, effects, HUD and stashes are never changed by a preset.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_fx">
+		<text>Effects</text>
+	</string>
+	<string id="ui_mcm_rz_fx_title">
+		<text>Screen effects</text>
+	</string>
+	<string id="ui_mcm_rz_fx_rad">
+		<text>Disable radiation effect</text>
+	</string>
+	<string id="ui_mcm_rz_fx_rad_desc">
+		<text>Radiation fields and the radiation aura of monsters (e.g. poltergeist, controller, mutants from radioactive spots).</text>
+	</string>
+	<string id="ui_mcm_rz_fx_polter">
+		<text>Disable poltergeist effects</text>
+	</string>
+	<string id="ui_mcm_rz_fx_polter_desc">
+		<text>Psy aura and the 'scanning' effect when the poltergeist is detecting you.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_contr">
+		<text>Disable controller effects</text>
+	</string>
+	<string id="ui_mcm_rz_fx_contr_desc">
+		<text>The controller's psy aura (distortion near him). The 'tunnel' attack stays.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_psy_other">
+		<text>Disable other psy auras</text>
+	</string>
+	<string id="ui_mcm_rz_fx_psy_other_desc">
+		<text>Burer, karlik and psy dog.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_ammo_ch">
+		<text>Chance of ammo with a weapon</text>
+	</string>
+	<string id="ui_mcm_rz_loot_ammo_ch_desc">
+		<text>How often a corpse also has ammo for its weapon (1 = always as in vanilla, 0.5 = half of corpses). The amount is set by the slider above.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_items">
+		<text>Items on corpses</text>
+	</string>
+	<string id="ui_mcm_rz_loot_med_ch">
+		<text>Meds - chance</text>
+	</string>
+	<string id="ui_mcm_rz_loot_med_ch_desc">
+		<text>Medkits, bandages, antirad, stimulants, splints and other meds.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_med_n">
+		<text>Meds - count</text>
+	</string>
+	<string id="ui_mcm_rz_loot_med_n_desc">
+		<text>How many at once when they drop.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_food_ch">
+		<text>Food and drink - chance</text>
+	</string>
+	<string id="ui_mcm_rz_loot_food_ch_desc">
+		<text>Cans, bread, water, alcohol, cigarettes...</text>
+	</string>
+	<string id="ui_mcm_rz_loot_food_n">
+		<text>Food and drink - count</text>
+	</string>
+	<string id="ui_mcm_rz_loot_food_n_desc">
+		<text>How many at once when they drop.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_gren_ch">
+		<text>Grenades - chance</text>
+	</string>
+	<string id="ui_mcm_rz_loot_gren_ch_desc">
+		<text>Hand grenades and explosives.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_gren_n">
+		<text>Grenades - count</text>
+	</string>
+	<string id="ui_mcm_rz_loot_gren_n_desc">
+		<text>How many at once when they drop.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_oth_ch">
+		<text>Other - chance</text>
+	</string>
+	<string id="ui_mcm_rz_loot_oth_ch_desc">
+		<text>Tools, parts, batteries, documents, trinkets and everything else.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_oth_n">
+		<text>Other - count</text>
+	</string>
+	<string id="ui_mcm_rz_loot_oth_n_desc">
+		<text>How many at once when they drop.</text>
+	</string>
+	<string id="ui_mcm_rz_trade_buy_cond">
+		<text>Minimum condition of items to sell (%)</text>
+	</string>
+	<string id="ui_mcm_rz_trade_buy_cond_desc">
+		<text>Minimum condition at which traders buy weapons and gear. Replaces Anomaly's Gameplay > Economy > minimum item condition, which resets to 0 in every save - ReZone sets it to this value after loading. 0 = keep the save's value.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_meds">
+		<text>Meds and drugs</text>
+	</string>
+	<string id="ui_mcm_rz_meds_title">
+		<text>Meds and drugs limit</text>
+	</string>
+	<string id="ui_mcm_rz_meds_info">
+		<text>Anomaly won't let you use a med or drug while an earlier one with a stronger effect is still active (the 'stronger effect' message). This turns it off without editing itms_manager.script.</text>
+	</string>
+	<string id="ui_mcm_rz_meds_no_limit">
+		<text>Disable meds and drugs limit</text>
+	</string>
+	<string id="ui_mcm_rz_meds_no_limit_desc">
+		<text>Meds, stimulants and drugs can be used any time, even while another is active.</text>
+	</string>
+	<string id="ui_mcm_rz_meds_note">
+		<text>Other conditions stay: missing tool, anabiotic in combat, EFTH 'nothing to treat'. Applies right away.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_vision">
+		<text>NPC vision</text>
+	</string>
+	<string id="ui_mcm_rz_vision_title">
+		<text>NPC vision through foliage</text>
+	</string>
+	<string id="ui_mcm_rz_vision_st_free">
+		<text>Stalkers - calm</text>
+	</string>
+	<string id="ui_mcm_rz_vision_st_free_desc">
+		<text>When the stalker doesn't know about you (patrol, camp). This matters most for sneaking.</text>
+	</string>
+	<string id="ui_mcm_rz_vision_st_danger">
+		<text>Stalkers - in combat</text>
+	</string>
+	<string id="ui_mcm_rz_vision_st_danger_desc">
+		<text>When the stalker is alerted or fighting. Higher = easier to lose him in the bushes.</text>
+	</string>
+	<string id="ui_mcm_rz_vision_mutant">
+		<text>Mutants</text>
+	</string>
+	<string id="ui_mcm_rz_vision_mutant_desc">
+		<text>All mutants, including modded ones (Re:Spawn etc.).</text>
+	</string>
+	<string id="ui_mcm_rz_vision_note">
+		<text>Takes effect after loading a save.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_hit_info">
+		<text>Hits on the player</text>
+	</string>
+	<string id="ui_mcm_rz_fx_hitmark">
+		<text>Disable blood hit direction marker</text>
+	</string>
+	<string id="ui_mcm_rz_fx_hitmark_desc">
+		<text>The blood marker showing the hit direction disappears. Hit sound, damage and blood effects stay.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_aimpunch">
+		<text>Disable camera kick on hit (aim punch)</text>
+	</string>
+	<string id="ui_mcm_rz_fx_aimpunch_desc">
+		<text>Camera and weapon no longer jerk when you are hit - turns off both the engine kick and Anomaly's camera animations on bigger wounds. The red flash and pain sound stay.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_hit_note">
+		<text>The hit direction marker disappears only after loading a save.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_psi_filter">
+		<text>Psi dog psi filter</text>
+	</string>
+	<string id="ui_mcm_rz_fx_psi_filter_desc">
+		<text>The psi aura of burers, karliks, poltergeists and controllers and psi fields (Yantar, Radar, X-16 and others) use the psi dog filter - blur, noise and a bluish tint - instead of the old distortion. Pseudodogs get a weak psi aura up to 12 m with psi voices. The disable options above take priority. Off = effects as in Anomaly.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_psi_voices">
+		<text>Psi voices during psi storms</text>
+	</string>
+	<string id="ui_mcm_rz_fx_psi_voices_desc">
+		<text>During a psi storm psi voices are heard now and then (about every second vortex, at most once per 25 s) and fade out within 8 s; quieter in shelter. The storm otherwise stays as in Anomaly.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_note">
+		<text>Takes effect after loading a save.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_afsp">
+		<text>Artefacts in anomalies</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_title">
+		<text>Artefacts in anomalies</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_enabled">
+		<text>Enable ReZone artefacts</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_enabled_desc">
+		<text>Off = vanilla Anomaly group choice and chance. The field and strength groups apply always.</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_preset">
+		<text>Preset</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_preset_desc">
+		<text>Sets the sliders at once, you can fine-tune them afterwards.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_p_vanilla">
+		<text>Vanilla</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_p_cop">
+		<text>Easy (Call of Pripyat)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_p_trilogy">
+		<text>Medium (Anomaly)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_p_hardcore">
+		<text>Hard (Hardcore)</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_chance">
+		<text>Artefact chance</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_chance_desc">
+		<text>Multiplier of the chance that an artefact grows when a field renews (1 = by economy difficulty, 0 = never, 2 = twice as often).</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_surge">
+		<text>After an emission</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_surge_desc">
+		<text>Chance multiplier after an emission (vanilla 1.4).</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_psi">
+		<text>After a psi storm</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_psi_desc">
+		<text>Chance multiplier after a psi storm (vanilla 0.7).</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_rarity">
+		<text>Rarity of strong artefacts</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_rarity_desc">
+		<text>How often a field picks a weaker or stronger group it offers.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_r_even">
+		<text>Even (vanilla)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_r_cop">
+		<text>Call of Pripyat - strong ones rare</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_r_rare">
+		<text>Rare - strong ones only exceptionally</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_note">
+		<text>Takes effect after the next emission or psi storm.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_af">
+		<text>Artefacts</text>
+	</string>
+	<string id="ui_mcm_menu_rz_mutdmg">
+		<text>Mutant attack strength</text>
+	</string>
+	<string id="ui_mcm_rz_mutdmg_title">
+		<text>Mutant attack strength</text>
+	</string>
+	<string id="ui_mcm_rz_mutdmg_enabled">
+		<text>Enable mutant attack strength</text>
+	</string>
+	<string id="ui_mcm_rz_mutdmg_enabled_desc">
+		<text>Off = mutant attacks follow Player damage only.</text>
+	</string>
+	<string id="ui_mcm_rz_mutdmg_all">
+		<text>All mutants</text>
+	</string>
+	<string id="ui_mcm_rz_mutdmg_all_desc">
+		<text>Multiplies with the species value.</text>
+	</string>
+	<string id="ui_mcm_rz_muthp_rs">
+		<text>ReSpawn Mutants - new mutants from the mod</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_volk">
+		<text>Wolf</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_gonchaya">
+		<text>Gonchaya (hound)</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_koyot">
+		<text>Coyote</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_shepherd">
+		<text>Shepherd dog</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_burenka">
+		<text>Burenka</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_vebber">
+		<text>Vebber</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_ratking">
+		<text>Rat king</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_zanoza">
+		<text>Zanoza</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_krisa">
+		<text>Giant rat</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_tarakan">
+		<text>Cockroach</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_zhaba">
+		<text>Toad</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_komar">
+		<text>Mosquito</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_letalka">
+		<text>Letalka</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_strekoza">
+		<text>Dragonfly</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_pyat">
+		<text>Pyat</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_duriel">
+		<text>Duriel</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_tark">
+		<text>Tark</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_obrazet">
+		<text>Obrazets</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_predadar">
+		<text>Predadar</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_jugger">
+		<text>Juggernaut</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_alghoul">
+		<text>Alghoul</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_vendigo">
+		<text>Wendigo</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_fur">
+		<text>Fur (giant)</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_title">
+		<text>Stalker toughness by rank</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_enabled">
+		<text>Enable stalker toughness</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_enabled_desc">
+		<text>Off = vanilla Anomaly.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_all">
+		<text>All stalkers</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_novice">
+		<text>Novice</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_trainee">
+		<text>Trainee</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_experienced">
+		<text>Experienced</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_professional">
+		<text>Professional</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_veteran">
+		<text>Veteran</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_expert">
+		<text>Expert</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_master">
+		<text>Master</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_legend">
+		<text>Legend</text>
+	</string>
+	<string id="ui_mcm_menu_rz_binoc">
+		<text>Binoculars</text>
+	</string>
+	<string id="ui_mcm_rz_binoc_title">
+		<text>Target detection in binoculars</text>
+	</string>
+	<string id="ui_mcm_rz_binoc_detect">
+		<text>Target detection in binoculars</text>
+	</string>
+	<string id="ui_mcm_rz_binoc_detect_desc">
+		<text>On = vanilla. Off = binoculars only zoom.</text>
+	</string>
+	<string id="ui_mcm_rz_binoc_note">
+		<text>Takes effect after loading a save.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_novice_desc">
+		<text>How much a novice can take. 1 = vanilla, 2 = twice as many hits, 0.5 = half. He only gets (damage / this value). The total is also multiplied by All stalkers.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_trainee_desc">
+		<text>How much a trainee can take. 1 = vanilla, 2 = twice as many hits, 0.5 = half. He only gets (damage / this value). The total is also multiplied by All stalkers.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_experienced_desc">
+		<text>How much a experienced stalker can take. 1 = vanilla, 2 = twice as many hits, 0.5 = half. He only gets (damage / this value). The total is also multiplied by All stalkers.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_professional_desc">
+		<text>How much a professional can take. 1 = vanilla, 2 = twice as many hits, 0.5 = half. He only gets (damage / this value). The total is also multiplied by All stalkers.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_veteran_desc">
+		<text>How much a veteran can take. 1 = vanilla, 2 = twice as many hits, 0.5 = half. He only gets (damage / this value). The total is also multiplied by All stalkers.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_expert_desc">
+		<text>How much a expert can take. 1 = vanilla, 2 = twice as many hits, 0.5 = half. He only gets (damage / this value). The total is also multiplied by All stalkers.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_master_desc">
+		<text>How much a master can take. 1 = vanilla, 2 = twice as many hits, 0.5 = half. He only gets (damage / this value). The total is also multiplied by All stalkers.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_legend_desc">
+		<text>How much a legend can take. 1 = vanilla, 2 = twice as many hits, 0.5 = half. He only gets (damage / this value). The total is also multiplied by All stalkers.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_all_desc">
+		<text>Multiplies all ranks at once. E.g. All 2 and Veteran 1.5 = a veteran takes 3x more than in vanilla.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_pda">
+		<text>PDA</text>
+	</string>
+	<string id="ui_mcm_rz_pda_title">
+		<text>PDA - minimap</text>
+	</string>
+	<string id="ui_mcm_rz_pda_corpses">
+		<text>Corpses on minimap</text>
+	</string>
+	<string id="ui_mcm_rz_pda_corpses_desc">
+		<text>On = vanilla (grey dots of the dead). Off = corpses are not shown on the minimap with any PDA. Living characters stay.</text>
+	</string>
+	<string id="ui_mcm_rz_pda_note">
+		<text>Hiding corpses takes effect after loading a save.</text>
+	</string>
+	<string id="ui_mcm_rz_pda_corpses_keep">
+		<text>Persistent corpse dots</text>
+	</string>
+	<string id="ui_mcm_rz_pda_corpses_keep_desc">
+		<text>Every character and mutant that dies near you gets a minimap dot regardless of PDA range. The dot disappears once you search the body. Only works with corpses on minimap enabled.</text>
+	</string>
+	<string id="ui_mcm_rz_ball_dis_yield">
+		<text>Ammo disassembly yield</text>
+	</string>
+	<string id="ui_mcm_rz_ball_dis_yield_desc">
+		<text>How much disassembled ammo gives back - a share of exactly the items it is crafted from in the workshop (0.5 = half). E.g. Dragon's Breath returns buckshot shells plus fire and star powder, not generic parts. Ammo without a recipe is disassembled the old way.</text>
+	</string>
+	<string id="ui_mcm_rz_ball_enabled">
+		<text>Enable ReZone ballistics</text>
+	</string>
+	<string id="ui_mcm_rz_ball_enabled_desc">
+		<text>Off = damage from your bullets is calculated by the game like vanilla Anomaly. Ammo data (penetration classes) and special ammo effects stay.</text>
+	</string>
+	<string id="ui_mcm_rz_trade_enabled">
+		<text>Enable trade settings</text>
+	</string>
+	<string id="ui_mcm_rz_trade_enabled_desc">
+		<text>Off = minimum buy condition, helmet bans and stock limits do not apply (trade like Anomaly). The Play like GAMMA new game mode still applies.</text>
+	</string>
+	<string id="ui_mcm_rz_vision_enabled">
+		<text>Enable NPC vision changes</text>
+	</string>
+	<string id="ui_mcm_rz_vision_enabled_desc">
+		<text>Off = stalker and mutant vision is like vanilla Anomaly (original values are restored right away).</text>
+	</string>
+	<string id="ui_mcm_menu_rz_ranks">
+		<text>NPC ranks</text>
+	</string>
+	<string id="ui_mcm_rz_ranks_title">
+		<text>ReZone NPC ranks</text>
+	</string>
+	<string id="ui_mcm_rz_ranks_enabled">
+		<text>Enable ReZone ranks</text>
+	</string>
+	<string id="ui_mcm_rz_ranks_enabled_desc">
+		<text>Off = ranks like Anomaly (legend 30 000).</text>
+	</string>
+	<string id="ui_mcm_rz_ranks_max_rank">
+		<text>Maximum rank (legend)</text>
+	</string>
+	<string id="ui_mcm_rz_ranks_max_rank_desc">
+		<text>30 000 = Anomaly, 150 000 = ReZone default (x5). Rank thresholds and NPC ranges are recalculated from this number.</text>
+	</string>
+	<string id="ui_mcm_rz_ranks_note">
+		<text>Delete the standalone rank150k mod - ReZone replaces it.</text>
+	</string>
+	<string id="ui_mcm_rz_ball_pl_wear">
+		<text>Plate wear rate</text>
+	</string>
+	<string id="ui_mcm_rz_ball_pl_wear_desc">
+		<text>Plate wear multiplier (1 = default: ceramic lasts about 4–5 rifle hits, steel over 15).</text>
+	</string>
+	<string id="st_rz_plate_broken">
+		<text>Plate destroyed: %s. It no longer protects you.</text>
+	</string>
+	<string id="st_rz_plate_one">
+		<text>You already wear a plate – a second one does not fit the carrier.</text>
+	</string>
+	<string id="st_rz_mech_no_tools">
+		<text>The mechanic does not have the tools for this repair. Bring him: %s.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_secrets">
+		<text>Stashes</text>
+	</string>
+	<string id="ui_mcm_rz_secrets_title">
+		<text>Stashes</text>
+	</string>
+	<string id="ui_mcm_rz_secrets_enabled">
+		<text>Enable ReZone stashes</text>
+	</string>
+	<string id="ui_mcm_rz_secrets_enabled_desc">
+		<text>Off = no new stashes are created. Those already in the game stay.</text>
+	</string>
+	<string id="ui_mcm_rz_secrets_corpse_stash">
+		<text>Stash chance from corpses (percent)</text>
+	</string>
+	<string id="ui_mcm_rz_secrets_corpse_stash_desc">
+		<text>Chance to get stash coordinates when you search a corpse for the first time. Applies to the Stash Overhaul addon and to trilogy story stashes (SoC, CS).</text>
+	</string>
+	<string id="ui_mcm_rz_debug_sec_info">
+		<text>Stash placement tool</text>
+	</string>
+	<string id="ui_mcm_rz_debug_sec_cam">
+		<text>Stash position camera</text>
+	</string>
+	<string id="ui_mcm_rz_debug_sec_cam_desc">
+		<text>Free camera with a marker. Toggle it in game with the key below. Enter writes the position as a ready stash section (type, level, pos, box if any) to gamedata\configs\cache_dbg.ltx and shows it on screen. Needs modded exes.</text>
+	</string>
+	<string id="ui_mcm_rz_debug_sec_key">
+		<text>Camera key</text>
+	</string>
+	<string id="ui_mcm_rz_debug_sec_key_desc">
+		<text>Turns the stash position camera on and off.</text>
+	</string>
+	<string id="ui_mcm_rz_debug_sec_note">
+		<text>Mouse look, WASD/QE fly, Shift/Ctrl speed, F marker to surface, left button drags the marker (Shift for height), arrows and PgUp/PgDn fine move, B nearest box, M hide marker, Enter print position, Esc exit.</text>
+	</string>
+	<string id="st_rz_sec_cam">
+		<text>Stash camera</text>
+	</string>
+	<string id="st_rz_sec_cam_help">
+		<text>mouse look, WASD/QE fly, Shift/Ctrl speed, F to surface, LMB drag (Shift = height)\narrows/PgUp/PgDn fine, B box, Enter print, M marker, Esc exit</text>
+	</string>
+	<string id="st_rz_sec_cam_noexe">
+		<text>Stash camera needs modded exes.</text>
+	</string>
+	<string id="st_rz_sec_cam_nobox">
+		<text>No box within %d m</text>
+	</string>
+	<string id="st_rz_sec_cam_badlv">
+		<text>level_vertex_id invalid (outside AI mesh) – for world and corpse move the marker to the ground</text>
+	</string>
+	<string id="ui_mcm_rz_hit_radiation_desc">
+		<text>How strongly accumulated radiation drains your health. Above 1 the drain escalates with the dose: light exposure barely matters, a high dose kills fast like in CoP. 1 = vanilla, 0.75 = Easy (Call of Pripyat) preset - radiation drains health slower, 3 = very dangerous. Does not change how fast you gain radiation.</text>
+	</string>
+	<string id="ui_mcm_rz_hit_rad_gain">
+		<text>Radiation – gain</text>
+	</string>
+	<string id="ui_mcm_rz_hit_rad_gain_desc">
+		<text>How fast you gain radiation from radioactive areas and anomalies. 1 = vanilla.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_hud">
+		<text>Radiation readout</text>
+	</string>
+	<string id="ui_mcm_rz_hud_title">
+		<text>Radiation readout</text>
+	</string>
+	<string id="ui_mcm_rz_hud_enabled">
+		<text>Show dose in mSv</text>
+	</string>
+	<string id="ui_mcm_rz_hud_enabled_desc">
+		<text>Off = radiation icon only, like vanilla. The number shows only with a Geiger counter in inventory.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_hunt">
+		<text>Artefact hunters</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_title">
+		<text>Artefact hunters</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_enabled">
+		<text>Enable artefact hunters</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_enabled_desc">
+		<text>Off = nobody heads out; running hunts end at once and squads return to their targets.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_max_squads">
+		<text>Max hunting squads</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_max_squads_desc">
+		<text>How many squads head out after one emission on your current level. Each goes to a different field.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_delay">
+		<text>Departure after emission (game minutes)</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_delay_desc">
+		<text>How long after an emission ends the hunters head out (randomised around this value). Short = competition right away, long = you get a head start.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_radius">
+		<text>Squad search range (m)</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_radius_desc">
+		<text>How far from an anomaly field a squad may be to go hunting.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_risk">
+		<text>Hunting lethality</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_risk_desc">
+		<text>Scales the risk of an anomaly hit while collecting (by rank: novice most, legend almost none). 0 = hunters never get hurt, 1 = default, 3 = hunting is very dangerous.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_bolts">
+		<text>Bolt throwing</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_bolts_desc">
+		<text>Hunters throw 1-3 bolts before collecting; anomalies react to them. Bolts disappear after a while.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_psi">
+		<text>Hunt after psi storms too</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_psi_desc">
+		<text>Off = hunters head out only after emissions.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_other_levels">
+		<text>Hunting on other levels</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_other_levels_desc">
+		<text>After an emission some squads on other levels get an artefact matching the level (weaker in the south, better in the north); sometimes someone dies. It does not take artefacts from the fields on those levels.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_other_count">
+		<text>Hunters on other levels</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_other_count_desc">
+		<text>Max squads on one distant level that try their luck after an emission.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_factions">
+		<text>Who goes hunting:</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_stalker">
+		<text>Stalkers</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_stalker_desc">
+		<text>Loner stalkers.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_freedom">
+		<text>Freedom</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_freedom_desc">
+		<text>Freedom squads.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_bandit">
+		<text>Bandits</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_bandit_desc">
+		<text>Bandit squads.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_killer">
+		<text>Mercenaries</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_killer_desc">
+		<text>Mercenary squads.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_ecolog">
+		<text>Scientists</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_ecolog_desc">
+		<text>Science squads (ecologists).</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_csky">
+		<text>Clear Sky</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_csky_desc">
+		<text>Clear Sky squads.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_dolg">
+		<text>Duty</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_dolg_desc">
+		<text>Duty squads.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_army">
+		<text>Military</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_army_desc">
+		<text>Military squads.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_renegade">
+		<text>Renegades</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_renegade_desc">
+		<text>Renegade squads.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_monolith">
+		<text>Monolith</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_monolith_desc">
+		<text>Monolith squads.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_isg">
+		<text>ISG</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_isg_desc">
+		<text>ISG squads.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_greh">
+		<text>Sin</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_greh_desc">
+		<text>Sin squads.</text>
+	</string>
+	<string id="ui_mcm_rz_ball_head_kill">
+		<text>Realistic head hits</text>
+	</string>
+	<string id="ui_mcm_rz_ball_head_kill_desc">
+		<text>A hit to the head, eyes or jaw of an NPC without a helmet kills in one shot (a bandana, respirator or gas mask does not protect). Helmets reduce head hits by protection: science suit barely, tactical helmet by about a third, exo and heavier by half or more, so you need more shots. Does not apply to your companions. A hit to the face (eyes, jaw or forehead from the front) gets through a helmet more easily than a hit from the side or the back: the visor and face part protect only about 60 %.</text>
+	</string>
+	<string id="ui_mcm_rz_trade_supply_step">
+		<text>Goodwill per supply level</text>
+	</string>
+	<string id="ui_mcm_rz_trade_supply_step_desc">
+		<text>How much goodwill with the trader's faction each higher supply level needs. Level 2 = 1x, level 3 = 2x, level 4 = 3x, level 5 = 4x this value (traders with fewer levels use the first steps). Applies at the next trader restock. Original Anomaly: 400 / 600 / 800 / 1000.</text>
+	</string>
+<string id="ui_mcm_rz_hunt_experimental">
+		<text>EXPERIMENTAL - may not work reliably yet. Off by default.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_wpnwear">
+		<text>Weapon wear</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_title">
+		<text>Weapon and parts wear</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_enabled">
+		<text>Enable</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_enabled_desc">
+		<text>Off = weapons and parts wear the same as without ReZone.</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_wpn">
+		<text>Weapon condition</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_wpn_desc">
+		<text>How much weapon condition drops with each shot (1 = unchanged, 0 = condition does not drop when shooting).</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_parts">
+		<text>Parts (WPO)</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_parts_desc">
+		<text>How often Weapon Parts Overhaul parts get damaged when shooting - mechanism, trigger and barrel (1 = unchanged, 0 = parts are not damaged by shooting). Less worn parts also mean fewer jams.</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_nowpo">
+		<text>Weapon Parts Overhaul is not installed - the Parts slider has no effect.</text>
+	</string>
+	<string id="ui_mcm_rz_master_link">
+		<text>Follow new game difficulty</text>
+	</string>
+	<string id="ui_mcm_rz_master_link_desc">
+		<text>When a new game starts, ReZone is set up from what the player picks on the faction select screen. Difficulty controls combat, health and the world, Economy controls prices, loot, artefacts, ammo materials and suit, weapon and plate wear.</text>
+	</string>
+	<string id="ui_mcm_rz_master_link_info">
+		<text>On a new game the preset follows the Anomaly difficulty: Easy = Easy, Medium = Medium, Hard and Hardcore = Hard. An ongoing game is not changed.</text>
+	</string>
+	<string id="ui_mcm_rz_menu_story_menu">
+		<text>Story selection on New game</text>
+	</string>
+	<string id="ui_mcm_rz_menu_story_menu_desc">
+		<text>New game first shows the choice of story (trilogy, Vivient and other installed stories) and free Anomaly play. Off = the original new game window. Without any story installed nothing changes.</text>
+	</string>
+	<string id="ui_mcm_rz_menu_story_stash">
+		<text>Rare stashes for the story</text>
+	</string>
+	<string id="ui_mcm_rz_menu_story_stash_desc">
+		<text>For the last story talk on a location (trilogy and other stories that support it) you get the coordinates of a rare stash. The stash is in an Anomaly box on that location and is shown on the PDA map. Content and chances are in configs\misc\rezone_story_stashes.ltx and the mod_rezone_story_stashes_*.ltx files of each story.</text>
+	</string>
+	<string id="st_rz_sstash_name">
+		<text>Rare stash</text>
+	</string>
+	<string id="ui_mcm_rz_master_keep">
+		<text>Keep manual changes</text>
+	</string>
+	<string id="ui_mcm_rz_master_keep_desc">
+		<text>On = changing the preset only overwrites options you have not changed by hand. Off = the preset overwrites everything.</text>
+	</string>
+	<string id="ui_mcm_rz_master_modified">
+		<text>Some options were changed by hand and differ from the difficulty. Use Restore from difficulty on that page to bring them back.</text>
+	</string>
+	<string id="ui_mcm_rz_master_reset">
+		<text>Restore from difficulty</text>
+	</string>
+	<string id="ui_mcm_rz_master_reset_desc">
+		<text>Sets the options on this page back to the chosen difficulty. Saved on Apply.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_resist">
+		<text>Resistances</text>
+	</string>
+	<string id="ui_mcm_menu_rz_sthp">
+		<text>Stalker toughness</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_novice_min">
+		<text>Novice - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_novice_max">
+		<text>Novice - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_trainee_min">
+		<text>Trainee - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_trainee_max">
+		<text>Trainee - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_experienced_min">
+		<text>Experienced - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_experienced_max">
+		<text>Experienced - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_professional_min">
+		<text>Professional - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_professional_max">
+		<text>Professional - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_veteran_min">
+		<text>Veteran - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_veteran_max">
+		<text>Veteran - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_expert_min">
+		<text>Expert - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_expert_max">
+		<text>Expert - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_master_min">
+		<text>Master - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_master_max">
+		<text>Master - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_legend_min">
+		<text>Legend - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_legend_max">
+		<text>Legend - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_novice_min">
+		<text>Novice - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_novice_max">
+		<text>Novice - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_trainee_min">
+		<text>Trainee - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_trainee_max">
+		<text>Trainee - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_experienced_min">
+		<text>Experienced - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_experienced_max">
+		<text>Experienced - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_professional_min">
+		<text>Professional - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_professional_max">
+		<text>Professional - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_veteran_min">
+		<text>Veteran - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_veteran_max">
+		<text>Veteran - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_expert_min">
+		<text>Expert - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_expert_max">
+		<text>Expert - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_master_min">
+		<text>Master - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_master_max">
+		<text>Master - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_legend_min">
+		<text>Legend - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_legend_max">
+		<text>Legend - max</text>
+	</string>
+	<string id="st_rz_br">
+		<text>Protection class</text>
+	</string>
+	<string id="st_rz_br_head">
+		<text>%s, head %s</text>
+	</string>
+	<string id="ui_mcm_rz_ball_br_info">
+		<text>BR1–BR6 classes on suits, helmets and ammo: ammo defeats a lower class, never a higher one, and against the same class the exact value and suit wear decide. Wear lowers a suit's class. NPCs get armor from the suit and helmet they wear, so the same classes apply to them as to you. A plate on your belt raises your torso class by one (up to its maximum) while it has at least 20% condition.</text>
+	</string>
+	<string id="ui_mcm_rz_ball_bleed">
+		<text>Armor and caliber decide bleeding</text>
+	</string>
+	<string id="ui_mcm_rz_ball_bleed_desc">
+		<text>A bullet that does not penetrate your suit or helmet causes no bleeding (like in Call of Pripyat). Penetrating hits bleed by ammo class: buckshot and pistols lightly, rifle rounds normally, big calibers (BR5–BR6) harder.</text>
+	</string>
+	<string id="st_rz_br_drop">
+		<text>Class drop</text>
+	</string>
+	<string id="st_rz_br_drop_txt">
+		<text>below %d%% to %s</text>
+	</string>
+	<string id="st_rz_br_plated">
+		<text>%s with plate</text>
+	</string>
+	<string id="st_rz_br_plate">
+		<text>Plate</text>
+	</string>
+	<string id="st_rz_br_plate_txt">
+		<text>+1 torso class, up to %s</text>
+	</string>
+	<string id="st_rz_br_plate_off">
+		<text>inactive below %d%%</text>
+	</string>
+	<string id="st_rz_br_up">
+		<text>Torso class: %s -&gt; %s</text>
+	</string>
+	<string id="st_rz_br_up_now">
+		<text>Torso class: %s</text>
+	</string>
+	<string id="st_rz_br_up_add">
+		<text>Torso armor +%.2f</text>
+	</string>
+	<string id="st_rz_enemy_br">
+		<text>[%s]</text>
+	</string>
+	<string id="ui_mcm_rz_ball_enemy_br">
+		<text>Enemy class at health bar</text>
+	</string>
+	<string id="ui_mcm_rz_ball_enemy_br_desc">
+		<text>After a hit, shows the enemy's torso protection class next to the name, plus the head class if they wear a helmet.</text>
+	</string>
+	<string id="ui_mcm_rz_ball_nopen_snd">
+		<text>Non-penetration sound</text>
+	</string>
+	<string id="ui_mcm_rz_ball_nopen_snd_desc">
+		<text>When your bullet fails to penetrate an NPC's armor or helmet, you hear a dull metallic deflection.</text>
+	</string>
+	<string id="st_rz_br_up_name">
+		<text>Torso class</text>
+	</string>
+	<string id="st_rz_helmet_ruck">
+		<text>This suit has a built-in helmet, your helmet is in the backpack.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_craft">
+		<text>Crafting</text>
+	</string>
+	<string id="ui_mcm_rz_craft_title">
+		<text>Workshop crafting</text>
+	</string>
+	<string id="ui_mcm_rz_craft_craft_ui">
+		<text>Full-screen workshop</text>
+	</string>
+	<string id="ui_mcm_rz_craft_craft_ui_desc">
+		<text>On = the workshop (crafting, repair and upgrades) opens full screen with an overview of recipes, materials, parts and kits. Off = the original workshop window, in case another addon needs it.</text>
+	</string>
+</string_table>

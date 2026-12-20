@@ -1,0 +1,50 @@
+; ReZone NPC Spawns 3.0 - joby s animacemi pro smart pri_smart_monolith_stalker2 (pridava je rz_spawns.script, prior 16)
+; pozice overene na level.ai
+
+[logic@rz_pri_smart_monolith_stalker2_1]
+active = beh@rz_pri_smart_monolith_stalker2_1
+
+[beh@rz_pri_smart_monolith_stalker2_1]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 33000, roast_bred | pos:56.7,-0.811,-128.8 look:57.91,-0.466,-128.837
+pt2 = 56000, roast_kolbasa | pos:56.7,-0.811,-128.8 look:57.91,-0.466,-128.837
+pt3 = 26000, sit_ass_drink_energy | pos:56.7,-0.811,-128.8 look:57.91,-0.466,-128.837
+pt4 = 43000, roast_bred | pos:56.7,-0.811,-128.8 look:57.91,-0.466,-128.837
+pt5 = 34000, sit_ass_eat_bread | pos:56.7,-0.811,-128.8 look:57.91,-0.466,-128.837
+pt6 = 46000, roast_kolbasa | pos:56.7,-0.811,-128.8 look:57.91,-0.466,-128.837
+
+[logic@rz_pri_smart_monolith_stalker2_2]
+active = beh@rz_pri_smart_monolith_stalker2_2
+
+[beh@rz_pri_smart_monolith_stalker2_2]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 42000, use_pda | pos:51.8,-2.401,-123.9 look:54.8,-1.401,-123.9
+pt2 = 29000, fold_arms | pos:51.8,-2.401,-123.9 look:54.8,-1.401,-123.9
+pt3 = 47000, use_pda | pos:51.8,-2.401,-123.9 look:54.8,-1.401,-123.9
+pt4 = 44000, sit_korta | pos:51.8,-2.401,-123.9 look:54.8,-1.401,-123.9
+pt5 = 35000, use_pda | pos:51.8,-2.401,-123.9 look:54.8,-1.401,-123.9
+pt6 = 26000, eat_kolbasa | pos:51.8,-2.401,-123.9 look:54.8,-1.401,-123.9

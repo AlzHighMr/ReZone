@@ -1,0 +1,49 @@
+; ReZone NPC Spawns 3.0 - joby s animacemi pro smart aes2_monolith_snipers_2 (pridava je rz_spawns.script, prior 16)
+; pozice overene na level.ai
+
+[logic@rz_aes2_monolith_snipers_2_1]
+active = beh@rz_aes2_monolith_snipers_2_1
+
+[beh@rz_aes2_monolith_snipers_2_1]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 25000, eat_bread | pos:396.9,-0,161 look:399.9,1,161
+pt2 = 48000, smoking_sit | pos:396.9,-0,161 look:399.9,1,161
+pt3 = 54000, sit_korta | pos:396.9,-0,161 look:399.9,1,161
+pt4 = 21000, fold_arms | pos:396.9,-0,161 look:399.9,1,161
+pt5 = 29000, eat_kolbasa | pos:396.9,-0,161 look:399.9,1,161
+pt6 = 23000, fold_arms | pos:396.9,-0,161 look:399.9,1,161
+
+[logic@rz_aes2_monolith_snipers_2_2]
+active = beh@rz_aes2_monolith_snipers_2_2
+
+[beh@rz_aes2_monolith_snipers_2_2]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 42000, guard_chasovoy | pos:394.1,-0,162.4 look:375.146,1.5,178.702
+pt2 = 29000, fold_arms | pos:394.1,-0,162.4 look:375.146,1.5,178.702
+pt3 = 21000, binocular | pos:394.1,-0,162.4 look:375.146,1.5,178.702
+pt4 = 47000, guard | pos:394.1,-0,162.4 look:375.146,1.5,178.702
+pt5 = 23000, binocular | pos:394.1,-0,162.4 look:375.146,1.5,178.702

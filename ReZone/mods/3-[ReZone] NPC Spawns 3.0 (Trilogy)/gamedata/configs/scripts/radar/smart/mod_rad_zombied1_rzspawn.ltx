@@ -1,0 +1,15 @@
+; ReZone NPC Spawns 3.0 - zmeny oproti Anomaly (DLTX)
+![smart_terrain]
+respawn_params = respawn@rad_zombied1_rz
+
+[respawn@rad_zombied1_rz]
+spawn_zomboid_rz
+spawn_chimera_rz
+
+[spawn_zomboid_rz]
+spawn_squads = zombied_sim_squad_novice, zombied_sim_squad_advanced, zombied_sim_squad_veteran, zombied_sim_squad_mix
+spawn_num = {-bar_deactivate_radar_done} 1, 0
+
+[spawn_chimera_rz]
+spawn_squads = simulation_chimera, simulation_respawn_north_normal, simulation_respawn_north_strong
+spawn_num = {+bar_deactivate_radar_done} 1, 0

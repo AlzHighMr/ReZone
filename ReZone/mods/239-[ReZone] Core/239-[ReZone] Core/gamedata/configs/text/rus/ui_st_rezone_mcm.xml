@@ -1,0 +1,1506 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="ui_mcm_menu_rezone">
+		<text>%c[pda_green]·  ReZone</text>
+	</string>
+	<string id="ui_mcm_menu_rz_econ">
+		<text>Экономика</text>
+	</string>
+	<string id="ui_mcm_menu_rz_combat">
+		<text>Бой</text>
+	</string>
+	<string id="ui_mcm_menu_rz_world">
+		<text>Мир</text>
+	</string>
+	<string id="ui_mcm_menu_rz_other">
+		<text>Прочее</text>
+	</string>
+	<string id="ui_mcm_menu_rz_pdmg">
+		<text>Player damage</text>
+	</string>
+	<string id="ui_mcm_menu_rz_muthp">
+		<text>Mutant toughness</text>
+	</string>
+	<string id="ui_mcm_menu_rz_debug">
+		<text>Debug</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_title">
+		<text>Player damage</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_hits">
+		<text>By hit type</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_enabled">
+		<text>Enable ReZone damage system</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_enabled_desc">
+		<text>Master switch for this page.</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_preset">
+		<text>Preset</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_all">
+		<text>Overall multiplier</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_all_desc">
+		<text>Multiplies all hit types (presets don't change it).</text>
+	</string>
+	<string id="ui_mcm_rz_muthp_title">
+		<text>Mutant toughness</text>
+	</string>
+	<string id="ui_mcm_rz_muthp_enabled">
+		<text>Enable mutant toughness</text>
+	</string>
+	<string id="ui_mcm_rz_muthp_enabled_desc">
+		<text>Off = vanilla.</text>
+	</string>
+	<string id="ui_mcm_rz_muthp_all">
+		<text>All mutants</text>
+	</string>
+	<string id="ui_mcm_rz_muthp_all_desc">
+		<text>Stacks with species value.</text>
+	</string>
+	<string id="ui_mcm_rz_debug_title">
+		<text>Debug</text>
+	</string>
+	<string id="ui_mcm_rz_about">
+		<text>ReZone Core</text>
+	</string>
+	<string id="ui_mcm_rz_debug_debug">
+		<text>Debug log</text>
+	</string>
+	<string id="ui_mcm_rz_debug_debug_desc">
+		<text>Выводит, что делает ReZone. Только для тестирования.</text>
+	</string>
+	<string id="ui_mcm_rz_hit_fire_wound">
+		<text>Bullet (fire wound)</text>
+	</string>
+	<string id="ui_mcm_rz_hit_wound">
+		<text>Wound (cuts, claws)</text>
+	</string>
+	<string id="ui_mcm_rz_hit_strike">
+		<text>Strike</text>
+	</string>
+	<string id="ui_mcm_rz_hit_explosion">
+		<text>Explosion</text>
+	</string>
+	<string id="ui_mcm_rz_hit_burn">
+		<text>Burn</text>
+	</string>
+	<string id="ui_mcm_rz_hit_light_burn">
+		<text>Light burn</text>
+	</string>
+	<string id="ui_mcm_rz_hit_shock">
+		<text>Shock</text>
+	</string>
+	<string id="ui_mcm_rz_hit_chemical_burn">
+		<text>Chemical burn</text>
+	</string>
+	<string id="ui_mcm_rz_hit_radiation">
+		<text>Радиация – потеря здоровья</text>
+	</string>
+	<string id="ui_mcm_rz_hit_telepatic">
+		<text>Psy (telepathic)</text>
+	</string>
+	<string id="ui_mcm_rz_sp_dog">
+		<text>Blind dog</text>
+	</string>
+	<string id="ui_mcm_rz_sp_pseudodog">
+		<text>Pseudodog / psy dog</text>
+	</string>
+	<string id="ui_mcm_rz_sp_flesh">
+		<text>Flesh</text>
+	</string>
+	<string id="ui_mcm_rz_sp_boar">
+		<text>Boar</text>
+	</string>
+	<string id="ui_mcm_rz_sp_snork">
+		<text>Snork</text>
+	</string>
+	<string id="ui_mcm_rz_sp_tushkano">
+		<text>Tushkano</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rat">
+		<text>Rat</text>
+	</string>
+	<string id="ui_mcm_rz_sp_cat">
+		<text>Cat</text>
+	</string>
+	<string id="ui_mcm_rz_sp_zombie">
+		<text>Zombie</text>
+	</string>
+	<string id="ui_mcm_rz_sp_bloodsucker">
+		<text>Bloodsucker</text>
+	</string>
+	<string id="ui_mcm_rz_sp_psysucker">
+		<text>Psysucker</text>
+	</string>
+	<string id="ui_mcm_rz_sp_lurker">
+		<text>Lurker</text>
+	</string>
+	<string id="ui_mcm_rz_sp_fracture">
+		<text>Fracture</text>
+	</string>
+	<string id="ui_mcm_rz_sp_karlik">
+		<text>Karlik</text>
+	</string>
+	<string id="ui_mcm_rz_sp_burer">
+		<text>Burer</text>
+	</string>
+	<string id="ui_mcm_rz_sp_controller">
+		<text>Controller</text>
+	</string>
+	<string id="ui_mcm_rz_sp_poltergeist">
+		<text>Poltergeist</text>
+	</string>
+	<string id="ui_mcm_rz_sp_chimera">
+		<text>Chimera</text>
+	</string>
+	<string id="ui_mcm_rz_sp_pseudo_gigant">
+		<text>Pseudogiant</text>
+	</string>
+	<string id="ui_mcm_menu_rz_trade">
+		<text>Trade</text>
+	</string>
+	<string id="ui_mcm_rz_trade_title">
+		<text>Торговля</text>
+	</string>
+	<string id="ui_mcm_menu_rz_prices">
+		<text>Prices</text>
+	</string>
+	<string id="ui_mcm_rz_prices_title">
+		<text>Trader prices</text>
+	</string>
+	<string id="ui_mcm_rz_prices_warn">
+		<text>Warning: Configurable Item Cost Modifiers is also enabled. Disable it, otherwise prices are multiplied twice.</text>
+	</string>
+	<string id="ui_mcm_rz_prices_enabled">
+		<text>Enable price changes</text>
+	</string>
+	<string id="ui_mcm_rz_prices_enabled_desc">
+		<text>Off = prices as without the mod (or by another mod).</text>
+	</string>
+	<string id="ui_mcm_rz_prices_preset">
+		<text>Preset</text>
+	</string>
+	<string id="ui_mcm_rz_prices_preset_desc">
+		<text>Sets the sliders below. You can tweak them afterwards.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_price_default">
+		<text>Default (vanilla)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_price_arty">
+		<text>More for artefacts and mutants</text>
+	</string>
+	<string id="ui_mcm_lst_rz_price_helmets">
+		<text>Helmets and outfits by class</text>
+	</string>
+	<string id="ui_mcm_lst_rz_price_guns">
+		<text>Weapons by class</text>
+	</string>
+	<string id="ui_mcm_lst_rz_price_all">
+		<text>All of them</text>
+	</string>
+	<string id="ui_mcm_rz_price_g_arty">
+		<text>Artefacts and mutants</text>
+	</string>
+	<string id="ui_mcm_rz_price_g_items">
+		<text>Gear and consumables</text>
+	</string>
+	<string id="ui_mcm_rz_price_g_armor">
+		<text>Helmets and outfits</text>
+	</string>
+	<string id="ui_mcm_rz_price_g_weap">
+		<text>Weapons and ammo</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_arty">
+		<text>Artefacts</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_mutant_belt">
+		<text>Mutant belt trophies</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_mutant_part">
+		<text>Mutant parts</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_backpack">
+		<text>Backpacks</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_device">
+		<text>Devices (detectors, PDA…)</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_food">
+		<text>Food and drinks</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_medical">
+		<text>Medicine</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_kit">
+		<text>Kits and tools</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_misc">
+		<text>Misc and junk</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_part">
+		<text>Parts</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_upgrade">
+		<text>Upgrades</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_helmet">
+		<text>Light helmets</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_helmet_medium">
+		<text>Medium helmets</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_helmet_heavy">
+		<text>Heavy helmets</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_light">
+		<text>Light outfits</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_medium">
+		<text>Medium outfits</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_sci">
+		<text>Scientific outfits</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_heavy">
+		<text>Heavy outfits and exos</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_melee">
+		<text>Melee</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_pistol">
+		<text>Pistols</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_smg">
+		<text>SMGs</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_shotgun">
+		<text>Shotguns</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_rifle">
+		<text>Rifles</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_sniper">
+		<text>Sniper rifles</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_misc">
+		<text>Weapon attachments</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_ammo">
+		<text>Ammo</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_explosive">
+		<text>Grenades and explosives</text>
+	</string>
+	<string id="ui_mcm_menu_rz_loot">
+		<text>Loot</text>
+	</string>
+	<string id="ui_mcm_rz_loot_title">
+		<text>Loot condition from bodies</text>
+	</string>
+	<string id="ui_mcm_rz_loot_enabled">
+		<text>Enable</text>
+	</string>
+	<string id="ui_mcm_rz_loot_enabled_desc">
+		<text>Off = condition by the game (death_generic.ltx).</text>
+	</string>
+	<string id="ui_mcm_rz_loot_preset">
+		<text>Preset</text>
+	</string>
+	<string id="ui_mcm_rz_loot_preset_desc">
+		<text>Sets the sliders below, tweak them afterwards.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_loot_vanilla">
+		<text>Vanilla Anomaly</text>
+	</string>
+	<string id="ui_mcm_lst_rz_loot_trilogy">
+		<text>Лёгкая и Средняя (годные вещи)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_loot_hard">
+		<text>Тяжёлая (почти всё на детали)</text>
+	</string>
+	<string id="ui_mcm_rz_loot_weapons">
+		<text>Weapons (condition %)</text>
+	</string>
+	<string id="ui_mcm_rz_loot_outfits">
+		<text>Outfits and helmets (condition %)</text>
+	</string>
+	<string id="ui_mcm_rz_loot_ammo">
+		<text>Ammo</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_zmin">
+		<text>Zombie - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_zmax">
+		<text>Zombie - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_zmin">
+		<text>Zombie - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_zmax">
+		<text>Zombie - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_ammo_desc">
+		<text>Multiplier of ammo found on bodies. 1.0 = vanilla.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_no_special">
+		<text>No special ammo</text>
+	</string>
+	<string id="ui_mcm_rz_loot_no_special_desc">
+		<text>"_bad" ammo becomes regular. With Arti ballistics / ReZone Ballistics "_bad" are special rounds (7N22, incendiary, HP...), so this removes them from loot.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_ammo_h">
+		<text>Ammo</text>
+	</string>
+	<string id="ui_mcm_menu_rz_pop">
+		<text>Популяция</text>
+	</string>
+	<string id="ui_mcm_rz_pop_title">
+		<text>Популяция Зоны</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl">
+		<text>Ранги на начальных локациях</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_enabled">
+		<text>Без сильных сталкеров в начале</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_enabled_desc">
+		<text>Обычные сталкеры всех группировок выше выбранного ранга (ветераны и мастера в тяжёлых костюмах и экзоскелетах) не появляются на выбранных локациях - их заменяет более слабая версия той же группировки - и сильные отряды с других локаций туда не ходят. Те, что уже там, со временем уйдут. Сюжетные персонажи, торговцы и мутанты без изменений. Работает и без включённой популяции ReZone.</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_max">
+		<text>Наивысший ранг</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_max_desc">
+		<text>До какого класса могут быть обычные сталкеры на выбранных локациях.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pop_rl_max_1">
+		<text>Новичок / стажёр</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pop_rl_max_2">
+		<text>Опытный / профессионал</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pop_rl_max_3">
+		<text>Ветеран / эксперт</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_bases">
+		<text>Исключение для баз группировок</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_bases_desc">
+		<text>На базах (например, Чистое небо на Болотах) сильные бойцы остаются.</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_escape">
+		<text>Кордон</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_marsh">
+		<text>Болота</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_darkscape">
+		<text>Тёмная лощина</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_pole">
+		<text>Луг</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_garbage">
+		<text>Свалка</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_agroprom">
+		<text>Агропром</text>
+	</string>
+	<string id="ui_mcm_rz_trade_helmets">
+		<text>Шлемы</text>
+	</string>
+	<string id="ui_mcm_rz_trade_helm_no_sell">
+		<text>Торговцы не покупают шлемы</text>
+	</string>
+	<string id="ui_mcm_rz_trade_helm_no_sell_desc">
+		<text>Шлемы им не продать. Действует и без режима Играть как в GAMMA.</text>
+	</string>
+	<string id="ui_mcm_rz_trade_helm_no_buy">
+		<text>Торговцы не продают шлемы</text>
+	</string>
+	<string id="ui_mcm_rz_trade_helm_no_buy_desc">
+		<text>Шлемы пропадают из ассортимента (не удаляются, вернутся после выключения).</text>
+	</string>
+	<string id="ui_mcm_rz_stock_info">
+		<text>Запасы торговцев (-1 = без ограничений)</text>
+	</string>
+	<string id="ui_mcm_rz_stock">
+		<text>Ограничить товар торговцев</text>
+	</string>
+	<string id="ui_mcm_rz_stock_desc">
+		<text>Действует при следующем пополнении (ваниль каждые 24 ч). Не трогает спутников, снаряжение торговца и квестовые предметы.</text>
+	</string>
+	<string id="ui_mcm_rz_st_guns">
+		<text>Винтовки, ПП, дробовики</text>
+	</string>
+	<string id="ui_mcm_rz_st_pistols">
+		<text>Пистолеты</text>
+	</string>
+	<string id="ui_mcm_rz_st_melee">
+		<text>Ножи</text>
+	</string>
+	<string id="ui_mcm_rz_st_explosives">
+		<text>Гранаты и выстрелы</text>
+	</string>
+	<string id="ui_mcm_rz_st_attach">
+		<text>Обвесы (прицелы, глушители...)</text>
+	</string>
+	<string id="ui_mcm_rz_st_outfits">
+		<text>Костюмы</text>
+	</string>
+	<string id="ui_mcm_rz_st_helmets">
+		<text>Шлемы</text>
+	</string>
+	<string id="ui_mcm_rz_st_backpacks">
+		<text>Рюкзаки</text>
+	</string>
+	<string id="ui_mcm_rz_st_mags">
+		<text>Магазины</text>
+	</string>
+	<string id="ui_mcm_rz_st_food">
+		<text>Еда и напитки</text>
+	</string>
+	<string id="ui_mcm_rz_st_meds">
+		<text>Медикаменты</text>
+	</string>
+	<string id="ui_mcm_rz_st_repair">
+		<text>Ремонт и инструменты</text>
+	</string>
+	<string id="ui_mcm_rz_st_ammo">
+		<text>Патроны (% оставшихся пачек)</text>
+	</string>
+	<string id="ui_mcm_rz_st_random">
+		<text>Случайность (± % к лимиту)</text>
+	</string>
+	<string id="ui_mcm_menu_rz_ball">
+		<text>Баллистика и живучесть</text>
+	</string>
+	<string id="ui_mcm_rz_ball_title">
+		<text>ReZone баллистика и живучесть</text>
+	</string>
+	<string id="ui_mcm_rz_ball_preset">
+		<text>Пресет урона</text>
+	</string>
+	<string id="ui_mcm_rz_ball_preset_desc">
+		<text>Как считаются твои выстрелы по NPC. Лёгкая = как в Зове Припяти (по умолчанию), Средняя = NPC чуть мягче, как в Anomaly, Тяжёлая = смертельные хедшоты.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_ball_cop">
+		<text>Лёгкая (Зов Припяти)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_ball_trilogy">
+		<text>Средняя (Anomaly)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_ball_hardcore">
+		<text>Тяжёлая (Хардкор)</text>
+	</string>
+	<string id="ui_mcm_rz_ball_craft">
+		<text>Материалы и крафт патронов</text>
+	</string>
+	<string id="ui_mcm_rz_ball_parts_loot">
+		<text>Материалы для патронов (количество)</text>
+	</string>
+	<string id="ui_mcm_rz_ball_parts_loot_desc">
+		<text>Гильзы, порох и пули на трупах, в тайниках и у торговцев (0 = нет, 1 = по умолчанию).</text>
+	</string>
+	<string id="ui_mcm_rz_ball_craft_yield">
+		<text>Выход крафта патронов</text>
+	</string>
+	<string id="ui_mcm_rz_ball_craft_yield_desc">
+		<text>Сколько пачек даёт один крафт обычных патронов (особые всегда 1).</text>
+	</string>
+	<string id="ui_mcm_rz_ball_wear">
+		<text>Износ костюмов и шлемов</text>
+	</string>
+	<string id="ui_mcm_rz_ball_wear_desc">
+		<text>Сколько состояния теряет костюм или шлем при попадании (1 = ваниль, 0.33 = втрое медленнее, 0 = не теряет). Заменяет DLTX armor_degradation_reduction - удали его, иначе значения перемножатся. Действует после загрузки сохранения.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pd_cop">
+		<text>Лёгкая (Зов Припяти)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pd_normal">
+		<text>Нормальный (ваниль)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pd_trilogy">
+		<text>Средняя (Anomaly)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pd_hardcore">
+		<text>Тяжёлая (Хардкор)</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_preset_desc">
+		<text>Задаёт все типы попаданий сразу, потом можно подстроить.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_menu">
+		<text>Главное меню</text>
+	</string>
+	<string id="ui_mcm_rz_menu_title">
+		<text>Главное меню</text>
+	</string>
+	<string id="ui_mcm_rz_menu_note">
+		<text>Видео .ogm кладите в gamedata\textures\ui\rz_mm_bg\ (строчные буквы, без пробелов). Новые появятся после перезапуска игры.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_main">
+		<text>Главное</text>
+	</string>
+	<string id="ui_mcm_menu_rz_master">
+		<text>Пресет игры</text>
+	</string>
+	<string id="ui_mcm_rz_master_title">
+		<text>Пресет игры</text>
+	</string>
+	<string id="ui_mcm_rz_master">
+		<text>Пресет игры</text>
+	</string>
+	<string id="ui_mcm_rz_master_desc">
+		<text>Своё = ничего не меняется, действуют твои настройки на страницах.\n\nЛёгкая (Зов Припяти): баллистика CoP, реалистичные попадания в голову, низкий износ костюмов (0.25), оружия и деталей (0.5) и пластин (0.6), урон игроку как в CoP (пули x0.45, аномалии x0.75, радиация x0.75), мутанты бьют на 15 % слабее, NPC хуже видят тебя сквозь растительность (сталкеры 0.5, мутанты 0.15), слабее штрафы артефактов, больше сырья для патронов, скупка от 40 % состояния, артефакты в полях как в CoP, без сильных сталкеров в начале, сложность EFTH Зов Припяти. Популяция Зоны: Спокойная Зона.\n\nСредняя (Anomaly): баллистика Anomaly, пули x0.6, остальной урон игроку x0.9, мутанты бьют на 10 % слабее, износ костюмов 0.5 и пластин 0.8, оружие и детали без изменений, цены как в ванильной Anomaly, слегка ограниченные запасы торговцев, скупка от 60 % состояния, ванильные штрафы артефактов, NPC немного хуже видят тебя сквозь растительность, артефакты в полях Anomaly, без сильных сталкеров в начале, сложность EFTH Нормальная. Популяция Зоны: Живая Зона.\n\nТяжёлая (Хардкор): урон игроку, живучесть сталкеров и мутантов и урон от мутантов как в ванильной Anomaly, смертельные хедшоты, износ костюмов 0.75, пластин 1.0, быстрее износ оружия (1.3), ванильные штрафы артефактов, ограниченные запасы, скупка от 75 % состояния, мало годного лута и сырья, NPC видят тебя как в Anomaly, артефакты в полях Хардкор, сложность EFTH Хардкор. Популяция Зоны: Опасная Зона.\n\nВ любом пресете ты получаешь меньше урона, чем в ванильной Anomaly, а твои выстрелы никогда не слабее ванильных.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_master_custom">
+		<text>Своё (вручную)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_master_cop">
+		<text>Лёгкая (Зов Припяти)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_master_trilogy">
+		<text>Средняя (Anomaly)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_master_hardcore">
+		<text>Тяжёлая (Хардкор)</text>
+	</string>
+	<string id="ui_mcm_rz_master_note">
+		<text>Цены, эффекты, HUD и тайники пресет не меняет.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_fx">
+		<text>Эффекты</text>
+	</string>
+	<string id="ui_mcm_rz_fx_title">
+		<text>Экранные эффекты</text>
+	</string>
+	<string id="ui_mcm_rz_fx_rad">
+		<text>Отключить эффект радиации</text>
+	</string>
+	<string id="ui_mcm_rz_fx_rad_desc">
+		<text>Радиационные поля и радиационная аура монстров (например, полтергейст, контролёр, мутанты из радиоактивных мест).</text>
+	</string>
+	<string id="ui_mcm_rz_fx_polter">
+		<text>Отключить эффекты полтергейста</text>
+	</string>
+	<string id="ui_mcm_rz_fx_polter_desc">
+		<text>Пси-аура и эффект «сканирования», когда полтергейст тебя замечает.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_contr">
+		<text>Отключить эффекты контролёра</text>
+	</string>
+	<string id="ui_mcm_rz_fx_contr_desc">
+		<text>Пси-аура контролёра (искажение рядом с ним). Атака «туннелем» остаётся.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_psy_other">
+		<text>Отключить пси-ауру остальных</text>
+	</string>
+	<string id="ui_mcm_rz_fx_psy_other_desc">
+		<text>Бюрер, карлик и пси-собака.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_ammo_ch">
+		<text>Шанс патронов к оружию</text>
+	</string>
+	<string id="ui_mcm_rz_loot_ammo_ch_desc">
+		<text>Как часто у трупа есть патроны к оружию (1 = всегда, как в ванили, 0.5 = у половины). Количество задаёт ползунок выше.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_items">
+		<text>Предметы на трупах</text>
+	</string>
+	<string id="ui_mcm_rz_loot_med_ch">
+		<text>Медикаменты - шанс</text>
+	</string>
+	<string id="ui_mcm_rz_loot_med_ch_desc">
+		<text>Аптечки, бинты, антирад, стимуляторы, шины и другие лекарства.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_med_n">
+		<text>Медикаменты - количество</text>
+	</string>
+	<string id="ui_mcm_rz_loot_med_n_desc">
+		<text>Сколько штук, если выпадут.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_food_ch">
+		<text>Еда и питьё - шанс</text>
+	</string>
+	<string id="ui_mcm_rz_loot_food_ch_desc">
+		<text>Консервы, хлеб, вода, алкоголь, сигареты...</text>
+	</string>
+	<string id="ui_mcm_rz_loot_food_n">
+		<text>Еда и питьё - количество</text>
+	</string>
+	<string id="ui_mcm_rz_loot_food_n_desc">
+		<text>Сколько штук, если выпадут.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_gren_ch">
+		<text>Гранаты - шанс</text>
+	</string>
+	<string id="ui_mcm_rz_loot_gren_ch_desc">
+		<text>Ручные гранаты и взрывчатка.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_gren_n">
+		<text>Гранаты - количество</text>
+	</string>
+	<string id="ui_mcm_rz_loot_gren_n_desc">
+		<text>Сколько штук, если выпадут.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_oth_ch">
+		<text>Прочее - шанс</text>
+	</string>
+	<string id="ui_mcm_rz_loot_oth_ch_desc">
+		<text>Инструменты, детали, батарейки, документы, мелочи и всё остальное.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_oth_n">
+		<text>Прочее - количество</text>
+	</string>
+	<string id="ui_mcm_rz_loot_oth_n_desc">
+		<text>Сколько штук, если выпадут.</text>
+	</string>
+	<string id="ui_mcm_rz_trade_buy_cond">
+		<text>Минимальное состояние вещей на продажу (%)</text>
+	</string>
+	<string id="ui_mcm_rz_trade_buy_cond_desc">
+		<text>С какого состояния торговцы покупают оружие и снаряжение. Заменяет опцию Anomaly Геймплей > Экономика, которая в каждом сохранении сбрасывается на 0 - ReZone ставит это значение после загрузки. 0 = оставить значение сохранения.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_meds">
+		<text>Медикаменты</text>
+	</string>
+	<string id="ui_mcm_rz_meds_title">
+		<text>Ограничение медикаментов</text>
+	</string>
+	<string id="ui_mcm_rz_meds_info">
+		<text>Anomaly не даёт использовать лекарство, пока действует предыдущее с более сильным эффектом. Здесь это можно отключить без правки itms_manager.script.</text>
+	</string>
+	<string id="ui_mcm_rz_meds_no_limit">
+		<text>Отключить ограничение медикаментов</text>
+	</string>
+	<string id="ui_mcm_rz_meds_no_limit_desc">
+		<text>Лекарства, стимуляторы и наркотики можно применять в любой момент, даже если действует другое.</text>
+	</string>
+	<string id="ui_mcm_rz_meds_note">
+		<text>Остальные условия остаются: нет инструмента, анабиотик в бою, EFTH «нечего лечить». Действует сразу.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_vision">
+		<text>Зрение NPC</text>
+	</string>
+	<string id="ui_mcm_rz_vision_title">
+		<text>Зрение NPC сквозь растительность</text>
+	</string>
+	<string id="ui_mcm_rz_vision_st_free">
+		<text>Сталкеры - спокойно</text>
+	</string>
+	<string id="ui_mcm_rz_vision_st_free_desc">
+		<text>Когда сталкер о тебе не знает (патруль, лагерь). Важнее всего для скрытности.</text>
+	</string>
+	<string id="ui_mcm_rz_vision_st_danger">
+		<text>Сталкеры - в бою</text>
+	</string>
+	<string id="ui_mcm_rz_vision_st_danger_desc">
+		<text>Когда сталкер встревожен или в бою. Выше = легче скрыться от него в кустах.</text>
+	</string>
+	<string id="ui_mcm_rz_vision_mutant">
+		<text>Мутанты</text>
+	</string>
+	<string id="ui_mcm_rz_vision_mutant_desc">
+		<text>Все мутанты, включая модовых (Re:Spawn и т.п.).</text>
+	</string>
+	<string id="ui_mcm_rz_vision_note">
+		<text>Вступает в силу после загрузки сохранения.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_hit_info">
+		<text>Попадания по игроку</text>
+	</string>
+	<string id="ui_mcm_rz_fx_hitmark">
+		<text>Отключить кровавый указатель попадания</text>
+	</string>
+	<string id="ui_mcm_rz_fx_hitmark_desc">
+		<text>Пропадает кровавый указатель направления попадания. Звук, урон и эффекты крови остаются.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_aimpunch">
+		<text>Отключить рывок камеры при попадании</text>
+	</string>
+	<string id="ui_mcm_rz_fx_aimpunch_desc">
+		<text>Камера и оружие не дёргаются при попадании - отключает и рывок движка, и анимации камеры Anomaly при сильном ранении. Красная вспышка и звук боли остаются.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_hit_note">
+		<text>Индикатор направления попадания исчезнет только после загрузки сохранения.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_psi_filter">
+		<text>Пси-фильтр пси-собаки</text>
+	</string>
+	<string id="ui_mcm_rz_fx_psi_filter_desc">
+		<text>Пси-аура бюрера, карлика, полтергейста и контролёра и пси-поля (Янтарь, Радар, X-16 и другие) используют фильтр пси-собаки - размытие, шум и синеватый оттенок - вместо старого искажения. Псевдособаки получают слабую пси-ауру до 12 м с пси-голосами. Опции выше, выключающие эффекты, имеют приоритет. Выключено = эффекты как в Anomaly.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_psi_voices">
+		<text>Пси-голоса во время пси-шторма</text>
+	</string>
+	<string id="ui_mcm_rz_fx_psi_voices_desc">
+		<text>Во время пси-шторма иногда слышны пси-голоса (примерно у каждого второго вихря, не чаще раза в 25 с), затихающие за 8 с; в укрытии тише. В остальном шторм как в Anomaly.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_note">
+		<text>Вступает в силу после загрузки сохранения.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_afsp">
+		<text>Артефакты в аномалиях</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_title">
+		<text>Артефакты в аномалиях</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_enabled">
+		<text>Включить артефакты ReZone</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_enabled_desc">
+		<text>Выкл = ванильный выбор группы и шанс. Распределение полей и групп по силе действует всегда.</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_preset">
+		<text>Пресет</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_preset_desc">
+		<text>Задаёт ползунки сразу, потом их можно подстроить.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_p_vanilla">
+		<text>Ваниль</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_p_cop">
+		<text>Лёгкая (Зов Припяти)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_p_trilogy">
+		<text>Средняя (Anomaly)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_p_hardcore">
+		<text>Тяжёлая (Хардкор)</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_chance">
+		<text>Шанс артефакта</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_chance_desc">
+		<text>Множитель шанса, что при обновлении поля вырастет артефакт (1 = по сложности экономики, 0 = никогда, 2 = вдвое чаще).</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_surge">
+		<text>После выброса</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_surge_desc">
+		<text>Множитель шанса после выброса (ваниль 1.4).</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_psi">
+		<text>После пси-шторма</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_psi_desc">
+		<text>Множитель шанса после пси-шторма (ваниль 0.7).</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_rarity">
+		<text>Редкость сильных артефактов</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_rarity_desc">
+		<text>Как часто поле выбирает более слабую или сильную группу из своих.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_r_even">
+		<text>Равномерно (ваниль)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_r_cop">
+		<text>Зов Припяти — сильные редко</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_r_rare">
+		<text>Редкие — сильные лишь изредка</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_note">
+		<text>Вступает в силу после следующего выброса или пси-шторма.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_af">
+		<text>Артефакты</text>
+	</string>
+	<string id="ui_mcm_menu_rz_mutdmg">
+		<text>Сила атаки мутантов</text>
+	</string>
+	<string id="ui_mcm_rz_mutdmg_title">
+		<text>Сила атаки мутантов</text>
+	</string>
+	<string id="ui_mcm_rz_mutdmg_enabled">
+		<text>Включить силу атаки мутантов</text>
+	</string>
+	<string id="ui_mcm_rz_mutdmg_enabled_desc">
+		<text>Выкл = атаки мутантов только по Урону по игроку.</text>
+	</string>
+	<string id="ui_mcm_rz_mutdmg_all">
+		<text>Все мутанты</text>
+	</string>
+	<string id="ui_mcm_rz_mutdmg_all_desc">
+		<text>Умножается на значение вида.</text>
+	</string>
+	<string id="ui_mcm_rz_muthp_rs">
+		<text>ReSpawn Mutants — новые мутанты из мода</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_volk">
+		<text>Волк</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_gonchaya">
+		<text>Гончая</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_koyot">
+		<text>Койот</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_shepherd">
+		<text>Овчарка</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_burenka">
+		<text>Бурёнка</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_vebber">
+		<text>Веббер</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_ratking">
+		<text>Крысиный король</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_zanoza">
+		<text>Заноза</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_krisa">
+		<text>Крыса</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_tarakan">
+		<text>Таракан</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_zhaba">
+		<text>Жаба</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_komar">
+		<text>Комар</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_letalka">
+		<text>Леталка</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_strekoza">
+		<text>Стрекоза</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_pyat">
+		<text>Пять</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_duriel">
+		<text>Дуриэль</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_tark">
+		<text>Тарк</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_obrazet">
+		<text>Образец</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_predadar">
+		<text>Предадар</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_jugger">
+		<text>Джаггернаут</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_alghoul">
+		<text>Алгуль</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_vendigo">
+		<text>Вендиго</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_fur">
+		<text>Мохнач</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_title">
+		<text>Живучесть сталкеров по рангу</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_enabled">
+		<text>Включить живучесть сталкеров</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_enabled_desc">
+		<text>Выкл = ванильная Anomaly.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_all">
+		<text>Все сталкеры</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_novice">
+		<text>Новичок</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_trainee">
+		<text>Стажёр</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_experienced">
+		<text>Опытный</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_professional">
+		<text>Профессионал</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_veteran">
+		<text>Ветеран</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_expert">
+		<text>Эксперт</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_master">
+		<text>Мастер</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_legend">
+		<text>Легенда</text>
+	</string>
+	<string id="ui_mcm_menu_rz_binoc">
+		<text>Бинокль</text>
+	</string>
+	<string id="ui_mcm_rz_binoc_title">
+		<text>Обнаружение целей в бинокле</text>
+	</string>
+	<string id="ui_mcm_rz_binoc_detect">
+		<text>Обнаружение целей в бинокле</text>
+	</string>
+	<string id="ui_mcm_rz_binoc_detect_desc">
+		<text>Вкл = ваниль. Выкл = бинокль только приближает.</text>
+	</string>
+	<string id="ui_mcm_rz_binoc_note">
+		<text>Вступает в силу после загрузки сохранения.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_novice_desc">
+		<text>Сколько выдерживает новичок. 1 = ваниль, 2 = вдвое больше попаданий, 0.5 = вдвое меньше. Получает только (урон / это значение). Итог ещё умножается на «Все сталкеры».</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_trainee_desc">
+		<text>Сколько выдерживает стажёр. 1 = ваниль, 2 = вдвое больше попаданий, 0.5 = вдвое меньше. Получает только (урон / это значение). Итог ещё умножается на «Все сталкеры».</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_experienced_desc">
+		<text>Сколько выдерживает опытный сталкер. 1 = ваниль, 2 = вдвое больше попаданий, 0.5 = вдвое меньше. Получает только (урон / это значение). Итог ещё умножается на «Все сталкеры».</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_professional_desc">
+		<text>Сколько выдерживает профессионал. 1 = ваниль, 2 = вдвое больше попаданий, 0.5 = вдвое меньше. Получает только (урон / это значение). Итог ещё умножается на «Все сталкеры».</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_veteran_desc">
+		<text>Сколько выдерживает ветеран. 1 = ваниль, 2 = вдвое больше попаданий, 0.5 = вдвое меньше. Получает только (урон / это значение). Итог ещё умножается на «Все сталкеры».</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_expert_desc">
+		<text>Сколько выдерживает эксперт. 1 = ваниль, 2 = вдвое больше попаданий, 0.5 = вдвое меньше. Получает только (урон / это значение). Итог ещё умножается на «Все сталкеры».</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_master_desc">
+		<text>Сколько выдерживает мастер. 1 = ваниль, 2 = вдвое больше попаданий, 0.5 = вдвое меньше. Получает только (урон / это значение). Итог ещё умножается на «Все сталкеры».</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_legend_desc">
+		<text>Сколько выдерживает легенда. 1 = ваниль, 2 = вдвое больше попаданий, 0.5 = вдвое меньше. Получает только (урон / это значение). Итог ещё умножается на «Все сталкеры».</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_all_desc">
+		<text>Умножает все ранги сразу. Напр. Все 2 и Ветеран 1.5 = ветеран выдерживает в 3 раза больше, чем в ванили.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_pda">
+		<text>КПК</text>
+	</string>
+	<string id="ui_mcm_rz_pda_title">
+		<text>КПК - мини-карта</text>
+	</string>
+	<string id="ui_mcm_rz_pda_corpses">
+		<text>Трупы на мини-карте</text>
+	</string>
+	<string id="ui_mcm_rz_pda_corpses_desc">
+		<text>Вкл = ваниль (серые точки мёртвых). Выкл = трупы не показываются на мини-карте ни у одного КПК. Живые остаются.</text>
+	</string>
+	<string id="ui_mcm_rz_pda_note">
+		<text>Скрытие трупов вступает в силу после загрузки сохранения.</text>
+	</string>
+	<string id="ui_mcm_rz_pda_corpses_keep">
+		<text>Постоянные метки трупов</text>
+	</string>
+	<string id="ui_mcm_rz_pda_corpses_keep_desc">
+		<text>Каждый персонаж и мутант, погибший рядом, получает метку на мини-карте независимо от радиуса КПК. Метка исчезает после обыска тела. Работает только при включённых трупах на мини-карте.</text>
+	</string>
+	<string id="ui_mcm_rz_ball_dis_yield">
+		<text>Выход при разборке патронов</text>
+	</string>
+	<string id="ui_mcm_rz_ball_dis_yield_desc">
+		<text>Сколько возвращает разобранный патрон - доля именно тех предметов, из которых он крафтится в мастерской (0.5 = половина). Напр. «Дыхание дракона» вернёт дробовые патроны и огненный и звёздный порошок. Патроны без рецепта разбираются по-старому.</text>
+	</string>
+	<string id="ui_mcm_rz_ball_enabled">
+		<text>Включить баллистику ReZone</text>
+	</string>
+	<string id="ui_mcm_rz_ball_enabled_desc">
+		<text>Выключено = урон от твоих пуль считает игра, как в обычной Anomaly. Данные патронов и их особые эффекты остаются.</text>
+	</string>
+	<string id="ui_mcm_rz_trade_enabled">
+		<text>Включить настройки торговли</text>
+	</string>
+	<string id="ui_mcm_rz_trade_enabled_desc">
+		<text>Выключено = минимальное состояние скупки, запрет шлемов и ограничение запасов не действуют. Режим «Играть как в GAMMA» продолжает работать.</text>
+	</string>
+	<string id="ui_mcm_rz_vision_enabled">
+		<text>Включить изменение зрения NPC</text>
+	</string>
+	<string id="ui_mcm_rz_vision_enabled_desc">
+		<text>Выключено = зрение сталкеров и мутантов как в обычной Anomaly (исходные значения возвращаются сразу).</text>
+	</string>
+	<string id="ui_mcm_menu_rz_ranks">
+		<text>Ранги NPC</text>
+	</string>
+	<string id="ui_mcm_rz_ranks_title">
+		<text>ReZone ранги NPC</text>
+	</string>
+	<string id="ui_mcm_rz_ranks_enabled">
+		<text>Включить ранги ReZone</text>
+	</string>
+	<string id="ui_mcm_rz_ranks_enabled_desc">
+		<text>Выключено = ранги как в Anomaly (легенда 30 000).</text>
+	</string>
+	<string id="ui_mcm_rz_ranks_max_rank">
+		<text>Максимальный ранг (легенда)</text>
+	</string>
+	<string id="ui_mcm_rz_ranks_max_rank_desc">
+		<text>30 000 = Anomaly, 150 000 = по умолчанию ReZone (x5). Пороги рангов и диапазоны NPC пересчитываются от этого числа.</text>
+	</string>
+	<string id="ui_mcm_rz_ranks_note">
+		<text>Удалите отдельный мод rank150k - ReZone его заменяет.</text>
+	</string>
+	<string id="ui_mcm_rz_ball_pl_wear">
+		<text>Скорость износа пластин</text>
+	</string>
+	<string id="ui_mcm_rz_ball_pl_wear_desc">
+		<text>Множитель износа пластин (1 = по умолчанию: керамика выдерживает около 4–5 попаданий из винтовки, сталь больше 15).</text>
+	</string>
+	<string id="st_rz_plate_broken">
+		<text>Пластина разрушена: %s. Больше не защищает.</text>
+	</string>
+	<string id="st_rz_plate_one">
+		<text>Пластина уже установлена – вторая в носитель не помещается.</text>
+	</string>
+	<string id="st_rz_mech_no_tools">
+		<text>У техника нет инструментов для этого ремонта. Принесите ему: %s.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_secrets">
+		<text>Тайники</text>
+	</string>
+	<string id="ui_mcm_rz_secrets_title">
+		<text>Тайники</text>
+	</string>
+	<string id="ui_mcm_rz_secrets_enabled">
+		<text>Включить тайники ReZone</text>
+	</string>
+	<string id="ui_mcm_rz_secrets_enabled_desc">
+		<text>Выкл. = новые тайники не создаются. Уже созданные остаются.</text>
+	</string>
+	<string id="ui_mcm_rz_debug_sec_info">
+		<text>Инструмент для создания тайников</text>
+	</string>
+	<string id="ui_mcm_rz_debug_sec_cam">
+		<text>Камера для позиций тайников</text>
+	</string>
+	<string id="ui_mcm_rz_debug_sec_cam_desc">
+		<text>Свободная камера с указателем. В игре включается клавишей ниже. Enter записывает позицию готовой секцией тайника (type, level, pos, при наличии box) в gamedata\configs\cache_dbg.ltx и показывает её на экране. Нужны modded exes.</text>
+	</string>
+	<string id="ui_mcm_rz_debug_sec_key">
+		<text>Клавиша камеры</text>
+	</string>
+	<string id="ui_mcm_rz_debug_sec_key_desc">
+		<text>Включает и выключает камеру позиций тайников.</text>
+	</string>
+	<string id="ui_mcm_rz_debug_sec_note">
+		<text>Мышь обзор, WASD/QE полёт, Shift/Ctrl скорость, F указатель на поверхность, левая кнопка тянет указатель (Shift высота), стрелки и PgUp/PgDn точно, B ближайший ящик, M скрыть указатель, Enter вывести позицию, Esc выход.</text>
+	</string>
+	<string id="st_rz_sec_cam">
+		<text>Камера тайников</text>
+	</string>
+	<string id="st_rz_sec_cam_help">
+		<text>мышь обзор, WASD/QE полёт, Shift/Ctrl скорость, F на поверхность, ЛКМ тянуть (Shift = высота)\nстрелки/PgUp/PgDn точно, B ящик, Enter вывести, M указатель, Esc выход</text>
+	</string>
+	<string id="st_rz_sec_cam_noexe">
+		<text>Камере тайников нужны modded exes.</text>
+	</string>
+	<string id="st_rz_sec_cam_nobox">
+		<text>Нет ящика в пределах %d м</text>
+	</string>
+	<string id="st_rz_sec_cam_badlv">
+		<text>level_vertex_id неверный (вне AI-сетки) – для world и corpse опусти указатель на землю</text>
+	</string>
+	<string id="ui_mcm_rz_hit_radiation_desc">
+		<text>Как сильно накопленная радиация отнимает здоровье. Выше 1 потеря растёт с дозой: слабое облучение почти не мешает, высокая доза убивает быстро, как в CoP. 1 = ваниль, 0.75 = пресет Лёгкая (Зов Припяти) - радиация отнимает здоровье медленнее, 3 = очень опасно. Не меняет скорость набора радиации.</text>
+	</string>
+	<string id="ui_mcm_rz_hit_rad_gain">
+		<text>Радиация – набор</text>
+	</string>
+	<string id="ui_mcm_rz_hit_rad_gain_desc">
+		<text>Как быстро набирается радиация в радиоактивных местах и аномалиях. 1 = ваниль.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_hud">
+		<text>Индикатор радиации</text>
+	</string>
+	<string id="ui_mcm_rz_hud_title">
+		<text>Индикатор радиации</text>
+	</string>
+	<string id="ui_mcm_rz_hud_enabled">
+		<text>Показывать дозу в мЗв</text>
+	</string>
+	<string id="ui_mcm_rz_hud_enabled_desc">
+		<text>Выкл. = только иконка радиации, как в ванили. Число показывается только со счётчиком Гейгера в инвентаре.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_hunt">
+		<text>Охотники за артефактами</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_title">
+		<text>Охотники за артефактами</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_enabled">
+		<text>Включить охотников за артефактами</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_enabled_desc">
+		<text>Выкл. = никто не выходит; текущие охоты сразу заканчиваются, отряды возвращаются к своим целям.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_max_squads">
+		<text>Максимум охотничьих отрядов</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_max_squads_desc">
+		<text>Сколько отрядов выходит после одного выброса на вашей локации. Каждый идёт к другому полю.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_delay">
+		<text>Выход после выброса (игровые минуты)</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_delay_desc">
+		<text>Через сколько после конца выброса выходят охотники (случайно около этого значения).</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_radius">
+		<text>Дальность поиска отрядов (м)</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_radius_desc">
+		<text>Как далеко от аномального поля может быть отряд, чтобы пойти на охоту.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_risk">
+		<text>Смертность охоты</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_risk_desc">
+		<text>Множитель риска удара аномалии при сборе (по рангу: новичок больше всех, легенда почти нет). 0 = охотники не ранятся, 1 = по умолчанию, 3 = очень опасно.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_bolts">
+		<text>Бросание болтов</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_bolts_desc">
+		<text>Перед сбором охотники бросают 1-3 болта, аномалии на них реагируют. Болты через время исчезают.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_psi">
+		<text>Охота и после пси-шторма</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_psi_desc">
+		<text>Выкл. = охотники выходят только после выброса.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_other_levels">
+		<text>Охота на других локациях</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_other_levels_desc">
+		<text>После выброса некоторые отряды на других локациях получают артефакт по локации (на юге слабее, на севере лучше), иногда кто-то погибает.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_other_count">
+		<text>Охотников на других локациях</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_other_count_desc">
+		<text>Максимум отрядов на одной дальней локации, которые пробуют удачу после выброса.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_factions">
+		<text>Кто ходит на охоту:</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_stalker">
+		<text>Сталкеры</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_stalker_desc">
+		<text>Вольные сталкеры.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_freedom">
+		<text>Свобода</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_freedom_desc">
+		<text>Отряды Свободы.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_bandit">
+		<text>Бандиты</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_bandit_desc">
+		<text>Отряды бандитов.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_killer">
+		<text>Наёмники</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_killer_desc">
+		<text>Отряды наёмников.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_ecolog">
+		<text>Учёные</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_ecolog_desc">
+		<text>Научные отряды (экологи).</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_csky">
+		<text>Чистое Небо</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_csky_desc">
+		<text>Отряды Чистого Неба.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_dolg">
+		<text>Долг</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_dolg_desc">
+		<text>Отряды Долга.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_army">
+		<text>Военные</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_army_desc">
+		<text>Военные отряды.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_renegade">
+		<text>Ренегаты</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_renegade_desc">
+		<text>Отряды ренегатов.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_monolith">
+		<text>Монолит</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_monolith_desc">
+		<text>Отряды Монолита.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_isg">
+		<text>ISG</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_isg_desc">
+		<text>Отряды ISG.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_greh">
+		<text>Грех</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_greh_desc">
+		<text>Отряды Греха.</text>
+	</string>
+	<string id="ui_mcm_rz_ball_head_kill">
+		<text>Реалистичные попадания в голову</text>
+	</string>
+	<string id="ui_mcm_rz_ball_head_kill_desc">
+		<text>Попадание в голову, глаза или челюсть NPC без шлема убивает с одного выстрела (бандана, респиратор или противогаз не защищают). Шлемы уменьшают урон в голову по защите: научный костюм почти нет, тактический шлем примерно на треть, экзо и тяжелее наполовину и больше. Не действует на ваших компаньонов. Попадание в лицо (глаза, челюсть или лоб спереди) пробивает шлем легче, чем попадание сбоку или сзади: визор и лицевая часть защищают примерно на 60 %.</text>
+	</string>
+	<string id="ui_mcm_rz_trade_supply_step">
+		<text>Goodwill per supply level</text>
+	</string>
+	<string id="ui_mcm_rz_trade_supply_step_desc">
+		<text>How much goodwill with the trader's faction each higher supply level needs. Level 2 = 1x, level 3 = 2x, level 4 = 3x, level 5 = 4x this value (traders with fewer levels use the first steps). Applies at the next trader restock. Original Anomaly: 400 / 600 / 800 / 1000.</text>
+	</string>
+<string id="ui_mcm_rz_hunt_experimental">
+		<text>EXPERIMENTAL - may not work reliably yet. Off by default.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_wpnwear">
+		<text>Износ оружия</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_title">
+		<text>Износ оружия и деталей</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_enabled">
+		<text>Включить</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_enabled_desc">
+		<text>Выключено = оружие и детали изнашиваются как без ReZone.</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_wpn">
+		<text>Состояние оружия</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_wpn_desc">
+		<text>Насколько падает состояние оружия при каждом выстреле (1 = без изменений, 0 = состояние при стрельбе не падает).</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_parts">
+		<text>Детали (WPO)</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_parts_desc">
+		<text>Как часто при стрельбе повреждаются детали Weapon Parts Overhaul - механизм, спуск и ствол (1 = без изменений, 0 = детали от стрельбы не повреждаются). Меньший износ деталей - меньше заклиниваний.</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_nowpo">
+		<text>Weapon Parts Overhaul не установлен - ползунок Детали не действует.</text>
+	</string>
+	<string id="ui_mcm_rz_master_link">
+		<text>По сложности новой игры</text>
+	</string>
+	<string id="ui_mcm_rz_master_link_desc">
+		<text>При начале новой игры ReZone настраивается по тому, что игрок выбрал на экране выбора группировки. Сложность управляет боем, здоровьем и миром, Экономика - ценами, лутом, артефактами, сырьём для патронов и износом костюмов, оружия и пластин.</text>
+	</string>
+	<string id="ui_mcm_rz_master_link_info">
+		<text>При новой игре пресет выбирается по сложности Anomaly: Лёгкая = Лёгкая, Средняя = Средняя, Тяжёлая и Хардкор = Тяжёлая. Текущую игру это не меняет.</text>
+	</string>
+	<string id="ui_mcm_rz_master_keep">
+		<text>Сохранять ручные изменения</text>
+	</string>
+	<string id="ui_mcm_rz_master_keep_desc">
+		<text>Вкл = при смене пресета меняются только опции, которые ты не трогал вручную. Выкл = пресет перезаписывает всё.</text>
+	</string>
+	<string id="ui_mcm_rz_master_modified">
+		<text>Некоторые опции изменены вручную и отличаются от сложности. Вернуть их можно кнопкой «Восстановить по сложности» на нужной странице.</text>
+	</string>
+	<string id="ui_mcm_rz_master_reset">
+		<text>Восстановить по сложности</text>
+	</string>
+	<string id="ui_mcm_rz_master_reset_desc">
+		<text>Возвращает опции этой страницы к значениям выбранной сложности. Сохраняется по «Применить».</text>
+	</string>
+	<string id="ui_mcm_menu_rz_resist">
+		<text>Стойкость</text>
+	</string>
+	<string id="ui_mcm_menu_rz_sthp">
+		<text>Стойкость сталкеров</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_novice_min">
+		<text>Novice - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_novice_max">
+		<text>Novice - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_trainee_min">
+		<text>Trainee - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_trainee_max">
+		<text>Trainee - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_experienced_min">
+		<text>Experienced - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_experienced_max">
+		<text>Experienced - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_professional_min">
+		<text>Professional - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_professional_max">
+		<text>Professional - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_veteran_min">
+		<text>Veteran - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_veteran_max">
+		<text>Veteran - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_expert_min">
+		<text>Expert - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_expert_max">
+		<text>Expert - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_master_min">
+		<text>Master - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_master_max">
+		<text>Master - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_legend_min">
+		<text>Legend - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_legend_max">
+		<text>Legend - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_novice_min">
+		<text>Novice - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_novice_max">
+		<text>Novice - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_trainee_min">
+		<text>Trainee - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_trainee_max">
+		<text>Trainee - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_experienced_min">
+		<text>Experienced - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_experienced_max">
+		<text>Experienced - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_professional_min">
+		<text>Professional - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_professional_max">
+		<text>Professional - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_veteran_min">
+		<text>Veteran - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_veteran_max">
+		<text>Veteran - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_expert_min">
+		<text>Expert - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_expert_max">
+		<text>Expert - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_master_min">
+		<text>Master - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_master_max">
+		<text>Master - max</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_legend_min">
+		<text>Legend - min</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_legend_max">
+		<text>Legend - max</text>
+	</string>
+	<string id="st_rz_br">
+		<text>Класс защиты</text>
+	</string>
+	<string id="st_rz_br_head">
+		<text>%s, голова %s</text>
+	</string>
+	<string id="ui_mcm_rz_ball_br_info">
+		<text>Классы BR1–BR6 у костюмов, шлемов и патронов: патрон пробивает более низкий класс и никогда не пробивает более высокий, при равном классе решают точное значение и износ костюма. Износ снижает класс костюма. Броня NPC берётся из костюма и шлема, которые они носят, поэтому классы для них те же, что и для тебя. Пластина на поясе повышает класс торса на один (до своего максимума), пока её состояние не ниже 20%.</text>
+	</string>
+	<string id="ui_mcm_rz_ball_bleed">
+		<text>Броня и калибр определяют кровотечение</text>
+	</string>
+	<string id="ui_mcm_rz_ball_bleed_desc">
+		<text>Пуля, не пробившая костюм или шлем, не вызывает кровотечения (как в Зове Припяти). Пробитие кровоточит по классу патрона: дробь и пистолеты слабо, винтовочные патроны обычно, крупные калибры (BR5–BR6) сильнее.</text>
+	</string>
+	<string id="st_rz_br_drop">
+		<text>Снижение класса</text>
+	</string>
+	<string id="st_rz_br_drop_txt">
+		<text>ниже %d%% до %s</text>
+	</string>
+	<string id="st_rz_br_plated">
+		<text>%s с пластиной</text>
+	</string>
+	<string id="st_rz_br_plate">
+		<text>Пластина</text>
+	</string>
+	<string id="st_rz_br_plate_txt">
+		<text>+1 класс торса, до %s</text>
+	</string>
+	<string id="st_rz_br_plate_off">
+		<text>не действует ниже %d%%</text>
+	</string>
+	<string id="st_rz_br_up">
+		<text>Класс торса: %s -&gt; %s</text>
+	</string>
+	<string id="st_rz_br_up_now">
+		<text>Класс торса: %s</text>
+	</string>
+	<string id="st_rz_br_up_add">
+		<text>Броня торса +%.2f</text>
+	</string>
+	<string id="st_rz_enemy_br">
+		<text>[%s]</text>
+	</string>
+	<string id="ui_mcm_rz_ball_enemy_br">
+		<text>Класс врага у полоски здоровья</text>
+	</string>
+	<string id="ui_mcm_rz_ball_enemy_br_desc">
+		<text>После попадания показывает рядом с именем врага класс защиты торса, а если есть шлем, то и головы.</text>
+	</string>
+	<string id="ui_mcm_rz_ball_nopen_snd">
+		<text>Звук непробития</text>
+	</string>
+	<string id="ui_mcm_rz_ball_nopen_snd_desc">
+		<text>Когда твоя пуля не пробивает броню или шлем NPC, слышен глухой металлический рикошет.</text>
+	</string>
+	<string id="st_rz_br_up_name">
+		<text>Класс торса</text>
+	</string>
+	<string id="st_rz_helmet_ruck">
+		<text>У костюма встроенный шлем, шлем убран в рюкзак.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_craft">
+		<text>Изготовление</text>
+	</string>
+	<string id="ui_mcm_rz_craft_title">
+		<text>Изготовление в мастерской</text>
+	</string>
+	<string id="ui_mcm_rz_craft_craft_ui">
+		<text>Мастерская на весь экран</text>
+	</string>
+	<string id="ui_mcm_rz_craft_craft_ui_desc">
+		<text>Вкл = мастерская (изготовление, ремонт, улучшения) открывается на весь экран с обзором рецептов, материалов, деталей и наборов. Выкл = исходное окно мастерской, если другой аддон с ним не дружит.</text>
+	</string>
+</string_table>

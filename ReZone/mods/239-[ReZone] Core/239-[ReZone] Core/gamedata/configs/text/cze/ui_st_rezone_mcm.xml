@@ -1,0 +1,1530 @@
+<?xml version="1.0" encoding="windows-1250"?>
+<string_table>
+	<string id="ui_mcm_menu_rezone">
+		<text>%c[pda_green]·  ReZone</text>
+	</string>
+	<string id="ui_mcm_menu_rz_econ">
+		<text>Ekonomika</text>
+	</string>
+	<string id="ui_mcm_menu_rz_combat">
+		<text>Boj</text>
+	</string>
+	<string id="ui_mcm_menu_rz_world">
+		<text>Svět</text>
+	</string>
+	<string id="ui_mcm_menu_rz_other">
+		<text>Ostatní</text>
+	</string>
+	<string id="ui_mcm_menu_rz_pdmg">
+		<text>Poškození hráče</text>
+	</string>
+	<string id="ui_mcm_menu_rz_muthp">
+		<text>Odolnost mutantů</text>
+	</string>
+	<string id="ui_mcm_menu_rz_debug">
+		<text>Ladění</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_title">
+		<text>Poškození hráče</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_hits">
+		<text>Podle typu zásahu</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_enabled">
+		<text>Zapnout systém poškození ReZone</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_enabled_desc">
+		<text>Hlavní vypínač celé stránky.</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_preset">
+		<text>Předvolba</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_all">
+		<text>Celkový násobič</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_all_desc">
+		<text>Násobí všechny typy zásahu (předvolba ho nemění).</text>
+	</string>
+	<string id="ui_mcm_rz_muthp_title">
+		<text>Odolnost mutantů</text>
+	</string>
+	<string id="ui_mcm_rz_muthp_enabled">
+		<text>Zapnout odolnost mutantů</text>
+	</string>
+	<string id="ui_mcm_rz_muthp_enabled_desc">
+		<text>Vypnuto = vanilla odolnost.</text>
+	</string>
+	<string id="ui_mcm_rz_muthp_all">
+		<text>Všichni mutanti</text>
+	</string>
+	<string id="ui_mcm_rz_muthp_all_desc">
+		<text>Násobí se s hodnotou druhu.</text>
+	</string>
+	<string id="ui_mcm_rz_debug_title">
+		<text>Ladění</text>
+	</string>
+	<string id="ui_mcm_rz_about">
+		<text>ReZone Core</text>
+	</string>
+	<string id="ui_mcm_rz_debug_debug">
+		<text>Výpis do konzole</text>
+	</string>
+	<string id="ui_mcm_rz_debug_debug_desc">
+		<text>Vypisuje, co ReZone dělá. Jen pro testování.</text>
+	</string>
+	<string id="ui_mcm_rz_hit_fire_wound">
+		<text>Střelné zranění</text>
+	</string>
+	<string id="ui_mcm_rz_hit_wound">
+		<text>Zranění (sečné, drápy)</text>
+	</string>
+	<string id="ui_mcm_rz_hit_strike">
+		<text>Úder</text>
+	</string>
+	<string id="ui_mcm_rz_hit_explosion">
+		<text>Exploze</text>
+	</string>
+	<string id="ui_mcm_rz_hit_burn">
+		<text>Popálení</text>
+	</string>
+	<string id="ui_mcm_rz_hit_light_burn">
+		<text>Lehké popálení</text>
+	</string>
+	<string id="ui_mcm_rz_hit_shock">
+		<text>Elektrický šok</text>
+	</string>
+	<string id="ui_mcm_rz_hit_chemical_burn">
+		<text>Chemické popálení</text>
+	</string>
+	<string id="ui_mcm_rz_hit_radiation">
+		<text>Radiace – úbytek zdraví</text>
+	</string>
+	<string id="ui_mcm_rz_hit_telepatic">
+		<text>Psy (telepatické)</text>
+	</string>
+	<string id="ui_mcm_rz_sp_dog">
+		<text>Slepý pes</text>
+	</string>
+	<string id="ui_mcm_rz_sp_pseudodog">
+		<text>Pseudopes / psí pes</text>
+	</string>
+	<string id="ui_mcm_rz_sp_flesh">
+		<text>Flaksa</text>
+	</string>
+	<string id="ui_mcm_rz_sp_boar">
+		<text>Kanec</text>
+	</string>
+	<string id="ui_mcm_rz_sp_snork">
+		<text>Snork</text>
+	</string>
+	<string id="ui_mcm_rz_sp_tushkano">
+		<text>Tarbík</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rat">
+		<text>Krysa</text>
+	</string>
+	<string id="ui_mcm_rz_sp_cat">
+		<text>Kočkodlak</text>
+	</string>
+	<string id="ui_mcm_rz_sp_zombie">
+		<text>Zombie</text>
+	</string>
+	<string id="ui_mcm_rz_sp_bloodsucker">
+		<text>Krvesaj</text>
+	</string>
+	<string id="ui_mcm_rz_sp_psysucker">
+		<text>Psysaj</text>
+	</string>
+	<string id="ui_mcm_rz_sp_lurker">
+		<text>Čihavec</text>
+	</string>
+	<string id="ui_mcm_rz_sp_fracture">
+		<text>Zlom</text>
+	</string>
+	<string id="ui_mcm_rz_sp_karlik">
+		<text>Karlík</text>
+	</string>
+	<string id="ui_mcm_rz_sp_burer">
+		<text>Burer</text>
+	</string>
+	<string id="ui_mcm_rz_sp_controller">
+		<text>Kontrolér</text>
+	</string>
+	<string id="ui_mcm_rz_sp_poltergeist">
+		<text>Poltergeist</text>
+	</string>
+	<string id="ui_mcm_rz_sp_chimera">
+		<text>Chiméra</text>
+	</string>
+	<string id="ui_mcm_rz_sp_pseudo_gigant">
+		<text>Pseudogigant</text>
+	</string>
+	<string id="ui_mcm_menu_rz_trade">
+		<text>Obchod</text>
+	</string>
+	<string id="ui_mcm_rz_trade_title">
+		<text>Obchod</text>
+	</string>
+	<string id="ui_mcm_menu_rz_prices">
+		<text>Ceny</text>
+	</string>
+	<string id="ui_mcm_rz_prices_title">
+		<text>Ceny u obchodníků</text>
+	</string>
+	<string id="ui_mcm_rz_prices_warn">
+		<text>Pozor: je zapnutý i mod Configurable Item Cost Modifiers. Vypni ho, jinak se ceny násobí dvakrát.</text>
+	</string>
+	<string id="ui_mcm_rz_prices_enabled">
+		<text>Zapnout úpravu cen</text>
+	</string>
+	<string id="ui_mcm_rz_prices_enabled_desc">
+		<text>Vypnuto = ceny jako bez modu (nebo podle jiného modu).</text>
+	</string>
+	<string id="ui_mcm_rz_prices_preset">
+		<text>Předvolba</text>
+	</string>
+	<string id="ui_mcm_rz_prices_preset_desc">
+		<text>Nastaví posuvníky níž. Pak je můžeš dál upravit.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_price_default">
+		<text>Výchozí (vanilla)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_price_arty">
+		<text>Víc za artefakty a mutanty</text>
+	</string>
+	<string id="ui_mcm_lst_rz_price_helmets">
+		<text>Helmy a armory podle třídy</text>
+	</string>
+	<string id="ui_mcm_lst_rz_price_guns">
+		<text>Zbraně podle třídy</text>
+	</string>
+	<string id="ui_mcm_lst_rz_price_all">
+		<text>Všechno dohromady</text>
+	</string>
+	<string id="ui_mcm_rz_price_g_arty">
+		<text>Artefakty a mutanti</text>
+	</string>
+	<string id="ui_mcm_rz_price_g_items">
+		<text>Vybavení a spotřební</text>
+	</string>
+	<string id="ui_mcm_rz_price_g_armor">
+		<text>Helmy a armory</text>
+	</string>
+	<string id="ui_mcm_rz_price_g_weap">
+		<text>Zbraně a munice</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_arty">
+		<text>Artefakty</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_mutant_belt">
+		<text>Mutantí trofeje na opasek</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_mutant_part">
+		<text>Části mutantů</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_backpack">
+		<text>Batohy</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_device">
+		<text>Přístroje (detektory, PDA…)</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_food">
+		<text>Jídlo a pití</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_medical">
+		<text>Léky</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_kit">
+		<text>Sady a nářadí</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_misc">
+		<text>Ostatní a harampádí</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_part">
+		<text>Díly</text>
+	</string>
+	<string id="ui_mcm_rz_price_i_upgrade">
+		<text>Vylepšení</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_helmet">
+		<text>Lehké helmy</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_helmet_medium">
+		<text>Střední helmy</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_helmet_heavy">
+		<text>Těžké helmy</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_light">
+		<text>Lehké armory</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_medium">
+		<text>Střední armory</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_sci">
+		<text>Vědecké armory</text>
+	</string>
+	<string id="ui_mcm_rz_price_o_heavy">
+		<text>Těžké armory a exo</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_melee">
+		<text>Nože</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_pistol">
+		<text>Pistole</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_smg">
+		<text>Samopaly</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_shotgun">
+		<text>Brokovnice</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_rifle">
+		<text>Pušky</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_sniper">
+		<text>Odstřelovačky</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_misc">
+		<text>Doplňky zbraní</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_ammo">
+		<text>Munice</text>
+	</string>
+	<string id="ui_mcm_rz_price_w_explosive">
+		<text>Granáty a výbušniny</text>
+	</string>
+	<string id="ui_mcm_menu_rz_loot">
+		<text>Kořist</text>
+	</string>
+	<string id="ui_mcm_rz_loot_title">
+		<text>Stav kořisti z mrtvol</text>
+	</string>
+	<string id="ui_mcm_rz_loot_enabled">
+		<text>Zapnout</text>
+	</string>
+	<string id="ui_mcm_rz_loot_enabled_desc">
+		<text>Vypnuto = stav podle hry (death_generic.ltx).</text>
+	</string>
+	<string id="ui_mcm_rz_loot_preset">
+		<text>Předvolba</text>
+	</string>
+	<string id="ui_mcm_rz_loot_preset_desc">
+		<text>Nastaví posuvníky níž, pak je můžeš dál upravit.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_loot_vanilla">
+		<text>Vanilla Anomaly</text>
+	</string>
+	<string id="ui_mcm_lst_rz_loot_trilogy">
+		<text>Lehká a střední (použitelné věci)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_loot_hard">
+		<text>Těžká (skoro vše na díly)</text>
+	</string>
+	<string id="ui_mcm_rz_loot_weapons">
+		<text>Zbraně (stav v %)</text>
+	</string>
+	<string id="ui_mcm_rz_loot_outfits">
+		<text>Armory a helmy (stav v %)</text>
+	</string>
+	<string id="ui_mcm_rz_loot_ammo">
+		<text>Munice</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_zmin">
+		<text>Zombie – nejméně</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_zmax">
+		<text>Zombie – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_zmin">
+		<text>Zombie – nejméně</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_zmax">
+		<text>Zombie – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_ammo_desc">
+		<text>Násobič munice, kterou najdeš u mrtvých. 1.0 = vanilla.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_no_special">
+		<text>Bez speciální munice</text>
+	</string>
+	<string id="ui_mcm_rz_loot_no_special_desc">
+		<text>Munice „_bad“ se změní na běžnou. S Arti balistikou / ReZone Ballistics jsou „_bad“ speciální náboje (7N22, zápalná, HP…), takže je tímhle z kořisti vyřadíš.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_ammo_h">
+		<text>Munice</text>
+	</string>
+	<string id="ui_mcm_menu_rz_pop">
+		<text>Hodnosti na začátku</text>
+	</string>
+	<string id="ui_mcm_rz_pop_title">
+		<text>Hodnosti na začátku hry</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl">
+		<text>Hodnosti na začátečních úrovních</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_enabled">
+		<text>Bez silných stalkerů na začátku</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_enabled_desc">
+		<text>Generičtí stalkeři všech frakcí nad zvolenou hodností (veteráni a mistři v těžkých oblecích a exoskeletech) se na vybraných úrovních nespawnují – nahradí je slabší verze stejné frakce – a silné skupiny z jiných úrovní tam nechodí. Ty, co už tam jsou, časem odejdou. Příběhové postavy, obchodníci a mutanti beze změny. Funguje i bez zapnuté populace ReZone.</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_max">
+		<text>Nejvyšší hodnost</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_max_desc">
+		<text>Do jaké třídy mohou být generičtí stalkeři na vybraných úrovních.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pop_rl_max_1">
+		<text>Nováček / začátečník</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pop_rl_max_2">
+		<text>Zkušený / profesionál</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pop_rl_max_3">
+		<text>Veterán / expert</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_bases">
+		<text>Výjimka pro základny frakcí</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_bases_desc">
+		<text>Na základnách (např. Jasná obloha v Bažinách) zůstanou i silní členové.</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_escape">
+		<text>Kordon</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_marsh">
+		<text>Bažiny</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_darkscape">
+		<text>Darkscape</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_pole">
+		<text>Louka (Meadow)</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_garbage">
+		<text>Smetiště</text>
+	</string>
+	<string id="ui_mcm_rz_pop_rl_agroprom">
+		<text>Agroprom</text>
+	</string>
+	<string id="ui_mcm_rz_trade_helmets">
+		<text>Helmy</text>
+	</string>
+	<string id="ui_mcm_rz_trade_helm_no_sell">
+		<text>Obchodníci nekupují helmy</text>
+	</string>
+	<string id="ui_mcm_rz_trade_helm_no_sell_desc">
+		<text>Helmy jim neprodáš. Platí i bez režimu Hrát jako GAMMA.</text>
+	</string>
+	<string id="ui_mcm_rz_trade_helm_no_buy">
+		<text>Obchodníci neprodávají helmy</text>
+	</string>
+	<string id="ui_mcm_rz_trade_helm_no_buy_desc">
+		<text>Helmy zmizí z jejich nabídky (nemažou se, po vypnutí jsou zpět).</text>
+	</string>
+	<string id="ui_mcm_rz_stock_info">
+		<text>Zásoby obchodníků (-1 = bez omezení)</text>
+	</string>
+	<string id="ui_mcm_rz_stock">
+		<text>Omezit zásoby obchodníků</text>
+	</string>
+	<string id="ui_mcm_rz_stock_desc">
+		<text>Projeví se při příštím doplnění zásob (vanilla každých 24 h). Nesahá na společníky, na to, co má obchodník na sobě, ani na úkolové předměty.</text>
+	</string>
+	<string id="ui_mcm_rz_st_guns">
+		<text>Pušky, samopaly, brokovnice</text>
+	</string>
+	<string id="ui_mcm_rz_st_snipers">
+		<text>Odstřelovačky</text>
+	</string>
+	<string id="ui_mcm_rz_st_pistols">
+		<text>Pistole</text>
+	</string>
+	<string id="ui_mcm_rz_st_melee">
+		<text>Nože</text>
+	</string>
+	<string id="ui_mcm_rz_st_explosives">
+		<text>Granáty a náboje do granátometů</text>
+	</string>
+	<string id="ui_mcm_rz_st_attach">
+		<text>Doplňky zbraní (optika, tlumiče...)</text>
+	</string>
+	<string id="ui_mcm_rz_st_outfits">
+		<text>Obleky</text>
+	</string>
+	<string id="ui_mcm_rz_st_helmets">
+		<text>Helmy</text>
+	</string>
+	<string id="ui_mcm_rz_st_backpacks">
+		<text>Batohy</text>
+	</string>
+	<string id="ui_mcm_rz_st_mags">
+		<text>Zásobníky</text>
+	</string>
+	<string id="ui_mcm_rz_st_food">
+		<text>Jídlo a pití</text>
+	</string>
+	<string id="ui_mcm_rz_st_meds">
+		<text>Léky</text>
+	</string>
+	<string id="ui_mcm_rz_st_repair">
+		<text>Opravy a nářadí</text>
+	</string>
+	<string id="ui_mcm_rz_st_ammo">
+		<text>Munice (% krabic, které zůstanou)</text>
+	</string>
+	<string id="ui_mcm_rz_st_random">
+		<text>Náhoda (± % k limitu)</text>
+	</string>
+	<string id="ui_mcm_menu_rz_ball">
+		<text>Balistika a odolnost</text>
+	</string>
+	<string id="ui_mcm_rz_ball_title">
+		<text>ReZone balistika a odolnost</text>
+	</string>
+	<string id="ui_mcm_rz_ball_preset">
+		<text>Předvolba poškození</text>
+	</string>
+	<string id="ui_mcm_rz_ball_preset_desc">
+		<text>Jak se počítají tvoje střely do NPC. Lehká = jako Call of Pripyat (výchozí), Střední = o kousek měkčí NPC jako v Anomaly, Těžká = smrtící zásahy do hlavy.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_ball_cop">
+		<text>Lehká (Call of Pripyat)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_ball_trilogy">
+		<text>Střední (Anomaly)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_ball_hardcore">
+		<text>Těžká (Hardcore)</text>
+	</string>
+	<string id="ui_mcm_rz_ball_craft">
+		<text>Suroviny a výroba munice</text>
+	</string>
+	<string id="ui_mcm_rz_ball_parts_loot">
+		<text>Suroviny na munici (množství)</text>
+	</string>
+	<string id="ui_mcm_rz_ball_parts_loot_desc">
+		<text>Nábojnice, prach a střely na mrtvolách, ve skrýších a u obchodníků (0 = nic, 1 = výchozí).</text>
+	</string>
+	<string id="ui_mcm_rz_ball_craft_yield">
+		<text>Výnos výroby munice</text>
+	</string>
+	<string id="ui_mcm_rz_ball_craft_yield_desc">
+		<text>Kolik krabic dá jedna výroba běžné munice (zvláštní munice vždy 1).</text>
+	</string>
+	<string id="ui_mcm_rz_ball_wear">
+		<text>Opotřebení obleků a helem</text>
+	</string>
+	<string id="ui_mcm_rz_ball_wear_desc">
+		<text>Kolik stavu ztratí oblek nebo helma při zásahu (1 = vanilla, 0.33 = třikrát pomaleji, 0 = vůbec). Nahrazuje DLTX armor_degradation_reduction – ten smaž, jinak se to násobí. Projeví se po načtení hry.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pd_cop">
+		<text>Lehká (Call of Pripyat)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pd_normal">
+		<text>Normální (vanilla)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pd_trilogy">
+		<text>Střední (Anomaly)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_pd_hardcore">
+		<text>Těžká (Hardcore)</text>
+	</string>
+	<string id="ui_mcm_rz_pdmg_preset_desc">
+		<text>Nastaví všechny typy zásahu najednou, pak je můžeš doladit.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_menu">
+		<text>Hlavní menu</text>
+	</string>
+	<string id="ui_mcm_rz_menu_title">
+		<text>Hlavní menu</text>
+	</string>
+	<string id="ui_mcm_rz_menu_note">
+		<text>Videa .ogm dej do gamedata\textures\ui\rz_mm_bg\ (malá písmena, bez mezer). Nová se objeví po restartu hry.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_main">
+		<text>Hlavní</text>
+	</string>
+	<string id="ui_mcm_menu_rz_master">
+		<text>Předvolba hry</text>
+	</string>
+	<string id="ui_mcm_rz_master_title">
+		<text>Předvolba hry</text>
+	</string>
+	<string id="ui_mcm_rz_master">
+		<text>Předvolba hry</text>
+	</string>
+	<string id="ui_mcm_rz_master_desc">
+		<text>Vlastní = nic se nemění, platí tvoje nastavení na jednotlivých stránkách.\n\nLehká (Call of Pripyat): balistika CoP, realistické zásahy do hlavy, nízké opotřebení obleků (0.25), zbraní a součástek (0.5) i plátů (0.6), poškození hráče CoP (kulky x0.4, anomálie x0.75, radiace x0.75), mutanti zraňují o 15 % méně, NPC tě hůř vidí přes vegetaci (stalkeři 0.5, mutanti 0.15), slabší postih artefaktů, víc surovin na munici, výkup od 40 % stavu, artefakty v polích jako v CoP, bez silných stalkerů na začátku, EFTH obtížnost Call of Pripyat. Populace Zóny: Klidná zóna.\n\nStřední (Anomaly): balistika Anomaly, kulky x0.6, ostatní poškození hráče x0.9, mutanti zraňují o 10 % méně, opotřebení obleků 0.5 a plátů 0.8, zbraně a součástky beze změny, ceny jako vanilla Anomaly, mírně omezené zásoby obchodníků, výkup od 60 % stavu, postih artefaktů vanilla, NPC tě o něco hůř vidí přes vegetaci, artefakty v polích Anomaly, bez silných stalkerů na začátku, EFTH obtížnost Normální. Populace Zóny: Živá zóna.\n\nTěžká (Hardcore): poškození hráče, odolnost stalkerů a mutantů i zranění od mutantů jako ve vanille Anomaly, smrtící zásahy do hlavy, opotřebení obleků 0.75, plátů 1.0, rychlejší opotřebení zbraní (1.3), postih artefaktů vanilla, omezené zásoby, výkup od 75 % stavu, málo použitelné kořisti a surovin, NPC tě vidí jako v Anomaly, artefakty v polích Hardcore, EFTH obtížnost Hardcore. Populace Zóny: Nebezpečná zóna.\n\nVe všech předvolbách vydržíš víc než ve vanille Anomaly a tvoje střely nikdy nezraňují méně než ve vanille.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_master_custom">
+		<text>Vlastní (ruční nastavení)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_master_cop">
+		<text>Lehká (Call of Pripyat)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_master_trilogy">
+		<text>Střední (Anomaly)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_master_hardcore">
+		<text>Těžká (Hardcore)</text>
+	</string>
+	<string id="ui_mcm_rz_master_note">
+		<text>Ceny, efekty, HUD a skrýše předvolba nemění.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_fx">
+		<text>Efekty</text>
+	</string>
+	<string id="ui_mcm_rz_fx_title">
+		<text>Obrazové efekty</text>
+	</string>
+	<string id="ui_mcm_rz_fx_rad">
+		<text>Vypnout efekt radiace</text>
+	</string>
+	<string id="ui_mcm_rz_fx_rad_desc">
+		<text>Radiační pole a radiační aura monster (např. poltergeist, controller, mutanti z radioaktivních míst).</text>
+	</string>
+	<string id="ui_mcm_rz_fx_polter">
+		<text>Vypnout efekty poltergeista</text>
+	</string>
+	<string id="ui_mcm_rz_fx_polter_desc">
+		<text>Psí aura a efekt „skenování“, když tě poltergeist zaměřuje.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_contr">
+		<text>Vypnout efekty controllera</text>
+	</string>
+	<string id="ui_mcm_rz_fx_contr_desc">
+		<text>Psí aura controllera (zkreslení obrazu v jeho blízkosti). Útok „tunelem“ zůstává.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_psy_other">
+		<text>Vypnout psí auru ostatních</text>
+	</string>
+	<string id="ui_mcm_rz_fx_psy_other_desc">
+		<text>Burer, karlík a psí pes.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_ammo_ch">
+		<text>Šance na munici u zbraně</text>
+	</string>
+	<string id="ui_mcm_rz_loot_ammo_ch_desc">
+		<text>Jak často mrtvola má k zbrani i munici (1 = vždy jako ve vanille, 0.5 = u poloviny mrtvol). Množství určuje posuvník nad tím.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_items">
+		<text>Věci z mrtvol</text>
+	</string>
+	<string id="ui_mcm_rz_loot_med_ch">
+		<text>Léky – šance</text>
+	</string>
+	<string id="ui_mcm_rz_loot_med_ch_desc">
+		<text>Lékárničky, obvazy, antirad, stimulanty, dlahy a další léky.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_med_n">
+		<text>Léky – počet</text>
+	</string>
+	<string id="ui_mcm_rz_loot_med_n_desc">
+		<text>Kolik kusů najednou, když padnou.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_food_ch">
+		<text>Jídlo a pití – šance</text>
+	</string>
+	<string id="ui_mcm_rz_loot_food_ch_desc">
+		<text>Konzervy, chleba, voda, alkohol, cigarety…</text>
+	</string>
+	<string id="ui_mcm_rz_loot_food_n">
+		<text>Jídlo a pití – počet</text>
+	</string>
+	<string id="ui_mcm_rz_loot_food_n_desc">
+		<text>Kolik kusů najednou, když padnou.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_gren_ch">
+		<text>Granáty – šance</text>
+	</string>
+	<string id="ui_mcm_rz_loot_gren_ch_desc">
+		<text>Ruční granáty a výbušniny.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_gren_n">
+		<text>Granáty – počet</text>
+	</string>
+	<string id="ui_mcm_rz_loot_gren_n_desc">
+		<text>Kolik kusů najednou, když padnou.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_oth_ch">
+		<text>Ostatní – šance</text>
+	</string>
+	<string id="ui_mcm_rz_loot_oth_ch_desc">
+		<text>Nářadí, součástky, baterie, dokumenty, drobnosti a vše ostatní.</text>
+	</string>
+	<string id="ui_mcm_rz_loot_oth_n">
+		<text>Ostatní – počet</text>
+	</string>
+	<string id="ui_mcm_rz_loot_oth_n_desc">
+		<text>Kolik kusů najednou, když padnou.</text>
+	</string>
+	<string id="ui_mcm_rz_trade_buy_cond">
+		<text>Minimální stav věcí k prodeji (%)</text>
+	</string>
+	<string id="ui_mcm_rz_trade_buy_cond_desc">
+		<text>Od jakého stavu obchodníci vykoupí zbraně a výstroj. Nahrazuje volbu Anomaly Gameplay › Ekonomika › Minimální stav položek na prodej, která se v každém savu resetuje na 0 – ReZone ji po načtení savu nastaví na tuhle hodnotu. 0 = nechat hodnotu ze savu.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_meds">
+		<text>Léky a drogy</text>
+	</string>
+	<string id="ui_mcm_rz_meds_title">
+		<text>Limit léků a drog</text>
+	</string>
+	<string id="ui_mcm_rz_meds_info">
+		<text>Anomaly nedovolí použít lék nebo drogu, dokud působí předchozí se silnějším účinkem (hláška „…má silnější účinek“). Tady se to dá vypnout bez úpravy itms_manager.script.</text>
+	</string>
+	<string id="ui_mcm_rz_meds_no_limit">
+		<text>Vypnout limit léků a drog</text>
+	</string>
+	<string id="ui_mcm_rz_meds_no_limit_desc">
+		<text>Léky, stimulanty a drogy jdou použít kdykoli, i když ještě působí jiný.</text>
+	</string>
+	<string id="ui_mcm_rz_meds_note">
+		<text>Ostatní podmínky zůstávají: chybějící nástroj, anabiotikum v boji, EFTH „není co ošetřit“. Platí hned.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_vision">
+		<text>Zrak NPC</text>
+	</string>
+	<string id="ui_mcm_rz_vision_title">
+		<text>Zrak NPC přes vegetaci</text>
+	</string>
+	<string id="ui_mcm_rz_vision_st_free">
+		<text>Stalkeři – v klidu</text>
+	</string>
+	<string id="ui_mcm_rz_vision_st_free_desc">
+		<text>Když o tobě stalker neví (hlídka, tábor). Tady má vegetace největší smysl pro plížení.</text>
+	</string>
+	<string id="ui_mcm_rz_vision_st_danger">
+		<text>Stalkeři – v boji</text>
+	</string>
+	<string id="ui_mcm_rz_vision_st_danger_desc">
+		<text>Když je stalker v poplachu nebo bojuje. Vyšší hodnota = snáz se mu ztratíš v křoví.</text>
+	</string>
+	<string id="ui_mcm_rz_vision_mutant">
+		<text>Mutanti</text>
+	</string>
+	<string id="ui_mcm_rz_vision_mutant_desc">
+		<text>Všichni mutanti, i z modů (Re:Spawn apod.).</text>
+	</string>
+	<string id="ui_mcm_rz_vision_note">
+		<text>Projeví se po načtení uložené hry.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_hit_info">
+		<text>Zásahy hráče</text>
+	</string>
+	<string id="ui_mcm_rz_fx_hitmark">
+		<text>Vypnout krvavou směrovku zásahu</text>
+	</string>
+	<string id="ui_mcm_rz_fx_hitmark_desc">
+		<text>Zmizí krvavý ukazatel směru zásahu na obrazovce. Zvuk zásahu, poškození i krvavé efekty zůstanou.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_aimpunch">
+		<text>Vypnout cuknutí kamery při zásahu</text>
+	</string>
+	<string id="ui_mcm_rz_fx_aimpunch_desc">
+		<text>Kamera a zbraň sebou při zásahu necuknou – vypne cuknutí z enginu i animace kamery Anomaly při větším zranění. Červený záblesk a zvuk bolesti zůstanou.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_hit_note">
+		<text>Směrovka zásahu zmizí až po načtení uložené hry.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_psi_filter">
+		<text>Psi filtr psího psa</text>
+	</string>
+	<string id="ui_mcm_rz_fx_psi_filter_desc">
+		<text>Psi aura bureru, karlíka, poltergeista a kontroléru a psi pole (Jantar, Radar, X-16 a další) mají filtr psího psa – rozmazání, šum a modravý nádech – místo starého zkreslení. Pseudopsi mají slabou psi auru do 12 m s psi hlasy. Volby výš, které efekty vypínají, mají přednost. Vypnuto = efekty jako v Anomaly.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_psi_voices">
+		<text>Psi hlasy při psi bouři</text>
+	</string>
+	<string id="ui_mcm_rz_fx_psi_voices_desc">
+		<text>Během psi bouře občas zazní psi hlasy (zhruba u každého druhého víru, nejvýš jednou za 25 s), které za 8 s doznějí; v úkrytu tišeji. Bouře jinak zůstává jako v Anomaly.</text>
+	</string>
+	<string id="ui_mcm_rz_fx_note">
+		<text>Projeví se po načtení uložené hry.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_afsp">
+		<text>Artefakty v anomáliích</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_title">
+		<text>Artefakty v anomáliích</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_enabled">
+		<text>Zapnout artefakty ReZone</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_enabled_desc">
+		<text>Vypnuto = vanilla Anomaly výběr skupiny a šance. Rozdělení polí a skupin podle síly platí vždy.</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_preset">
+		<text>Předvolba</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_preset_desc">
+		<text>Nastaví posuvníky najednou, pak si je můžeš doladit.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_p_vanilla">
+		<text>Vanilla</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_p_cop">
+		<text>Lehká (Call of Pripyat)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_p_trilogy">
+		<text>Střední (Anomaly)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_p_hardcore">
+		<text>Těžká (Hardcore)</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_chance">
+		<text>Šance na artefakt</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_chance_desc">
+		<text>Násobič šance, že při obnově pole artefakt vyroste (1 = podle obtížnosti ekonomiky, 0 = nikdy, 2 = dvakrát častěji).</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_surge">
+		<text>Po emisi</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_surge_desc">
+		<text>Násobič šance po emisi (vanilla 1.4).</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_psi">
+		<text>Po psí bouři</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_psi_desc">
+		<text>Násobič šance po psí bouři (vanilla 0.7).</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_rarity">
+		<text>Vzácnost silných artefaktů</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_rarity_desc">
+		<text>Jak často pole vybere slabší nebo silnější skupinu, kterou nabízí.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_r_even">
+		<text>Rovnoměrně (vanilla)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_r_cop">
+		<text>Call of Pripyat – silné vzácně</text>
+	</string>
+	<string id="ui_mcm_lst_rz_afsp_r_rare">
+		<text>Vzácné – silné jen výjimečně</text>
+	</string>
+	<string id="ui_mcm_rz_afsp_note">
+		<text>Projeví se po další emisi nebo psí bouři.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_af">
+		<text>Artefakty</text>
+	</string>
+	<string id="ui_mcm_menu_rz_mutdmg">
+		<text>Síla útoku mutantů</text>
+	</string>
+	<string id="ui_mcm_rz_mutdmg_title">
+		<text>Síla útoku mutantů</text>
+	</string>
+	<string id="ui_mcm_rz_mutdmg_enabled">
+		<text>Zapnout sílu útoku mutantů</text>
+	</string>
+	<string id="ui_mcm_rz_mutdmg_enabled_desc">
+		<text>Vypnuto = útoky mutantů podle Poškození hráče.</text>
+	</string>
+	<string id="ui_mcm_rz_mutdmg_all">
+		<text>Všichni mutanti</text>
+	</string>
+	<string id="ui_mcm_rz_mutdmg_all_desc">
+		<text>Násobí se s hodnotou druhu.</text>
+	</string>
+	<string id="ui_mcm_rz_muthp_rs">
+		<text>ReSpawn Mutants – noví mutanti z modu</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_volk">
+		<text>Vlk</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_gonchaya">
+		<text>Gončaja (lovecký pes)</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_koyot">
+		<text>Kojot</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_shepherd">
+		<text>Pastevecký pes</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_burenka">
+		<text>Burenka</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_vebber">
+		<text>Vebber</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_ratking">
+		<text>Krysí král</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_zanoza">
+		<text>Zanoza</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_krisa">
+		<text>Obří krysa</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_tarakan">
+		<text>Šváb</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_zhaba">
+		<text>Žába</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_komar">
+		<text>Komár</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_letalka">
+		<text>Letalka</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_strekoza">
+		<text>Vážka</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_pyat">
+		<text>Pjať</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_duriel">
+		<text>Duriel</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_tark">
+		<text>Tark</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_obrazet">
+		<text>Obrazec</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_predadar">
+		<text>Predadar</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_jugger">
+		<text>Juggernaut</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_alghoul">
+		<text>Alghúl</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_vendigo">
+		<text>Wendigo</text>
+	</string>
+	<string id="ui_mcm_rz_sp_rs_fur">
+		<text>Chlupáč (obr)</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_title">
+		<text>Odolnost stalkerů podle hodnosti</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_enabled">
+		<text>Zapnout odolnost stalkerů</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_enabled_desc">
+		<text>Vypnuto = vanilla Anomaly.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_all">
+		<text>Všichni stalkeři</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_novice">
+		<text>Nováček</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_trainee">
+		<text>Učeň</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_experienced">
+		<text>Zkušený</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_professional">
+		<text>Profesionál</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_veteran">
+		<text>Veterán</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_expert">
+		<text>Expert</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_master">
+		<text>Mistr</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_legend">
+		<text>Legenda</text>
+	</string>
+	<string id="ui_mcm_menu_rz_binoc">
+		<text>Dalekohled</text>
+	</string>
+	<string id="ui_mcm_rz_binoc_title">
+		<text>Detekce cílů v dalekohledu</text>
+	</string>
+	<string id="ui_mcm_rz_binoc_detect">
+		<text>Detekce cílů v dalekohledu</text>
+	</string>
+	<string id="ui_mcm_rz_binoc_detect_desc">
+		<text>Zapnuto = vanilla. Vypnuto = dalekohled jen přibližuje.</text>
+	</string>
+	<string id="ui_mcm_rz_binoc_note">
+		<text>Projeví se po načtení uložené hry.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_novice_desc">
+		<text>Kolik vydrží nováček. 1 = vanilla, 2 = dvakrát víc zásahů, 0.5 = polovina. Dostane jen (poškození / tato hodnota). Celkem se ještě násobí volbou Všichni stalkeři.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_trainee_desc">
+		<text>Kolik vydrží učeň. 1 = vanilla, 2 = dvakrát víc zásahů, 0.5 = polovina. Dostane jen (poškození / tato hodnota). Celkem se ještě násobí volbou Všichni stalkeři.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_experienced_desc">
+		<text>Kolik vydrží zkušený stalker. 1 = vanilla, 2 = dvakrát víc zásahů, 0.5 = polovina. Dostane jen (poškození / tato hodnota). Celkem se ještě násobí volbou Všichni stalkeři.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_professional_desc">
+		<text>Kolik vydrží profesionál. 1 = vanilla, 2 = dvakrát víc zásahů, 0.5 = polovina. Dostane jen (poškození / tato hodnota). Celkem se ještě násobí volbou Všichni stalkeři.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_veteran_desc">
+		<text>Kolik vydrží veterán. 1 = vanilla, 2 = dvakrát víc zásahů, 0.5 = polovina. Dostane jen (poškození / tato hodnota). Celkem se ještě násobí volbou Všichni stalkeři.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_expert_desc">
+		<text>Kolik vydrží expert. 1 = vanilla, 2 = dvakrát víc zásahů, 0.5 = polovina. Dostane jen (poškození / tato hodnota). Celkem se ještě násobí volbou Všichni stalkeři.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_master_desc">
+		<text>Kolik vydrží mistr. 1 = vanilla, 2 = dvakrát víc zásahů, 0.5 = polovina. Dostane jen (poškození / tato hodnota). Celkem se ještě násobí volbou Všichni stalkeři.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_legend_desc">
+		<text>Kolik vydrží legenda. 1 = vanilla, 2 = dvakrát víc zásahů, 0.5 = polovina. Dostane jen (poškození / tato hodnota). Celkem se ještě násobí volbou Všichni stalkeři.</text>
+	</string>
+	<string id="ui_mcm_rz_sthp_all_desc">
+		<text>Násobí všechny hodnosti najednou. Např. Všichni 2 a Veterán 1.5 = veterán vydrží 3x víc než ve vanille.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_pda">
+		<text>PDA</text>
+	</string>
+	<string id="ui_mcm_rz_pda_title">
+		<text>PDA – minimapa</text>
+	</string>
+	<string id="ui_mcm_rz_pda_corpses">
+		<text>Mrtvoly na minimapě</text>
+	</string>
+	<string id="ui_mcm_rz_pda_corpses_desc">
+		<text>Zapnuto = vanilla (šedé tečky mrtvých). Vypnuto = mrtvoly se na minimapě nezobrazí u žádného PDA. Živé postavy zůstanou.</text>
+	</string>
+	<string id="ui_mcm_rz_pda_note">
+		<text>Skrytí mrtvol se projeví po načtení uložené hry.</text>
+	</string>
+	<string id="ui_mcm_rz_pda_corpses_keep">
+		<text>Trvalé tečky mrtvol</text>
+	</string>
+	<string id="ui_mcm_rz_pda_corpses_keep_desc">
+		<text>Každá postava i mutant, který zemře ve tvém okolí, dostane na minimapě tečku bez ohledu na dosah PDA. Tečka zmizí, až mrtvolu prohledáš. Funguje jen se zapnutými mrtvolami na minimapě.</text>
+	</string>
+	<string id="ui_mcm_rz_ball_dis_yield">
+		<text>Výtěžnost rozebírání munice</text>
+	</string>
+	<string id="ui_mcm_rz_ball_dis_yield_desc">
+		<text>Kolik surovin vrátí rozebraná munice – podíl přesně těch věcí, ze kterých se v dílně vyrábí (0,5 = polovina). Např. Dračí dech vrátí brokové náboje a ohnivý a hvězdný prach, ne obecné díly. Munice bez receptu se rozebírá postaru.</text>
+	</string>
+	<string id="ui_mcm_rz_ball_enabled">
+		<text>Zapnout ReZone balistiku</text>
+	</string>
+	<string id="ui_mcm_rz_ball_enabled_desc">
+		<text>Vypnuto = poškození od tvých střel počítá hra jako vanilla Anomaly. Údaje munice (třídy průrazu) a její speciální efekty zůstávají.</text>
+	</string>
+	<string id="ui_mcm_rz_trade_enabled">
+		<text>Zapnout nastavení obchodu</text>
+	</string>
+	<string id="ui_mcm_rz_trade_enabled_desc">
+		<text>Vypnuto = minimální stav výkupu, zákaz helem a omezení zásob neplatí (obchod jako v Anomaly). Režim Hrát jako GAMMA z nové hry platí dál.</text>
+	</string>
+	<string id="ui_mcm_rz_vision_enabled">
+		<text>Zapnout úpravu zraku NPC</text>
+	</string>
+	<string id="ui_mcm_rz_vision_enabled_desc">
+		<text>Vypnuto = zrak stalkerů a mutantů je jako ve vanilla Anomaly (původní hodnoty se vrátí hned).</text>
+	</string>
+	<string id="ui_mcm_menu_rz_ranks">
+		<text>Hodnosti NPC</text>
+	</string>
+	<string id="ui_mcm_rz_ranks_title">
+		<text>ReZone hodnosti NPC</text>
+	</string>
+	<string id="ui_mcm_rz_ranks_enabled">
+		<text>Zapnout hodnosti ReZone</text>
+	</string>
+	<string id="ui_mcm_rz_ranks_enabled_desc">
+		<text>Vypnuto = hodnosti jako v Anomaly (legenda 30 000).</text>
+	</string>
+	<string id="ui_mcm_rz_ranks_max_rank">
+		<text>Maximální hodnost (legenda)</text>
+	</string>
+	<string id="ui_mcm_rz_ranks_max_rank_desc">
+		<text>30 000 = Anomaly, 150 000 = výchozí ReZone (×5). Hranice hodností a rozsahy NPC se přepočítají podle tohoto čísla.</text>
+	</string>
+	<string id="ui_mcm_rz_ranks_note">
+		<text>Samostatný mod rank150k smaž – ReZone ho nahrazuje.</text>
+	</string>
+	<string id="ui_mcm_rz_ball_pl_wear">
+		<text>Rychlost opotřebení plátů</text>
+	</string>
+	<string id="ui_mcm_rz_ball_pl_wear_desc">
+		<text>Násobič opotřebení plátů (1 = výchozí: keramika vydrží zhruba 4–5 zásahů z pušky, ocel přes 15).</text>
+	</string>
+	<string id="st_rz_plate_broken">
+		<text>Plát je zničený: %s. Už tě nechrání.</text>
+	</string>
+	<string id="st_rz_plate_one">
+		<text>Plát už máš nasazený – druhý se do nosiče nevejde.</text>
+	</string>
+	<string id="st_rz_mech_no_tools">
+		<text>Mechanik na tuhle opravu nemá nářadí. Přines mu: %s.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_secrets">
+		<text>Skrýše</text>
+	</string>
+	<string id="ui_mcm_rz_secrets_title">
+		<text>Skrýše</text>
+	</string>
+	<string id="ui_mcm_rz_secrets_enabled">
+		<text>Zapnout skrýše ReZone</text>
+	</string>
+	<string id="ui_mcm_rz_secrets_enabled_desc">
+		<text>Vypnuto = nové skrýše se nevytváří. Ty, které už ve hře jsou, zůstanou.</text>
+	</string>
+	<string id="ui_mcm_rz_secrets_corpse_stash">
+		<text>Šance na skrýš z mrtvoly (procenta)</text>
+	</string>
+	<string id="ui_mcm_rz_secrets_corpse_stash_desc">
+		<text>Šance, že při prvním prohledání mrtvoly dostaneš souřadnice skrýše. Platí pro addon Stash Overhaul i pro skrýše příběhů trilogie (SoC, CS).</text>
+	</string>
+	<string id="ui_mcm_rz_debug_sec_info">
+		<text>Nástroj pro tvorbu skrýší</text>
+	</string>
+	<string id="ui_mcm_rz_debug_sec_cam">
+		<text>Kamera pro pozice skrýší</text>
+	</string>
+	<string id="ui_mcm_rz_debug_sec_cam_desc">
+		<text>Volná kamera s ukazatelem. Ve hře ji zapneš klávesou níže. Enter zapíše pozici jako hotovou sekci skrýše (type, level, pos, případně box) do gamedata\configs\cache_dbg.ltx a ukáže ji na obrazovce. Potřebuje modded exes.</text>
+	</string>
+	<string id="ui_mcm_rz_debug_sec_key">
+		<text>Klávesa kamery</text>
+	</string>
+	<string id="ui_mcm_rz_debug_sec_key_desc">
+		<text>Zapne a vypne kameru pro pozice skrýší.</text>
+	</string>
+	<string id="ui_mcm_rz_debug_sec_note">
+		<text>Myš rozhled, WASD/QE let, Shift/Ctrl rychlost, F ukazatel na povrch, levé tlačítko tahá ukazatel (se Shift výška), šipky a PgUp/PgDn jemný posun, B nejbližší bedna, M skrýt ukazatel, Enter vypsat pozici, Esc konec.</text>
+	</string>
+	<string id="st_rz_sec_cam">
+		<text>Kamera skrýší</text>
+	</string>
+	<string id="st_rz_sec_cam_help">
+		<text>myš rozhled, WASD/QE let, Shift/Ctrl rychlost, F na povrch, LTM tahat (Shift = výška)\nšipky/PgUp/PgDn jemně, B bedna, Enter vypsat, M ukazatel, Esc konec</text>
+	</string>
+	<string id="st_rz_sec_cam_noexe">
+		<text>Kamera skrýší potřebuje modded exes.</text>
+	</string>
+	<string id="st_rz_sec_cam_nobox">
+		<text>Žádná bedna do %d m</text>
+	</string>
+	<string id="st_rz_sec_cam_badlv">
+		<text>level_vertex_id neplatný (mimo AI síť) – pro world a corpse posuň ukazatel na zem</text>
+	</string>
+	<string id="ui_mcm_rz_hit_radiation_desc">
+		<text>Jak silně ti nasbíraná radiace ubírá zdraví. Nad 1 roste úbytek s dávkou: malé ozáření skoro nevadí, vysoká dávka zabíjí rychle jako v CoP. 1 = vanilla, 0,75 = předvolba Lehká (Call of Pripyat) – radiace ubírá zdraví pomaleji, 3 = velmi nebezpečná. Nemění, jak rychle radiaci nabíráš.</text>
+	</string>
+	<string id="ui_mcm_rz_hit_rad_gain">
+		<text>Radiace – nabírání</text>
+	</string>
+	<string id="ui_mcm_rz_hit_rad_gain_desc">
+		<text>Jak rychle radiaci nabíráš z radioaktivních míst a anomálií. 1 = vanilla.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_hud">
+		<text>Ukazatel radiace</text>
+	</string>
+	<string id="ui_mcm_rz_hud_title">
+		<text>Ukazatel radiace</text>
+	</string>
+	<string id="ui_mcm_rz_hud_enabled">
+		<text>Zobrazit dávku v mSv</text>
+	</string>
+	<string id="ui_mcm_rz_hud_enabled_desc">
+		<text>Vypnuto = jen ikona radiace jako ve vanille. Číslo se ukáže jen s Geigerovým počítačem v inventáři.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_hunt">
+		<text>Lovci artefaktů</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_title">
+		<text>Lovci artefaktů</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_enabled">
+		<text>Zapnout lovce artefaktů</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_enabled_desc">
+		<text>Vypnuto = nikdo nevyrazí; probíhající lovy hned skončí a skupiny se vrátí ke svým cílům.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_max_squads">
+		<text>Nejvíc loveckých skupin</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_max_squads_desc">
+		<text>Kolik skupin vyrazí po jedné emisi na lokaci, kde jsi. Každá jde k jinému poli.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_delay">
+		<text>Odchod po emisi (herní minuty)</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_delay_desc">
+		<text>Za jak dlouho po konci emise lovci vyrazí (náhodně kolem této hodnoty). Krátce = máš konkurenci hned, dlouze = máš náskok.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_radius">
+		<text>Dosah hledání skupin (m)</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_radius_desc">
+		<text>Jak daleko od pole anomálií může být skupina, aby vyrazila na lov.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_risk">
+		<text>Smrtnost lovu</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_risk_desc">
+		<text>Násobí riziko zásahu anomálií při sběru (podle hodnosti: nováček nejvíc, legenda skoro nic). 0 = lovci se nikdy nezraní, 1 = výchozí, 3 = lov je velmi nebezpečný.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_bolts">
+		<text>Házení šroubů</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_bolts_desc">
+		<text>Lovci před sběrem hodí 1–3 šrouby, na které anomálie reagují. Šrouby po chvíli zmizí.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_psi">
+		<text>Lovit i po psi bouři</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_psi_desc">
+		<text>Vypnuto = lovci vyrážejí jen po emisi.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_other_levels">
+		<text>Lov na ostatních lokacích</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_other_levels_desc">
+		<text>Po emisi dostanou některé skupiny na ostatních lokacích artefakt odpovídající lokaci (jih slabší, sever lepší), občas při tom někdo zemře. Artefakty v polích na těch lokacích to nebere.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_other_count">
+		<text>Lovců na ostatních lokacích</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_other_count_desc">
+		<text>Nejvíc skupin na jedné vzdálené lokaci, které po emisi zkusí štěstí.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_factions">
+		<text>Kdo chodí na lov:</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_stalker">
+		<text>Stalkeři</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_stalker_desc">
+		<text>Volní stalkeři.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_freedom">
+		<text>Svoboda</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_freedom_desc">
+		<text>Skupiny Svobody.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_bandit">
+		<text>Banditi</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_bandit_desc">
+		<text>Skupiny banditů.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_killer">
+		<text>Žoldáci</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_killer_desc">
+		<text>Skupiny žoldáků.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_ecolog">
+		<text>Vědci</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_ecolog_desc">
+		<text>Vědecké skupiny (ekologové).</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_csky">
+		<text>Jasná obloha</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_csky_desc">
+		<text>Skupiny Jasné oblohy.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_dolg">
+		<text>Povinnost</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_dolg_desc">
+		<text>Skupiny Povinnosti.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_army">
+		<text>Armáda</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_army_desc">
+		<text>Vojenské skupiny.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_renegade">
+		<text>Odpadlíci</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_renegade_desc">
+		<text>Skupiny odpadlíků.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_monolith">
+		<text>Monolit</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_monolith_desc">
+		<text>Skupiny Monolitu.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_isg">
+		<text>ISG</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_isg_desc">
+		<text>Skupiny ISG.</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_greh">
+		<text>Hřích</text>
+	</string>
+	<string id="ui_mcm_rz_hunt_f_greh_desc">
+		<text>Skupiny Hříchu.</text>
+	</string>
+	<string id="ui_mcm_rz_ball_head_kill">
+		<text>Realistické zásahy do hlavy</text>
+	</string>
+	<string id="ui_mcm_rz_ball_head_kill_desc">
+		<text>Zásah do hlavy, očí nebo čelisti NPC bez helmy zabije jednou ranou (šátek, respirátor ani plynová maska nechrání). Helmy zásah do hlavy snižují podle ochrany: vědecký oblek skoro nic, taktická helma asi o třetinu, exo a těžší o polovinu a víc, takže potřebuješ víc ran. Neplatí pro tvé společníky. Zásah do obličeje (oči, čelist nebo čelo zepředu) projde helmou snáz než zásah z boku nebo zezadu: hledí a obličejová část chrání jen asi na 60 %.</text>
+	</string>
+	<string id="ui_mcm_rz_trade_supply_step">
+		<text>Reputace na každý supply level</text>
+	</string>
+	<string id="ui_mcm_rz_trade_supply_step_desc">
+		<text>Kolik reputace u frakce obchodníka potřebuje každý vyšší supply level (lepší sortiment). Level 2 = 1×, level 3 = 2×, level 4 = 3×, level 5 = 4× tato hodnota (obchodníci s méně levely použijí první kroky). Projeví se při příštím doplnění zboží. Původní Anomaly: 400 / 600 / 800 / 1000.</text>
+	</string>
+<string id="ui_mcm_rz_hunt_experimental">
+		<text>EXPERIMENTÁLNÍ - zatím nemusí fungovat spolehlivě. Ve výchozím stavu vypnuto.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_wpnwear">
+		<text>Opotřebení zbraní</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_title">
+		<text>Opotřebení zbraní a součástek</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_enabled">
+		<text>Zapnout</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_enabled_desc">
+		<text>Vypnuto = zbraně i součástky se opotřebovávají stejně jako bez ReZone.</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_wpn">
+		<text>Stav zbraně</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_wpn_desc">
+		<text>O kolik klesne stav zbraně při každém výstřelu (1 = beze změny, 0 = stav při střelbě neklesá).</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_parts">
+		<text>Součástky (WPO)</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_parts_desc">
+		<text>Jak často se při střelbě poškozují součástky z Weapon Parts Overhaul – mechanismus, spoušť i hlaveň (1 = beze změny, 0 = součástky se střelbou nepoškozují). Méně opotřebené součástky znamenají i méně zaseknutí.</text>
+	</string>
+	<string id="ui_mcm_rz_wpnwear_nowpo">
+		<text>Weapon Parts Overhaul není nainstalovaný – posuvník Součástky nemá vliv.</text>
+	</string>
+	<string id="ui_mcm_rz_master_link">
+		<text>Podle obtížnosti nové hry</text>
+	</string>
+	<string id="ui_mcm_rz_master_link_desc">
+		<text>Při začátku nové hry se ReZone nastaví podle toho, co hráč vybere v obrazovce výběru frakce. Obtížnost řídí boj, zdraví a svět, Ekonomika řídí ceny, kořist, artefakty a opotřebení obleků.</text>
+	</string>
+	<string id="ui_mcm_rz_master_link_info">
+		<text>Při nové hře se předvolba nastaví podle obtížnosti Anomaly: Snadná = Lehká, Střední = Střední, Těžká a Hardcore = Těžká. Rozehranou hru to nezmění.</text>
+	</string>
+	<string id="ui_mcm_rz_menu_story_menu">
+		<text>Výběr příběhu po Nová hra</text>
+	</string>
+	<string id="ui_mcm_rz_menu_story_menu_desc">
+		<text>Po kliknutí na Nová hra se ukáže výběr příběhu (trilogie, Vivient a další příběhy, které jsou nainstalované) a volné hry Anomaly. Vypnuto = původní okno nové hry. Bez nainstalovaného příběhu se nic nemění.</text>
+	</string>
+	<string id="ui_mcm_rz_menu_story_stash">
+		<text>Vzácné skrýše za příběh</text>
+	</string>
+	<string id="ui_mcm_rz_menu_story_stash_desc">
+		<text>Za poslední rozhovor příběhu na lokaci (trilogie a další příběhy, které to mají) dostaneš souřadnice vzácné skrýše. Skrýš je v bedně Anomaly na té lokaci a ukáže se na PDA mapě. Obsah a šance jsou v configs\misc\rezone_story_stashes.ltx a souborech mod_rezone_story_stashes_*.ltx jednotlivých příběhů.</text>
+	</string>
+	<string id="st_rz_sstash_name">
+		<text>Vzácná skrýš</text>
+	</string>
+	<string id="ui_mcm_rz_master_keep">
+		<text>Zachovat ruční úpravy</text>
+	</string>
+	<string id="ui_mcm_rz_master_keep_desc">
+		<text>Zapnuto = při změně předvolby se přepíšou jen volby, které jsi ručně nezměnil. Vypnuto = předvolba přepíše všechno.</text>
+	</string>
+	<string id="ui_mcm_rz_master_modified">
+		<text>Některé volby jsou ručně upravené a liší se od obtížnosti. Vrátíš je tlačítkem Obnovit podle obtížnosti na dané stránce.</text>
+	</string>
+	<string id="ui_mcm_rz_master_reset">
+		<text>Obnovit podle obtížnosti</text>
+	</string>
+	<string id="ui_mcm_rz_master_reset_desc">
+		<text>Vrátí volby na této stránce na hodnoty zvolené obtížnosti. Uloží se po Použít.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_resist">
+		<text>Odolnosti</text>
+	</string>
+	<string id="ui_mcm_menu_rz_sthp">
+		<text>Odolnost stalkerů</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_novice_min">
+		<text>Nováček – nejméně</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_novice_max">
+		<text>Nováček – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_trainee_min">
+		<text>Učeň – nejméně</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_trainee_max">
+		<text>Učeň – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_experienced_min">
+		<text>Zkušený – nejméně</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_experienced_max">
+		<text>Zkušený – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_professional_min">
+		<text>Profesionál – nejméně</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_professional_max">
+		<text>Profesionál – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_veteran_min">
+		<text>Veterán – nejméně</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_veteran_max">
+		<text>Veterán – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_expert_min">
+		<text>Expert – nejméně</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_expert_max">
+		<text>Expert – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_master_min">
+		<text>Mistr – nejméně</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_master_max">
+		<text>Mistr – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_legend_min">
+		<text>Legenda – nejméně</text>
+	</string>
+	<string id="ui_mcm_rz_loot_w_legend_max">
+		<text>Legenda – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_novice_min">
+		<text>Nováček – nejméně</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_novice_max">
+		<text>Nováček – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_trainee_min">
+		<text>Učeň – nejméně</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_trainee_max">
+		<text>Učeň – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_experienced_min">
+		<text>Zkušený – nejméně</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_experienced_max">
+		<text>Zkušený – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_professional_min">
+		<text>Profesionál – nejméně</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_professional_max">
+		<text>Profesionál – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_veteran_min">
+		<text>Veterán – nejméně</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_veteran_max">
+		<text>Veterán – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_expert_min">
+		<text>Expert – nejméně</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_expert_max">
+		<text>Expert – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_master_min">
+		<text>Mistr – nejméně</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_master_max">
+		<text>Mistr – nejvíc</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_legend_min">
+		<text>Legenda – nejméně</text>
+	</string>
+	<string id="ui_mcm_rz_loot_o_legend_max">
+		<text>Legenda – nejvíc</text>
+	</string>
+	<string id="st_rz_br">
+		<text>Třída ochrany</text>
+	</string>
+	<string id="st_rz_br_head">
+		<text>%s, hlava %s</text>
+	</string>
+	<string id="ui_mcm_rz_ball_br_info">
+		<text>Třídy BR1–BR6 u obleků, helem a munice: munice prorazí nižší třídu, vyšší třídu neprorazí, u stejné třídy rozhoduje přesná hodnota a opotřebení obleku. Opotřebení snižuje třídu obleku. NPC mají pancíř podle obleku a helmy, které nosí, takže platí stejné třídy jako pro tebe. Plát na opasku zvedne třídu trupu o jednu (do svého maxima), dokud má aspoň 20 % stavu.</text>
+	</string>
+	<string id="ui_mcm_rz_ball_bleed">
+		<text>Pancíř a ráže určují krvácení</text>
+	</string>
+	<string id="ui_mcm_rz_ball_bleed_desc">
+		<text>Když kulka neprorazí oblek nebo helmu, nezpůsobí krvácení (jako v Call of Pripyat). Průstřel krvácí podle třídy munice: broky a pistole slabě, puškové střelivo normálně, velké ráže (BR5–BR6) silněji.</text>
+	</string>
+	<string id="st_rz_br_drop">
+		<text>Pokles třídy</text>
+	</string>
+	<string id="st_rz_br_drop_txt">
+		<text>pod %d %% na %s</text>
+	</string>
+	<string id="st_rz_br_plated">
+		<text>%s s plátem</text>
+	</string>
+	<string id="st_rz_br_plate">
+		<text>Plát</text>
+	</string>
+	<string id="st_rz_br_plate_txt">
+		<text>+1 třída trupu, max %s</text>
+	</string>
+	<string id="st_rz_br_plate_off">
+		<text>pod %d %% nefunguje</text>
+	</string>
+	<string id="st_rz_br_up">
+		<text>Třída trupu: %s -&gt; %s</text>
+	</string>
+	<string id="st_rz_br_up_now">
+		<text>Třída trupu: %s</text>
+	</string>
+	<string id="st_rz_br_up_add">
+		<text>Pancíř trupu +%.2f</text>
+	</string>
+	<string id="st_rz_enemy_br">
+		<text>[%s]</text>
+	</string>
+	<string id="ui_mcm_rz_ball_enemy_br">
+		<text>Třída nepřítele u zdraví</text>
+	</string>
+	<string id="ui_mcm_rz_ball_enemy_br_desc">
+		<text>Po zásahu ukáže u jména nepřítele jeho třídu ochrany trupu, a když má helmu, i hlavy.</text>
+	</string>
+	<string id="ui_mcm_rz_ball_nopen_snd">
+		<text>Zvuk neprůstřelu</text>
+	</string>
+	<string id="ui_mcm_rz_ball_nopen_snd_desc">
+		<text>Když tvoje kulka neprorazí pancíř nebo helmu NPC, ozve se tupý kovový odraz.</text>
+	</string>
+	<string id="st_rz_br_up_name">
+		<text>Třída trupu</text>
+	</string>
+	<string id="st_rz_helmet_ruck">
+		<text>Oblek má vlastní helmu, helma je v batohu.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_craft">
+		<text>Výroba</text>
+	</string>
+	<string id="ui_mcm_rz_craft_title">
+		<text>Výroba v dílně</text>
+	</string>
+	<string id="ui_mcm_rz_craft_craft_ui">
+		<text>Nová dílna přes celou obrazovku</text>
+	</string>
+	<string id="ui_mcm_rz_craft_craft_ui_desc">
+		<text>Zapnuto = dílna (výroba, oprava i vylepšení) se otevře přes celou obrazovku s přehledem receptů, surovin, dílů a nářadí. Vypnuto = původní okno dílny, kdyby si nerozumělo s jiným addonem.</text>
+	</string>
+</string_table>

@@ -1,0 +1,49 @@
+; ReZone NPC Spawns 3.0 - joby s animacemi pro smart pri_smart_monolith_stalker3 (pridava je rz_spawns.script, prior 16)
+; pozice overene na level.ai
+
+[logic@rz_pri_smart_monolith_stalker3_1]
+active = beh@rz_pri_smart_monolith_stalker3_1
+
+[beh@rz_pri_smart_monolith_stalker3_1]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 31000, eat_bread | pos:35,-2.128,-56 look:38,-1.128,-56
+pt2 = 24000, fold_arms | pos:35,-2.128,-56 look:38,-1.128,-56
+pt3 = 49000, sit_korta | pos:35,-2.128,-56 look:38,-1.128,-56
+pt4 = 30000, eat_kolbasa | pos:35,-2.128,-56 look:38,-1.128,-56
+pt5 = 50000, smoking_stand | pos:35,-2.128,-56 look:38,-1.128,-56
+pt6 = 53000, sit_korta | pos:35,-2.128,-56 look:38,-1.128,-56
+
+[logic@rz_pri_smart_monolith_stalker3_2]
+active = beh@rz_pri_smart_monolith_stalker3_2
+
+[beh@rz_pri_smart_monolith_stalker3_2]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 32000, guard_chasovoy | pos:32.2,-2.242,-54.6 look:14.21,-0.742,-37.24
+pt2 = 42000, smoking_stand | pos:32.2,-2.242,-54.6 look:14.21,-0.742,-37.24
+pt3 = 32000, guard_chasovoy | pos:32.2,-2.242,-54.6 look:14.21,-0.742,-37.24
+pt4 = 17000, binocular | pos:32.2,-2.242,-54.6 look:14.21,-0.742,-37.24
+pt5 = 36000, guard_chasovoy | pos:32.2,-2.242,-54.6 look:14.21,-0.742,-37.24

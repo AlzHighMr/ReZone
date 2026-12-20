@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="st_rz_craft_title">
+		<text>Мастерская</text>
+	</string>
+	<string id="st_rz_craft_tab_state">
+		<text>Состояние</text>
+	</string>
+	<string id="st_rz_craft_tab_craft">
+		<text>Изготовление</text>
+	</string>
+	<string id="st_rz_craft_tab_repair">
+		<text>Ремонт</text>
+	</string>
+	<string id="st_rz_craft_tab_upgrade">
+		<text>Улучшения</text>
+	</string>
+	<string id="st_rz_craft_close_x">
+		<text>X</text>
+	</string>
+	<string id="st_rz_craft_help">
+		<text>Помощь</text>
+	</string>
+	<string id="st_rz_craft_help_back">
+		<text>Понятно</text>
+	</string>
+	<string id="st_rz_craft_ws_mech">
+		<text>Механик: %s</text>
+	</string>
+	<string id="st_rz_craft_ws_self">
+		<text>Работаешь своими инструментами</text>
+	</string>
+	<string id="st_rz_craft_kits">
+		<text>Инстр.:</text>
+	</string>
+	<string id="st_rz_craft_kit_1">
+		<text>Базовые</text>
+	</string>
+	<string id="st_rz_craft_kit_2">
+		<text>Продв.</text>
+	</string>
+	<string id="st_rz_craft_kit_3">
+		<text>Экспертные</text>
+	</string>
+	<string id="st_rz_craft_kit_4">
+		<text>Химия</text>
+	</string>
+	<string id="st_rz_craft_kit_5">
+		<text>Патроны</text>
+	</string>
+	<string id="st_rz_craft_categories">
+		<text>Категории</text>
+	</string>
+	<string id="st_rz_craft_pinned">
+		<text>Закреплённые</text>
+	</string>
+	<string id="st_rz_craft_search">
+		<text>Поиск</text>
+	</string>
+	<string id="st_rz_craft_f_all">
+		<text>Все</text>
+	</string>
+	<string id="st_rz_craft_f_can">
+		<text>Можно сделать</text>
+	</string>
+	<string id="st_rz_craft_f_near">
+		<text>Почти</text>
+	</string>
+	<string id="st_rz_craft_count">
+		<text>%s · Можно сделать %d из %d</text>
+	</string>
+	<string id="st_rz_craft_shown">
+		<text>· Показано %d</text>
+	</string>
+	<string id="st_rz_craft_found">
+		<text>Найдено во всех категориях: %d</text>
+	</string>
+	<string id="st_rz_craft_req">
+		<text>Нужно</text>
+	</string>
+	<string id="st_rz_craft_qty">
+		<text>Кол-во</text>
+	</string>
+	<string id="st_rz_craft_minus">
+		<text>-</text>
+	</string>
+	<string id="st_rz_craft_plus">
+		<text>+</text>
+	</string>
+	<string id="st_rz_craft_max">
+		<text>Макс</text>
+	</string>
+	<string id="st_rz_craft_btn">
+		<text>Изготовить</text>
+	</string>
+	<string id="st_rz_craft_btn_n">
+		<text>Изготовить %d шт.</text>
+	</string>
+	<string id="st_rz_craft_pin">
+		<text>Закрепить</text>
+	</string>
+	<string id="st_rz_craft_unpin">
+		<text>Открепить</text>
+	</string>
+	<string id="st_rz_craft_out">
+		<text>Получишь: %d шт.</text>
+	</string>
+	<string id="st_rz_craft_out_uses">
+		<text>Получишь: 1 шт. (%d исп.)</text>
+	</string>
+	<string id="st_rz_craft_weight">
+		<text>Вес: %s кг</text>
+	</string>
+	<string id="st_rz_craft_cost">
+		<text>Цена: %s RU</text>
+	</string>
+	<string id="st_rz_craft_have">
+		<text>У тебя: %d</text>
+	</string>
+	<string id="st_rz_craft_src_craft">
+		<text>Можно сделать: %s · нажми для рецепта</text>
+	</string>
+	<string id="st_rz_craft_src_chain">
+		<text>Сделается из твоих материалов · нажми для рецепта</text>
+	</string>
+	<string id="st_rz_craft_btn_chain">
+		<text>Сделать с материалами</text>
+	</string>
+	<string id="st_rz_craft_done_chain">
+		<text>Изготовлено: %s (вместе с материалами)</text>
+	</string>
+	<string id="st_rz_craft_rp_all">
+		<text>Заменить всё</text>
+	</string>
+	<string id="st_rz_craft_rp_none">
+		<text>Сбросить выбор</text>
+	</string>
+	<string id="st_rz_craft_hint_rp_all">
+		<text>Выбирает лучшие запчасти для всех деталей сразу, сколько позволяет ремкомплект. Повторное нажатие сбрасывает выбор.</text>
+	</string>
+	<string id="st_rz_craft_src_dis">
+		<text>Разбери: %s</text>
+	</string>
+	<string id="st_rz_craft_full_boxes">
+		<text>Только полные пачки</text>
+	</string>
+	<string id="st_rz_craft_kit_ws">
+		<text>Есть у механика</text>
+	</string>
+	<string id="st_rz_craft_kit_own">
+		<text>Есть у тебя</text>
+	</string>
+	<string id="st_rz_craft_kit_none">
+		<text>Нет - ищи в мире и в тайниках</text>
+	</string>
+	<string id="st_rz_craft_recipe">
+		<text>Рецепт</text>
+	</string>
+	<string id="st_rz_craft_rec_basic">
+		<text>Базовый рецепт - известен сразу</text>
+	</string>
+	<string id="st_rz_craft_rec_known">
+		<text>Рецепт изучен</text>
+	</string>
+	<string id="st_rz_craft_rec_unknown">
+		<text>Найди и прочитай этот рецепт</text>
+	</string>
+	<string id="st_rz_craft_pick">
+		<text>Выбери категорию слева, затем нажми на рецепт.</text>
+	</string>
+	<string id="st_rz_craft_why_recipe">
+		<text>Рецепт неизвестен. Найди и прочитай: %s</text>
+	</string>
+	<string id="st_rz_craft_why_kit">
+		<text>Нет инструментов (%s). Ищи их в мире и тайниках или работай у механика с ними.</text>
+	</string>
+	<string id="st_rz_craft_why_comp">
+		<text>Не хватает материалов (%d). Красным и жёлтым показано, чего нет и где это взять.</text>
+	</string>
+	<string id="st_rz_craft_ready">
+		<text>Можно изготовить до %d шт.</text>
+	</string>
+	<string id="st_rz_craft_done">
+		<text>Изготовлено: %s, %d шт.</text>
+	</string>
+	<string id="st_rz_craft_carry">
+		<text>Несёшь %s / %s кг</text>
+	</string>
+	<string id="st_rz_craft_keys">
+		<text>Esc: Закрыть · Наведи мышь на что угодно - здесь будет подсказка · Помощь: Как это работает</text>
+	</string>
+	<string id="st_rz_craft_rp_items">
+		<text>Предметы для ремонта</text>
+	</string>
+	<string id="st_rz_craft_rp_parts">
+		<text>Детали предмета</text>
+	</string>
+	<string id="st_rz_craft_rp_cond">
+		<text>Состояние %d %%</text>
+	</string>
+	<string id="st_rz_craft_rp_btn">
+		<text>Отремонтировать</text>
+	</string>
+	<string id="st_rz_craft_rp_swap">
+		<text>Заменить</text>
+	</string>
+	<string id="st_rz_craft_rp_unswap">
+		<text>Не менять</text>
+	</string>
+	<string id="st_rz_craft_rp_nokit">
+		<text>Нет ремкомплекта</text>
+	</string>
+	<string id="st_rz_craft_rp_uses">
+		<text>Зарядов: %d · Нужно: %d</text>
+	</string>
+	<string id="st_rz_craft_rp_intro">
+		<text>Ремонт меняет изношенные детали на лучшие из инвентаря. Каждая замена тратит 1 заряд ремкомплекта. Состояние предмета - среднее всех его деталей.</text>
+	</string>
+	<string id="st_rz_craft_rp_pick">
+		<text>Выбери слева предмет для ремонта.</text>
+	</string>
+	<string id="st_rz_craft_rp_noparts">
+		<text>У этого предмета нет сменных деталей.</text>
+	</string>
+	<string id="st_rz_craft_rp_why_kit">
+		<text>Нет этого ремкомплекта. Найди его у торговцев или в мире.</text>
+	</string>
+	<string id="st_rz_craft_rp_choose">
+		<text>Нажми Заменить у нужных деталей, затем Отремонтировать.</text>
+	</string>
+	<string id="st_rz_craft_rp_nospare">
+		<text>В инвентаре нет лучших запчастей.</text>
+	</string>
+	<string id="st_rz_craft_rp_ready">
+		<text>Замена деталей: %d. Состояние станет %d %%.</text>
+	</string>
+	<string id="st_rz_craft_rp_spare">
+		<text>Есть лучше: %d %%</text>
+	</string>
+	<string id="st_rz_craft_rp_nospare_part">
+		<text>Лучшей детали нет.</text>
+	</string>
+	<string id="st_rz_craft_rp_done">
+		<text>Отремонтировано: %s, состояние %d %%</text>
+	</string>
+	<string id="st_rz_craft_up_items">
+		<text>Предметы для улучшения</text>
+	</string>
+	<string id="st_rz_craft_up_tree">
+		<text>Дерево улучшений</text>
+	</string>
+	<string id="st_rz_craft_up_tier">
+		<text>Уровень %d</text>
+	</string>
+	<string id="st_rz_craft_up_count">
+		<text>Улучшения: %d из %d</text>
+	</string>
+	<string id="st_rz_craft_up_main">
+		<text>Ремкомплект: %s (есть %d)</text>
+	</string>
+	<string id="st_rz_craft_up_leg_inst">
+		<text>Установлено</text>
+	</string>
+	<string id="st_rz_craft_up_leg_can">
+		<text>Доступно</text>
+	</string>
+	<string id="st_rz_craft_up_leg_locked">
+		<text>Недоступно</text>
+	</string>
+	<string id="st_rz_craft_up_leg_blocked">
+		<text>Исключено</text>
+	</string>
+	<string id="st_rz_craft_up_intro">
+		<text>Нажми на значок улучшения в дереве. Здесь появится, что оно делает и что для него нужно. Наведи мышь на значок, чтобы увидеть параметры.</text>
+	</string>
+	<string id="st_rz_craft_up_pick">
+		<text>Выбери слева предмет для улучшения.</text>
+	</string>
+	<string id="st_rz_craft_up_pick_node">
+		<text>Нажми на улучшение в дереве.</text>
+	</string>
+	<string id="st_rz_craft_up_installed">
+		<text>Уже установлено.</text>
+	</string>
+	<string id="st_rz_craft_up_req_main">
+		<text>Ремкомплект: %s</text>
+	</string>
+	<string id="st_rz_craft_up_req_tool">
+		<text>Предмет: %s (есть %d)</text>
+	</string>
+	<string id="st_rz_craft_up_req_kit">
+		<text>Инструменты: %s</text>
+	</string>
+	<string id="st_rz_craft_up_req_pair">
+		<text>Второе из пары не установлено</text>
+	</string>
+	<string id="st_rz_craft_up_req_prev">
+		<text>Предыдущее в ряду установлено</text>
+	</string>
+	<string id="st_rz_craft_up_btn">
+		<text>Установить</text>
+	</string>
+	<string id="st_rz_craft_up_ready">
+		<text>Можно установить.</text>
+	</string>
+	<string id="st_rz_craft_up_locked">
+		<text>Чего-то не хватает - см. красные строки.</text>
+	</string>
+	<string id="st_rz_craft_up_done">
+		<text>Установлено: %s</text>
+	</string>
+	<string id="st_rz_craft_hint_tab_craft">
+		<text>Изготовление: Делай предметы из материалов по рецептам.</text>
+	</string>
+	<string id="st_rz_craft_hint_tab_repair">
+		<text>Ремонт: Меняй изношенные детали оружия и снаряжения на лучшие из инвентаря.</text>
+	</string>
+	<string id="st_rz_craft_hint_tab_upgrade">
+		<text>Улучшения: Устанавливай улучшения на оружие и снаряжение.</text>
+	</string>
+	<string id="st_rz_craft_hint_help">
+		<text>Покажет простую инструкцию к открытой вкладке.</text>
+	</string>
+	<string id="st_rz_craft_hint_close">
+		<text>Закрывает мастерскую. То же делает клавиша Esc.</text>
+	</string>
+	<string id="st_rz_craft_hint_kits">
+		<text>Зелёные инструменты доступны (у тебя или у механика). Серых нет.</text>
+	</string>
+	<string id="st_rz_craft_hint_ws">
+		<text>У механика можно пользоваться и его инструментами. Иначе только своими.</text>
+	</string>
+	<string id="st_rz_craft_hint_weight">
+		<text>Сколько несёшь / сколько можно нести без перегруза.</text>
+	</string>
+	<string id="st_rz_craft_hint_cat">
+		<text>Категории рецептов. Под названием: можно сделать сейчас и всего рецептов.</text>
+	</string>
+	<string id="st_rz_craft_cat_count">
+		<text>Можно %d из %d</text>
+	</string>
+	<string id="st_rz_craft_hint_search">
+		<text>Введи название предмета. Ищет во всех категориях.</text>
+	</string>
+	<string id="st_rz_craft_hint_f_all">
+		<text>Показывает все рецепты категории.</text>
+	</string>
+	<string id="st_rz_craft_hint_f_can">
+		<text>Показывает только то, что можно сделать сейчас.</text>
+	</string>
+	<string id="st_rz_craft_hint_f_near">
+		<text>Показывает рецепты, где не хватает немногого.</text>
+	</string>
+	<string id="st_rz_craft_hint_grid">
+		<text>Нажми на рецепт. Полоса: зелёная = можно, жёлтая = почти, серая = нет рецепта или инструментов.</text>
+	</string>
+	<string id="st_rz_craft_hint_req">
+		<text>Материалы: есть / нужно и где взять. Нажми на материал, который можно сделать, чтобы открыть рецепт.</text>
+	</string>
+	<string id="st_rz_craft_hint_qty">
+		<text>Сколько штук изготовить за раз.</text>
+	</string>
+	<string id="st_rz_craft_hint_max">
+		<text>Ставит максимум, который можно сделать из твоих материалов.</text>
+	</string>
+	<string id="st_rz_craft_hint_pin">
+		<text>Закреплённые рецепты есть в категории Закреплённые наверху.</text>
+	</string>
+	<string id="st_rz_craft_hint_craft">
+		<text>Изготавливает сразу. Недостающие материалы, которые можно сделать из того, что есть, сделает тоже.</text>
+	</string>
+	<string id="st_rz_craft_hint_rp_list">
+		<text>Предметы от худшего состояния. Нажми на тот, что хочешь починить.</text>
+	</string>
+	<string id="st_rz_craft_hint_rp_kit">
+		<text>Ремкомплект. Каждая замена детали тратит один заряд.</text>
+	</string>
+	<string id="st_rz_craft_hint_rp_swap">
+		<text>Меняет деталь на лучшую из инвентаря. Нажми ещё раз для отмены.</text>
+	</string>
+	<string id="st_rz_craft_hint_rp_btn">
+		<text>Выполняет выбранные замены деталей.</text>
+	</string>
+	<string id="st_rz_craft_hint_up_list">
+		<text>Предметы, которые можно улучшить. Нажми на нужный.</text>
+	</string>
+	<string id="st_rz_craft_hint_up_tier">
+		<text>Уровень дерева и нужные инструменты: зелёные есть, серых нет.</text>
+	</string>
+	<string id="st_rz_craft_hint_up_node">
+		<text>Нажми для выбора. Из двух соседних улучшений можно только одно.</text>
+	</string>
+	<string id="st_rz_craft_hint_up_btn">
+		<text>Устанавливает улучшение. Тратит 1 заряд ремкомплекта и 1 указанный предмет.</text>
+	</string>
+	<string id="st_rz_craft_help_title_craft">
+		<text>Как изготавливать</text>
+	</string>
+	<string id="st_rz_craft_help_title_repair">
+		<text>Как ремонтировать</text>
+	</string>
+	<string id="st_rz_craft_help_title_upgrade">
+		<text>Как улучшать</text>
+	</string>
+	<string id="st_rz_craft_help_craft">
+		<text>1. Выбери слева категорию, например Аптека. Или введи название предмета в поле Поиск.\n \n2. В центре рецепты. Полоса под каждым показывает состояние: зелёная = можно сделать, жёлтая = не хватает немногого, серая = нет рецепта или инструментов.\n \n3. Нажми на рецепт. Справа видно, что нужно. У каждого материала указано есть / нужно и где его взять. Нажми на материал, который можно сделать, и откроется его рецепт.\n \n4. Выбери количество и нажми Изготовить. Изготовление мгновенное. Если не хватает материалов, которые можно сделать из того, что есть, кнопка Сделать с материалами сделает и их.\n \n \nИнструменты: Некоторым рецептам нужны инструменты (Базовые, Продвинутые, Экспертные...). Носи их с собой или работай у механика, у которого они есть. Справа вверху видно, какие есть: зелёные есть, серых нет.\n \nРецепты: Для лучших вещей нужен прочитанный рецепт. Найди его в мире или купи.\n \nСовет: Кнопкой Закрепить рецепт попадёт в категорию Закреплённые.</text>
+	</string>
+	<string id="st_rz_craft_help_repair">
+		<text>1. Выбери слева оружие или снаряжение. Список отсортирован от худшего состояния.\n \n2. Справа детали предмета. У каждой детали своё состояние в процентах. Состояние предмета - среднее всех деталей.\n \n3. Если у тебя есть такая же деталь в лучшем состоянии, нажми у детали Заменить. Всегда берётся лучшая деталь. Повторное нажатие отменяет замену. Кнопка Заменить всё выберет лучшие детали сразу.\n \n4. Нажми Отремонтировать. Каждая замена тратит 1 заряд ремкомплекта. Сколько зарядов есть, видно в центре под картинкой.\n \n \nГде взять детали: Разбирай другое оружие и снаряжение (правой кнопкой мыши на предмете в инвентаре и Разобрать). У недостающих деталей указано, что разобрать.</text>
+	</string>
+	<string id="st_rz_craft_help_upgrade">
+		<text>1. Выбери слева оружие или снаряжение. Справа появится дерево улучшений.\n \n2. В дереве три уровня (столбца). Над каждым уровнем написаны нужные инструменты: зелёные есть, серых нет.\n \n3. Улучшения в ряду идут парами. Из каждой пары можно только одно - второе блокируется.\n \n4. Улучшение следующего уровня ставится, только когда в этом ряду установлено предыдущее.\n \n5. Нажми на значок улучшения. Внизу видно, что оно делает, и список условий: зелёная строка выполнена, красной не хватает. Когда всё зелёное, нажми Установить.\n \n \nЦена: Каждое улучшение тратит 1 заряд ремкомплекта и 1 предмет из условий.\n \nЦвет рамки вокруг значка: зелёная = установлено, светлая = можно установить, серая = недоступно, красная = исключено установленным. Легенда под деревом использует те же цвета.\n \nСовет: Наведи мышь на значок улучшения, чтобы увидеть его параметры.</text>
+	</string>
+</string_table>

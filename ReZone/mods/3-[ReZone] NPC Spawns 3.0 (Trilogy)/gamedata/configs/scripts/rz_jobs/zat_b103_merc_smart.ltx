@@ -1,0 +1,73 @@
+; ReZone NPC Spawns 3.0 - joby s animacemi pro smart zat_b103_merc_smart (pridava je rz_spawns.script, prior 16)
+; pozice overene na level.ai
+
+[logic@rz_zat_b103_merc_smart_1]
+active = beh@rz_zat_b103_merc_smart_1
+
+[beh@rz_zat_b103_merc_smart_1]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 36000, roast_bred | pos:-126.7,24.125,-399.7 look:-127.918,24.385,-399.724
+pt2 = 31000, sit_ass_drink_energy | pos:-126.7,24.125,-399.7 look:-127.918,24.385,-399.724
+pt3 = 39000, roast_kolbasa_bred | pos:-126.7,24.125,-399.7 look:-127.918,24.385,-399.724
+pt4 = 52000, sit_ass_eat_kolbasa | pos:-126.7,24.125,-399.7 look:-127.918,24.385,-399.724
+pt5 = 42000, roast_kolbasa | pos:-126.7,24.125,-399.7 look:-127.918,24.385,-399.724
+pt6 = 37000, roast_kolbasa_bred | pos:-126.7,24.125,-399.7 look:-127.918,24.385,-399.724
+
+[logic@rz_zat_b103_merc_smart_2]
+active = beh@rz_zat_b103_merc_smart_2
+
+[beh@rz_zat_b103_merc_smart_2]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 63000, sit_korta | pos:-133.7,24.566,-413 look:-130.7,25.566,-413
+pt2 = 58000, smoking_sit | pos:-133.7,24.566,-413 look:-130.7,25.566,-413
+pt3 = 51000, sit_korta | pos:-133.7,24.566,-413 look:-130.7,25.566,-413
+pt4 = 30000, eat_kolbasa | pos:-133.7,24.566,-413 look:-130.7,25.566,-413
+pt5 = 27000, eat_bread | pos:-133.7,24.566,-413 look:-130.7,25.566,-413
+pt6 = 60000, smoking_sit | pos:-133.7,24.566,-413 look:-130.7,25.566,-413
+
+[logic@rz_zat_b103_merc_smart_3]
+active = beh@rz_zat_b103_merc_smart_3
+
+[beh@rz_zat_b103_merc_smart_3]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 43000, guard_chasovoy | pos:-136.5,24.566,-411.6 look:-152.532,26.066,-392.418
+pt2 = 27000, binocular | pos:-136.5,24.566,-411.6 look:-152.532,26.066,-392.418
+pt3 = 34000, smoking_stand | pos:-136.5,24.566,-411.6 look:-152.532,26.066,-392.418
+pt4 = 46000, guard_chasovoy | pos:-136.5,24.566,-411.6 look:-152.532,26.066,-392.418
+pt5 = 35000, guard | pos:-136.5,24.566,-411.6 look:-152.532,26.066,-392.418

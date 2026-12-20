@@ -1,0 +1,73 @@
+; ReZone NPC Spawns 3.0 - joby s animacemi pro smart aes_smart_terran_soldier (pridava je rz_spawns.script, prior 16)
+; pozice overene na level.ai
+
+[logic@rz_aes_smart_terran_soldier_1]
+active = beh@rz_aes_smart_terran_soldier_1
+
+[beh@rz_aes_smart_terran_soldier_1]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 27000, guard | pos:281.4,-0.007,-219.8 look:284.4,0.993,-219.8
+pt2 = 18000, fold_arms | pos:281.4,-0.007,-219.8 look:284.4,0.993,-219.8
+pt3 = 45000, otzhiman | pos:281.4,-0.007,-219.8 look:284.4,0.993,-219.8
+pt4 = 29000, prisyad | pos:281.4,-0.007,-219.8 look:284.4,0.993,-219.8
+pt5 = 16000, fold_arms | pos:281.4,-0.007,-219.8 look:284.4,0.993,-219.8
+pt6 = 32000, use_pda | pos:281.4,-0.007,-219.8 look:284.4,0.993,-219.8
+
+[logic@rz_aes_smart_terran_soldier_2]
+active = beh@rz_aes_smart_terran_soldier_2
+
+[beh@rz_aes_smart_terran_soldier_2]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 43000, guard | pos:278.6,-0.007,-218.4 look:263.332,1.493,-198.603
+pt2 = 25000, binocular | pos:278.6,-0.007,-218.4 look:263.332,1.493,-198.603
+pt3 = 34000, guard | pos:278.6,-0.007,-218.4 look:263.332,1.493,-198.603
+pt4 = 43000, smoking_stand | pos:278.6,-0.007,-218.4 look:263.332,1.493,-198.603
+pt5 = 23000, binocular | pos:278.6,-0.007,-218.4 look:263.332,1.493,-198.603
+
+[logic@rz_aes_smart_terran_soldier_3]
+active = beh@rz_aes_smart_terran_soldier_3
+
+[beh@rz_aes_smart_terran_soldier_3]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 35000, eat_bread | pos:272.3,-0.007,-217 look:279.581,0.993,-219.672
+pt2 = 50000, sit_knee | pos:272.3,-0.007,-217 look:279.581,0.993,-219.672
+pt3 = 62000, smoking_sit | pos:272.3,-0.007,-217 look:279.581,0.993,-219.672
+pt4 = 34000, eat_bread | pos:272.3,-0.007,-217 look:279.581,0.993,-219.672
+pt5 = 24000, fold_arms | pos:272.3,-0.007,-217 look:279.581,0.993,-219.672
+pt6 = 45000, use_pda | pos:272.3,-0.007,-217 look:279.581,0.993,-219.672

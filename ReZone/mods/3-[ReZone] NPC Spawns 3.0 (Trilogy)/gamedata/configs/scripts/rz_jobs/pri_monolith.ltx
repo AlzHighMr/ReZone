@@ -1,0 +1,73 @@
+; ReZone NPC Spawns 3.0 - joby s animacemi pro smart pri_monolith (pridava je rz_spawns.script, prior 16)
+; pozice overene na level.ai
+
+[logic@rz_pri_monolith_1]
+active = beh@rz_pri_monolith_1
+
+[beh@rz_pri_monolith_1]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 49000, smoking_sit | pos:7,-0.358,186.9 look:8.457,-0.017,186.875
+pt2 = 48000, roast_kolbasa | pos:7,-0.358,186.9 look:8.457,-0.017,186.875
+pt3 = 28000, sit_ass_drink_energy | pos:7,-0.358,186.9 look:8.457,-0.017,186.875
+pt4 = 33000, roast_bred | pos:7,-0.358,186.9 look:8.457,-0.017,186.875
+pt5 = 35000, sit_ass_drink_energy | pos:7,-0.358,186.9 look:8.457,-0.017,186.875
+pt6 = 46000, roast_bred | pos:7,-0.358,186.9 look:8.457,-0.017,186.875
+
+[logic@rz_pri_monolith_2]
+active = beh@rz_pri_monolith_2
+
+[beh@rz_pri_monolith_2]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 26000, fold_arms | pos:4.2,-0.397,184.8 look:7.2,0.603,184.8
+pt2 = 29000, eat_kolbasa | pos:4.2,-0.397,184.8 look:7.2,0.603,184.8
+pt3 = 34000, use_pda | pos:4.2,-0.397,184.8 look:7.2,0.603,184.8
+pt4 = 47000, smoking_stand | pos:4.2,-0.397,184.8 look:7.2,0.603,184.8
+pt5 = 56000, sit_korta | pos:4.2,-0.397,184.8 look:7.2,0.603,184.8
+pt6 = 40000, sit_knee | pos:4.2,-0.397,184.8 look:7.2,0.603,184.8
+
+[logic@rz_pri_monolith_3]
+active = beh@rz_pri_monolith_3
+
+[beh@rz_pri_monolith_3]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 20000, fold_arms | pos:1.4,-0.284,186.2 look:-17.809,1.216,202.2
+pt2 = 19000, binocular | pos:1.4,-0.284,186.2 look:-17.809,1.216,202.2
+pt3 = 26000, fold_arms | pos:1.4,-0.284,186.2 look:-17.809,1.216,202.2
+pt4 = 47000, guard_chasovoy | pos:1.4,-0.284,186.2 look:-17.809,1.216,202.2
+pt5 = 16000, binocular | pos:1.4,-0.284,186.2 look:-17.809,1.216,202.2

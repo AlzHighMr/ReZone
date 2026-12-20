@@ -1,0 +1,73 @@
+; ReZone NPC Spawns 3.0 - joby s animacemi pro smart ds_kem2 (pridava je rz_spawns.script, prior 16)
+; pozice overene na level.ai
+
+[logic@rz_ds_kem2_1]
+active = beh@rz_ds_kem2_1
+
+[beh@rz_ds_kem2_1]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 34000, eat_kolbasa | pos:389.9,-1.41,-357.7 look:392.9,-0.41,-357.7
+pt2 = 29000, eat_bread | pos:389.9,-1.41,-357.7 look:392.9,-0.41,-357.7
+pt3 = 53000, smoking_sit | pos:389.9,-1.41,-357.7 look:392.9,-0.41,-357.7
+pt4 = 41000, use_pda | pos:389.9,-1.41,-357.7 look:392.9,-0.41,-357.7
+pt5 = 54000, smoking_sit | pos:389.9,-1.41,-357.7 look:392.9,-0.41,-357.7
+pt6 = 27000, eat_bread | pos:389.9,-1.41,-357.7 look:392.9,-0.41,-357.7
+
+[logic@rz_ds_kem2_2]
+active = beh@rz_ds_kem2_2
+
+[beh@rz_ds_kem2_2]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 43000, smoking_stand | pos:386.4,-1.485,-357.7 look:361.518,0.015,-355.273
+pt2 = 42000, guard_chasovoy | pos:386.4,-1.485,-357.7 look:361.518,0.015,-355.273
+pt3 = 34000, guard | pos:386.4,-1.485,-357.7 look:361.518,0.015,-355.273
+pt4 = 24000, fold_arms | pos:386.4,-1.485,-357.7 look:361.518,0.015,-355.273
+pt5 = 21000, binocular | pos:386.4,-1.485,-357.7 look:361.518,0.015,-355.273
+
+[logic@rz_ds_kem2_3]
+active = beh@rz_ds_kem2_3
+
+[beh@rz_ds_kem2_3]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 33000, drink_vodka_stand | pos:387.8,-1.446,-360.5 look:388.017,-0.446,-357.858
+pt2 = 53000, smoking_stand | pos:387.8,-1.446,-360.5 look:388.017,-0.446,-357.858
+pt3 = 41000, sit_ass_drink_vodka | pos:387.8,-1.446,-360.5 look:388.017,-0.446,-357.858
+pt4 = 17000, smeh | pos:387.8,-1.446,-360.5 look:388.017,-0.446,-357.858
+pt5 = 24000, use_pda | pos:387.8,-1.446,-360.5 look:388.017,-0.446,-357.858
+pt6 = 38000, smoking_stand | pos:387.8,-1.446,-360.5 look:388.017,-0.446,-357.858

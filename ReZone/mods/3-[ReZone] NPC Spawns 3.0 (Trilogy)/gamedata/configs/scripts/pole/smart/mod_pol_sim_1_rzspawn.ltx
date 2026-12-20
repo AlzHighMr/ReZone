@@ -1,0 +1,16 @@
+; ReZone NPC Spawns 3.0 - oziveni Pole (smart bez respawnu)
+![smart_terrain]
+respawn_params = respawn@pol_sim_1_rz
+respawn_idle = 86400
+
+[respawn@pol_sim_1_rz]
+spawn_stalker_rz
+spawn_mutant_rz
+
+[spawn_stalker_rz]
+spawn_squads = stalker_sim_squad_advanced, stalker_sim_squad_veteran, freedom_sim_squad_advanced, duty_sim_squad_advanced
+spawn_num = 1
+
+[spawn_mutant_rz]
+spawn_squads = simulation_mix_dogs, simulation_pseudodog, simulation_boar, simulation_flesh
+spawn_num = {~50} 1, 0

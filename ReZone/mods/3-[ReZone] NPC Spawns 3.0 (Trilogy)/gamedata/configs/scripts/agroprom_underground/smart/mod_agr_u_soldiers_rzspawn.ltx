@@ -1,0 +1,25 @@
+; ReZone NPC Spawns 3.0 - zmeny oproti Anomaly (DLTX)
+![smart_terrain]
+max_population = 1
+respawn_params = respawn@agr_u_soldiers_rz
+respawn_only_smart = false
+respawn_idle = 86400
+respawn_radius = 150
+
+![exclusive]
+agr_u_soldiers_squad_1 = agroprom_underground\agr_u_soldiers_spawn_logic.ltx
+agr_u_soldiers_squad_2 = agroprom_underground\agr_u_soldiers_spawn_logic.ltx
+agr_u_soldiers_squad_3 = agroprom_underground\agr_u_soldiers_spawn_logic.ltx
+agr_u_soldiers_squad_4 = agroprom_underground\agr_u_soldiers_spawn_logic.ltx
+agr_u_soldiers_squad_5 = agroprom_underground\agr_u_soldiers_spawn_logic.ltx
+agr_u_soldiers_squad_6 = agroprom_underground\agr_u_soldiers_spawn_logic.ltx
+agr_u_soldiers_squad_7 = agroprom_underground\agr_u_soldiers_spawn_logic.ltx
+agr_u_soldiers_squad_8 = agroprom_underground\agr_u_soldiers_spawn_logic.ltx
+!agr_u_soldiers_controller
+
+[respawn@agr_u_soldiers_rz]
+spawn_army_special_rz
+
+[spawn_army_special_rz]
+spawn_squads = agr_u_soldiers_squad
+spawn_num = {!squad_name_exist(agr_u_soldiers_squad) -agr_military_colonel_kovalski_dead} 1, 0

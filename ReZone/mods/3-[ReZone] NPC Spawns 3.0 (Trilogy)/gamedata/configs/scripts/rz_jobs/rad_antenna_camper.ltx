@@ -1,0 +1,49 @@
+; ReZone NPC Spawns 3.0 - joby s animacemi pro smart rad_antenna_camper (pridava je rz_spawns.script, prior 16)
+; pozice overene na level.ai
+
+[logic@rz_rad_antenna_camper_1]
+active = beh@rz_rad_antenna_camper_1
+
+[beh@rz_rad_antenna_camper_1]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 26000, fold_arms | pos:100.8,-6.282,-24.5 look:103.8,-5.282,-24.5
+pt2 = 33000, eat_kolbasa | pos:100.8,-6.282,-24.5 look:103.8,-5.282,-24.5
+pt3 = 62000, sit_korta | pos:100.8,-6.282,-24.5 look:103.8,-5.282,-24.5
+pt4 = 31000, eat_bread | pos:100.8,-6.282,-24.5 look:103.8,-5.282,-24.5
+pt5 = 52000, sit_knee | pos:100.8,-6.282,-24.5 look:103.8,-5.282,-24.5
+pt6 = 49000, smoking_stand | pos:100.8,-6.282,-24.5 look:103.8,-5.282,-24.5
+
+[logic@rz_rad_antenna_camper_2]
+active = beh@rz_rad_antenna_camper_2
+
+[beh@rz_rad_antenna_camper_2]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 46000, guard | pos:98,-6.132,-23.1 look:79.258,-4.632,-6.555
+pt2 = 20000, fold_arms | pos:98,-6.132,-23.1 look:79.258,-4.632,-6.555
+pt3 = 44000, guard_chasovoy | pos:98,-6.132,-23.1 look:79.258,-4.632,-6.555
+pt4 = 25000, binocular | pos:98,-6.132,-23.1 look:79.258,-4.632,-6.555
+pt5 = 24000, fold_arms | pos:98,-6.132,-23.1 look:79.258,-4.632,-6.555

@@ -1,0 +1,73 @@
+; ReZone NPC Spawns 3.0 - joby s animacemi pro smart val_smart_terrain_4_0 (pridava je rz_spawns.script, prior 16)
+; pozice overene na level.ai
+
+[logic@rz_val_smart_terrain_4_0_1]
+active = beh@rz_val_smart_terrain_4_0_1
+
+[beh@rz_val_smart_terrain_4_0_1]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 51000, roast_kolbasa_bred | pos:-110.6,0.85,-502.6 look:-111.626,1.17,-503.692
+pt2 = 40000, sit_ass_eat_bread | pos:-110.6,0.85,-502.6 look:-111.626,1.17,-503.692
+pt3 = 41000, smoking_sit | pos:-110.6,0.85,-502.6 look:-111.626,1.17,-503.692
+pt4 = 42000, roast_kolbasa_bred | pos:-110.6,0.85,-502.6 look:-111.626,1.17,-503.692
+pt5 = 27000, sit_ass_drink_energy | pos:-110.6,0.85,-502.6 look:-111.626,1.17,-503.692
+pt6 = 56000, smoking_sit | pos:-110.6,0.85,-502.6 look:-111.626,1.17,-503.692
+
+[logic@rz_val_smart_terrain_4_0_2]
+active = beh@rz_val_smart_terrain_4_0_2
+
+[beh@rz_val_smart_terrain_4_0_2]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 36000, use_pda | pos:-116.9,0.767,-504 look:-113.9,1.767,-504
+pt2 = 47000, sit_korta | pos:-116.9,0.767,-504 look:-113.9,1.767,-504
+pt3 = 24000, eat_kolbasa | pos:-116.9,0.767,-504 look:-113.9,1.767,-504
+pt4 = 34000, use_pda | pos:-116.9,0.767,-504 look:-113.9,1.767,-504
+pt5 = 58000, smoking_stand | pos:-116.9,0.767,-504 look:-113.9,1.767,-504
+pt6 = 63000, sit_korta | pos:-116.9,0.767,-504 look:-113.9,1.767,-504
+
+[logic@rz_val_smart_terrain_4_0_3]
+active = beh@rz_val_smart_terrain_4_0_3
+
+[beh@rz_val_smart_terrain_4_0_3]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 47000, guard | pos:-120.4,0.798,-504 look:-145.17,2.298,-500.619
+pt2 = 36000, guard_chasovoy | pos:-120.4,0.798,-504 look:-145.17,2.298,-500.619
+pt3 = 23000, binocular | pos:-120.4,0.798,-504 look:-145.17,2.298,-500.619
+pt4 = 47000, guard | pos:-120.4,0.798,-504 look:-145.17,2.298,-500.619
+pt5 = 23000, fold_arms | pos:-120.4,0.798,-504 look:-145.17,2.298,-500.619
