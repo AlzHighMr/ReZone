@@ -47,13 +47,21 @@ local function is_story_squad(se, p)
 	if not se then return false end
 	local sec = se:section_name()
 	local c = own_cache[se.id]
-	if c and c.sec == sec then return c.val end
-	local val = false
-	if get_object_story_id and get_object_story_id(se.id) then val = true
-	elseif p and D.port_squads[p] and D.port_squads[p][sec] then val = true
-	elseif se.scripted_target or se.action_condlist or se.random_targets then val = true end
-	own_cache[se.id] = {sec = sec, val = val}
-	return val
+	local val
+	if c and c.sec == sec then
+		val = c.val
+	else
+		val = false
+		if get_object_story_id and get_object_story_id(se.id) then val = true
+		elseif p and D.port_squads[p] and D.port_squads[p][sec] then val = true end
+		own_cache[se.id] = {sec = sec, val = val}
+	end
+	if val then return true end
+	if se.scripted_target or se.action_condlist or se.random_targets then
+		local ap = rz_spawns_ap
+		return not (ap and ap.scripted(se.id))
+	end
+	return false
 end
 function story_squad(se) return is_story_squad(se, active_port()) end
 
