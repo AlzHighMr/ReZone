@@ -1,4 +1,3 @@
-; ReZone NPC Spawns 3.0 - zmeny oproti Anomaly (DLTX)
 ![smart_terrain]
 respawn_params = respawn@rad_pseudodogs_rz
 
@@ -8,13 +7,13 @@ spawn_chimera_rz
 spawn_gigant_rz
 
 [spawn_mutants_psy_rz]
-spawn_squads = simulation_psy_dog, simulation_poltergeist_tele, simulation_karlik, simulation_burer, simulation_controller
+spawn_squads = simulation_psy_dog, simulation_poltergeist_tele, simulation_karlik, simulation_burer, simulation_controller, simulation_respawn_north_normal
 spawn_num = 1
 
 [spawn_chimera_rz]
-spawn_squads = simulation_chimera, simulation_respawn_north_strong, simulation_respawn_mix
+spawn_squads = simulation_chimera, simulation_respawn_north_strong, simulation_respawn_mix, simulation_respawn_north_strong, simulation_respawn_mix
 spawn_num = {-bar_deactivate_radar_done} 1, 0
 
 [spawn_gigant_rz]
-spawn_squads = simulation_respawn_north_normal, simulation_gigant, simulation_respawn_north_strong, simulation_respawn_flying
+spawn_squads = simulation_respawn_north_normal, simulation_gigant, simulation_respawn_north_strong, simulation_respawn_flying, simulation_respawn_north_normal, simulation_respawn_north_strong, simulation_respawn_flying
 spawn_num = {+bar_deactivate_radar_done} 1, 0
