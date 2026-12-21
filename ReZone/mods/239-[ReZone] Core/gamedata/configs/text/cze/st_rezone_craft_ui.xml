@@ -135,9 +135,6 @@
 	<string id="st_rz_craft_rp_none">
 		<text>Zrušit výbìr</text>
 	</string>
-	<string id="st_rz_craft_hint_rp_all">
-		<text>Vybere nejlepší náhradní díly pro všechny díly najednou, kolik dovolí sada na opravu. Dalším kliknutím výbìr zrušíš.</text>
-	</string>
 	<string id="st_rz_craft_src_dis">
 		<text>Získáš rozebráním: %s</text>
 	</string>
@@ -185,9 +182,6 @@
 	</string>
 	<string id="st_rz_craft_carry">
 		<text>Neseš %s / %s kg</text>
-	</string>
-	<string id="st_rz_craft_keys">
-		<text>Esc: Zavøít · Najeï myší na cokoli a tady uvidíš, k èemu to je · Nápovìda: Návod</text>
 	</string>
 	<string id="st_rz_craft_rp_items">
 		<text>Pøedmìty k opravì</text>
@@ -309,89 +303,8 @@
 	<string id="st_rz_craft_up_done">
 		<text>Nainstalováno: %s</text>
 	</string>
-	<string id="st_rz_craft_hint_tab_craft">
-		<text>Výroba: Vyrob pøedmìty ze surovin podle receptù.</text>
-	</string>
-	<string id="st_rz_craft_hint_tab_repair">
-		<text>Oprava: Vymìò opotøebované díly zbraní a výstroje za lepší kusy z inventáøe.</text>
-	</string>
-	<string id="st_rz_craft_hint_tab_upgrade">
-		<text>Vylepšení: Nainstaluj vylepšení do zbraní a výstroje.</text>
-	</string>
-	<string id="st_rz_craft_hint_help">
-		<text>Ukáže jednoduchý návod k právì otevøené záložce.</text>
-	</string>
-	<string id="st_rz_craft_hint_close">
-		<text>Zavøe dílnu. Totéž udìlá klávesa Esc.</text>
-	</string>
-	<string id="st_rz_craft_hint_kits">
-		<text>Zelené nástroje máš k dispozici (v inventáøi nebo u mechanika). Šedé ti chybí.</text>
-	</string>
-	<string id="st_rz_craft_hint_ws">
-		<text>U mechanika mùžeš používat i jeho nástroje. Jinak jen ty, které neseš.</text>
-	</string>
-	<string id="st_rz_craft_hint_weight">
-		<text>Kolik neseš / kolik uneseš bez pøetížení.</text>
-	</string>
-	<string id="st_rz_craft_hint_cat">
-		<text>Kategorie receptù. Pod názvem vidíš, kolik receptù mùžeš vyrobit hned teï a kolik jich v kategorii je.</text>
-	</string>
 	<string id="st_rz_craft_cat_count">
 		<text>Lze vyrobit %d z %d</text>
-	</string>
-	<string id="st_rz_craft_hint_search">
-		<text>Napiš název pøedmìtu. Háèky a èárky psát nemusíš. Hledá se ve všech kategoriích.</text>
-	</string>
-	<string id="st_rz_craft_hint_f_all">
-		<text>Ukáže všechny recepty v kategorii.</text>
-	</string>
-	<string id="st_rz_craft_hint_f_can">
-		<text>Ukáže jen to, co mùžeš vyrobit hned teï.</text>
-	</string>
-	<string id="st_rz_craft_hint_f_near">
-		<text>Ukáže recepty, kterým chybí jen málo surovin.</text>
-	</string>
-	<string id="st_rz_craft_hint_grid">
-		<text>Klikni na recept. Proužek: zelený = lze vyrobit, žlutý = chybí málo, šedý = chybí recept nebo nástroje.</text>
-	</string>
-	<string id="st_rz_craft_hint_req">
-		<text>Suroviny: máš / potøeba a kde je sehnat. Klikni na surovinu, kterou jde vyrobit, a otevøe se její recept.</text>
-	</string>
-	<string id="st_rz_craft_hint_qty">
-		<text>Kolik kusù chceš vyrobit najednou.</text>
-	</string>
-	<string id="st_rz_craft_hint_max">
-		<text>Nastaví nejvíc kusù, kolik ze svých surovin vyrobíš.</text>
-	</string>
-	<string id="st_rz_craft_hint_pin">
-		<text>Pøipnuté recepty najdeš nahoøe v kategorii Pøipnuté.</text>
-	</string>
-	<string id="st_rz_craft_hint_craft">
-		<text>Vyrobí zvolené množství hned. Chybìjící suroviny, které umíš vyrobit z toho, co neseš, vyrobí taky.</text>
-	</string>
-	<string id="st_rz_craft_hint_rp_list">
-		<text>Pøedmìty seøazené od nejhoršího stavu. Klikni na ten, který chceš opravit.</text>
-	</string>
-	<string id="st_rz_craft_hint_rp_kit">
-		<text>Sada na opravu. Každá výmìna dílu spotøebuje jedno její použití.</text>
-	</string>
-	<string id="st_rz_craft_hint_rp_swap">
-		<text>Vymìní díl za nejlepší kus z inventáøe. Dalším kliknutím výmìnu zrušíš.</text>
-	</string>
-	<string id="st_rz_craft_hint_rp_btn">
-		<text>Provede vybrané výmìny dílù.</text>
-	</string>
-	<string id="st_rz_craft_hint_up_list">
-		<text>Pøedmìty, které jdou vylepšit. Klikni na ten, který chceš vylepšit.</text>
-	</string>
-	<string id="st_rz_craft_hint_up_tier">
-		<text>Úroveò stromu a nástroje, které potøebuje: zelené máš, šedé chybí.</text>
-	</string>
-	<string id="st_rz_craft_hint_up_node">
-		<text>Klikni pro výbìr. Ze dvou vylepšení vedle sebe mùžeš mít jen jedno.</text>
-	</string>
-	<string id="st_rz_craft_hint_up_btn">
-		<text>Nainstaluje vybrané vylepšení. Spotøebuje 1 použití sady na opravu a 1 uvedený pøedmìt.</text>
 	</string>
 	<string id="st_rz_craft_help_title_craft">
 		<text>Jak vyrábìt</text>

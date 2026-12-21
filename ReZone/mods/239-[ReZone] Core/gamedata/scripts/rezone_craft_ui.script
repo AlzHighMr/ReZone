@@ -793,12 +793,12 @@ function UIRzCraft:InitControls()
 	self.measure_rp_name = xml:InitTextWnd("rz_craft:rp_p1_name", self)
 	self.measure_rp_name:Show(false)
 	for _, n in ipairs({
-		"title", "ws_info", "kits", "btn_close", "tab_mark", "list_cat", "search", "cap_count", "grid", "grid_hit",
+		"title", "ws_info", "kits", "btn_close", "tab_mark", "list_cat", "search", "cap_count", "grid",
 		"sel_name", "prev_box", "prev_ico", "sel_stats", "sel_desc", "btn_minus", "btn_plus", "btn_max",
 		"btn_craft", "btn_pin", "reason", "rp_cap_items", "rp_list", "rp_all", "rp_name", "rp_prev_box", "rp_prev_ico", "rp_cond",
 		"rp_kit_box", "rp_kit_ico", "rp_kit_name", "rp_kit_num", "rp_desc", "rp_btn", "rp_reason", "rp_cap_parts",
 		"up_cap_items", "up_list", "up_name", "up_prev_box", "up_prev_ico", "up_stats", "up_sel_name",
-		"up_sel_desc", "up_sel_req", "up_btn", "up_reason", "keys", "weight", "btn_help", "help_title", "help_text",
+		"up_sel_desc", "up_sel_req", "up_btn", "up_reason", "weight", "btn_help", "help_title", "help_text",
 	}) do
 		self[n] = W[n]
 	end
@@ -851,7 +851,6 @@ function UIRzCraft:InitControls()
 	self.rp_cap_items:SetText(tr("st_rz_craft_rp_items"))
 	self.rp_cap_parts:SetText(tr("st_rz_craft_rp_parts"))
 	self.up_cap_items:SetText(tr("st_rz_craft_up_items"))
-	self.keys:SetText(code(CLR.dim) .. tr("st_rz_craft_keys"))
 
 	self.info = utils_ui.UIInfoItem(self, 400)
 	self.upgr_info = utils_ui.UIInfoUpgr(self, 400)
@@ -970,54 +969,6 @@ function UIRzCraft:ShowHelp(on)
 	self.btn_help:TextControl():SetTextColor(argb(CLR.hi))
 	self.info:Update()
 	self.upgr_info:Update()
-end
-
-function UIRzCraft:HintTargets()
-	if self.hint_list then return self.hint_list end
-	local W = self.w
-	local t = {
-		{ W.btn_tab_craft, "tab_craft" }, { W.btn_tab_repair, "tab_repair" }, { W.btn_tab_upgrade, "tab_upgrade" },
-		{ W.btn_help, "help" }, { W.btn_close, "close" }, { W.kits, "kits" }, { W.ws_info, "ws" }, { W.weight, "weight" },
-		{ W.list_cat, "cat" }, { W.search, "search" }, { W.btn_f_all, "f_all" }, { W.btn_f_can, "f_can" }, { W.btn_f_near, "f_near" },
-		{ W.grid_hit, "grid" }, { W.btn_minus, "qty" }, { W.btn_plus, "qty" }, { W.qty, "qty" }, { W.btn_max, "max" },
-		{ W.btn_pin, "pin" }, { W.btn_craft, "craft" },
-		{ W.rp_list, "rp_list" }, { W.rp_kit_box, "rp_kit" }, { W.rp_btn, "rp_btn" }, { W.rp_all, "rp_all" },
-		{ W.up_list, "up_list" }, { W.up_btn, "up_btn" },
-	}
-	for i = 1, 6 do
-		t[#t + 1] = { W["rp_p" .. i .. "_btn"], "rp_swap" }
-		t[#t + 1] = { W["req_" .. i .. "_box"], "req" }
-		t[#t + 1] = { W["req_" .. i .. "_hit"], "req" }
-	end
-	for k = 1, 3 do
-		t[#t + 1] = { W["up_tier_" .. k .. "_cap"], "up_tier" }
-		t[#t + 1] = { W["up_tier_" .. k .. "_kit"], "up_tier" }
-	end
-	for r = 1, 5 do
-		for c = 1, 6 do
-			t[#t + 1] = { W["up_n" .. r .. "_" .. c .. "_btn"], "up_node" }
-		end
-	end
-	self.hint_list = t
-	return t
-end
-
-function UIRzCraft:Hint()
-	local key = nil
-	for _, it in ipairs(self:HintTargets()) do
-		local w = it[1]
-		if w and w:IsShown() and w:IsCursorOverWindow() then
-			key = it[2]
-			break
-		end
-	end
-	if key == self.hint_key then return end
-	self.hint_key = key
-	if key then
-		self.keys:SetText(code(CLR.hi) .. tr("st_rz_craft_hint_" .. key))
-	else
-		self.keys:SetText(code(CLR.dim) .. tr("st_rz_craft_keys"))
-	end
 end
 
 function UIRzCraft:Header()
@@ -1977,7 +1928,6 @@ end
 
 function UIRzCraft:Update()
 	CUIScriptWnd.Update(self)
-	self:Hint()
 	if self.help_on then
 		self.upgr_info:Update()
 		self.info:Update()

@@ -135,9 +135,6 @@
 	<string id="st_rz_craft_rp_none">
 		<text>Clear selection</text>
 	</string>
-	<string id="st_rz_craft_hint_rp_all">
-		<text>Picks the best spares for all parts at once, as far as the repair kit allows. Click again to clear.</text>
-	</string>
 	<string id="st_rz_craft_src_dis">
 		<text>Disassemble: %s</text>
 	</string>
@@ -185,9 +182,6 @@
 	</string>
 	<string id="st_rz_craft_carry">
 		<text>Carrying %s / %s kg</text>
-	</string>
-	<string id="st_rz_craft_keys">
-		<text>Esc: Close · Hover over anything to see what it does here · Help: How it works</text>
 	</string>
 	<string id="st_rz_craft_rp_items">
 		<text>Items to repair</text>
@@ -309,89 +303,8 @@
 	<string id="st_rz_craft_up_done">
 		<text>Installed: %s</text>
 	</string>
-	<string id="st_rz_craft_hint_tab_craft">
-		<text>Crafting: Make items from materials using recipes.</text>
-	</string>
-	<string id="st_rz_craft_hint_tab_repair">
-		<text>Repair: Swap worn parts of weapons and gear for better ones from your inventory.</text>
-	</string>
-	<string id="st_rz_craft_hint_tab_upgrade">
-		<text>Upgrades: Install upgrades into weapons and gear.</text>
-	</string>
-	<string id="st_rz_craft_hint_help">
-		<text>Shows a simple guide for the open tab.</text>
-	</string>
-	<string id="st_rz_craft_hint_close">
-		<text>Closes the workshop. The Esc key does the same.</text>
-	</string>
-	<string id="st_rz_craft_hint_kits">
-		<text>Green tools are available (in your inventory or at the mechanic). Grey ones are missing.</text>
-	</string>
-	<string id="st_rz_craft_hint_ws">
-		<text>At a mechanic you can also use his tools. Otherwise only the ones you carry.</text>
-	</string>
-	<string id="st_rz_craft_hint_weight">
-		<text>What you carry / what you can carry without overload.</text>
-	</string>
-	<string id="st_rz_craft_hint_cat">
-		<text>Recipe categories. Below the name: craftable now and recipes in the category.</text>
-	</string>
 	<string id="st_rz_craft_cat_count">
 		<text>Craftable %d of %d</text>
-	</string>
-	<string id="st_rz_craft_hint_search">
-		<text>Type an item name. Accents are not needed. Searches all categories.</text>
-	</string>
-	<string id="st_rz_craft_hint_f_all">
-		<text>Shows all recipes in the category.</text>
-	</string>
-	<string id="st_rz_craft_hint_f_can">
-		<text>Shows only what you can craft right now.</text>
-	</string>
-	<string id="st_rz_craft_hint_f_near">
-		<text>Shows recipes missing only a few materials.</text>
-	</string>
-	<string id="st_rz_craft_hint_grid">
-		<text>Click a recipe. Bar: green = craftable, yellow = almost, grey = missing recipe or tools.</text>
-	</string>
-	<string id="st_rz_craft_hint_req">
-		<text>Materials: have / need and where to get them. Click a craftable material to open its recipe.</text>
-	</string>
-	<string id="st_rz_craft_hint_qty">
-		<text>How many you want to craft at once.</text>
-	</string>
-	<string id="st_rz_craft_hint_max">
-		<text>Sets the most you can craft from your materials.</text>
-	</string>
-	<string id="st_rz_craft_hint_pin">
-		<text>Pinned recipes are listed in the Pinned category at the top.</text>
-	</string>
-	<string id="st_rz_craft_hint_craft">
-		<text>Crafts the chosen amount instantly. Also makes missing materials you can craft from what you carry.</text>
-	</string>
-	<string id="st_rz_craft_hint_rp_list">
-		<text>Items sorted from worst condition. Click the one you want to repair.</text>
-	</string>
-	<string id="st_rz_craft_hint_rp_kit">
-		<text>Repair kit. Each part swap uses one of its charges.</text>
-	</string>
-	<string id="st_rz_craft_hint_rp_swap">
-		<text>Swaps the part for the best spare you carry. Click again to cancel.</text>
-	</string>
-	<string id="st_rz_craft_hint_rp_btn">
-		<text>Performs the chosen part swaps.</text>
-	</string>
-	<string id="st_rz_craft_hint_up_list">
-		<text>Items that can be upgraded. Click the one you want to upgrade.</text>
-	</string>
-	<string id="st_rz_craft_hint_up_tier">
-		<text>Tree level and the tools it needs: green = you have them, grey = missing.</text>
-	</string>
-	<string id="st_rz_craft_hint_up_node">
-		<text>Click to select. Of two upgrades side by side you can have only one.</text>
-	</string>
-	<string id="st_rz_craft_hint_up_btn">
-		<text>Installs the chosen upgrade. Uses 1 repair kit charge and 1 listed item.</text>
 	</string>
 	<string id="st_rz_craft_help_title_craft">
 		<text>How crafting works</text>

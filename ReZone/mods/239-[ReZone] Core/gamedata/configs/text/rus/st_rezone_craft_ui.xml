@@ -135,9 +135,6 @@
 	<string id="st_rz_craft_rp_none">
 		<text>Сбросить выбор</text>
 	</string>
-	<string id="st_rz_craft_hint_rp_all">
-		<text>Выбирает лучшие запчасти для всех деталей сразу, сколько позволяет ремкомплект. Повторное нажатие сбрасывает выбор.</text>
-	</string>
 	<string id="st_rz_craft_src_dis">
 		<text>Разбери: %s</text>
 	</string>
@@ -185,9 +182,6 @@
 	</string>
 	<string id="st_rz_craft_carry">
 		<text>Несёшь %s / %s кг</text>
-	</string>
-	<string id="st_rz_craft_keys">
-		<text>Esc: Закрыть · Наведи мышь на что угодно - здесь будет подсказка · Помощь: Как это работает</text>
 	</string>
 	<string id="st_rz_craft_rp_items">
 		<text>Предметы для ремонта</text>
@@ -309,89 +303,8 @@
 	<string id="st_rz_craft_up_done">
 		<text>Установлено: %s</text>
 	</string>
-	<string id="st_rz_craft_hint_tab_craft">
-		<text>Изготовление: Делай предметы из материалов по рецептам.</text>
-	</string>
-	<string id="st_rz_craft_hint_tab_repair">
-		<text>Ремонт: Меняй изношенные детали оружия и снаряжения на лучшие из инвентаря.</text>
-	</string>
-	<string id="st_rz_craft_hint_tab_upgrade">
-		<text>Улучшения: Устанавливай улучшения на оружие и снаряжение.</text>
-	</string>
-	<string id="st_rz_craft_hint_help">
-		<text>Покажет простую инструкцию к открытой вкладке.</text>
-	</string>
-	<string id="st_rz_craft_hint_close">
-		<text>Закрывает мастерскую. То же делает клавиша Esc.</text>
-	</string>
-	<string id="st_rz_craft_hint_kits">
-		<text>Зелёные инструменты доступны (у тебя или у механика). Серых нет.</text>
-	</string>
-	<string id="st_rz_craft_hint_ws">
-		<text>У механика можно пользоваться и его инструментами. Иначе только своими.</text>
-	</string>
-	<string id="st_rz_craft_hint_weight">
-		<text>Сколько несёшь / сколько можно нести без перегруза.</text>
-	</string>
-	<string id="st_rz_craft_hint_cat">
-		<text>Категории рецептов. Под названием: можно сделать сейчас и всего рецептов.</text>
-	</string>
 	<string id="st_rz_craft_cat_count">
 		<text>Можно %d из %d</text>
-	</string>
-	<string id="st_rz_craft_hint_search">
-		<text>Введи название предмета. Ищет во всех категориях.</text>
-	</string>
-	<string id="st_rz_craft_hint_f_all">
-		<text>Показывает все рецепты категории.</text>
-	</string>
-	<string id="st_rz_craft_hint_f_can">
-		<text>Показывает только то, что можно сделать сейчас.</text>
-	</string>
-	<string id="st_rz_craft_hint_f_near">
-		<text>Показывает рецепты, где не хватает немногого.</text>
-	</string>
-	<string id="st_rz_craft_hint_grid">
-		<text>Нажми на рецепт. Полоса: зелёная = можно, жёлтая = почти, серая = нет рецепта или инструментов.</text>
-	</string>
-	<string id="st_rz_craft_hint_req">
-		<text>Материалы: есть / нужно и где взять. Нажми на материал, который можно сделать, чтобы открыть рецепт.</text>
-	</string>
-	<string id="st_rz_craft_hint_qty">
-		<text>Сколько штук изготовить за раз.</text>
-	</string>
-	<string id="st_rz_craft_hint_max">
-		<text>Ставит максимум, который можно сделать из твоих материалов.</text>
-	</string>
-	<string id="st_rz_craft_hint_pin">
-		<text>Закреплённые рецепты есть в категории Закреплённые наверху.</text>
-	</string>
-	<string id="st_rz_craft_hint_craft">
-		<text>Изготавливает сразу. Недостающие материалы, которые можно сделать из того, что есть, сделает тоже.</text>
-	</string>
-	<string id="st_rz_craft_hint_rp_list">
-		<text>Предметы от худшего состояния. Нажми на тот, что хочешь починить.</text>
-	</string>
-	<string id="st_rz_craft_hint_rp_kit">
-		<text>Ремкомплект. Каждая замена детали тратит один заряд.</text>
-	</string>
-	<string id="st_rz_craft_hint_rp_swap">
-		<text>Меняет деталь на лучшую из инвентаря. Нажми ещё раз для отмены.</text>
-	</string>
-	<string id="st_rz_craft_hint_rp_btn">
-		<text>Выполняет выбранные замены деталей.</text>
-	</string>
-	<string id="st_rz_craft_hint_up_list">
-		<text>Предметы, которые можно улучшить. Нажми на нужный.</text>
-	</string>
-	<string id="st_rz_craft_hint_up_tier">
-		<text>Уровень дерева и нужные инструменты: зелёные есть, серых нет.</text>
-	</string>
-	<string id="st_rz_craft_hint_up_node">
-		<text>Нажми для выбора. Из двух соседних улучшений можно только одно.</text>
-	</string>
-	<string id="st_rz_craft_hint_up_btn">
-		<text>Устанавливает улучшение. Тратит 1 заряд ремкомплекта и 1 указанный предмет.</text>
 	</string>
 	<string id="st_rz_craft_help_title_craft">
 		<text>Как изготавливать</text>
