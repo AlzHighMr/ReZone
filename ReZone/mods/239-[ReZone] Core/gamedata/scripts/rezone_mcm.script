@@ -1,4 +1,4 @@
-VERSION = "2.7.65"
+VERSION = "2.7.72"
 
 ROOT = "rezone"
 TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_other"
@@ -6,7 +6,7 @@ TAB_RES = "rz_resist"
 
 PAGE_TAB = {
 	rz_master = TAB_MAIN,
-	rz_trade = TAB_ECO, rz_prices = TAB_ECO, rz_loot = TAB_ECO, rz_af = TAB_ECO, rz_craft = TAB_ECO,
+	rz_trade = TAB_ECO, rz_market = TAB_ECO, rz_prices = TAB_ECO, rz_loot = TAB_ECO, rz_af = TAB_ECO, rz_craft = TAB_ECO,
 	rz_ball = TAB_COMBAT, rz_wpnwear = TAB_COMBAT, rz_mutdmg = TAB_COMBAT, rz_vision = TAB_COMBAT,
 	rz_pdmg = TAB_RES, rz_sthp = TAB_RES, rz_muthp = TAB_RES,
 	rz_pop = TAB_WORLD, rz_afsp = TAB_WORLD, rz_hunt = TAB_WORLD, rz_ranks = TAB_WORLD, rz_secrets = TAB_WORLD,
@@ -127,10 +127,25 @@ local function gp_wpnwear()
 	})
 end
 
+local function gamma_active()
+	return db.actor ~= nil and rezone_gamma_like_mode ~= nil and rezone_gamma_like_mode.enabled() == true
+end
+
+local function gamma_off(gui)
+	if not (rezone_gamma_like_mode and rezone_gamma_like_mode.turn_off and rezone_gamma_like_mode.turn_off()) then return end
+	pcall(news_manager.send_tip, db.actor, game.translate_string("st_rz_gamma_off_news"), nil, nil, 8000)
+	if gui and gui.Reset_opt and gui.last_curr_tree and gui.last_path then
+		pcall(gui.Reset_opt, gui, gui.last_curr_tree, gui.last_path)
+	end
+end
+
 local function gp_trade()
 	local gr = {
 		slide("ui_mcm_rz_trade_title"),
 		line("l1"),
+		{ id = "gamma_info", type = "desc", text = "ui_mcm_rz_trade_gamma_info", clr = CLR_EXP, precondition = { gamma_active } },
+		{ id = "gamma_off", type = "button", hint = "rz_trade_gamma_off", functor_ui = { gamma_off }, precondition = { gamma_active } },
+		{ id = "lg", type = "line", precondition = { gamma_active } },
 		check("enabled", true, "rz_trade_enabled"),
 		line("lb"),
 		track("buy_cond", 60, 0, 100, 1, "rz_trade_buy_cond"),
@@ -155,6 +170,34 @@ local function gp_trade()
 		gr[#gr + 1] = track("st_random", S.RANDOM_DEFAULT, 0, 100, 5, "rz_st_random")
 	end
 	return page("rz_trade", gr)
+end
+
+local function story_game()
+	return db.actor ~= nil and rezone_economy ~= nil and rezone_economy.story_mode() == true
+end
+
+local function gp_market()
+	return page("rz_market", {
+		slide("ui_mcm_rz_market_title"),
+		desc("d1", "ui_mcm_rz_market_info"),
+		{ id = "story", type = "desc", text = "ui_mcm_rz_market_story", clr = CLR_EXP, precondition = { story_game } },
+		line("l1"),
+		check("spec", true, "rz_market_spec"),
+		check("hint", true, "rz_market_hint"),
+		line("l2"),
+		check("sat", true, "rz_market_sat"),
+		line("l3"),
+		check("gw", true, "rz_market_gw"),
+		line("l4"),
+		check("demand", true, "rz_market_demand"),
+		check("demand_news", true, "rz_market_demand_news"),
+		line("l5"),
+		check("region", true, "rz_market_region"),
+		line("l6"),
+		check("story_stock", true, "rz_market_story_stock"),
+		line("l7"),
+		check("tips", true, "rz_market_tips"),
+	})
 end
 
 local function gp_prices()
@@ -687,6 +730,7 @@ end
 function build_tree()
 	local eco, combat, world = {}, {}, {}
 	add(eco, true, gp_trade)
+	add(eco, rezone_economy, gp_market)
 	add(eco, true, gp_prices)
 	add(eco, true, gp_loot)
 	add(eco, true, hp_artefacts)

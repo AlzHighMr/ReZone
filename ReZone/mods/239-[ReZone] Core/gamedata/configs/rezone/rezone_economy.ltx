@@ -1,0 +1,147 @@
+[traders]
+trade_ecolog                    = ecolog
+trade_ecolog_hermann            = ecolog
+trade_ecolog_sakharov           = ecolog
+trade_stalker_butcher           = butcher
+trade_forester                  = butcher
+trade_generic_barman            = barman
+trade_barkeeper                 = barman
+trade_beard                     = barman
+trade_hawaii                    = barman
+trade_ecolog_spirit             = barman
+trade_generic_medic             = medic
+trade_generic_mechanic          = mechanic
+zaton_mechanic                  = mechanic
+nitro_mechanic                  = mechanic
+
+[kinds]
+i_arty                          = arty
+i_arty_junk                     = arty
+i_arty_cont                     = arty
+i_device                        = device
+i_mutant_part                   = mpart
+i_mutant_belt                   = mpart
+i_mutant_raw                    = meat
+i_mutant_cooked                 = food
+i_food                          = food
+i_drink                         = food
+i_medical                       = med
+i_part                          = part
+i_upgrade                       = part
+
+[best]
+arty                            = ecolog
+device                          = ecolog
+mpart                           = butcher, ecolog
+meat                            = butcher
+food                            = barman
+med                             = medic
+part                            = mechanic
+
+[common]
+spec_floor                      = 0.35
+gamma_sat                       = 0.5
+demand_days                     = 3
+region_low                      = 1.5
+region_high                     = 3
+tip_cooldown                    = 24
+tip_price_min                   = 2500
+tip_price_max                   = 9500
+tip_price_step                  = 50
+
+[demand]
+ecolog                          = arty, device, mpart, meat, med
+butcher                         = mpart, meat, -
+barman                          = food, meat, mpart
+medic                           = med, -, -
+mechanic                        = part, -
+general                         = arty, mpart, med, food, meat, device
+
+[region_goods]
+i_food
+i_mutant_cooked
+i_drink
+i_medical
+w_ammo
+
+[region_sell]
+arty
+mpart
+
+[story_tiers]
+agr_find_gunslinger_cache_final
+yan_labx16_switcher_primary_off
+bar_deactivate_radar_done
+operation_afterglow_complete
+
+[mode_story]
+spec_bonus                      = 1.25
+other                           = 1
+sat_step                        = 0
+sat_floor                       = 1
+sat_recover                     = 1
+gw_step                         = 0.04
+gw_bad                          = 0
+demand_mult                     = 1.5
+region_buy                      = 0
+region_sell                     = 0.06
+story_stock                     = 0
+tip_min                         = 2500
+tip_max                         = 4500
+
+[mode_easy]
+spec_bonus                      = 1.15
+other                           = 0.85
+sat_step                        = 0.04
+sat_floor                       = 0.6
+sat_recover                     = 1
+gw_step                         = 0.03
+gw_bad                          = 0.05
+demand_mult                     = 1.5
+region_buy                      = 0.05
+region_sell                     = 0.06
+story_stock                     = 1
+tip_min                         = 3000
+tip_max                         = 6000
+
+[mode_normal]
+spec_bonus                      = 1.15
+other                           = 0.7
+sat_step                        = 0.06
+sat_floor                       = 0.45
+sat_recover                     = 0.5
+gw_step                         = 0.025
+gw_bad                          = 0.1
+demand_mult                     = 1.4
+region_buy                      = 0.08
+region_sell                     = 0.06
+story_stock                     = 1
+tip_min                         = 4000
+tip_max                         = 7500
+
+[mode_hard]
+spec_bonus                      = 1.1
+other                           = 0.55
+sat_step                        = 0.08
+sat_floor                       = 0.35
+sat_recover                     = 0.33
+gw_step                         = 0.02
+gw_bad                          = 0.15
+demand_mult                     = 1.3
+region_buy                      = 0.12
+region_sell                     = 0.06
+story_stock                     = 1
+tip_min                         = 5500
+tip_max                         = 9500
+
+[legacy]
+rz_stash_tip
+rz_stash_tip_rare
+rz_recon_stalker
+rz_recon_dolg
+rz_recon_freedom
+rz_recon_csky
+rz_recon_ecolog
+rz_recon_army
+rz_recon_bandit
+rz_recon_killer

@@ -1,0 +1,947 @@
+local core = rezone_core
+local PAGE = "rz_market"
+local INI_PATH = "rezone\\rezone_economy.ltx"
+local TREASURE_INI = "items\\settings\\treasure_manager.ltx"
+local MAXP = 2147483647
+
+local FACTIONS = {
+	stalker = true, dolg = true, freedom = true, csky = true, ecolog = true, killer = true,
+	army = true, bandit = true, monolith = true, renegade = true, greh = true, isg = true,
+}
+local STORY_INFO = { "soc_start", "cs_start", "cop_port_story_started", "cop_port_newgame_start" }
+local NEUTRAL = {
+	spec_bonus = 1, other = 1, sat_step = 0, sat_floor = 1, sat_recover = 1, gw_step = 0, gw_bad = 0,
+	demand_mult = 1, region_buy = 0, region_sell = 0, story_stock = 0, tip_min = 4000, tip_max = 7500,
+}
+
+local TRADER, KIND, BEST, PAR, DEMAND, LEGACY = {}, {}, {}, {}, {}, {}
+local REGION_GOODS, REGION_SELL, STORY_TIERS = {}, {}, {}
+local SPEC_FLOOR, GAMMA_SAT, DEMAND_H = 0.35, 0.5, 72
+local REG_LOW, REG_HIGH, TIP_CD = 1.5, 3, 24
+local TIP_MIN, TIP_MAX, TIP_STEP = 2500, 9500, 50
+local loaded = false
+
+local opt = {
+	spec = true, sat = true, gw = true, hint = true, demand = true, demand_news = true,
+	region = true, story_stock = true, tips = true,
+}
+
+local WRAPPED = setmetatable({}, { __mode = "k" })
+local function first_wrap(target, key)
+	local t = WRAPPED[target]
+	if not t then
+		t = {}
+		WRAPPED[target] = t
+	end
+	if t[key] then return false end
+	t[key] = true
+	return true
+end
+
+local function split(s)
+	local t = {}
+	for w in string.gmatch(s or "", "[^,%s]+") do t[#t + 1] = w end
+	return t
+end
+
+local function section_map(ini, sec)
+	local t = {}
+	if not (ini and ini:section_exist(sec)) then return t end
+	for i = 0, ini:line_count(sec) - 1 do
+		local _, k, v = ini:r_line(sec, i, "", "")
+		if k and k ~= "" then t[k] = v or "" end
+	end
+	return t
+end
+
+local function load_cfg()
+	if loaded then return end
+	loaded = true
+	local ini = ini_file(INI_PATH)
+	if not (ini and ini:section_exist("traders")) then
+		core.warn("trh: %s chybi, ekonomika bez uprav", INI_PATH)
+		return
+	end
+	TRADER = section_map(ini, "traders")
+	KIND = section_map(ini, "kinds")
+	for cat, list in pairs(section_map(ini, "best")) do
+		local t = {}
+		for _, w in ipairs(split(list)) do t[w] = true end
+		BEST[cat] = t
+	end
+	for tt, list in pairs(section_map(ini, "demand")) do
+		local l = split(list)
+		if #l > 0 then DEMAND[tt] = l end
+	end
+	for sec in pairs(section_map(ini, "legacy")) do LEGACY[sec] = true end
+	for k in pairs(section_map(ini, "region_goods")) do REGION_GOODS[k] = true end
+	for k in pairs(section_map(ini, "region_sell")) do REGION_SELL[k] = true end
+	for k in pairs(section_map(ini, "story_tiers")) do STORY_TIERS[#STORY_TIERS + 1] = k end
+	table.sort(STORY_TIERS)
+	SPEC_FLOOR = ini:r_float_ex("common", "spec_floor") or SPEC_FLOOR
+	GAMMA_SAT = ini:r_float_ex("common", "gamma_sat") or GAMMA_SAT
+	DEMAND_H = math.max(1, (ini:r_float_ex("common", "demand_days") or 3) * 24)
+	REG_LOW = ini:r_float_ex("common", "region_low") or REG_LOW
+	REG_HIGH = ini:r_float_ex("common", "region_high") or REG_HIGH
+	TIP_CD = math.max(1, ini:r_float_ex("common", "tip_cooldown") or TIP_CD)
+	TIP_MIN = math.max(0, ini:r_float_ex("common", "tip_price_min") or TIP_MIN)
+	TIP_MAX = math.max(TIP_MIN, ini:r_float_ex("common", "tip_price_max") or TIP_MAX)
+	TIP_STEP = math.max(1, ini:r_float_ex("common", "tip_price_step") or TIP_STEP)
+	for _, m in ipairs({ "story", "easy", "normal", "hard" }) do
+		local s = "mode_" .. m
+		local p = {}
+		for k, d in pairs(NEUTRAL) do
+			local v = ini:section_exist(s) and ini:r_float_ex(s, k)
+			p[k] = tonumber(v) or d
+		end
+		PAR[m] = p
+	end
+end
+
+local story_t, story_v = 0, false
+
+local function info_on(s)
+	return type(s) == "table" and type(s.info) == "string" and has_alife_info(s.info)
+end
+
+function story_mode()
+	if not db.actor then return false end
+	local t = time_global()
+	if t < story_t then return story_v end
+	story_t = t + 5000
+	local v = false
+	for i = 1, #STORY_INFO do
+		if has_alife_info(STORY_INFO[i]) then v = true break end
+	end
+	if not v then
+		local ok, r = pcall(function() return trilogy_rewards and trilogy_rewards.story() end)
+		if ok and r then v = true end
+	end
+	if not v then
+		local ok, r = pcall(function() return trilogy_dlc and trilogy_dlc.active() end)
+		if ok and r then v = true end
+	end
+	if not v then
+		local ok, l = pcall(function() return rezone_stories and rezone_stories.list() end)
+		if ok and type(l) == "table" then
+			for _, s in ipairs(l) do
+				local full = rezone_stories.get(s.id)
+				if not full then
+					local ok2, d = pcall(function() return trilogy_dlc and trilogy_dlc.get(s.id) end)
+					full = ok2 and d or nil
+				end
+				if info_on(full) then v = true break end
+			end
+		end
+	end
+	story_v = v
+	return v
+end
+
+function mode_key()
+	if story_mode() then return "story" end
+	local e = 2
+	local ok, v = pcall(game_difficulties.get_eco_factor, "type")
+	if ok and tonumber(v) then e = tonumber(v) end
+	if e <= 1 then return "easy" end
+	if e >= 3 then return "hard" end
+	return "normal"
+end
+
+local par_t, par_v = -1, nil
+local function par()
+	local t = time_global()
+	if t == par_t and par_v then return par_v end
+	load_cfg()
+	par_v = PAR[mode_key()] or PAR.normal or NEUTRAL
+	par_t = t
+	return par_v
+end
+
+local function gamma_on()
+	local ok, r = pcall(function() return rezone_gamma_like_mode and rezone_gamma_like_mode.enabled() end)
+	return ok and r == true
+end
+
+local function storage()
+	local ok, m = pcall(alife_storage_manager.get_state)
+	return ok and type(m) == "table" and m or nil
+end
+
+local t0, t0_m, h_t, h_v = nil, nil, -1, 0
+local function now_h()
+	local m = storage()
+	if not m then return 0 end
+	local tg = time_global()
+	if tg == h_t and m == t0_m and t0 then return h_v end
+	if not t0 or t0_m ~= m or type(m.rz_eco_t0) ~= "table" then
+		if type(m.rz_eco_t0) ~= "table" then m.rz_eco_t0 = utils_data.CTime_to_table(game.get_game_time()) end
+		t0 = utils_data.CTime_from_table(m.rz_eco_t0)
+		t0_m = m
+	end
+	h_t, h_v = tg, game.get_game_time():diffSec(t0) / 3600
+	return h_v
+end
+
+local function sat_left(e, p, now)
+	local n = (tonumber(e[1]) or 0) - math.max(0, now - (tonumber(e[2]) or now)) * (p.sat_recover or 0.5)
+	return n > 0 and n or 0
+end
+
+local function sat_n(npc_id, sec)
+	local m = storage()
+	local t = m and type(m.rz_eco_sat) == "table" and m.rz_eco_sat[npc_id]
+	local e = type(t) == "table" and t[sec]
+	if type(e) ~= "table" then return 0 end
+	return sat_left(e, par(), now_h())
+end
+
+function sat_add(npc_id, sec, k)
+	local m = storage()
+	if not (m and npc_id and sec and k and k > 0) then return end
+	local p, now = par(), now_h()
+	if type(m.rz_eco_sat) ~= "table" then m.rz_eco_sat = {} end
+	local t = m.rz_eco_sat[npc_id]
+	if type(t) ~= "table" then
+		t = {}
+		m.rz_eco_sat[npc_id] = t
+	end
+	for s, e in pairs(t) do
+		if s ~= sec and (type(e) ~= "table" or sat_left(e, p, now) <= 0.01) then t[s] = nil end
+	end
+	local n = (type(t[sec]) == "table" and sat_left(t[sec], p, now) or 0) + k
+	t[sec] = { n, now }
+	core.log("trh: obchodnik %s, %s nasyceni %.2f", npc_id, sec, n)
+end
+
+local function prune_all()
+	local m = storage()
+	local s = m and m.rz_eco_sat
+	if s == nil then return end
+	if type(s) ~= "table" then
+		m.rz_eco_sat = nil
+		return
+	end
+	local p, now = par(), now_h()
+	for id, t in pairs(s) do
+		if type(t) ~= "table" then
+			s[id] = nil
+		else
+			for sec, e in pairs(t) do
+				if type(e) ~= "table" or sat_left(e, p, now) <= 0.01 then t[sec] = nil end
+			end
+			if next(t) == nil then s[id] = nil end
+		end
+	end
+	if next(s) == nil then m.rz_eco_sat = nil end
+end
+
+function sat_factor(p, n)
+	local step = p.sat_step or 0
+	if step <= 0 or n <= 0 then return 1 end
+	if gamma_on() then step = step * GAMMA_SAT end
+	local f = 1 - step * n
+	local fl = p.sat_floor or 0.4
+	return f < fl and fl or f
+end
+
+local base_cache, type_cache, kind_cache, cat_cache, fac_cache, trader_cache = {}, {}, {}, {}, {}, {}
+
+local function cfg_base(cfg)
+	local b = base_cache[cfg]
+	if b == nil then
+		b = string.match(cfg, "([^\\/]+)%.[lL][tT][xX]$") or cfg
+		base_cache[cfg] = b
+	end
+	return b
+end
+
+function trader_type(cfg)
+	if not cfg then return nil end
+	local t = type_cache[cfg]
+	if t == nil then
+		load_cfg()
+		t = TRADER[cfg_base(cfg)] or false
+		type_cache[cfg] = t
+	end
+	return t or nil
+end
+
+local function kind_of(sec)
+	local k = kind_cache[sec]
+	if k == nil then
+		k = SYS_GetParam(0, sec, "kind", "") or ""
+		kind_cache[sec] = k
+	end
+	return k
+end
+
+function category(sec)
+	local c = cat_cache[sec]
+	if c == nil then
+		load_cfg()
+		c = KIND[kind_of(sec)] or false
+		cat_cache[sec] = c
+	end
+	return c or nil
+end
+
+local lf_cache = {}
+local function list_factor(profile, sec)
+	local cfg, list = profile.cfg or "", profile.list or ""
+	local a = lf_cache[cfg]
+	if not a then
+		a = {}
+		lf_cache[cfg] = a
+	end
+	local b = a[list]
+	if not b then
+		b = {}
+		a[list] = b
+	end
+	local v = b[sec]
+	if v == nil then
+		v = 1
+		local ini = trade_manager.get_trade_cfg(profile.cfg)
+		if ini and profile.list and ini:line_exist(profile.list, sec) then
+			local s = ini:r_string_ex(profile.list, sec)
+			v = tonumber(s and string.match(s, "^%s*([%d%.]+)")) or 1
+		end
+		b[sec] = v
+	end
+	return v
+end
+
+local function is_trader_cfg(cfg)
+	if not cfg then return false end
+	local v = trader_cache[cfg]
+	if v == nil then
+		v = false
+		local b = cfg_base(cfg)
+		if b ~= "trade_generic" and not string.find(b, "companion", 1, true) then
+			local ini = trade_manager.get_trade_cfg(cfg)
+			v = (ini and ini:section_exist("trader") and ini:r_string_ex("trader", "buy_supplies")) and true or false
+		end
+		trader_cache[cfg] = v
+	end
+	return v
+end
+
+function goodwill(f)
+	if not (f and FACTIONS[f] and db.actor) then return nil end
+	local ok, gw = pcall(relation_registry.community_goodwill, f, AC_ID)
+	return ok and tonumber(gw) or nil
+end
+
+local function trader_faction(npc_id)
+	local cfg = trade_manager.get_trade_profile(npc_id, "cfg_ltx")
+	if cfg then
+		local f = fac_cache[cfg]
+		if f == nil then
+			local ini = trade_manager.get_trade_cfg(cfg)
+			local s = ini and ini:section_exist("trader") and ini:r_string_ex("trader", "buy_supplies")
+			f = s and string.match(s, "actor_goodwill_ge%(([%w_]+):") or false
+			fac_cache[cfg] = f
+		end
+		if f and FACTIONS[f] then return f end
+	end
+	local st = db.storage[npc_id]
+	local o = st and st.object or level.object_by_id(npc_id)
+	local c = o and o.character_community and o:character_community()
+	if c and FACTIONS[c] then return c end
+end
+
+local function supply_step()
+	local g = core.page(rezone_mcm.path("rz_trade"))
+	if g("enabled") == false then return 500 end
+	local v = tonumber(g("supply_step")) or 400
+	return v > 0 and v or 400
+end
+
+function gw_mult(npc_id)
+	if not (opt.gw and npc_id and db.actor) then return 1, 1 end
+	local gw = goodwill(trader_faction(npc_id))
+	if not gw then return 1, 1 end
+	local p = par()
+	if gw < 0 then
+		local b = p.gw_bad or 0
+		return 1 - b, 1 + b
+	end
+	local lv = math.min(4, math.floor(gw / supply_step()))
+	local s = (p.gw_step or 0) * lv
+	return 1 + s, 1 - s
+end
+
+local last_gw = {}
+local function wrap_discounts()
+	local tm = trade_manager
+	if not tm then return end
+	local base_buy, base_sell = tm.get_buy_discount, tm.get_sell_discount
+	if type(base_buy) ~= "function" or type(base_sell) ~= "function" then return end
+	if not first_wrap(tm, "discounts") then return end
+	tm.get_buy_discount = function(npc_id, ...)
+		local v = base_buy(npc_id, ...)
+		if type(v) ~= "number" then return v end
+		local ok, b = pcall(gw_mult, npc_id)
+		b = ok and tonumber(b) or 1
+		last_gw[npc_id] = b
+		return v * b
+	end
+	tm.get_sell_discount = function(npc_id, ...)
+		local v = base_sell(npc_id, ...)
+		if type(v) ~= "number" then return v end
+		local ok, _, s = pcall(gw_mult, npc_id)
+		s = ok and tonumber(s) or 1
+		return v * s
+	end
+end
+
+local function trade_gui()
+	local G = ui_inventory and ui_inventory.GUI
+	if not (G and G.mode == "trade" and G.npc_id and G.CC) then return nil end
+	return G
+end
+
+local function deal_rank(G, obj, sec)
+	local cc = G.CC["actor_trade"]
+	local t = cc and cc.indx_sec and cc.indx_sec[sec]
+	if not t then return 0 end
+	local id = obj:id()
+	local n, r, inside = 0, 0, false
+	for i in pairs(t) do
+		n = n + 1
+		if i == id then inside = true elseif i < id then r = r + 1 end
+	end
+	return inside and r or n
+end
+
+local function eco_buy()
+	local ok, v = pcall(game_difficulties.get_eco_factor, "buy")
+	return ok and tonumber(v) or 1
+end
+
+function demand_of(npc_id, cfg)
+	if not (opt.demand and npc_id and cfg) then return nil end
+	if not is_trader_cfg(cfg) then return nil end
+	load_cfg()
+	local list = DEMAND[trader_type(cfg) or "general"]
+	if not list then return nil end
+	local period = math.floor(now_h() / DEMAND_H)
+	local x = ((npc_id % 30011) * 48271 + (period % 30011) * 16807 + 12345) % MAXP
+	for _ = 1, 3 do x = (x * 16807) % MAXP end
+	local c = list[(x % #list) + 1]
+	if c == "-" then return nil end
+	return c
+end
+
+local reg_cache = {}
+local tini = nil
+local function treasure_ini()
+	if tini == nil then tini = ini_file(TREASURE_INI) or false end
+	return tini or nil
+end
+
+function region_of(lvl)
+	if not lvl then return nil end
+	local v = reg_cache[lvl]
+	if v == nil then
+		v = false
+		local ini = treasure_ini()
+		if ini and ini:section_exist("rz_map_tiers") then
+			local s = ini:r_string_ex("rz_map_tiers", lvl) or ini:r_string_ex("rz_map_tiers", "default")
+			local sum, w, i = 0, 0, 0
+			for x in string.gmatch(s or "", "[^,%s]+") do
+				i = i + 1
+				local n = tonumber(x) or 0
+				sum, w = sum + i * n, w + n
+			end
+			if w > 0 then v = sum / w end
+		end
+		reg_cache[lvl] = v
+	end
+	return v or nil
+end
+
+local function level_name()
+	local ok, n = pcall(level.name)
+	return ok and n or nil
+end
+
+local function region_sell(p, sec)
+	if not (opt.region and (p.region_sell or 0) > 0 and REGION_SELL[category(sec) or ""]) then return 1 end
+	local r = region_of(level_name())
+	if not r then return 1 end
+	return 1 + p.region_sell * math.max(0, REG_HIGH - r)
+end
+
+local function region_buy(p, sec)
+	if not (opt.region and (p.region_buy or 0) > 0 and REGION_GOODS[kind_of(sec)]) then return 1 end
+	local r = region_of(level_name())
+	if not r then return 1 end
+	return 1 + p.region_buy * math.max(0, r - REG_LOW)
+end
+
+local function sell_factor(obj, profile)
+	local sec = obj:section()
+	local p = par()
+	local G = trade_gui()
+	local f = 1
+	if opt.spec then
+		local c = category(sec)
+		local best = c and BEST[c]
+		if best then
+			local L = list_factor(profile, sec)
+			local base = L * (tonumber(profile.discount) or 1)
+			if base > 0 then
+				local tt = trader_type(profile.cfg)
+				if tt and best[tt] then
+					local gw = G and last_gw[G.npc_id] or 1
+					local target = math.max(base, SPEC_FLOOR * eco_buy() * gw) * (p.spec_bonus or 1)
+					f = target / base
+				elseif L >= 1 then
+					f = p.other or 1
+				end
+			end
+		end
+	end
+	if G then
+		if opt.demand and (p.demand_mult or 1) ~= 1 then
+			local c = category(sec)
+			if c and demand_of(G.npc_id, profile.cfg) == c then f = f * p.demand_mult end
+		end
+		if opt.sat and (p.sat_step or 0) > 0 then
+			f = f * sat_factor(p, sat_n(G.npc_id, sec) + deal_rank(G, obj, sec))
+		end
+	end
+	return f * region_sell(p, sec)
+end
+
+local function buy_factor(obj, profile)
+	return region_buy(par(), obj:section())
+end
+
+function price_factor(obj, profile)
+	if not (obj and profile) then return 1 end
+	if profile.mode == 1 then return sell_factor(obj, profile) end
+	if profile.mode == 2 then return buy_factor(obj, profile) end
+	return 1
+end
+
+local function on_cost(kind, obj, profile, calc, ret)
+	if not (obj and profile and ret) then return end
+	local ok, f = pcall(price_factor, obj, profile)
+	if not (ok and type(f) == "number") or f ~= f then return end
+	if math.abs(f - 1) < 0.0001 then return end
+	ret.rz_eco = f
+	ret.new_cost = (tonumber(ret.new_cost) or calc or 0) * f
+end
+
+local function wrap_sell()
+	local C = ui_inventory and ui_inventory.UIInventory
+	local base = C and C.TMode_Sell
+	if type(base) ~= "function" then
+		core.warn("trh: ui_inventory.TMode_Sell chybi, nasyceni trhu se nepocita")
+		return
+	end
+	if not first_wrap(C, "sell") then return end
+	C.TMode_Sell = function(self, ...)
+		local snap, npc_id, money
+		pcall(function()
+			if not (opt.sat and self.npc_id and db.actor) then return end
+			if (par().sat_step or 0) <= 0 then return end
+			local cc = self.CC and self.CC["actor_trade"]
+			if not (cc and cc.indx_sec) then return end
+			snap = {}
+			for sec, t in pairs(cc.indx_sec) do
+				local n = 0
+				for _ in pairs(t) do n = n + 1 end
+				if n > 0 then snap[sec] = n end
+			end
+			npc_id = self.npc_id
+			money = db.actor:money()
+		end)
+		base(self, ...)
+		if snap and npc_id and money then
+			pcall(function()
+				if db.actor:money() > money then
+					for sec, n in pairs(snap) do sat_add(npc_id, sec, n) end
+				end
+			end)
+		end
+	end
+end
+
+function story_tier()
+	load_cfg()
+	local t = 1
+	for i = 1, #STORY_TIERS do
+		if has_alife_info(STORY_TIERS[i]) then t = t + 1 end
+	end
+	return t
+end
+
+function story_supplies(config, str)
+	if not (opt.story_stock and type(str) == "string" and config) then return str end
+	if (par().story_stock or 0) <= 0 then return str end
+	local n = tonumber(string.match(str, "^supplies_(%d+)$"))
+	if not n then return str end
+	local t = story_tier()
+	if t <= n then return str end
+	for k = t, n + 1, -1 do
+		local s = "supplies_" .. k
+		if config:section_exist(s) then
+			core.log("trh: zasoby podle pribehu %s -> %s", str, s)
+			return s
+		end
+	end
+	return str
+end
+
+local best_txt = {}
+local function best_names(c)
+	local s = best_txt[c]
+	if s == nil then
+		local list = {}
+		for tt in pairs(BEST[c] or {}) do list[#list + 1] = game.translate_string("st_rz_eco_type_" .. tt) end
+		table.sort(list)
+		s = table.concat(list, ", ")
+		best_txt[c] = s
+	end
+	return s
+end
+
+local CLR_B, CLR_O, CLR_G, CLR_1, CLR_2
+local function colors()
+	if CLR_1 then return end
+	CLR_B = utils_xml.get_color("d_cyan")
+	CLR_O = utils_xml.get_color("d_orange")
+	CLR_G = utils_xml.get_color("d_green")
+	CLR_1 = utils_xml.get_color("ui_gray_2")
+	CLR_2 = utils_xml.get_color("ui_gray_1")
+end
+
+local function pct(f)
+	local v = math.floor((f - 1) * 100 + (f >= 1 and 0.5 or -0.5))
+	return (v > 0 and "+" or "") .. v .. "%"
+end
+
+local function line(clr, id, val)
+	local s = game.translate_string(id)
+	if val then s = string.format(s, val) end
+	return clr .. "  \149 " .. CLR_1 .. s .. " \\n"
+end
+
+function desc_lines(obj, sec)
+	sec = sec or (obj and obj:section())
+	if not (sec and opt.hint) then return "" end
+	local out = ""
+	colors()
+	if opt.spec then
+		local c = category(sec)
+		if c and BEST[c] then
+			out = out .. CLR_B .. "  \149 " .. CLR_1 .. game.translate_string("st_rz_eco_best") .. ": " .. CLR_2 .. best_names(c) .. " \\n"
+		end
+	end
+	local G = obj and trade_gui()
+	if not G then return out end
+	local pr = obj:parent()
+	if not pr then return out end
+	local p = par()
+	if pr:id() == AC_ID then
+		local cfg = trade_manager.get_trade_profile(G.npc_id, "cfg_ltx")
+		local c = category(sec)
+		if opt.demand and c and (p.demand_mult or 1) ~= 1 and demand_of(G.npc_id, cfg) == c then
+			out = out .. line(CLR_G, "st_rz_eco_dem", pct(p.demand_mult))
+		end
+		local r = region_sell(p, sec)
+		if r > 1.005 then out = out .. line(CLR_G, "st_rz_eco_reg_sell", pct(r)) end
+		if opt.sat and (p.sat_step or 0) > 0 then
+			local f = sat_factor(p, sat_n(G.npc_id, sec))
+			if f < 0.995 then out = out .. line(CLR_O, "st_rz_eco_sat", math.floor(f * 100 + 0.5) .. "%") end
+		end
+	elseif pr:id() == G.npc_id then
+		local r = region_buy(p, sec)
+		if r > 1.005 then out = out .. line(CLR_O, "st_rz_eco_reg_buy", pct(r)) end
+	end
+	return out
+end
+
+local function wrap_tooltip()
+	if not (ui_item and type(ui_item.build_desc_footer) == "function") then return end
+	if not first_wrap(ui_item, "footer") then return end
+	local base = ui_item.build_desc_footer
+	ui_item.build_desc_footer = function(obj, sec, str, ...)
+		local s = base(obj, sec, str, ...)
+		if type(s) ~= "string" or s == "" then return s end
+		local ok, add = pcall(desc_lines, obj, sec)
+		if ok and type(add) == "string" and add ~= "" then s = s .. add end
+		return s
+	end
+end
+
+local function legacy_cleanup()
+	local m = storage()
+	if not m or m.rz_eco_legacy_done then return end
+	load_cfg()
+	if next(LEGACY) == nil then
+		m.rz_eco_legacy_done = true
+		return
+	end
+	local sim = alife()
+	if not sim then return end
+	local found, refund = {}, 0
+	for i = 1, 65534 do
+		local se = sim:object(i)
+		local sec = se and se:section_name()
+		if sec and LEGACY[sec] then found[#found + 1] = se end
+	end
+	for _, se in ipairs(found) do
+		local pid = se.parent_id
+		local pse = pid and pid ~= 65535 and pid ~= AC_ID and sim:object(pid)
+		if not (pse and IsStalker(pse)) then
+			refund = refund + math.floor(ini_sys:r_float_ex(se:section_name(), "cost") or 0)
+		end
+		alife_release(se)
+	end
+	m.rz_eco_legacy_done = true
+	if #found > 0 then core.log("trh: odstraneno %d starych predmetu, vraceno %d RU", #found, refund) end
+	if refund > 0 and db.actor then
+		db.actor:give_money(refund)
+		pcall(news_manager.send_tip, db.actor, string.format(game.translate_string("st_rz_eco_legacy_refund"), refund), nil, "trader", 10000)
+	end
+end
+
+local function free_stashes()
+	local c = treasure_manager and treasure_manager.caches
+	if type(c) ~= "table" then return nil end
+	local n = 0
+	for _, v in pairs(c) do if v == false then n = n + 1 end end
+	return n
+end
+
+local tw_t, tw_v = 0, false
+function tips_work()
+	local t = time_global()
+	if t < tw_t then return tw_v end
+	tw_t = t + 2000
+	local v = level_name() ~= "fake_start"
+	if v then
+		local ok, cs = pcall(function() return cs_port and cs_port.is_cs_game and cs_port.is_cs_game() end)
+		if ok and cs then v = false end
+	end
+	if v then
+		local n = free_stashes()
+		v = n ~= nil and n > 0 and type(treasure_manager.create_random_stash) == "function"
+	end
+	tw_v = v
+	return v
+end
+
+local function talk_npc(a, b)
+	if a and b then
+		local ok, n = pcall(dialogs.who_is_npc, a, b)
+		if ok and n then return n end
+	end
+	if a and a.id and a:id() ~= AC_ID then return a end
+	local ok, n = pcall(function() return mob_trade.GetTalkingNpc() end)
+	return ok and n or nil
+end
+
+local function tip_left(npc)
+	local m = storage()
+	local t = m and type(m.rz_eco_tip) == "table" and m.rz_eco_tip
+	local last = t and tonumber(t[npc:id()])
+	if not last then return 0 end
+	return math.max(0, TIP_CD - (now_h() - last))
+end
+
+function tip_price(npc)
+	load_cfg()
+	local p = par()
+	local lo = math.max(TIP_MIN, p.tip_min or TIP_MIN)
+	local hi = math.min(TIP_MAX, math.max(lo, p.tip_max or TIP_MAX))
+	local v = lo
+	local steps = math.floor((hi - lo) / TIP_STEP)
+	if npc and steps > 0 then
+		local day = math.floor(now_h() / 24)
+		local x = ((npc:id() % 30011) * 48271 + (day % 30011) * 69621 + 7919) % MAXP
+		for _ = 1, 4 do x = (x * 16807) % MAXP end
+		local r = (x % 100000) / 100000
+		v = lo + math.min(steps, math.floor(r * (steps + 1))) * TIP_STEP
+	end
+	if npc then
+		local ok, _, sv = pcall(gw_mult, npc:id())
+		if ok and tonumber(sv) then v = v * sv end
+	end
+	v = math.floor(v / TIP_STEP + 0.5) * TIP_STEP
+	if v < TIP_MIN then v = TIP_MIN end
+	if v > TIP_MAX then v = TIP_MAX end
+	return v
+end
+
+local tip_ok = false
+
+function tip_dialog_on(a, b)
+	if not (opt.tips and db.actor) then return false end
+	local ok, v = pcall(tips_work)
+	return ok and v == true
+end
+
+function tip_ready(a, b)
+	local npc = talk_npc(a, b)
+	return npc ~= nil and tip_left(npc) <= 0
+end
+
+function tip_not_ready(a, b)
+	return not tip_ready(a, b)
+end
+
+function tip_can_pay(a, b)
+	local npc = talk_npc(a, b)
+	return npc ~= nil and db.actor ~= nil and db.actor:money() >= tip_price(npc)
+end
+
+function tip_cant_pay(a, b)
+	return not tip_can_pay(a, b)
+end
+
+function tip_offer_text(a, b)
+	local npc = talk_npc(a, b)
+	local ok, s = pcall(string.format, game.translate_string("st_rz_tip_dlg_1"), tostring(tip_price(npc)))
+	return ok and s or game.translate_string("st_rz_tip_dlg_1")
+end
+
+function tip_last_ok() return tip_ok == true end
+function tip_last_fail() return tip_ok ~= true end
+
+function tip_buy(a, b)
+	tip_ok = false
+	local npc = talk_npc(a, b)
+	if not (npc and db.actor) then return end
+	local price = tip_price(npc)
+	if db.actor:money() < price then return end
+	local before = free_stashes()
+	if not before or before <= 0 then return end
+	local ok, err = pcall(treasure_manager.create_random_stash, nil, nil)
+	local after = free_stashes()
+	if not (ok and after and after < before) then
+		if not ok then core.warn("trh: tip na skrys selhal: %s", tostring(err)) end
+		return
+	end
+	tip_ok = true
+	local m = storage()
+	if m then
+		if type(m.rz_eco_tip) ~= "table" then m.rz_eco_tip = {} end
+		local now = now_h()
+		m.rz_eco_tip[npc:id()] = now
+		for id, h in pairs(m.rz_eco_tip) do
+			if type(h) ~= "number" or now - h > TIP_CD then
+				if id ~= npc:id() then m.rz_eco_tip[id] = nil end
+			end
+		end
+	end
+	if a and b then
+		pcall(dialogs.relocate_money_from_actor, a, b, price)
+	else
+		db.actor:transfer_money(price, npc)
+	end
+	tw_t = 0
+	core.log("trh: tip na skrys od %s za %d", npc:name(), price)
+end
+
+local TIP_SKIP = { "mechanic", "_mech", "tech" }
+function tip_dialog_list(character_id, dl)
+	if not (dl and dl.has and dl.add) then return end
+	if not (dl:has("dm_init_trader") or dl:has("dm_init_batender")) then return end
+	local id = tostring(character_id or "")
+	for i = 1, #TIP_SKIP do
+		if string.find(id, TIP_SKIP[i], 1, true) then return end
+	end
+	dl:add("rz_stash_tip")
+end
+
+local dem_next, arrive_t = 0, 0
+local function demand_tick()
+	local t = time_global()
+	if t < dem_next then return end
+	dem_next = t + 5000
+	if not (opt.demand and opt.demand_news and db.actor) then return end
+	if t < arrive_t + 10000 then return end
+	local lvl = level_name()
+	if not lvl or lvl == "fake_start" then return end
+	local m = storage()
+	if not m then return end
+	local period = math.floor(now_h() / DEMAND_H)
+	if type(m.rz_eco_dem) ~= "table" then m.rz_eco_dem = {} end
+	local seen = m.rz_eco_dem
+	local lines = {}
+	for _, id in ipairs(db.OnlineStalkers or {}) do
+		if seen[id] ~= period then
+			local cfg = trade_manager.get_trade_profile(id, "cfg_ltx")
+			if cfg and is_trader_cfg(cfg) then
+				local st = db.storage[id]
+				local o = st and st.object
+				local c = o and o:alive() and demand_of(id, cfg)
+				if c then
+					seen[id] = period
+					lines[#lines + 1] = o:character_name() .. ": " .. game.translate_string("st_rz_eco_cat_" .. c)
+				end
+			end
+		end
+	end
+	for id, pv in pairs(seen) do
+		if type(pv) ~= "number" or pv < period - 1 then seen[id] = nil end
+	end
+	if #lines == 0 then return end
+	table.sort(lines)
+	local p = par()
+	local head = string.format(game.translate_string("st_rz_dem_news"), pct(p.demand_mult or 1))
+	pcall(news_manager.send_tip, db.actor, head .. "\\n" .. table.concat(lines, "\\n"), nil, "trader", 10000)
+end
+
+local function update_demand(on)
+	core.toggle_cb("actor_on_update", demand_tick, on)
+end
+
+function load()
+	local g = core.page(rezone_mcm.path(PAGE))
+	for k in pairs(opt) do opt[k] = g(k) ~= false end
+	local cost = opt.spec or opt.sat or opt.demand or opt.region
+	core.toggle_cb("on_get_item_cost", on_cost, cost)
+	update_demand(opt.demand and opt.demand_news)
+	par_t = -1
+	core.log("trh: vykup %s, nasyceni %s, goodwill %s, popisek %s, poptavka %s/%s, region %s, pribeh %s, tipy %s",
+		tostring(opt.spec), tostring(opt.sat), tostring(opt.gw), tostring(opt.hint), tostring(opt.demand),
+		tostring(opt.demand_news), tostring(opt.region), tostring(opt.story_stock), tostring(opt.tips))
+end
+
+local function on_game_load()
+	t0, t0_m, h_t = nil, nil, -1
+	story_t, par_t, tw_t = 0, -1, 0
+	last_gw = {}
+end
+
+local function first_update()
+	story_t, par_t, tw_t = 0, -1, 0
+	arrive_t = time_global()
+	dem_next = 0
+	pcall(prune_all)
+	pcall(legacy_cleanup)
+	core.log("trh: rezim %s", mode_key())
+end
+
+function on_game_start()
+	load_cfg()
+	core.on_change(load)
+	load()
+	wrap_discounts()
+	pcall(wrap_sell)
+	pcall(wrap_tooltip)
+	RegisterScriptCallback("on_game_load", on_game_load)
+	RegisterScriptCallback("actor_on_first_update", first_update)
+	if core.has_callback and core.has_callback("on_specific_character_dialog_list") then
+		RegisterScriptCallback("on_specific_character_dialog_list", tip_dialog_list)
+	else
+		core.warn("trh: callback on_specific_character_dialog_list chybi (starsi exe), tipy na skryse nejsou v rozhovoru")
+	end
+end

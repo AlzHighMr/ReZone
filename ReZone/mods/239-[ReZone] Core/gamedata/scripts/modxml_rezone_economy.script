@@ -1,0 +1,58 @@
+local DIALOG = [[
+<dialog id="rz_stash_tip">
+	<precondition>rezone_economy.tip_dialog_on</precondition>
+	<phrase_list>
+		<phrase id="0">
+			<text>st_rz_tip_dlg_0</text>
+			<next>1</next>
+			<next>2</next>
+		</phrase>
+		<phrase id="1">
+			<precondition>rezone_economy.tip_ready</precondition>
+			<text>st_rz_tip_dlg_1</text>
+			<script_text>rezone_economy.tip_offer_text</script_text>
+			<next>11</next>
+			<next>12</next>
+			<next>13</next>
+		</phrase>
+		<phrase id="2">
+			<precondition>rezone_economy.tip_not_ready</precondition>
+			<text>st_rz_tip_dlg_2</text>
+		</phrase>
+		<phrase id="11">
+			<precondition>rezone_economy.tip_can_pay</precondition>
+			<text>st_rz_tip_dlg_11</text>
+			<action>rezone_economy.tip_buy</action>
+			<next>111</next>
+			<next>112</next>
+		</phrase>
+		<phrase id="111">
+			<precondition>rezone_economy.tip_last_ok</precondition>
+			<text>st_rz_tip_dlg_111</text>
+		</phrase>
+		<phrase id="112">
+			<precondition>rezone_economy.tip_last_fail</precondition>
+			<text>st_rz_tip_dlg_112</text>
+		</phrase>
+		<phrase id="12">
+			<precondition>rezone_economy.tip_cant_pay</precondition>
+			<text>st_rz_tip_dlg_12</text>
+		</phrase>
+		<phrase id="13">
+			<text>st_rz_tip_dlg_13</text>
+		</phrase>
+	</phrase_list>
+</dialog>
+]]
+
+function on_xml_read()
+	RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
+		if xml_file_name ~= [[gameplay\dialogs.xml]] then return end
+		local ok, err = pcall(function()
+			local have = xml_obj:query("dialog[id=rz_stash_tip]")
+			if have and #have > 0 then return end
+			xml_obj:insertFromXMLString(DIALOG)
+		end)
+		if not ok and rezone_core and rezone_core.warn then rezone_core.warn("trh: dialog tipu na skrys nelze vlozit: %s", tostring(err)) end
+	end)
+end

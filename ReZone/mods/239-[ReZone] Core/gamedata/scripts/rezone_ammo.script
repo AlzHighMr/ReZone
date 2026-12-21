@@ -121,7 +121,7 @@ local function on_cost(kind, obj, profile, calculated, ret)
 	local box = IsItem("ammo", sec)
 	local price = box and ammo_ini_has(sec) and aval(sec, "price")
 	if price then
-		ret.new_cost = price * (profile.discount or 1) * (obj:ammo_get_count() / box)
+		ret.new_cost = price * (profile.discount or 1) * (obj:ammo_get_count() / box) * (tonumber(ret.rz_eco) or 1)
 	end
 
 	if SYS_GetParam(1, sec, "is_component") and profile.mode == 1 then

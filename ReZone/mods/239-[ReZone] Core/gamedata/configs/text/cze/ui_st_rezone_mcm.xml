@@ -1539,4 +1539,82 @@
 	<string id="ui_mcm_lst_rz_news_vanilla">
 		<text>Vanilla</text>
 	</string>
+	<string id="ui_mcm_rz_trade_gamma_info">
+		<text>Tahle hra bìží v režimu Hrát jako GAMMA: obchodníci neprodávají ani nevykupují zbranì, obleky a helmy a skrýše mají koøist jen se souøadnicemi.</text>
+	</string>
+	<string id="ui_mcm_rz_trade_gamma_off">
+		<text>Vypnout Hrát jako GAMMA v této høe</text>
+	</string>
+	<string id="ui_mcm_rz_trade_gamma_off_desc">
+		<text>Natrvalo vypne režim Hrát jako GAMMA v této høe. Obchod se zbranìmi, obleky a helmami se otevøe hned. Skrýše se zaènou plnit jako v bìžné høe, až hru uložíš a znovu naèteš. Zapnout zpátky to nejde.</text>
+	</string>
+	<string id="st_rz_gamma_off_news">
+		<text>Hrát jako GAMMA je vypnuté. Obchodníci zase prodávají a vykupují zbranì, obleky a helmy.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_market">
+		<text>Trh</text>
+	</string>
+	<string id="ui_mcm_rz_market_title">
+		<text>Trh</text>
+	</string>
+	<string id="ui_mcm_rz_market_info">
+		<text>V pøíbìhu (trilogie a její DLC) platí jen bonusy. V Anomaly se síla øídí obtížností ekonomiky z nové hry: lehká, støední, tìžká.</text>
+	</string>
+	<string id="ui_mcm_rz_market_story">
+		<text>Tahle hra bìží v režimu pøíbìhu: platí jen bonusy (specialisté, goodwill, poptávka, lepší výkup u hranice Zóny). Postihy, nasycení, pøirážky na severu a zásoby podle pøíbìhu Anomaly jsou vypnuté.</text>
+	</string>
+	<string id="ui_mcm_rz_market_spec">
+		<text>Specializovaný výkup</text>
+	</string>
+	<string id="ui_mcm_rz_market_spec_desc">
+		<text>Specialista vykoupí svùj obor dráž: artefakty a pøístroje ekolog, èásti mutantù a kùže øezník a ekolog, syrové maso øezník, jídlo, pití a vaøené maso barman, léky medik, díly a vylepšení mechanik. V Anomaly za to ostatní obchodníci dají ménì (lehká 85 %, støední 70 %, tìžká 55 %). V pøíbìhu dostane specialista bonus a ostatní platí jako døív.</text>
+	</string>
+	<string id="ui_mcm_rz_market_hint">
+		<text>Tip v popisku pøedmìtu</text>
+	</string>
+	<string id="ui_mcm_rz_market_hint_desc">
+		<text>Popisek pøedmìtu ukáže, kdo ho nejlépe vykoupí. Pøi obchodu ukáže i to, že obchodník už té vìci má dost.</text>
+	</string>
+	<string id="ui_mcm_rz_market_sat">
+		<text>Nasycení trhu</text>
+	</string>
+	<string id="ui_mcm_rz_market_sat_desc">
+		<text>Každý další kus stejné vìci prodaný stejnému obchodníkovi vynese ménì a cena se s herním èasem vrací. Lehká: o 4 % za kus, nejníž na 60 %, vrací se 1 kus za hodinu. Støední: o 6 %, nejníž na 45 %, 1 kus za 2 hodiny. Tìžká: o 8 %, nejníž na 35 %, 1 kus za 3 hodiny. V režimu Hrát jako GAMMA je pokles polovièní, v pøíbìhu je vypnuté.</text>
+	</string>
+	<string id="ui_mcm_rz_market_gw">
+		<text>Ceny podle goodwillu</text>
+	</string>
+	<string id="ui_mcm_rz_market_gw_desc">
+		<text>S lepšími vztahy k frakci obchodníka nakoupíš levnìji a prodáš dráž, za každou úroveò zásob (nejvýš 4): pøíbìh 4 %, lehká 3 %, støední 2,5 %, tìžká 2 %. V Anomaly pøi záporném goodwillu naopak hùø o 5, 10 nebo 15 %. Prahy jsou stejné jako u úrovní zásob na stránce Obchod.</text>
+	</string>
+	<string id="ui_mcm_rz_market_demand">
+		<text>Poptávka obchodníkù</text>
+	</string>
+	<string id="ui_mcm_rz_market_demand_desc">
+		<text>Každý obchodník na 3 herní dny shání jeden druh zboží (nìkdy nic) a platí za nìj víc: pøíbìh a lehká +50 %, støední +40 %, tìžká +30 %. Co obchodník shání, ukáže pøi obchodu popisek pøedmìtu.</text>
+	</string>
+	<string id="ui_mcm_rz_market_demand_news">
+		<text>Zprávy o poptávce</text>
+	</string>
+	<string id="ui_mcm_rz_market_demand_news_desc">
+		<text>Když se pøiblížíš k obchodníkovi, pøijde do PDA jedna zpráva, co teï shání. Každý obchodník se ozve nejvýš jednou za 3 dny.</text>
+	</string>
+	<string id="ui_mcm_rz_market_region">
+		<text>Regionální ceny</text>
+	</string>
+	<string id="ui_mcm_rz_market_region_desc">
+		<text>Èím nebezpeènìjší mapa, tím dražší jídlo, pití, léky a munice: lehká +5 %, støední +8 %, tìžká +12 % za každý stupeò nebezpeènosti (Zaton a Jupiter asi 1,5 stupnì, Pripyat 2). Artefakty a èásti mutantù vykoupí lépe blíž hranici Zóny, na Kordonu asi o 9 %. V pøíbìhu jen lepší výkup, bez pøirážek.</text>
+	</string>
+	<string id="ui_mcm_rz_market_story_stock">
+		<text>Zásoby i podle pøíbìhu Anomaly</text>
+	</string>
+	<string id="ui_mcm_rz_market_story_stock_desc">
+		<text>Každý splnìný milník pøíbìhu Anomaly odemkne o úroveò zásob víc, platí vyšší z goodwillu a pøíbìhu. Milníky: Strelokova skrýš v podzemí Agropromu, vypnutí Miracle Machine, vypnutí Vypalovaèe mozku a konec operace Afterglow. V trilogii se zásoby øídí jejím pøíbìhem.</text>
+	</string>
+	<string id="ui_mcm_rz_market_tips">
+		<text>Tipy na skrýše u obchodníkù</text>
+	</string>
+	<string id="ui_mcm_rz_market_tips_desc">
+		<text>Obchodníci a barmani ti v rozhovoru prodají souøadnice skrýše, každý jednou za herní den. Cena je náhodná podle obtížnosti: pøíbìh 2500–4500, lehká 3000–6000, støední 4000–7500, tìžká 5500–9500 RU. U každého obchodníka je jiná a mìní se každý den, s dobrým goodwillem je o nìco nižší, ale nikdy pod 2500. Do svìta ani do savu se nepøidává žádný pøedmìt, savy zùstávají kompatibilní. V portu Jasné oblohy se nenabízí, ten má vlastní skrýše.</text>
+	</string>
 </string_table>

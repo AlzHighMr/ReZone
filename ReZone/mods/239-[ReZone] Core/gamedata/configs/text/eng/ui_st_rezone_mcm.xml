@@ -1539,4 +1539,82 @@
 	<string id="ui_mcm_lst_rz_news_vanilla">
 		<text>Vanilla</text>
 	</string>
+	<string id="ui_mcm_rz_trade_gamma_info">
+		<text>This game runs in Play like GAMMA mode: traders neither sell nor buy weapons, outfits and helmets, and stashes have loot only with coordinates.</text>
+	</string>
+	<string id="ui_mcm_rz_trade_gamma_off">
+		<text>Turn off Play like GAMMA in this game</text>
+	</string>
+	<string id="ui_mcm_rz_trade_gamma_off_desc">
+		<text>Permanently turns off Play like GAMMA in this game. Trading weapons, outfits and helmets opens right away. Stashes start filling like in a normal game once you save and load the game again. It cannot be turned back on.</text>
+	</string>
+	<string id="st_rz_gamma_off_news">
+		<text>Play like GAMMA is off. Traders sell and buy weapons, outfits and helmets again.</text>
+	</string>
+	<string id="ui_mcm_menu_rz_market">
+		<text>Market</text>
+	</string>
+	<string id="ui_mcm_rz_market_title">
+		<text>Market</text>
+	</string>
+	<string id="ui_mcm_rz_market_info">
+		<text>In story games (the trilogy and its DLCs) only the bonuses apply. In Anomaly the strength follows the economy difficulty chosen for the new game: easy, normal, hard.</text>
+	</string>
+	<string id="ui_mcm_rz_market_story">
+		<text>This game runs in story mode: only the bonuses apply (specialists, goodwill, demand, better selling near the border). Penalties, saturation, northern surcharges and Anomaly story stock are off.</text>
+	</string>
+	<string id="ui_mcm_rz_market_spec">
+		<text>Specialist buyers</text>
+	</string>
+	<string id="ui_mcm_rz_market_spec_desc">
+		<text>Specialists pay more for their own field: artefacts and devices the ecologist, mutant parts and hides the butcher and ecologist, raw meat the butcher, food, drink and cooked meat the barman, meds the medic, parts and upgrades the mechanic. In Anomaly other traders pay less for these (easy 85%, normal 70%, hard 55%). In story games the specialist gets a bonus and the others pay as before.</text>
+	</string>
+	<string id="ui_mcm_rz_market_hint">
+		<text>Hint in item description</text>
+	</string>
+	<string id="ui_mcm_rz_market_hint_desc">
+		<text>The item description shows who buys it best. While trading it also shows when the trader already has enough of it.</text>
+	</string>
+	<string id="ui_mcm_rz_market_sat">
+		<text>Market saturation</text>
+	</string>
+	<string id="ui_mcm_rz_market_sat_desc">
+		<text>Every further piece of the same item sold to the same trader pays less, and the price recovers with game time. Easy: 4% per piece, down to 60%, recovers 1 piece per hour. Normal: 6%, down to 45%, 1 piece per 2 hours. Hard: 8%, down to 35%, 1 piece per 3 hours. Half the drop in Play like GAMMA, off in story games.</text>
+	</string>
+	<string id="ui_mcm_rz_market_gw">
+		<text>Prices by goodwill</text>
+	</string>
+	<string id="ui_mcm_rz_market_gw_desc">
+		<text>Better relations with the trader's faction mean cheaper buying and better selling, per stock level (up to 4): story 4%, easy 3%, normal 2.5%, hard 2%. In Anomaly negative goodwill makes prices worse by 5, 10 or 15%. Thresholds match the stock levels on the Trade page.</text>
+	</string>
+	<string id="ui_mcm_rz_market_demand">
+		<text>Trader demand</text>
+	</string>
+	<string id="ui_mcm_rz_market_demand_desc">
+		<text>Every trader wants one kind of goods for 3 game days (sometimes nothing) and pays more for it: story and easy +50%, normal +40%, hard +30%. While trading, the item description shows what the trader wants.</text>
+	</string>
+	<string id="ui_mcm_rz_market_demand_news">
+		<text>Demand news</text>
+	</string>
+	<string id="ui_mcm_rz_market_demand_news_desc">
+		<text>When you get near a trader, one PDA message tells you what they want. Each trader speaks up at most once every 3 days.</text>
+	</string>
+	<string id="ui_mcm_rz_market_region">
+		<text>Regional prices</text>
+	</string>
+	<string id="ui_mcm_rz_market_region_desc">
+		<text>The more dangerous the map, the pricier food, drink, meds and ammo: easy +5%, normal +8%, hard +12% per danger step (Zaton and Jupiter about 1.5 steps, Pripyat 2). Artefacts and mutant parts sell better near the Zone's border, about 9% in Cordon. Story games only get the better selling price, no surcharges.</text>
+	</string>
+	<string id="ui_mcm_rz_market_story_stock">
+		<text>Stock by Anomaly story too</text>
+	</string>
+	<string id="ui_mcm_rz_market_story_stock_desc">
+		<text>Each completed Anomaly story milestone unlocks one more stock level; the higher of goodwill and story applies. Milestones: Strelok's stash in the Agroprom underground, turning off the Miracle Machine, turning off the Brain Scorcher and the end of Operation Afterglow. In the trilogy, stock follows its own story.</text>
+	</string>
+	<string id="ui_mcm_rz_market_tips">
+		<text>Stash tips from traders</text>
+	</string>
+	<string id="ui_mcm_rz_market_tips_desc">
+		<text>Traders and barmen sell you stash coordinates in conversation, each once per game day. The price is random by difficulty: story 2500-4500, easy 3000-6000, normal 4000-7500, hard 5500-9500 RU. It differs per trader and changes every day; good goodwill lowers it a bit, but never below 2500. No item is added to the world or the save, saves stay compatible. Not offered in the Clear Sky port, which has its own stashes.</text>
+	</string>
 </string_table>

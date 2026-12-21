@@ -208,6 +208,11 @@ function update(npc, itm, force_refresh)
 		return
 	end
 
+	if rezone_economy and rezone_economy.story_supplies then
+		local ok, s2 = pcall(rezone_economy.story_supplies, config, str)
+		if ok and type(s2) == "string" and s2 ~= "" then str = s2 end
+	end
+
 	local restock_time = game_difficulties.get_eco_factor("restock") or 24
 	if force_refresh or (tm[id].current_buy_supplies and tm[id].current_buy_supplies ~= str) then
 		restock_time = 0

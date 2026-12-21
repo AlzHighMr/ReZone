@@ -41,6 +41,23 @@ function patch_ui()
 	end
 end
 
+function turn_off()
+	local ok, m = pcall(alife_storage_manager.get_state)
+	if not (ok and m) then return false end
+	m.rz_gamma_mode = nil
+	m.rz_gamma_checked = true
+	m.enable_treasurehunt_mode = nil
+	m.rz_stash_prefill_done = nil
+	m.rz_stash_prefill_left = nil
+	local c = axr_main and axr_main.config
+	if c and c:r_value(CFG, KEY, 1) == true then
+		c:w_value(CFG, KEY)
+		c:save()
+	end
+	if rezone_mod_trade and rezone_mod_trade.load then pcall(rezone_mod_trade.load) end
+	return true
+end
+
 local function patch_stashes()
 	local tm = treasure_manager
 	if not tm or tm.__rz_gamma then return end
