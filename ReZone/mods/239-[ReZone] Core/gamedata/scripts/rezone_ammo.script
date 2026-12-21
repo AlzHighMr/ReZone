@@ -121,7 +121,7 @@ local function on_cost(kind, obj, profile, calculated, ret)
 	local box = IsItem("ammo", sec)
 	local price = box and ammo_ini_has(sec) and aval(sec, "price")
 	if price then
-		ret.new_cost = price * (profile.discount or 1) * (obj:ammo_get_count() / box) * (tonumber(ret.rz_eco) or 1)
+		ret.new_cost = price * (profile.discount or 1) * (obj:ammo_get_count() / box)
 	end
 
 	if SYS_GetParam(1, sec, "is_component") and profile.mode == 1 then
@@ -181,12 +181,14 @@ local function downgrade_weapon(wpn)
 	end
 end
 
+local spawn_n = 0
 local function on_npc_spawn(npc)
 
 	local id, name = npc:id(), npc:name()
 	if se_load_var(id, name, "rz_ammo_dg") then return end
 	se_save_var(id, name, "rz_ammo_dg", true)
-	CreateTimeEvent("rz_ammo_dg", "n" .. id, 0, function()
+	spawn_n = (spawn_n + 1) % 10
+	CreateTimeEvent("rz_ammo_dg", "n" .. id, spawn_n * 0.05, function()
 		local o = level.object_by_id(id)
 		if o and IsStalker(o) and o:alive() then
 			o:iterate_inventory(function(_, it) if IsWeapon(it) then pcall(downgrade_weapon, it) end end)

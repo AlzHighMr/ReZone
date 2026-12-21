@@ -1,4 +1,4 @@
-VERSION = "2.7.72"
+VERSION = "2.7.76"
 
 ROOT = "rezone"
 TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_other"
@@ -172,30 +172,13 @@ local function gp_trade()
 	return page("rz_trade", gr)
 end
 
-local function story_game()
-	return db.actor ~= nil and rezone_economy ~= nil and rezone_economy.story_mode() == true
-end
-
 local function gp_market()
 	return page("rz_market", {
 		slide("ui_mcm_rz_market_title"),
 		desc("d1", "ui_mcm_rz_market_info"),
-		{ id = "story", type = "desc", text = "ui_mcm_rz_market_story", clr = CLR_EXP, precondition = { story_game } },
 		line("l1"),
-		check("spec", true, "rz_market_spec"),
-		check("hint", true, "rz_market_hint"),
-		line("l2"),
-		check("sat", true, "rz_market_sat"),
-		line("l3"),
-		check("gw", true, "rz_market_gw"),
-		line("l4"),
-		check("demand", true, "rz_market_demand"),
-		check("demand_news", true, "rz_market_demand_news"),
-		line("l5"),
-		check("region", true, "rz_market_region"),
-		line("l6"),
 		check("story_stock", true, "rz_market_story_stock"),
-		line("l7"),
+		line("l2"),
 		check("tips", true, "rz_market_tips"),
 	})
 end

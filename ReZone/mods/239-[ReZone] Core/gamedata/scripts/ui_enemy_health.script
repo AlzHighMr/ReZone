@@ -1,9 +1,13 @@
 local progress = nil
 local last_id = nil
 
+local en_t, en_v = -1, false
 local function is_enabled()
-    if not ui_options then return false end
-    return ui_options.get("video/hud/show_enemy_health") ~= false
+    local t = time_global()
+    if t < en_t then return en_v end
+    en_t = t + 1000
+    en_v = ui_options and ui_options.get("video/hud/show_enemy_health") ~= false or false
+    return en_v
 end
 
 function on_game_start()
@@ -22,12 +26,6 @@ function on_hit(obj,power,dir,who,bi)
     local st = db and db.storage and db.storage[obj:id()]
     if not st then return end
 
-    if not (st.show_health) then
-        if (ui_options.get("video/hud/show_enemy_health") == false) then
-            return
-        end
-    end
-
     if (last_id and last_id == obj:id()) then
         local cls = obj:clsid()
         local is_heli = IsHelicopter and IsHelicopter(nil,cls)
@@ -44,7 +42,7 @@ function on_hit(obj,power,dir,who,bi)
     local hud = get_hud and get_hud()
     if not hud then return end
 
-    CreateTimeEvent(math.random(),math.random(),0,hbar,bi,obj:id())
+    CreateTimeEvent("rz_ehp",obj:id(),0,hbar,bi,obj:id())
 end
 
 local strings = {

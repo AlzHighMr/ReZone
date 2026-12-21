@@ -186,12 +186,13 @@ local function set_npc_rank(id, se, factor, pending)
 	return false
 end
 
-local function migrate_npcs()
+local function migrate_npcs(ids)
 	local m = alife_storage_manager.get_state()
 	if not m or not alife_object then return end
 	if m.rz_rank_npc_mult and math.abs(m.rz_rank_npc_mult - cfg.mult) < 0.001 then return end
 	local list, top = {}, 0
-	for id = 1, 65534 do
+	for i = 1, #ids do
+		local id = ids[i]
 		local se = alife_object(id)
 		if se and is_stalker(se) and se.rank then
 			local r = se:rank()
@@ -212,13 +213,14 @@ local function migrate_npcs()
 	rezone_core.dbg("[ReZone] Hodnosti NPC: %d NPC, nejvyssi %d, nasobek x%.2f, zmeneno %d, ceka na online %d", #list, top, factor, done_n, pend_n)
 end
 
-local function fix_generic()
+local function fix_generic(ids)
 	local m = alife_storage_manager.get_state()
 	if not m or not alife_object or cfg.mult == 1 then return end
 	if m.rz_rank_gen_fix and math.abs(m.rz_rank_gen_fix - cfg.mult) < 0.001 then return end
 	m.rz_rank_pending = m.rz_rank_pending or {}
 	local p, done_n, pend_n = m.rz_rank_pending, 0, 0
-	for id = 1, 65534 do
+	for i = 1, #ids do
+		local id = ids[i]
 		local se = alife_object(id)
 		if se and not p[id] and is_stalker(se) and se.rank then
 			local key = string.match(se:section_name(), "^sim_default_(%a+_%d)$")
@@ -231,6 +233,29 @@ local function fix_generic()
 	end
 	m.rz_rank_gen_fix = cfg.mult
 	rezone_core.dbg("[ReZone] Hodnosti NPC: opraveno %d beznych NPC s neprepocitanou hodnosti, ceka na online %d", done_n, pend_n)
+end
+
+local rank_busy = false
+local function rank_npcs()
+	if rank_busy or not (core.alife_pass) then return end
+	local m = alife_storage_manager.get_state()
+	if not m then return end
+	local mult = cfg.mult
+	local mig = not (m.rz_rank_npc_mult and math.abs(m.rz_rank_npc_mult - mult) < 0.001)
+	local fix = mult ~= 1 and not (m.rz_rank_gen_fix and math.abs(m.rz_rank_gen_fix - mult) < 0.001)
+	if not (mig or fix) then return end
+	rank_busy = true
+	local ids = {}
+	local ok = core.alife_pass("hodnosti", function(id, se)
+		if is_stalker(se) and se.rank then ids[#ids + 1] = id end
+	end, function()
+		rank_busy = false
+		if not cfg.on or foreign then return end
+		if math.abs(cfg.mult - mult) > 0.001 then return rank_npcs() end
+		pcall(migrate_npcs, ids)
+		pcall(fix_generic, ids)
+	end)
+	if not ok then rank_busy = false end
 end
 
 local function on_net_spawn(npc)
@@ -253,10 +278,7 @@ local function rescale_actor()
 		rezone_core.dbg("[ReZone] Hodnosti: maximum zmeneno, hodnost hrace %d -> %d", r, db.actor:character_rank())
 	end
 	m.rz_rank_mult = cfg.mult
-	if cfg.on and not foreign then
-		pcall(migrate_npcs)
-		pcall(fix_generic)
-	end
+	if cfg.on and not foreign then pcall(rank_npcs) end
 end
 
 function enabled() return cfg.on and not foreign end

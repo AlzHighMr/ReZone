@@ -102,6 +102,21 @@ local function add_group()
 	return false
 end
 
+local function strip_radio()
+	for _, top in ipairs(ui_options.options) do
+		if top.id == "sound" and type(top.gr) == "table" then
+			for _, sub in ipairs(top.gr) do
+				if sub.id == "radio" and type(sub.gr) == "table" then
+					for i = #sub.gr, 1, -1 do
+						local id = sub.gr[i].id
+						if type(id) == "string" and string.find(id, "^playlist_name_") then table.remove(sub.gr, i) end
+					end
+				end
+			end
+		end
+	end
+end
+
 local function on_mcm_change()
 	sync_from_mcm()
 	if not (level and level.present and level.present()) then sss_apply() end
@@ -113,14 +128,21 @@ local function patch()
 	if not (ui_options and ui_options.init_opt_base and ui_options.init_opt_coder) then return end
 	patched = true
 
+	local coder = ui_options.init_opt_coder
+	ui_options.init_opt_coder = function(...)
+		pcall(add_group)
+		return coder(...)
+	end
 	local base = ui_options.init_opt_base
 	ui_options.init_opt_base = function(...)
 		local r = base(...)
-		if add_group() then ui_options.init_opt_coder() end
 		sync_from_mcm()
 		return r
 	end
-	if #ui_options.options > 0 and add_group() then ui_options.init_opt_coder() end
+	if #ui_options.options > 0 and add_group() then
+		strip_radio()
+		coder()
+	end
 	sync_from_mcm()
 
 	local cls = ui_options.UIOptions

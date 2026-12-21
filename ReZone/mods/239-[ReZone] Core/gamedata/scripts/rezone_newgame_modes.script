@@ -494,8 +494,9 @@ local function actor_on_first_update()
 	end
 end
 
-local PREFILL_STEP = 10
+local PREFILL_STEP = 3
 local prefill_next = 0
+local prefill_start = nil
 
 local function cache_counts(caches)
 	local n, free = 0, 0
@@ -506,25 +507,72 @@ local function cache_counts(caches)
 	return n, free
 end
 
+local HIDDEN_SPOTS = { "treasure", "treasure_searched", "treasure_unique" }
+
+local function fill_share()
+	local ok, v = pcall(function() return rezone_economy and rezone_economy.stash_fill() end)
+	v = ok and tonumber(v) or 0.15
+	if v < 0 then v = 0 end
+	if v > 1 then v = 1 end
+	return v
+end
+
+local function has_spot(id)
+	for i = 1, #HIDDEN_SPOTS do
+		if level.map_has_object_spot(id, HIDDEN_SPOTS[i]) ~= 0 then return true end
+	end
+	return false
+end
+
+local function trim_hidden(tm)
+	local caches = tm.caches
+	local n = 0
+	for _ in pairs(caches) do n = n + 1 end
+	local target = math.floor(n * fill_share())
+	local hidden = {}
+	for id, v in pairs(caches) do
+		if type(v) == "string" and not has_spot(id) then hidden[#hidden + 1] = id end
+	end
+	local extra = #hidden - target
+	if extra <= 0 then
+		rezone_core.dbg("ReZone skryse: skrytych plnych %d z %d, limit %d - bez zmeny", #hidden, n, target)
+		return
+	end
+	for i = #hidden, 2, -1 do
+		local j = math.random(i)
+		hidden[i], hidden[j] = hidden[j], hidden[i]
+	end
+	for i = 1, extra do caches[hidden[i]] = false end
+	rezone_core.dbg("ReZone skryse: skrytych plnych %d z %d, limit %d - vyprazdneno %d", #hidden, n, target, extra)
+end
+
 local function prefill_tick()
 	local t = time_global()
 	if t < prefill_next then return end
-	prefill_next = t + 250
+	prefill_next = t + 100
 	if level.name() == "fake_start" then return end
+	if not prefill_start then prefill_start = t + 5000 end
+	if t < prefill_start then return end
 	local m = storage()
 	local tm = treasure_manager
 	if not (m and tm and type(tm.caches) == "table" and type(tm.create_random_stash) == "function") then return end
-	if m.rz_stash_prefill_done then
-		UnregisterScriptCallback("actor_on_update", prefill_tick)
-		return
-	end
 	if is_treasurehunt() then
 		m.rz_stash_prefill_done = true
+		m.rz_stash_prefill_left = nil
+		m.rz_stash_trim_done = true
+	end
+	if m.rz_stash_prefill_done then
+		if not m.rz_stash_trim_done then
+			m.rz_stash_trim_done = true
+			local ok, err = pcall(trim_hidden, tm)
+			if not ok then rezone_core.dbg("! ReZone skryse: %s", tostring(err)) end
+		end
+		UnregisterScriptCallback("actor_on_update", prefill_tick)
 		return
 	end
 	if m.rz_stash_prefill_left == nil then
 		local n, free = cache_counts(tm.caches)
-		m.rz_stash_prefill_left = math.max(0, math.floor(n / 2) - (n - free))
+		m.rz_stash_prefill_left = math.max(0, math.floor(n * fill_share()) - (n - free))
 		rezone_core.dbg("ReZone skryse: nahodne naplneni skrysi - %d skrysi, plnych %d, doplni se %d", n, n - free, m.rz_stash_prefill_left)
 	end
 	prefill_on = true
@@ -546,7 +594,6 @@ local function prefill_tick()
 	if not ok or m.rz_stash_prefill_left <= 0 then
 		m.rz_stash_prefill_left = nil
 		m.rz_stash_prefill_done = true
-		UnregisterScriptCallback("actor_on_update", prefill_tick)
 	end
 end
 

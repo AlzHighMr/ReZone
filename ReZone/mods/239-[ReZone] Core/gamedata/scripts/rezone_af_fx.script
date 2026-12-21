@@ -33,10 +33,10 @@ local function decal(name, full)
 	end)
 	if (not ok) or (not st) then return nil end
 	st:SetTextureColor(argb(0))
-	st:Show(true)
+	st:Show(false)
 	if (full) then st:SetWndSize(vector2():set(device().width, device().height)) end
 	utils_xml.correct_ratio(st)
-	d = { static = st, alpha = -1, name = name }
+	d = { static = st, alpha = 0, vis = false, name = name }
 	decals[name] = d
 	return d
 end
@@ -44,9 +44,15 @@ end
 local function set_alpha(d, a)
 	if (not d) or (not d.static) then return end
 	a = clamp(a, 0, 1)
-	if (math.abs(a - d.alpha) < 0.01) then return end
+	if (a < 0.004) then a = 0 end
+	if (a == d.alpha) or (a > 0 and math.abs(a - d.alpha) < 0.01) then return end
 	d.alpha = a
 	d.static:SetTextureColor(argb(a))
+	local vis = a > 0
+	if (d.vis ~= vis) then
+		d.vis = vis
+		d.static:Show(vis)
+	end
 end
 
 local function remove_decals()
@@ -83,9 +89,11 @@ local function start_drip(i, strength)
 		hold = math.random(1500, 3500), fade = 1800, a = strength }
 end
 
+local DRIP_NAMES = { "rzaf_poison_drip_1", "rzaf_poison_drip_2", "rzaf_poison_drip_3" }
+
 local function update_drips()
 	for i = 1, 3 do
-		local d = decal("rzaf_poison_drip_" .. i, false)
+		local d = decal(DRIP_NAMES[i], false)
 		local s = drips[i]
 		if (d) and (s) then
 			local h = d.static:GetHeight()
@@ -167,8 +175,11 @@ function Electro(strength)
 	end
 end
 
+local ARC_NAMES = { "rzaf_electro_arc_1", "rzaf_electro_arc_2", "rzaf_electro_arc_3", "rzaf_electro_arc_4" }
+local want = { 0, 0, 0, 0 }
+
 local function update_arcs()
-	local want = { 0, 0, 0, 0 }
+	want[1], want[2], want[3], want[4] = 0, 0, 0, 0
 	if (arcs.start) then
 		local t = time_global() - arcs.start
 		local any = false
@@ -187,9 +198,14 @@ local function update_arcs()
 		if (not any) then arcs.start = nil end
 	end
 	for i = 1, 4 do
-		local d = decal("rzaf_electro_arc_" .. i, true)
+		local d = decal(ARC_NAMES[i], true)
 		set_alpha(d, want[i])
 	end
+end
+
+local zeroed = false
+local function fx_idle(now)
+	return poison.factor <= 0 and now >= poison.until_t and not poison.loop and next(drips) == nil and not arcs.start
 end
 
 local last = 0
@@ -198,7 +214,16 @@ local function actor_on_update()
 	if (now - last < UPDATE_MS) then return end
 	local dt = (last > 0) and math.min((now - last) / 1000, 0.5) or (UPDATE_MS / 1000)
 	last = now
-	if (not main_hud_shown()) then return end
+	if fx_idle(now) then
+		if zeroed then return end
+		zeroed = true
+	else
+		zeroed = false
+	end
+	if (not main_hud_shown()) then
+		zeroed = false
+		return
+	end
 	update_poison(dt)
 	update_arcs()
 end

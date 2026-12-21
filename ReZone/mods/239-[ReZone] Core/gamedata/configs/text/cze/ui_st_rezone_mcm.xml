@@ -664,7 +664,7 @@
 		<text>Minimální stav vìcí k prodeji (%)</text>
 	</string>
 	<string id="ui_mcm_rz_trade_buy_cond_desc">
-		<text>Od jakého stavu obchodníci vykoupí zbranì a výstroj. Nahrazuje volbu Anomaly Gameplay › Ekonomika › Minimální stav položek na prodej, která se v každém savu resetuje na 0 – ReZone ji po naètení savu nastaví na tuhle hodnotu. 0 = nechat hodnotu ze savu.</text>
+		<text>Od jakého stavu obchodníci vykoupí zbranì a výstroj. Nahrazuje volbu Anomaly Hra › Ekonomie › Minimální stav položky pro prodej, která se v každém savu resetuje na 0 – ReZone ji po naètení savu nastaví na tuhle hodnotu. 0 = nechat hodnotu ze savu.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_meds">
 		<text>Léky a drogy</text>
@@ -1558,52 +1558,7 @@
 		<text>Trh</text>
 	</string>
 	<string id="ui_mcm_rz_market_info">
-		<text>V pøíbìhu (trilogie a její DLC) platí jen bonusy. V Anomaly se síla øídí obtížností ekonomiky z nové hry: lehká, støední, tìžká.</text>
-	</string>
-	<string id="ui_mcm_rz_market_story">
-		<text>Tahle hra bìží v režimu pøíbìhu: platí jen bonusy (specialisté, goodwill, poptávka, lepší výkup u hranice Zóny). Postihy, nasycení, pøirážky na severu a zásoby podle pøíbìhu Anomaly jsou vypnuté.</text>
-	</string>
-	<string id="ui_mcm_rz_market_spec">
-		<text>Specializovaný výkup</text>
-	</string>
-	<string id="ui_mcm_rz_market_spec_desc">
-		<text>Specialista vykoupí svùj obor dráž: artefakty a pøístroje ekolog, èásti mutantù a kùže øezník a ekolog, syrové maso øezník, jídlo, pití a vaøené maso barman, léky medik, díly a vylepšení mechanik. V Anomaly za to ostatní obchodníci dají ménì (lehká 85 %, støední 70 %, tìžká 55 %). V pøíbìhu dostane specialista bonus a ostatní platí jako døív.</text>
-	</string>
-	<string id="ui_mcm_rz_market_hint">
-		<text>Tip v popisku pøedmìtu</text>
-	</string>
-	<string id="ui_mcm_rz_market_hint_desc">
-		<text>Popisek pøedmìtu ukáže, kdo ho nejlépe vykoupí. Pøi obchodu ukáže i to, že obchodník už té vìci má dost.</text>
-	</string>
-	<string id="ui_mcm_rz_market_sat">
-		<text>Nasycení trhu</text>
-	</string>
-	<string id="ui_mcm_rz_market_sat_desc">
-		<text>Každý další kus stejné vìci prodaný stejnému obchodníkovi vynese ménì a cena se s herním èasem vrací. Lehká: o 4 % za kus, nejníž na 60 %, vrací se 1 kus za hodinu. Støední: o 6 %, nejníž na 45 %, 1 kus za 2 hodiny. Tìžká: o 8 %, nejníž na 35 %, 1 kus za 3 hodiny. V režimu Hrát jako GAMMA je pokles polovièní, v pøíbìhu je vypnuté.</text>
-	</string>
-	<string id="ui_mcm_rz_market_gw">
-		<text>Ceny podle goodwillu</text>
-	</string>
-	<string id="ui_mcm_rz_market_gw_desc">
-		<text>S lepšími vztahy k frakci obchodníka nakoupíš levnìji a prodáš dráž, za každou úroveò zásob (nejvýš 4): pøíbìh 4 %, lehká 3 %, støední 2,5 %, tìžká 2 %. V Anomaly pøi záporném goodwillu naopak hùø o 5, 10 nebo 15 %. Prahy jsou stejné jako u úrovní zásob na stránce Obchod.</text>
-	</string>
-	<string id="ui_mcm_rz_market_demand">
-		<text>Poptávka obchodníkù</text>
-	</string>
-	<string id="ui_mcm_rz_market_demand_desc">
-		<text>Každý obchodník na 3 herní dny shání jeden druh zboží (nìkdy nic) a platí za nìj víc: pøíbìh a lehká +50 %, støední +40 %, tìžká +30 %. Co obchodník shání, ukáže pøi obchodu popisek pøedmìtu.</text>
-	</string>
-	<string id="ui_mcm_rz_market_demand_news">
-		<text>Zprávy o poptávce</text>
-	</string>
-	<string id="ui_mcm_rz_market_demand_news_desc">
-		<text>Když se pøiblížíš k obchodníkovi, pøijde do PDA jedna zpráva, co teï shání. Každý obchodník se ozve nejvýš jednou za 3 dny.</text>
-	</string>
-	<string id="ui_mcm_rz_market_region">
-		<text>Regionální ceny</text>
-	</string>
-	<string id="ui_mcm_rz_market_region_desc">
-		<text>Èím nebezpeènìjší mapa, tím dražší jídlo, pití, léky a munice: lehká +5 %, støední +8 %, tìžká +12 % za každý stupeò nebezpeènosti (Zaton a Jupiter asi 1,5 stupnì, Pripyat 2). Artefakty a èásti mutantù vykoupí lépe blíž hranici Zóny, na Kordonu asi o 9 %. V pøíbìhu jen lepší výkup, bez pøirážek.</text>
+		<text>Ceny øídí Anomaly sama: obtížnost ekonomiky z nové hry a posuvníky v Hra › Ekonomie. ReZone tu pøidává jen zásoby podle pøíbìhu a tipy na skrýše.</text>
 	</string>
 	<string id="ui_mcm_rz_market_story_stock">
 		<text>Zásoby i podle pøíbìhu Anomaly</text>

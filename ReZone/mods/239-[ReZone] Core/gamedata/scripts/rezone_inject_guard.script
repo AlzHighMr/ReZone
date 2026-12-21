@@ -26,66 +26,76 @@ local function patch()
 	end
 end
 
-local STEP = 4096
-local scan = nil
-
-local function release_floods(by)
+local function release_floods(flag)
 	local sim = alife()
 	if not sim then return 0 end
 	local n = 0
-	for pid, secs in pairs(by) do
+	for pid, secs in pairs(flag) do
 		local owner = sim:object(pid)
-		if owner and IsStalker(nil, owner:clsid()) then
-			for sec, ids in pairs(secs) do
-				if #ids > LIMIT then
-					for i = KEEP + 1, #ids do
-						local se = sim:object(ids[i])
-						if se and se.parent_id == pid then
-							sim:release(se, true)
-							n = n + 1
-						end
+		if not (owner and IsStalker(nil, owner:clsid())) then secs = {} end
+		for sec, ids in pairs(secs) do
+			if #ids > LIMIT then
+				for i = KEEP + 1, #ids do
+					local se = sim:object(ids[i])
+					if se and se.parent_id == pid then
+						sim:release(se, true)
+						n = n + 1
 					end
-					dbg("obchod: %s mel %s x %s, nadbytek odstranen", owner:name(), #ids, sec)
 				end
+				dbg("obchod: %s mel %s x %s, nadbytek odstranen", owner:name(), #ids, sec)
 			end
 		end
 	end
 	return n
 end
 
-local function scan_step()
-	local sim = alife()
-	if not (scan and sim) then
-		scan = nil
-		UnregisterScriptCallback("actor_on_update", scan_step)
-		return
-	end
-	local by = scan.by
-	local last_id = math.min(scan.id + STEP - 1, 65534)
-	for id = scan.id, last_id do
-		local se = sim:object(id)
-		local pid = se and se.parent_id
+local busy = false
+
+local function collect_floods(flag)
+	rezone_core.alife_pass("obchod ids", function(id, se)
+		local pid = se.parent_id
+		local secs = pid and flag[pid]
+		if secs then
+			local l = secs[se:section_name()]
+			if l then l[#l + 1] = id end
+		end
+	end, function()
+		busy = false
+		pcall(release_floods, flag)
+	end, 0)
+end
+
+local function clean_floods()
+	if busy or not (rezone_core and rezone_core.alife_pass) then return end
+	busy = true
+	local by = {}
+	local ok = rezone_core.alife_pass("obchod", function(id, se)
+		local pid = se.parent_id
 		if pid and pid ~= 65535 and pid ~= 0 then
 			local p = by[pid]
 			if not p then p = {} by[pid] = p end
 			local sec = se:section_name()
-			local l = p[sec]
-			if not l then l = {} p[sec] = l end
-			l[#l + 1] = id
+			p[sec] = (p[sec] or 0) + 1
 		end
-	end
-	if last_id < 65534 then
-		scan.id = last_id + 1
-		return
-	end
-	scan = nil
-	UnregisterScriptCallback("actor_on_update", scan_step)
-	pcall(release_floods, by)
-end
-
-local function clean_floods()
-	if not scan then RegisterScriptCallback("actor_on_update", scan_step) end
-	scan = { id = 1, by = {} }
+	end, function()
+		local sim = alife()
+		local flag, any = {}, false
+		for pid, secs in pairs(by) do
+			for sec, n in pairs(secs) do
+				if n > LIMIT then
+					local owner = sim and sim:object(pid)
+					if owner and IsStalker(nil, owner:clsid()) then
+						flag[pid] = flag[pid] or {}
+						flag[pid][sec] = {}
+						any = true
+					end
+				end
+			end
+		end
+		by = nil
+		if any then collect_floods(flag) else busy = false end
+	end)
+	if not ok then busy = false end
 end
 
 function on_game_start()

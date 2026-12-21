@@ -295,6 +295,76 @@ function on_restock(fn)
 	end
 end
 
+local PASS_MAX, PASS_CHECK, PASS_BUDGET, PASS_DELAY = 2048, 128, 0.0015, 3000
+local pass, pass_wait, pass_ready = nil, {}, 0
+local pass_ids, pass_ses = {}, {}
+
+local function pass_each(each, n)
+	for j = 1, n do each(pass_ids[j], pass_ses[j]) end
+end
+
+local function pass_update()
+	local p = pass
+	if not p then
+		if pass_wait[1] == nil or time_global() < pass_ready then return end
+		p = { id = 1, list = pass_wait }
+		pass_wait = {}
+		pass = p
+	end
+	local sim = alife()
+	if not sim then return end
+	local clock = os and os.clock
+	local t0 = clock and clock()
+	local first = p.id
+	local stop = math.min(first + PASS_MAX - 1, 65534)
+	local n = 0
+	for i = first, stop do
+		local se = sim:object(i)
+		if se then
+			n = n + 1
+			pass_ids[n], pass_ses[n] = i, se
+		end
+		if t0 and i % PASS_CHECK == 0 and clock() - t0 >= PASS_BUDGET then
+			stop = i
+			break
+		end
+	end
+	p.id = stop + 1
+	local list = p.list
+	if n > 0 then
+		for i = 1, #list do
+			local c = list[i]
+			if not c.dead then
+				local ok, err = pcall(pass_each, c.each, n)
+				if not ok then
+					c.dead = true
+					warn("pruchod objektu (%s): %s", tostring(c.name), tostring(err))
+				end
+			end
+		end
+		for j = 1, n do pass_ses[j] = nil end
+	end
+	if p.id <= 65534 then return end
+	pass = nil
+	pass_ready = time_global()
+	for i = 1, #list do
+		local c = list[i]
+		if c.done and not c.dead then
+			local ok, err = pcall(c.done)
+			if not ok then warn("pruchod objektu (%s): %s", tostring(c.name), tostring(err)) end
+		end
+	end
+end
+
+function alife_pass(name, each, done, delay)
+	if type(each) ~= "function" then return false end
+	if not pass and #pass_wait == 0 then
+		pass_ready = math.max(pass_ready, time_global() + (tonumber(delay) or PASS_DELAY))
+	end
+	pass_wait[#pass_wait + 1] = { name = name, each = each, done = done }
+	return true
+end
+
 local menus = {}
 local menu_patched = false
 
@@ -344,6 +414,7 @@ end
 
 function on_game_start()
 	RegisterScriptCallback("on_option_change", on_option_change)
+	RegisterScriptCallback("actor_on_update", pass_update)
 
 	RegisterScriptCallback("actor_on_first_update", reload)
 end

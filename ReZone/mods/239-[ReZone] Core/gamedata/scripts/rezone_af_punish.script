@@ -37,13 +37,21 @@ end
 
 local CONTAINERS = { "_lead_box$", "_af_iam$", "_af_aac$", "_af_aam$" }
 
+local bare_cache = {}
 local function bare_artefact(sec)
+	local v = bare_cache[sec]
+	if v ~= nil then return v or nil end
+	v = false
+	local cont = false
 	for _, p in ipairs(CONTAINERS) do
-		if (string.find(sec, p)) then return nil end
+		if (string.find(sec, p)) then cont = true break end
 	end
-	local base = string.gsub(sec, "_brd_%a+%d$", "")
-	if (CLASS[base]) then return base end
-	return nil
+	if not cont then
+		local base = string.gsub(sec, "_brd_%a+%d$", "")
+		if (CLASS[base]) then v = base end
+	end
+	bare_cache[sec] = v
+	return v or nil
 end
 
 local function make_hit(typ, power)
