@@ -1,10 +1,5 @@
 local PATH = rezone_mcm.path("rz_secrets") .. "/corpse_stash"
 
-local function grok()
-	local tm = treasure_manager
-	return type(tm) == "table" and rawget(tm, "ini_tiers") ~= nil
-end
-
 local function corpse_chance()
 	local v
 	pcall(function() v = rezone_core.get(PATH) end)
@@ -28,51 +23,7 @@ local function apply_corpse()
 	end
 end
 
-local function hunt_on()
-	local ok, v = pcall(function() return rezone_newgame_modes and rezone_newgame_modes.is_treasurehunt() end)
-	return ok and v == true
-end
-
-local fill_open = true
-
-local function patch_first_fill()
-	local tm = treasure_manager
-	if not grok() or rawget(tm, "__rz_grok_fill") or type(tm.create_random_stash) ~= "function" then return end
-	rawset(tm, "__rz_grok_fill", true)
-	local base = tm.create_random_stash
-	local done = false
-	tm.create_random_stash = function(no_spot, hint, bonus_items, spawn_local, inv_box, ...)
-		if level and level.name and level.name() == "fake_start" then return end
-		local r = { base(no_spot, hint, bonus_items, spawn_local, inv_box, ...) }
-		if fill_open and not done and no_spot == true and hint == "stash" and bonus_items == nil and spawn_local == nil and inv_box == nil then
-			done = true
-			if not hunt_on() then
-				local cnt = 0
-				for _ in pairs(tm.caches or {}) do cnt = cnt + 1 end
-				local extra = math.floor(cnt / 2) - math.floor(cnt / 100)
-				local made = 0
-				local function free()
-					local n = 0
-					for _, v in pairs(tm.caches or {}) do if v == false then n = n + 1 end end
-					return n
-				end
-				local left = free()
-				for i = 1, extra do
-					pcall(base, true, "stash")
-					local now = free()
-					if now >= left then break end
-					left = now
-					made = made + 1
-				end
-				rezone_core.dbg("ReZone skryse: Stash Overhaul - dalsich nahodnych skrysi na zacatku hry: %d z %d", made, extra)
-			end
-		end
-		return unpack(r)
-	end
-end
-
 function on_game_start()
-	pcall(patch_first_fill)
-	RegisterScriptCallback("actor_on_first_update", function() fill_open = false pcall(apply_corpse) end)
+	RegisterScriptCallback("actor_on_first_update", function() pcall(apply_corpse) end)
 	RegisterScriptCallback("on_option_change", function() pcall(apply_corpse) end)
 end

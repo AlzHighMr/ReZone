@@ -11,7 +11,7 @@
 [trader]
 buy_condition =  trade_generic_buy
 sell_condition = trade_generic_sell
-buy_supplies = {=actor_goodwill_ge(killer:800)} supplies_3, {=heavy_pockets_functor()} supplies_3, {=actor_goodwill_ge(killer:400)} supplies_2,  supplies_1
+buy_supplies = {=actor_goodwill_ge(killer:2000)} supplies_5, {=heavy_pockets_functor()} supplies_5, {=actor_goodwill_ge(killer:1500)} supplies_4, {=actor_goodwill_ge(killer:1000)} supplies_3, {=actor_goodwill_ge(killer:500)} supplies_2,  supplies_1
 buy_item_condition_factor = 0.80
 buy_item_exponent = 2.25
 sell_item_exponent = 0.75
@@ -27,7 +27,7 @@ mepro                             = 1, 1
 
 [supplies_2]:supplies_1,rz_nato_t2,rz_out_killer_t2,rz_att_t2
 
-[supplies_3]:supplies_2,rz_nato_t3,rz_nato_t4,rz_nato_t5,rz_out_killer_t3,rz_att_t3,rz_att_t4,rz_att_t5
+[supplies_3]:supplies_2,rz_nato_t3,rz_out_killer_t3,rz_att_t3
 wpn_sil_rotor                     = 1, 1
 compm4s                           = 1, 1
 kemper                            = 1, 1
@@ -35,3 +35,7 @@ aim_low                           = 1, 1
 wpn_addon_grenade_launcher_monolit = 1, 1
 wpn_scar_siber_m1_black           = 1, 1
 wpn_scar_siber_m2                 = 1, 1
+
+[supplies_4]:supplies_3,rz_nato_t4,rz_att_t4
+
+[supplies_5]:supplies_4,rz_nato_t5,rz_att_t5

@@ -11,7 +11,7 @@
 [trader]
 buy_condition =  trade_generic_buy
 sell_condition = trade_generic_sell
-buy_supplies = {=actor_goodwill_ge(monolith:1500)} supplies_4, {=heavy_pockets_functor()} supplies_4, {=actor_goodwill_ge(monolith:1000)} supplies_3, {=actor_goodwill_ge(monolith:500)} supplies_2,  supplies_1
+buy_supplies = {=actor_goodwill_ge(monolith:2000)} supplies_5, {=heavy_pockets_functor()} supplies_5, {=actor_goodwill_ge(monolith:1500)} supplies_4, {=actor_goodwill_ge(monolith:1000)} supplies_3, {=actor_goodwill_ge(monolith:500)} supplies_2,  supplies_1
 buy_item_condition_factor = 0.90
 buy_item_exponent = 2.25
 sell_item_exponent = 0.75
@@ -108,4 +108,6 @@ af_death_lamp           = 1.20, 0.50.20
 
 [supplies_3]:supplies_2,rz_wp_t3,rz_out_greh_t3,rz_att_t3
 
-[supplies_4]:supplies_3,rz_wp_t4,rz_wp_t5,rz_out_greh_t4,rz_att_t4,rz_att_t5
+[supplies_4]:supplies_3,rz_wp_t4,rz_out_greh_t4,rz_att_t4
+
+[supplies_5]:supplies_4,rz_wp_t5,rz_att_t5

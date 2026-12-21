@@ -233,6 +233,7 @@ local map_tiers
 local function load_map_tiers()
 	map_tiers = {}
 	local ini = treasure_manager.ini_treasure
+	if not (ini and ini:section_exist(MAP_SEC)) then ini = ini_file("items\\settings\\treasure_manager.ltx") end
 	if not (ini and ini:section_exist(MAP_SEC)) then return end
 	for i = 0, ini:line_count(MAP_SEC) - 1 do
 		local _, lvl, val = ini:r_line(MAP_SEC, i, "", "")
@@ -295,6 +296,13 @@ local function stash_level_blocked(lvl, here)
 		if ok and b then return true end
 	end
 	return false
+end
+
+local prefill_on = false
+
+local function prefill_hidden(lvl)
+	if not map_tiers then load_map_tiers() end
+	return next(map_tiers) ~= nil and not map_tiers[lvl]
 end
 
 local function can_fill(items, st)
@@ -422,7 +430,7 @@ local function patch_treasure()
 				for id, v in pairs(caches) do
 					if v == false then
 						local lvl = stash_lvl(id)
-						if lvl and stash_level_blocked(lvl, here) then hidden[#hidden + 1] = id end
+						if lvl and (prefill_on and prefill_hidden(lvl) or (not prefill_on and stash_level_blocked(lvl, here))) then hidden[#hidden + 1] = id end
 					end
 				end
 				for i = 1, #hidden do caches[hidden[i]] = nil end
@@ -486,8 +494,65 @@ local function actor_on_first_update()
 	end
 end
 
+local PREFILL_STEP = 10
+local prefill_next = 0
+
+local function cache_counts(caches)
+	local n, free = 0, 0
+	for _, v in pairs(caches) do
+		n = n + 1
+		if v == false then free = free + 1 end
+	end
+	return n, free
+end
+
+local function prefill_tick()
+	local t = time_global()
+	if t < prefill_next then return end
+	prefill_next = t + 250
+	if level.name() == "fake_start" then return end
+	local m = storage()
+	local tm = treasure_manager
+	if not (m and tm and type(tm.caches) == "table" and type(tm.create_random_stash) == "function") then return end
+	if m.rz_stash_prefill_done then
+		UnregisterScriptCallback("actor_on_update", prefill_tick)
+		return
+	end
+	if is_treasurehunt() then
+		m.rz_stash_prefill_done = true
+		return
+	end
+	if m.rz_stash_prefill_left == nil then
+		local n, free = cache_counts(tm.caches)
+		m.rz_stash_prefill_left = math.max(0, math.floor(n / 2) - (n - free))
+		rezone_core.dbg("ReZone skryse: nahodne naplneni skrysi - %d skrysi, plnych %d, doplni se %d", n, n - free, m.rz_stash_prefill_left)
+	end
+	prefill_on = true
+	local ok, err = pcall(function()
+		for _ = 1, PREFILL_STEP do
+			if m.rz_stash_prefill_left <= 0 then return end
+			local _, before = cache_counts(tm.caches)
+			tm.create_random_stash(true, "stash")
+			local _, after = cache_counts(tm.caches)
+			if after >= before then
+				m.rz_stash_prefill_left = 0
+				return
+			end
+			m.rz_stash_prefill_left = m.rz_stash_prefill_left - 1
+		end
+	end)
+	prefill_on = false
+	if not ok then rezone_core.dbg("! ReZone skryse: %s", tostring(err)) end
+	if not ok or m.rz_stash_prefill_left <= 0 then
+		m.rz_stash_prefill_left = nil
+		m.rz_stash_prefill_done = true
+		UnregisterScriptCallback("actor_on_update", prefill_tick)
+	end
+end
+
 function on_game_start()
 	pcall(patch_treasure)
+	RegisterScriptCallback("actor_on_update", prefill_tick)
 	RegisterScriptCallback("on_game_load", on_game_load)
 	RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
 end
