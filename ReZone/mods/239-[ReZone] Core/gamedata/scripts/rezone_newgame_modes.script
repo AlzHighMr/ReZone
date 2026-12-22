@@ -550,7 +550,7 @@ local function prefill_tick()
 	local t = time_global()
 	if t < prefill_next then return end
 	prefill_next = t + 100
-	if level.name() == "fake_start" then return end
+	if level.name() == "fake_start" or rezone_core.peer() then return end
 	if not prefill_start then prefill_start = t + 5000 end
 	if t < prefill_start then return end
 	local m = storage()

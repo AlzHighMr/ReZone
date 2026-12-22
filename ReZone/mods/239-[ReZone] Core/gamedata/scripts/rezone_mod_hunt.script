@@ -299,6 +299,10 @@ end
 local function tick()
 	local tg = time_global()
 	if last_tg and tg - last_tg < TICK then return end
+	if core.peer() then
+		last_tg = tg
+		return
+	end
 	local dt = last_tg and (tg - last_tg) or 0
 	last_tg = tg
 	game_min = game_min + dt / 1000 * (level.get_time_factor() or 10) / 60
@@ -426,7 +430,7 @@ local function other_levels()
 end
 
 local function on_interaction(typ, obj, name)
-	if typ ~= "anomalies" or not cfg.on then return end
+	if typ ~= "anomalies" or not cfg.on or core.peer() then return end
 	if name ~= "emission_end" and not (name == "psi_storm_end" and cfg.psi) then return end
 	pending = game_min + cfg.delay * (0.6 + math.random() * 0.8)
 	core.log("lovci artefaktu: %s, vlna za %.0f hernich minut", name, pending - game_min)

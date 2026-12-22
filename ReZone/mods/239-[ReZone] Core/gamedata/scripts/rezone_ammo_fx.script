@@ -88,6 +88,7 @@ function nova(pos, radius, power)
 end
 
 local function blow_at(pos)
+	if rezone_core.peer() then return end
 	local se = alife_create_item("bullet_blow", { pos, db.actor:level_vertex_id(), db.actor:game_vertex_id() })
 	if not se then return end
 	CreateTimeEvent("rz_blow", "b" .. se.id, 0, function(id)
@@ -337,6 +338,7 @@ local function remember_launcher()
 end
 
 local function bomb_spawn(sec, pos)
+	if rezone_core.peer() then return nil end
 	return alife_create_item(sec, { pos, db.actor:level_vertex_id(), db.actor:game_vertex_id() })
 end
 

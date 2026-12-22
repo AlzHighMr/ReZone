@@ -1,0 +1,565 @@
+local REF_SAME = [=[
+function(se_obj_1, se_obj_2)
+	if not (se_obj_1 and se_obj_2) then
+		return false
+	end
+	local gg = game_graph()
+	return (gg:vertex(se_obj_1.m_game_vertex_id):level_id() == gg:vertex(se_obj_2.m_game_vertex_id):level_id())
+end]=]
+
+local REF_ACTOR = [=[
+function(se_obj)
+	if (not se_obj) then
+		return false
+	end
+	if get_player_level_id() then
+		return (game_graph():vertex(se_obj.m_game_vertex_id):level_id() == get_player_level_id())
+	end
+	return is_on_the_same_level(alife():actor(), se_obj)
+end]=]
+
+local REF_FST = [=[
+function(self, not_in_combat,distance,speaker_community)
+	local sender,target,comm_sender
+	local dis = distance or 300
+	local t1,t2 = {},{}
+	for i=1, #db.OnlineStalkers do
+		local st = db.storage[db.OnlineStalkers[i]]
+		local npc = st and st.object or level.object_by_id(db.OnlineStalkers[i])
+		if (npc and IsStalker(npc,npc:clsid()) and npc:alive() and not get_object_story_id(db.OnlineStalkers[i])) then
+			if (not_in_combat == nil) or (not_in_combat == true and not npc:best_enemy()) or (not_in_combat ~= true) then
+				if (speaker_community == nil) or (speaker_community and npc:character_community() == speaker_community) then
+					comm_sender = npc:character_community()
+					if (self.channel_status[comm_sender]) then
+						t1[#t1+1] = npc
+					end
+				end
+			end
+		end
+	end
+	if (#t1 == 0) then
+		return nil
+	end
+	sender = t1[math.random(#t1)]
+	if (not sender) then
+		return nil
+	end
+	local sender_pos = sender:position()
+	local sender_comm = sender:character_community()
+	local sim = alife()
+	local se_obj,clsid
+	for i=1,65534 do
+		se_obj = sim:object(i)
+		clsid = se_obj and se_obj:clsid()
+		if clsid then
+			if ( IsStalker(nil,clsid) and (se_obj:community() ~= "trader") and game_relations.is_factions_enemies(sender_comm, se_obj:community()) ) or (IsMonster(nil,clsid)) then
+				if (se_obj.position:distance_to(sender_pos) < dis) and (se_obj.group_id ~= 65535) then
+					if (se_obj:alive()) then
+						local st = db.storage[se_obj.id]
+						local npc = st and st.object or level.object_by_id(se_obj.id)
+						if npc then
+							t2[#t2+1] = npc
+						end
+					end
+				end
+			end
+		end
+	end
+	if (#t2 == 0) then
+		return nil
+	end
+	target = t2[math.random(#t2)]
+	return sender,target
+end]=]
+
+local REF_RZA = [=[
+function(self)
+	local stalkers = {}
+	local enemies = {}
+	local naturals = {}
+	local monsters = {}
+	local sim = alife()
+	local gg = game_graph()
+	local sfind = string.find
+	local monster_tiers = faction_expansions.mutant_tier_by_clsid
+	local lvl_name = dynamic_news_helper.PickMap(level.name())
+	for i=1,65534 do
+		local se_obj = sim:object(i)
+		if se_obj and (lvl_name == sim:level_name(gg:vertex(se_obj.m_game_vertex_id):level_id())) then
+			local cls = se_obj:clsid()
+			local sec = se_obj:section_name()
+			if IsStalker(nil,cls) and sfind(sec,"sim_default_") then
+				local comm = se_obj:community()
+				if (comm ~= "trader") and (comm ~= "zombied") then
+					stalkers[#stalkers + 1] = i
+				end
+			elseif IsMonster(nil,cls) and monster_tiers[cls] and (monster_tiers[cls] > 0) then
+				monsters[#monsters + 1] = cls
+			end
+		end
+	end
+	if (#stalkers == 0) then
+		return
+	end
+	local sender_id = stalkers[math.random(#stalkers)]
+	local sender_se = alife_object(sender_id)
+	if (not sender_se) then
+		return false
+	end
+	local sender_comm = sender_se:community()
+	local fac_profile = dynamic_news_helper.GetFaction(sender_comm)
+	if (not fac_profile) then
+		return false
+	end
+	if not (self.channel_status[sender_comm]) then
+		return
+	end
+	local sender_name = sender_se:character_name()
+	local sender_desc = game.translate_string("st_dyn_news_comm_" .. sender_comm .. "_" .. tostring(6))
+	local map = game.translate_string(lvl_name)
+	local location = dynamic_news_helper.GetPointDescription(sender_se)
+	local sender_type = fac_profile["type"]
+	if (ini_sys:r_string_ex("string_table","language") == "rus") then
+		map = game.translate_string("st_dyn_news_" .. lvl_name)
+	end
+	for i=1,#stalkers do
+		local se_obj = sim:object(stalkers[i])
+		if se_obj then
+			local comm = se_obj:community()
+			if game_relations.is_factions_enemies(sender_comm, comm) then
+				enemies[#enemies + 1] = comm
+			elseif (sender_comm ~= comm) then
+				naturals[#naturals + 1] = comm
+			end
+		end
+	end
+	local types = {"none"}
+	local target_desc = {}
+	target_desc["none"] = ""
+	if (#enemies > 0) then
+		local enemy_comm = enemies[math.random(#enemies)]
+		target_desc["enemy"] = game.translate_string("st_dyn_news_comm_" .. enemy_comm .. "_8")
+		if (not self.unknown[enemy_comm]) then
+			types[#types + 1] = "enemy"
+		end
+	end
+	if (#naturals > 0) then
+		local natural_comm = naturals[math.random(#naturals)]
+		target_desc["friend"] = game.translate_string("st_dyn_news_comm_" .. natural_comm .. "_8")
+		types[#types + 1] = "friend"
+	end
+	if (#monsters > 0) then
+		local mutant_cls = monsters[math.random(#monsters)]
+		target_desc["mutant"] = dynamic_news_helper.GetMonsterDescription(nil,7,nil,mutant_cls)
+		if (ini_sys:r_string_ex("string_table","language") == "rus") then
+			target_desc["mutant"] = dynamic_news_helper.GetMonsterDescription(nil,6,nil,mutant_cls)
+		end
+		types[#types + 1] = "mutant"
+	end
+	local target_type = types[math.random(#types)]
+	local target = target_desc[target_type]
+	local tbl = utils_data.collect_translations("st_dyn_news_zone_activity_" .. sender_type .. "_" .. target_type .. "_",true)
+	if (not tbl) then
+		return false
+	end
+	local msg_pick = tbl[math.random(#tbl)]
+	local special = {
+		["leader"] = "",
+		["trader"] = "",
+		["mechanic"] = "",
+	}
+	for k,v in pairs(special) do
+		if string.find(msg_pick,"$"..k) then
+			local npc_info = get_story_npc_info(fac_profile[k])
+			if npc_info then
+				special[k] = npc_info.name
+			else
+				printf("~ News couldn't be sent because it involves special character [%s], he's missing? \nMessage: %s", fac_profile[k], msg_pick)
+				return false
+			end
+		end
+	end
+	local Se = game.translate_string("st_faction_" .. sender_comm)
+	local msg = utils_data.parse_string_keys( msg_pick , { ["speaker"]=sender_name , ["target"]=target , ["map"]=map , ["location"]=location , ["leader"]=special["leader"] , ["trader"]=special["trader"] , ["mechanic"]=special["mechanic"] } )
+	self:PushToChannel(sender_comm, {Mg=msg,Ic=sender_comm,Snd="beep_1",Se=Se,It="gr"})
+end]=]
+
+local O = {}
+local gv_lid = {}
+local lid_name = {}
+local idx = nil
+
+local function log(fmt, ...)
+	if rezone_core and rezone_core.log then rezone_core.log("optimalizace: " .. fmt, ...) end
+end
+
+local function peer()
+	return rezone_core and rezone_core.peer and rezone_core.peer() or false
+end
+
+local function rz_vanilla(fn, src)
+	if type(fn) ~= "function" or not (string.dump and loadstring) then return false end
+	local ok, ref = pcall(function() return assert(loadstring("return " .. src))() end)
+	if not (ok and type(ref) == "function") then return false end
+	local ok1, a = pcall(string.dump, fn, true)
+	local ok2, b = pcall(string.dump, ref, true)
+	return ok1 and ok2 and type(a) == "string" and a == b
+end
+
+local function rz_env(fn, orig)
+	if not (getfenv and setfenv) then return false end
+	return (pcall(function() setfenv(fn, getfenv(orig)) end))
+end
+
+local function rz_lid(gv)
+	local l = gv_lid[gv]
+	if l == nil then
+		l = game_graph():vertex(gv):level_id()
+		gv_lid[gv] = l
+	end
+	return l
+end
+
+local function rz_lvl_name(sim, gv)
+	local l = rz_lid(gv)
+	local n = lid_name[l]
+	if n == nil then
+		n = sim:level_name(l)
+		lid_name[l] = n
+	end
+	return n
+end
+
+local function rz_npc_class(c)
+	return IsStalker(nil, c) or IsMonster(nil, c)
+end
+
+local function rz_same(se_obj_1, se_obj_2)
+	if not (se_obj_1 and se_obj_2) then
+		return false
+	end
+	return rz_lid(se_obj_1.m_game_vertex_id) == rz_lid(se_obj_2.m_game_vertex_id)
+end
+
+local function rz_actor(se_obj)
+	if (not se_obj) then
+		return false
+	end
+	if get_player_level_id() then
+		return rz_lid(se_obj.m_game_vertex_id) == get_player_level_id()
+	end
+	return is_on_the_same_level(alife():actor(), se_obj)
+end
+
+local function rz_fst(self, not_in_combat, distance, speaker_community)
+	if not idx then
+		return O.fst(self, not_in_combat, distance, speaker_community)
+	end
+	local sender, target, comm_sender
+	local dis = distance or 300
+	local t1, t2 = {}, {}
+	for i = 1, #db.OnlineStalkers do
+		local st = db.storage[db.OnlineStalkers[i]]
+		local npc = st and st.object or level.object_by_id(db.OnlineStalkers[i])
+		if (npc and IsStalker(npc, npc:clsid()) and npc:alive() and not get_object_story_id(db.OnlineStalkers[i])) then
+			if (not_in_combat == nil) or (not_in_combat == true and not npc:best_enemy()) or (not_in_combat ~= true) then
+				if (speaker_community == nil) or (speaker_community and npc:character_community() == speaker_community) then
+					comm_sender = npc:character_community()
+					if (self.channel_status[comm_sender]) then
+						t1[#t1 + 1] = npc
+					end
+				end
+			end
+		end
+	end
+	if (#t1 == 0) then
+		return nil
+	end
+
+	sender = t1[math.random(#t1)]
+
+	if (not sender) then
+		return nil
+	end
+
+	local sender_pos = sender:position()
+	local sender_comm = sender:character_community()
+
+	local sim = alife()
+	local ids = {}
+	for id in pairs(idx) do
+		local se_obj = sim:object(id)
+		local clsid = se_obj and se_obj:clsid()
+		if not (clsid and rz_npc_class(clsid)) then
+			idx[id] = nil
+		elseif (IsStalker(nil, clsid) and (se_obj:community() ~= "trader") and game_relations.is_factions_enemies(sender_comm, se_obj:community())) or (IsMonster(nil, clsid)) then
+			if (se_obj.position:distance_to(sender_pos) < dis) and (se_obj.group_id ~= 65535) then
+				if (se_obj:alive()) then
+					ids[#ids + 1] = id
+				end
+			end
+		end
+	end
+	table.sort(ids)
+	for k = 1, #ids do
+		local id = ids[k]
+		local st = db.storage[id]
+		local npc = st and st.object or level.object_by_id(id)
+		if npc then
+			t2[#t2 + 1] = npc
+		end
+	end
+	if (#t2 == 0) then
+		return nil
+	end
+
+	target = t2[math.random(#t2)]
+
+	return sender, target
+end
+
+local function rz_rza(self)
+	if not idx then
+		return O.rza(self)
+	end
+
+	local stalkers = {}
+	local enemies = {}
+	local naturals = {}
+	local monsters = {}
+
+	local sim = alife()
+	local sfind = string.find
+	local monster_tiers = faction_expansions.mutant_tier_by_clsid
+	local lvl = dynamic_news_helper.PickMap(level.name())
+	local ids, objs = {}, {}
+	for id in pairs(idx) do
+		local se_obj = sim:object(id)
+		local cls = se_obj and se_obj:clsid()
+		if not (cls and rz_npc_class(cls)) then
+			idx[id] = nil
+		elseif lvl == rz_lvl_name(sim, se_obj.m_game_vertex_id) then
+			ids[#ids + 1] = id
+			objs[id] = se_obj
+		end
+	end
+	table.sort(ids)
+	for k = 1, #ids do
+		local i = ids[k]
+		local se_obj = objs[i]
+		local cls = se_obj:clsid()
+		local sec = se_obj:section_name()
+		if IsStalker(nil, cls) and sfind(sec, "sim_default_") then
+			local comm = se_obj:community()
+			if (comm ~= "trader") and (comm ~= "zombied") then
+				stalkers[#stalkers + 1] = i
+			end
+		elseif IsMonster(nil, cls) and monster_tiers[cls] and (monster_tiers[cls] > 0) then
+			monsters[#monsters + 1] = cls
+		end
+	end
+	if (#stalkers == 0) then
+		return
+	end
+
+	local sender_id = stalkers[math.random(#stalkers)]
+	local sender_se = alife_object(sender_id)
+	if (not sender_se) then
+		return false
+	end
+
+	local sender_comm = sender_se:community()
+	local fac_profile = dynamic_news_helper.GetFaction(sender_comm)
+	if (not fac_profile) then
+		return false
+	end
+
+	if not (self.channel_status[sender_comm]) then
+		return
+	end
+
+	local sender_name = sender_se:character_name()
+	local sender_desc = game.translate_string("st_dyn_news_comm_" .. sender_comm .. "_" .. tostring(6))
+	local map = game.translate_string(lvl)
+	local location = dynamic_news_helper.GetPointDescription(sender_se)
+	local sender_type = fac_profile["type"]
+	if (ini_sys:r_string_ex("string_table", "language") == "rus") then
+		map = game.translate_string("st_dyn_news_" .. lvl)
+	end
+
+	for i = 1, #stalkers do
+		local se_obj = sim:object(stalkers[i])
+		if se_obj then
+			local comm = se_obj:community()
+			if game_relations.is_factions_enemies(sender_comm, comm) then
+				enemies[#enemies + 1] = comm
+			elseif (sender_comm ~= comm) then
+				naturals[#naturals + 1] = comm
+			end
+		end
+	end
+
+	local types = {"none"}
+	local target_desc = {}
+	target_desc["none"] = ""
+
+	if (#enemies > 0) then
+		local enemy_comm = enemies[math.random(#enemies)]
+		target_desc["enemy"] = game.translate_string("st_dyn_news_comm_" .. enemy_comm .. "_8")
+		if (not self.unknown[enemy_comm]) then
+			types[#types + 1] = "enemy"
+		end
+	end
+
+	if (#naturals > 0) then
+		local natural_comm = naturals[math.random(#naturals)]
+		target_desc["friend"] = game.translate_string("st_dyn_news_comm_" .. natural_comm .. "_8")
+		types[#types + 1] = "friend"
+	end
+
+	if (#monsters > 0) then
+		local mutant_cls = monsters[math.random(#monsters)]
+		target_desc["mutant"] = dynamic_news_helper.GetMonsterDescription(nil, 7, nil, mutant_cls)
+		if (ini_sys:r_string_ex("string_table", "language") == "rus") then
+			target_desc["mutant"] = dynamic_news_helper.GetMonsterDescription(nil, 6, nil, mutant_cls)
+		end
+		types[#types + 1] = "mutant"
+	end
+
+	local target_type = types[math.random(#types)]
+	local target = target_desc[target_type]
+
+	local tbl = utils_data.collect_translations("st_dyn_news_zone_activity_" .. sender_type .. "_" .. target_type .. "_", true)
+	if (not tbl) then
+		return false
+	end
+	local msg_pick = tbl[math.random(#tbl)]
+
+	local special = {
+		["leader"] = "",
+		["trader"] = "",
+		["mechanic"] = "",
+	}
+	for k, v in pairs(special) do
+		if string.find(msg_pick, "$" .. k) then
+			local npc_info = get_story_npc_info(fac_profile[k])
+			if npc_info then
+				special[k] = npc_info.name
+			else
+				printf("~ News couldn't be sent because it involves special character [%s], he's missing? \nMessage: %s", fac_profile[k], msg_pick)
+				return false
+			end
+		end
+	end
+
+	local Se = game.translate_string("st_faction_" .. sender_comm)
+	local msg = utils_data.parse_string_keys(msg_pick, {["speaker"] = sender_name, ["target"] = target, ["map"] = map, ["location"] = location, ["leader"] = special["leader"], ["trader"] = special["trader"], ["mechanic"] = special["mechanic"]})
+
+	self:PushToChannel(sender_comm, {Mg = msg, Ic = sender_comm, Snd = "beep_1", Se = Se, It = "gr"})
+end
+
+local function patch_sim()
+	local so = simulation_objects
+	if not so then return end
+	local f = so.is_on_the_same_level
+	if f ~= rz_same then
+		if rz_vanilla(f, REF_SAME) and rz_env(rz_same, f) then
+			O.same = f
+			so.is_on_the_same_level = rz_same
+			log("is_on_the_same_level: on")
+		else
+			log("is_on_the_same_level: changed by another mod, skipped")
+		end
+	end
+	f = so.is_on_the_actor_level
+	if f ~= rz_actor then
+		if rz_vanilla(f, REF_ACTOR) and rz_env(rz_actor, f) then
+			O.actor = f
+			so.is_on_the_actor_level = rz_actor
+			log("is_on_the_actor_level: on")
+		else
+			log("is_on_the_actor_level: changed by another mod, skipped")
+		end
+	end
+end
+
+local function patch_news()
+	local dnm = dynamic_news_manager
+	local cls = dnm and dnm.DynamicNewsManager
+	if not cls then return end
+	local f = cls.FindSpeakerAndTarget
+	if f ~= rz_fst then
+		if rz_vanilla(f, REF_FST) and rz_env(rz_fst, f) then
+			O.fst = f
+			cls.FindSpeakerAndTarget = rz_fst
+			log("FindSpeakerAndTarget: on")
+		else
+			log("FindSpeakerAndTarget: changed by another mod, skipped")
+		end
+	end
+	f = cls.ReportZoneActivity
+	if f ~= rz_rza then
+		if rz_vanilla(f, REF_RZA) and rz_env(rz_rza, f) then
+			O.rza = f
+			cls.ReportZoneActivity = rz_rza
+			log("ReportZoneActivity: on")
+		else
+			log("ReportZoneActivity: changed by another mod, skipped")
+		end
+	end
+end
+
+local function build_index()
+	if not (O.fst or O.rza) or peer() then return end
+	local sim = alife()
+	if not sim then return end
+	local t = {}
+	for i = 1, 65534 do
+		local se = sim:object(i)
+		if se and rz_npc_class(se:clsid()) then
+			t[i] = true
+		end
+	end
+	idx = t
+	local n = 0
+	for _ in pairs(t) do n = n + 1 end
+	log("index: %s", n)
+end
+
+local function on_register(se_obj)
+	if not (idx and se_obj) then return end
+	local id = se_obj.id
+	if id and id > 0 and id < 65535 and rz_npc_class(se_obj:clsid()) then
+		idx[id] = true
+	end
+end
+
+local function actor_on_first_update()
+	local ok, err = pcall(build_index)
+	if not ok then
+		idx = nil
+		log("index: %s", tostring(err))
+	end
+end
+
+function on_game_start()
+	gv_lid = {}
+	lid_name = {}
+	idx = nil
+	local so = simulation_objects
+	local ok, err = pcall(patch_sim)
+	if not ok and so then
+		if O.same and so.is_on_the_same_level == rz_same then so.is_on_the_same_level = O.same end
+		if O.actor and so.is_on_the_actor_level == rz_actor then so.is_on_the_actor_level = O.actor end
+		log("simulation_objects: %s", tostring(err))
+	end
+	local cls = dynamic_news_manager and dynamic_news_manager.DynamicNewsManager
+	ok, err = pcall(patch_news)
+	if not ok and cls then
+		if O.fst and cls.FindSpeakerAndTarget == rz_fst then cls.FindSpeakerAndTarget = O.fst end
+		if O.rza and cls.ReportZoneActivity == rz_rza then cls.ReportZoneActivity = O.rza end
+		log("dynamic_news_manager: %s", tostring(err))
+	end
+	RegisterScriptCallback("server_entity_on_register", on_register)
+	RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
+end

@@ -52,7 +52,7 @@ local function after_actor_hit(id)
 end
 
 local function npc_on_hit_callback(npc, amount, dir, who, bone)
-	if bone == "from_death_callback" then return end
+	if bone == "from_death_callback" or rezone_core.peer() then return end
 	if not (who and amount and amount > 0 and npc and npc:alive()) then return end
 	local wid = who:id()
 	if wid == AC_ID then
@@ -74,6 +74,7 @@ local function npc_on_update(npc)
 	local t = time_global()
 	if t < (next_check[id] or 0) then return end
 	next_check[id] = t + CHECK_MS
+	if rezone_core.peer() then return end
 	local e = npc:best_enemy()
 	if e and e:alive() then
 		alert_squad(npc, e)

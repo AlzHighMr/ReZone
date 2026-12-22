@@ -183,6 +183,7 @@ end
 
 local spawn_n = 0
 local function on_npc_spawn(npc)
+	if core.peer() then return end
 
 	local id, name = npc:id(), npc:name()
 	if se_load_var(id, name, "rz_ammo_dg") then return end
@@ -226,6 +227,7 @@ local function give(sec, obj, packs)
 end
 
 local function parts_on_body(npc)
+	if core.peer() then return end
 	local m = loot_mult()
 	if m <= 0 then return end
 	local p
@@ -255,6 +257,7 @@ local function has_item(npc, sec)
 end
 
 local function stash_extra(box)
+	if core.peer() then return end
 	local m = loot_mult()
 	if m > 0 and random() <= clamp(0.35 * m, 0, 1) then
 		local kinds = { "casing", "powder", "bullet" }
@@ -274,6 +277,7 @@ local function stash_extra(box)
 end
 
 local function on_restock(npc)
+	if core.peer() then return end
 	local kind = core.trader_kind(npc)
 	if kind ~= "supplier" and kind ~= "mechanic" then return end
 

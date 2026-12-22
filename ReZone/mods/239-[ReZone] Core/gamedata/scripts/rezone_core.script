@@ -356,8 +356,17 @@ local function pass_update()
 	end
 end
 
+function peer()
+	local v = rawget(_G, "XrrPeering")
+	if v ~= nil then return v == true end
+	local f = rawget(_G, "XrrIsClient")
+	if type(f) ~= "function" then return false end
+	local ok, r = pcall(f)
+	return ok and r == true
+end
+
 function alife_pass(name, each, done, delay)
-	if type(each) ~= "function" then return false end
+	if type(each) ~= "function" or peer() then return false end
 	if not pass and #pass_wait == 0 then
 		pass_ready = math.max(pass_ready, time_global() + (tonumber(delay) or PASS_DELAY))
 	end

@@ -46,7 +46,7 @@ local function npc_on_update(npc)
 	local id, tg = npc:id(), time_global()
 	if (next_t[id] or 0) > tg then return end
 	next_t[id] = tg + PERIOD
-	if npc:alive() then pcall(guard, npc) end
+	if npc:alive() and not rezone_core.peer() then pcall(guard, npc) end
 end
 
 local function npc_on_death(npc)

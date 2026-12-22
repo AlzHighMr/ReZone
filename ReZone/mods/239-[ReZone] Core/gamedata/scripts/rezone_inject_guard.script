@@ -66,7 +66,7 @@ local function collect_floods(flag)
 end
 
 local function clean_floods()
-	if busy or not (rezone_core and rezone_core.alife_pass) then return end
+	if busy or not (rezone_core and rezone_core.alife_pass) or rezone_core.peer() then return end
 	busy = true
 	local by = {}
 	local ok = rezone_core.alife_pass("obchod", function(id, se)

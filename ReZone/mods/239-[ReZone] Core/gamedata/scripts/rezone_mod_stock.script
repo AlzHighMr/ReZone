@@ -112,7 +112,7 @@ local function is_companion(npc)
 end
 
 function destock(id)
-	if not cfg.on then return true end
+	if not cfg.on or core.peer() then return true end
 	local npc = level.object_by_id(id)
 	if not (npc and IsStalker(npc) and npc:alive()) or is_companion(npc) then return true end
 
