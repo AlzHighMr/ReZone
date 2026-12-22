@@ -23,6 +23,21 @@ local STATE = {
 
 local bases, price_mult, price_min
 local GUI = nil
+local GONE_MS = 10000
+local gone = {}
+
+local function prune()
+	local now = time_global()
+	for id, g in pairs(gone) do
+		local o = level.object_by_id(id)
+		if now - g.t > GONE_MS or now < g.t or not (o and o:section() == g.sec) then gone[id] = nil end
+	end
+end
+
+local function is_gone(id, sec)
+	local g = gone[id]
+	return g ~= nil and g.sec == sec
+end
 
 local function argb(c) return GetARGB(c[1], c[2], c[3], c[4]) end
 local function code(c) return string.format("%%c[%d,%d,%d,%d]", c[1], c[2], c[3], c[4]) end
@@ -124,14 +139,15 @@ function scan(limit)
 	local list, cont = {}, 0
 	if not db.actor then return list, cont end
 	local money = db.actor:money()
+	prune()
 	db.actor:iterate_inventory(function(_, item)
 		local sec = item:section()
 		local base, lvl = parse(sec)
-		if base then
+		if base and not is_gone(item:id(), sec) then
 			local e = { id = item:id(), sec = sec, base = base, lvl = lvl, cond = item:condition(), name = sec_name(sec) }
 			evaluate(e, limit, money)
 			list[#list + 1] = e
-		elseif in_container(sec) then
+		elseif not base and in_container(sec) then
 			cont = cont + 1
 		end
 	end, db.actor)
@@ -258,7 +274,7 @@ function UIRzTransmute:Reset(npc_id, limit)
 	local npc = npc_id and level.object_by_id(npc_id)
 	self.npc_name = npc and npc:character_name() or ""
 	self.npc_info:SetText(tr("st_rz_trm_npc", self.npc_name, self.limit))
-	self.sel, self.msg, self.want, self.busy = nil, nil, nil, false
+	self.sel, self.msg, self.msg_bad, self.want, self.busy = nil, nil, nil, nil, false
 	self:Refresh()
 end
 
@@ -313,7 +329,7 @@ function UIRzTransmute:Refresh()
 	local pick
 	if self.want then
 		for _, e in ipairs(list) do
-			if e.sec == self.want then pick = e break end
+			if e.id == self.want then pick = e break end
 		end
 		self.want = nil
 	elseif self.sel then
@@ -344,7 +360,7 @@ function UIRzTransmute:OnTile(k)
 	if not e then return end
 	if not (self.sel and self.sel.id == e.id) then
 		self.sel = e
-		self.msg = nil
+		self.msg, self.msg_bad = nil, nil
 		utils_obj.play_sound("interface\\items\\inv_items_cloth_" .. tostring(math.random(2, 3)))
 	end
 	for _, x in ipairs(self.tiles) do x.sel:Show(x.e ~= nil and x.e.id == e.id) end
@@ -361,7 +377,7 @@ function UIRzTransmute:ShowDetail()
 		for _, w in ipairs({ self.cur_name, self.cur_info, self.nxt_name, self.nxt_info, self.stats, self.price }) do w:SetText("") end
 		self.cur_ico:Show(false)
 		self.nxt_ico:Show(false)
-		self.reason:SetText(self.msg and (code(CLR.ok) .. self.msg) or (code(CLR.dim) .. tr("st_rz_trm_pick")))
+		self.reason:SetText(self.msg and (code(self.msg_bad and CLR.bad or CLR.ok) .. self.msg) or (code(CLR.dim) .. tr("st_rz_trm_pick")))
 		self.btn_go:Enable(false)
 		return
 	end
@@ -389,7 +405,7 @@ function UIRzTransmute:ShowDetail()
 	end
 	local r
 	if self.msg then
-		r = code(CLR.ok) .. self.msg
+		r = code(self.msg_bad and CLR.bad or CLR.ok) .. self.msg
 	elseif e.state == 2 then
 		r = code(CLR.warn) .. tr("st_rz_trm_r_money", money_str(e.cost - db.actor:money()))
 	elseif e.state == 3 then
@@ -413,10 +429,16 @@ function UIRzTransmute:Later(fn)
 	end)
 end
 
+function UIRzTransmute:Fail()
+	self.sel = nil
+	self.msg, self.msg_bad = tr("st_rz_trm_fail"), true
+	self:Refresh()
+end
+
 function UIRzTransmute:DoGo()
 	local e = self.sel
 	if self.busy or not (e and db.actor) then return end
-	local item = level.object_by_id(e.id)
+	local item = not is_gone(e.id, e.sec) and level.object_by_id(e.id)
 	local owner = item and item:parent()
 	if not (item and owner and owner:id() == AC_ID and item:section() == e.sec) then
 		self.sel = nil
@@ -427,6 +449,22 @@ function UIRzTransmute:DoGo()
 		self:ShowDetail()
 		return
 	end
+	local se = alife_object(e.id)
+	if not se then return self:Fail() end
+	local belt = db.actor:is_on_belt(item)
+	local cond = item:condition()
+	local ok = alife_release(se)
+	if not (ok == true or alife_object(e.id) == nil) then
+		log("! %s se nepodarilo uvolnit", e.sec)
+		return self:Fail()
+	end
+	local nse = alife_create_item(e.next, db.actor, { cond = cond })
+	if not nse then
+		log("! %s se nepodarilo vytvorit", e.next)
+		alife_create_item(e.sec, db.actor, { cond = cond })
+		return self:Fail()
+	end
+	gone[e.id] = { sec = e.sec, t = time_global() }
 	local npc = self.npc_id and level.object_by_id(self.npc_id)
 	if npc and npc:alive() then
 		dialogs.relocate_money(npc, e.cost, "out")
@@ -434,18 +472,15 @@ function UIRzTransmute:DoGo()
 		db.actor:give_money(-e.cost)
 		news_manager.relocate_money(db.actor, "out", e.cost)
 	end
-	local belt = db.actor:is_on_belt(item)
-	local cond = item:condition()
-	alife_release_id(e.id)
-	alife_create_item(e.next, db.actor, { cond = cond })
 	log("%s -> %s za %s RU", e.sec, e.next, e.cost)
-	self.want = e.next
-	self.msg = tr("st_rz_trm_done", sec_name(e.next))
-	local want = e.next
+	local nid = nse.id
+	self.want = nid
+	self.sel = nil
+	self.msg, self.msg_bad = tr("st_rz_trm_done", sec_name(e.next)), nil
 	self:Later(function()
 		if belt then
 			pcall(function()
-				local obj = db.actor:object(want)
+				local obj = level.object_by_id(nid)
 				if obj and not db.actor:is_on_belt(obj) then db.actor:move_to_belt(obj) end
 			end)
 		end
