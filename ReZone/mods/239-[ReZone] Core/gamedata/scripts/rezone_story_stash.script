@@ -1,5 +1,4 @@
 local INI = "misc\\rezone_story_stashes.ltx"
-local MCM_PATH = "rezone/rz_other/rz_menu/story_stash"
 local SPOT = "treasure_searched"
 
 local defs = nil
@@ -8,12 +7,6 @@ local pending = {}
 
 local function dbg(fmt, ...)
 	if rezone_core and rezone_core.dbg then rezone_core.dbg("[rezone_story_stash] " .. fmt, ...) end
-end
-
-local function enabled()
-	local v = true
-	pcall(function() if rezone_core.mcm_value(MCM_PATH, true) == false then v = false end end)
-	return v
 end
 
 local function trim(s) return (string.gsub(s or "", "^%s*(.-)%s*$", "%1")) end
@@ -126,7 +119,7 @@ local function tr_or(id, def)
 end
 
 local function give(d)
-	if not (db.actor and enabled()) then return false end
+	if not db.actor then return false end
 	if given(d) then return true end
 	if d.story_info and not has_alife_info(d.story_info) then return false end
 	local id = pick_box(d)

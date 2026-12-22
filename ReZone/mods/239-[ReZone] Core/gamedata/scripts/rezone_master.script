@@ -96,8 +96,7 @@ local function build(id)
 	s["rz_econ/rz_trade/stock"] = m.stock
 	copy_into(s, "rz_econ/rz_trade/", stock_limits(id))
 	s["rz_econ/rz_trade/buy_cond"] = m.buy
-	s["rz_econ/rz_trade/helm_no_sell"] = false
-	s["rz_econ/rz_trade/helm_no_buy"] = false
+	s["rz_econ/rz_trade/helm_no_trade"] = false
 
 	s["rz_econ/rz_loot/enabled"] = true
 	s["rz_econ/rz_loot/preset"] = m.loot

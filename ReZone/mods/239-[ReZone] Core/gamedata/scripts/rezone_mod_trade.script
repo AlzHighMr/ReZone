@@ -2,7 +2,7 @@ local core = rezone_core
 local PAGE = rezone_mcm.path("rz_trade")
 
 local on, no_sell, no_buy, melee = false, true, true, false
-local helm_no_sell, helm_no_buy = false, false
+local helm_off = false
 
 local FIREARMS = { w_pistol = true, w_smg = true, w_rifle = true, w_shotgun = true, w_sniper = true }
 local outfits = true
@@ -28,7 +28,7 @@ end
 local function blocked(sec, mode)
 	local c = category(sec)
 	if not c then return false end
-	if c == "helmet" and ((mode == 1 and helm_no_sell) or (mode == 2 and helm_no_buy)) then return true end
+	if c == "helmet" and helm_off then return true end
 	if not on then return false end
 	if (mode == 1 and not no_sell) or (mode == 2 and not no_buy) then return false end
 	if c == "weapon" then return true end
@@ -157,10 +157,9 @@ function load()
 
 	on      = rezone_gamma_like_mode and rezone_gamma_like_mode.enabled() or false
 	no_sell, no_buy, melee, outfits = true, true, false, true
-	helm_no_sell = trade_on and g("helm_no_sell") == true
-	helm_no_buy  = trade_on and g("helm_no_buy") == true
-	core.log("obchod jako GAMMA: %s (prodej %s, nakup %s, noze %s, obleky+helmy %s), helmy prodej %s nakup %s",
-		tostring(on), tostring(no_sell), tostring(no_buy), tostring(melee), tostring(outfits), tostring(helm_no_sell), tostring(helm_no_buy))
+	helm_off = trade_on and g("helm_no_trade") == true
+	core.log("obchod jako GAMMA: %s (prodej %s, nakup %s, noze %s, obleky+helmy %s), helmy zakazane %s",
+		tostring(on), tostring(no_sell), tostring(no_buy), tostring(melee), tostring(outfits), tostring(helm_off))
 end
 
 function on_game_start()

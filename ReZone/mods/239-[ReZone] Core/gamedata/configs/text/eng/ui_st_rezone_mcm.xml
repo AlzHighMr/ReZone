@@ -405,18 +405,6 @@
 	<string id="ui_mcm_rz_trade_helmets">
 		<text>Helmets</text>
 	</string>
-	<string id="ui_mcm_rz_trade_helm_no_sell">
-		<text>Traders do not buy helmets</text>
-	</string>
-	<string id="ui_mcm_rz_trade_helm_no_sell_desc">
-		<text>You cannot sell them helmets. Works without Play like GAMMA too.</text>
-	</string>
-	<string id="ui_mcm_rz_trade_helm_no_buy">
-		<text>Traders do not sell helmets</text>
-	</string>
-	<string id="ui_mcm_rz_trade_helm_no_buy_desc">
-		<text>Helmets disappear from their offer (not deleted, back when turned off).</text>
-	</string>
 	<string id="ui_mcm_rz_stock_info">
 		<text>Trader stock (-1 = no limit)</text>
 	</string>
@@ -706,16 +694,16 @@
 		<text>The hit direction marker disappears only after loading a save.</text>
 	</string>
 	<string id="ui_mcm_rz_fx_psi_filter">
-		<text>Psi dog psi filter</text>
+		<text>Psydog effect</text>
 	</string>
 	<string id="ui_mcm_rz_fx_psi_filter_desc">
-		<text>The psi aura of burers, karliks, poltergeists and controllers and psi fields (Yantar, Radar, X-16 and others) use the psi dog filter - blur, noise and a bluish tint - instead of the old distortion. Pseudodogs get a weak psi aura up to 12 m with psi voices. The disable options above take priority. Off = effects as in Anomaly.</text>
+		<text>The psi aura of burers, karliks, poltergeists and controllers and psi fields (Yantar, Radar, X-16 and others) use the psydog effect - blur, noise and a bluish tint - instead of the old distortion. Pseudodogs get a weak psi aura up to 12 m with voices in your head. The disable options above take priority. Off = effects as in Anomaly.</text>
 	</string>
 	<string id="ui_mcm_rz_fx_psi_voices">
-		<text>Psi voices during psi storms</text>
+		<text>Voices in your head during psi storms</text>
 	</string>
 	<string id="ui_mcm_rz_fx_psi_voices_desc">
-		<text>During a psi storm psi voices are heard now and then (about every second vortex, at most once per 25 s) and fade out within 8 s; quieter in shelter. The storm otherwise stays as in Anomaly.</text>
+		<text>During a psi storm voices in your head are heard now and then (about every second vortex, at most once per 25 s) and fade out within 8 s; quieter in shelter. The storm otherwise stays as in Anomaly.</text>
 	</string>
 	<string id="ui_mcm_rz_fx_note">
 		<text>Takes effect after loading a save.</text>
@@ -1020,9 +1008,6 @@
 	<string id="ui_mcm_rz_ranks_max_rank_desc">
 		<text>30 000 = Anomaly, 150 000 = ReZone default (x5). Rank thresholds and NPC ranges are recalculated from this number.</text>
 	</string>
-	<string id="ui_mcm_rz_ranks_note">
-		<text>Delete the standalone rank150k mod - ReZone replaces it.</text>
-	</string>
 	<string id="ui_mcm_rz_ball_pl_wear">
 		<text>Plate wear rate</text>
 	</string>
@@ -1296,18 +1281,6 @@
 	<string id="ui_mcm_rz_master_link_info">
 		<text>On a new game the preset follows the Anomaly difficulty: Easy = Easy, Medium = Medium, Hard and Hardcore = Hard. An ongoing game is not changed.</text>
 	</string>
-	<string id="ui_mcm_rz_menu_story_menu">
-		<text>Story selection on New game</text>
-	</string>
-	<string id="ui_mcm_rz_menu_story_menu_desc">
-		<text>New game first shows the choice of story (trilogy, Vivient and other installed stories) and free Anomaly play. Off = the original new game window. Without any story installed nothing changes.</text>
-	</string>
-	<string id="ui_mcm_rz_menu_story_stash">
-		<text>Rare stashes for the story</text>
-	</string>
-	<string id="ui_mcm_rz_menu_story_stash_desc">
-		<text>For the last story talk on a location (trilogy and other stories that support it) you get the coordinates of a rare stash. The stash is in an Anomaly box on that location and is shown on the PDA map. Content and chances are in configs\misc\rezone_story_stashes.ltx and the mod_rezone_story_stashes_*.ltx files of each story.</text>
-	</string>
 	<string id="st_rz_sstash_name">
 		<text>Rare stash</text>
 	</string>
@@ -1533,9 +1506,6 @@
 	<string id="ui_mcm_rz_market_title">
 		<text>Market</text>
 	</string>
-	<string id="ui_mcm_rz_market_info">
-		<text>Prices are handled by Anomaly itself: the economy difficulty chosen for the new game and the sliders in Gameplay › Economy. ReZone only adds story-based stock and stash tips here.</text>
-	</string>
 	<string id="ui_mcm_rz_market_story_stock">
 		<text>Stock by Anomaly story too</text>
 	</string>
@@ -1559,5 +1529,11 @@
 	</string>
 	<string id="ui_mcm_rz_menu_mcm_cats_desc">
 		<text>The left MCM list shows only ReZone settings and all other mods are under the Addons entry. Search still looks through all mods. Off = the original list of all mods. Takes effect the next time MCM is opened.</text>
+	</string>
+	<string id="ui_mcm_rz_trade_helm_no_trade">
+		<text>Traders neither sell nor buy helmets</text>
+	</string>
+	<string id="ui_mcm_rz_trade_helm_no_trade_desc">
+		<text>Helmets disappear from traders' offers and you cannot sell them helmets either. Works without Play like GAMMA too. Everything is back when turned off.</text>
 	</string>
 </string_table>

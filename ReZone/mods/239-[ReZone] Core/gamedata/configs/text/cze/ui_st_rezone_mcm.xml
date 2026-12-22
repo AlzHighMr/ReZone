@@ -405,18 +405,6 @@
 	<string id="ui_mcm_rz_trade_helmets">
 		<text>Helmy</text>
 	</string>
-	<string id="ui_mcm_rz_trade_helm_no_sell">
-		<text>Obchodníci nekupují helmy</text>
-	</string>
-	<string id="ui_mcm_rz_trade_helm_no_sell_desc">
-		<text>Helmy jim neprodáš. Platí i bez režimu Hrát jako GAMMA.</text>
-	</string>
-	<string id="ui_mcm_rz_trade_helm_no_buy">
-		<text>Obchodníci neprodávají helmy</text>
-	</string>
-	<string id="ui_mcm_rz_trade_helm_no_buy_desc">
-		<text>Helmy zmizí z jejich nabídky (nemažou se, po vypnutí jsou zpìt).</text>
-	</string>
 	<string id="ui_mcm_rz_stock_info">
 		<text>Zásoby obchodníkù (-1 = bez omezení)</text>
 	</string>
@@ -706,16 +694,16 @@
 		<text>Smìrovka zásahu zmizí až po naètení uložené hry.</text>
 	</string>
 	<string id="ui_mcm_rz_fx_psi_filter">
-		<text>Psi filtr psího psa</text>
+		<text>Psydog efekt</text>
 	</string>
 	<string id="ui_mcm_rz_fx_psi_filter_desc">
-		<text>Psi aura bureru, karlíka, poltergeista a kontroléru a psi pole (Jantar, Radar, X-16 a další) mají filtr psího psa – rozmazání, šum a modravý nádech – místo starého zkreslení. Pseudopsi mají slabou psi auru do 12 m s psi hlasy. Volby výš, které efekty vypínají, mají pøednost. Vypnuto = efekty jako v Anomaly.</text>
+		<text>Psi aura bureru, karlíka, poltergeista a kontroléru a psi pole (Jantar, Radar, X-16 a další) používají efekt jako u psydoga – rozmazání, šum a modravý nádech – místo starého zkreslení. Pseudopsi mají slabou psi auru do 12 m s hlasy v hlavì. Volby výš, které efekty vypínají, mají pøednost. Vypnuto = efekty jako v Anomaly.</text>
 	</string>
 	<string id="ui_mcm_rz_fx_psi_voices">
-		<text>Psi hlasy pøi psi bouøi</text>
+		<text>Hlasy v hlavì pøi psi bouøi</text>
 	</string>
 	<string id="ui_mcm_rz_fx_psi_voices_desc">
-		<text>Bìhem psi bouøe obèas zazní psi hlasy (zhruba u každého druhého víru, nejvýš jednou za 25 s), které za 8 s doznìjí; v úkrytu tišeji. Bouøe jinak zùstává jako v Anomaly.</text>
+		<text>Bìhem psi bouøe obèas zazní hlasy v hlavì (zhruba u každého druhého víru, nejvýš jednou za 25 s), které za 8 s doznìjí; v úkrytu tišeji. Bouøe jinak zùstává jako v Anomaly.</text>
 	</string>
 	<string id="ui_mcm_rz_fx_note">
 		<text>Projeví se po naètení uložené hry.</text>
@@ -1020,9 +1008,6 @@
 	<string id="ui_mcm_rz_ranks_max_rank_desc">
 		<text>30 000 = Anomaly, 150 000 = výchozí ReZone (×5). Hranice hodností a rozsahy NPC se pøepoèítají podle tohoto èísla.</text>
 	</string>
-	<string id="ui_mcm_rz_ranks_note">
-		<text>Samostatný mod rank150k smaž – ReZone ho nahrazuje.</text>
-	</string>
 	<string id="ui_mcm_rz_ball_pl_wear">
 		<text>Rychlost opotøebení plátù</text>
 	</string>
@@ -1296,18 +1281,6 @@
 	<string id="ui_mcm_rz_master_link_info">
 		<text>Pøi nové høe se pøedvolba nastaví podle obtížnosti Anomaly: Snadná = Lehká, Støední = Støední, Tìžká a Hardcore = Tìžká. Rozehranou hru to nezmìní.</text>
 	</string>
-	<string id="ui_mcm_rz_menu_story_menu">
-		<text>Výbìr pøíbìhu po Nová hra</text>
-	</string>
-	<string id="ui_mcm_rz_menu_story_menu_desc">
-		<text>Po kliknutí na Nová hra se ukáže výbìr pøíbìhu (trilogie, Vivient a další pøíbìhy, které jsou nainstalované) a volné hry Anomaly. Vypnuto = pùvodní okno nové hry. Bez nainstalovaného pøíbìhu se nic nemìní.</text>
-	</string>
-	<string id="ui_mcm_rz_menu_story_stash">
-		<text>Vzácné skrýše za pøíbìh</text>
-	</string>
-	<string id="ui_mcm_rz_menu_story_stash_desc">
-		<text>Za poslední rozhovor pøíbìhu na lokaci (trilogie a další pøíbìhy, které to mají) dostaneš souøadnice vzácné skrýše. Skrýš je v bednì Anomaly na té lokaci a ukáže se na PDA mapì. Obsah a šance jsou v configs\misc\rezone_story_stashes.ltx a souborech mod_rezone_story_stashes_*.ltx jednotlivých pøíbìhù.</text>
-	</string>
 	<string id="st_rz_sstash_name">
 		<text>Vzácná skrýš</text>
 	</string>
@@ -1533,9 +1506,6 @@
 	<string id="ui_mcm_rz_market_title">
 		<text>Trh</text>
 	</string>
-	<string id="ui_mcm_rz_market_info">
-		<text>Ceny øídí Anomaly sama: obtížnost ekonomiky z nové hry a posuvníky v Hra › Ekonomie. ReZone tu pøidává jen zásoby podle pøíbìhu a tipy na skrýše.</text>
-	</string>
 	<string id="ui_mcm_rz_market_story_stock">
 		<text>Zásoby i podle pøíbìhu Anomaly</text>
 	</string>
@@ -1559,5 +1529,11 @@
 	</string>
 	<string id="ui_mcm_rz_menu_mcm_cats_desc">
 		<text>Vlevo v MCM je vidìt jen nastavení ReZone a všechny ostatní mody jsou schované pod položkou Addons. Hledání poøád prohledává všechny mody. Vypnuto = pùvodní seznam všech modù. Zmìna se projeví po dalším otevøení MCM.</text>
+	</string>
+	<string id="ui_mcm_rz_trade_helm_no_trade">
+		<text>Obchodníci helmy neprodávají ani nevykupují</text>
+	</string>
+	<string id="ui_mcm_rz_trade_helm_no_trade_desc">
+		<text>Helmy zmizí z nabídky obchodníkù a ani jim je neprodáš. Platí i bez režimu Hrát jako GAMMA. Po vypnutí je vše zpìt.</text>
 	</string>
 </string_table>

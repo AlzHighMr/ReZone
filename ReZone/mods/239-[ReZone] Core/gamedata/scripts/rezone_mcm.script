@@ -1,4 +1,4 @@
-VERSION = "2.8.3"
+VERSION = "2.8.5"
 
 ROOT = "rezone"
 TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_other"
@@ -146,8 +146,7 @@ local function gp_trade()
 		  content = { { 400, "400" }, { 500, "500" }, { 750, "750" }, { 1000, "1000" }, { 1500, "1500" } } },
 		line("l3"),
 		desc("dh", "ui_mcm_rz_trade_helmets"),
-		check("helm_no_sell", false, "rz_trade_helm_no_sell"),
-		check("helm_no_buy", false, "rz_trade_helm_no_buy"),
+		check("helm_no_trade", false, "rz_trade_helm_no_trade"),
 		line("l4"),
 		desc("ds", "ui_mcm_rz_stock_info"),
 		check("stock", false, "rz_stock"),
@@ -168,7 +167,6 @@ end
 local function gp_market()
 	return page("rz_market", {
 		slide("ui_mcm_rz_market_title"),
-		desc("d1", "ui_mcm_rz_market_info"),
 		line("l1"),
 		check("story_stock", true, "rz_market_story_stock"),
 		line("l2"),
@@ -247,8 +245,6 @@ local function gp_ranks()
 		line("l1"),
 		check("enabled", true, "rz_ranks_enabled"),
 		(function() local o = track("max_rank", 150000, 30000, 300000, 10000, "rz_ranks_max_rank") o.prec = 0 return o end)(),
-		line("l2"),
-		desc("n", "ui_mcm_rz_ranks_note", CLR_IMP),
 	})
 end
 
@@ -466,8 +462,6 @@ local function ot_menu()
 	return page("rz_menu", {
 		slide("ui_mcm_rz_menu_title"),
 		line("l1"),
-		check("story_menu", true, "rz_menu_story_menu"),
-		check("story_stash", true, "rz_menu_story_stash"),
 		check("mcm_cats", true, "rz_menu_mcm_cats"),
 		desc("n", "ui_mcm_rz_menu_note", CLR_IMP),
 	})
@@ -529,9 +523,12 @@ local function add_reset(tabs)
 	for _, tab in ipairs(tabs) do
 		for _, pg in ipairs(tab.gr) do
 			if want[pg.id] and pg.gr then
-				pg.gr[#pg.gr + 1] = line("rl")
-				pg.gr[#pg.gr + 1] = { id = "rz_reset", type = "button", hint = "rz_master_reset",
-				                      functor_ui = { rezone_master.reset_fn(pg.id) }, precondition = { rezone_master.has_base } }
+				local at = (pg.gr[1] and pg.gr[1].type == "slide") and 2 or 1
+				if not (pg.gr[at] and pg.gr[at].type == "line") then
+					table.insert(pg.gr, at, { id = "rl", type = "line", precondition = { rezone_master.has_base } })
+				end
+				table.insert(pg.gr, at, { id = "rz_reset", type = "button", hint = "rz_master_reset",
+				                          functor_ui = { rezone_master.reset_fn(pg.id) }, precondition = { rezone_master.has_base } })
 			end
 		end
 	end
