@@ -1,4 +1,4 @@
-VERSION = "2.8.2"
+VERSION = "2.8.3"
 
 ROOT = "rezone"
 TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_other"
@@ -468,6 +468,7 @@ local function ot_menu()
 		line("l1"),
 		check("story_menu", true, "rz_menu_story_menu"),
 		check("story_stash", true, "rz_menu_story_stash"),
+		check("mcm_cats", true, "rz_menu_mcm_cats"),
 		desc("n", "ui_mcm_rz_menu_note", CLR_IMP),
 	})
 end
@@ -581,6 +582,9 @@ end
 function on_mcm_load()
 	pcall(function()
 		if rezone_master and rezone_master.hook_gui then rezone_master.hook_gui() end
+	end)
+	pcall(function()
+		if rezone_mcm_cats and rezone_mcm_cats.hook then rezone_mcm_cats.hook() end
 	end)
 	local ok, tree = pcall(build_tree)
 	if ok and type(tree) == "table" and #tree.gr > 0 then return tree end

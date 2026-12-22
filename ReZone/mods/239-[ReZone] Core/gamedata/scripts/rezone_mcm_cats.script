@@ -1,0 +1,128 @@
+local P = "rezone/rz_other/rz_menu/mcm_cats"
+local CORE = "rezone"
+local IDS = { rezone = true, trilogy_story = true, rz_cs_covers = true, rz_tac_wheel = true }
+local ADD = { id = "rz_mcm_cat_addons", text = "ui_mcm_rz_cat_addons", sh = true, gr = {}, rz_cat = "add" }
+local BACK = { id = "rz_mcm_cat_rezone", text = "ui_mcm_rz_cat_rezone", sh = true, gr = {}, rz_cat = "rz" }
+
+local function enabled()
+	local c = rawget(_G, "rezone_core")
+	if not (c and c.mcm_value) then return true end
+	local ok, v = pcall(c.mcm_value, P, true)
+	return not ok or v ~= false
+end
+
+local function title(e)
+	local k = e.text or ("ui_mcm_menu_" .. tostring(e.id))
+	local s = tostring(game.translate_string(k) or k)
+	s = s:gsub("%%c%[[^%]]*%]", "")
+	return string.lower(s)
+end
+
+function is_rz(e)
+	local id = type(e) == "table" and e.id
+	if type(id) ~= "string" then return false end
+	if IDS[id] or id:find("^rezone") or id:find("^rz_") then return true end
+	local ok, s = pcall(title, e)
+	return ok and s:find("rezone", 1, true) ~= nil
+end
+
+function view(self, all)
+	if type(all) ~= "table" or not enabled() then return end
+	local f = self.search_filter
+	if f ~= nil and f ~= "" then return end
+	local rz, other = {}, {}
+	for i = 1, #all do
+		local e = all[i]
+		if type(e) == "table" and e.id ~= nil then
+			if e.id == CORE then
+				table.insert(rz, 1, e)
+			elseif is_rz(e) then
+				rz[#rz + 1] = e
+			else
+				other[#other + 1] = e
+			end
+		end
+	end
+	if #rz == 0 or #other == 0 then return end
+	local v = {}
+	if self.rz_cat == "add" then
+		v[1] = BACK
+		for i = 1, #other do v[#v + 1] = other[i] end
+	else
+		for i = 1, #rz do v[#v + 1] = rz[i] end
+		v[#v + 1] = ADD
+	end
+	return v
+end
+
+local function find(g, id)
+	for j = 1, #g do
+		if type(g[j]) == "table" and g[j].id == id then return j end
+	end
+end
+
+local function cat_of(all, p)
+	if type(p) ~= "string" or type(all) ~= "table" then return end
+	local top = p:match("^([^/]+)")
+	if not top then return end
+	local j = find(all, top)
+	if not j then return end
+	return is_rz(all[j]) and "rz" or "add"
+end
+
+function hook()
+	local m = rawget(_G, "ui_mcm")
+	local C = m and m.UI_MCM
+	if not C or C.rz_cats_hook then return end
+	local rt, ct, ot = C.Register_Tree, C.Callback_Tree, C.Open_to
+	if type(rt) ~= "function" or type(ct) ~= "function" or type(ot) ~= "function" then return end
+	C.rz_cats_hook = true
+
+	C.Register_Tree = function(self, tr, path, group, idx)
+		if tr == 1 and path == "" and group ~= nil and group == m.options and type(self.bl) == "table" and type(self.tmp_grp) == "table" then
+			local ok, v = pcall(view, self, group)
+			if ok and v then
+				self.rz_build = true
+				local ok2, err = pcall(rt, self, tr, path, v, idx)
+				self.rz_build = nil
+				if ok2 then return end
+				local c = rawget(_G, "rezone_core")
+				if c and c.warn then pcall(c.warn, "MCM kategorie: %s", tostring(err)) end
+			end
+		end
+		return rt(self, tr, path, group, idx)
+	end
+
+	C.Callback_Tree = function(self, tr, path, group, ctrl, i)
+		local bl, tg = self.bl, self.tmp_grp
+		if tr == 1 and type(ctrl) == "table" and type(bl) == "table" and type(tg) == "table" and bl[1] and tg[1] and ctrl == bl[1][""] then
+			local g = tg[1][""]
+			if type(g) == "table" then
+				if not (g[i] and g[i].id == path) then
+					local j = find(g, path)
+					if not j then return end
+					i = j
+				end
+				group = g[i]
+				if group.rz_cat then
+					if self.rz_build then
+						for k = 1, #g do
+							if not g[k].rz_cat then return ct(self, tr, g[k].id, g[k], ctrl, k) end
+						end
+						return
+					end
+					self.rz_cat = group.rz_cat
+					self:Register_Tree(1, "", m.options, 1)
+					return
+				end
+			end
+		end
+		return ct(self, tr, path, group, ctrl, i)
+	end
+
+	C.Open_to = function(self, p)
+		local ok, cat = pcall(cat_of, m.options, p)
+		if ok and cat then self.rz_cat = cat end
+		return ot(self, p)
+	end
+end
