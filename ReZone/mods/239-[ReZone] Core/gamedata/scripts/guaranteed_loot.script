@@ -3,8 +3,8 @@ local used_npc = {}
 local counters = {}
 local abort
 
-function pr(x,...)
-
+local function warn(...)
+	if rezone_core and rezone_core.dbg then rezone_core.dbg(...) end
 end
 
 function on_game_start()
@@ -12,6 +12,7 @@ function on_game_start()
 	RegisterScriptCallback("server_entity_on_unregister",server_entity_on_unregister)
 	RegisterScriptCallback("save_state",save_state)
 	RegisterScriptCallback("load_state",load_state)
+	make_drop_table()
 end
 
 function save_state(md)
@@ -52,7 +53,7 @@ function make_drop_table()
 
 	if not drop_table then
 		abort = true
-		printf("!Warning: couldn't load file gamedata/configs/plugins/guaranteed_drops.ltx, feature disabled!")
+		warn("[Guaranteed Loot] chybi configs/plugins/guaranteed_drops.ltx")
 		return
 	end
 
@@ -65,23 +66,19 @@ function make_drop_table()
 		end
 	end
 end
-function check(obj_id, who_id)
-	pr('event start')
 
+function check(obj_id, who_id)
 	if not who_id then
-		pr('quit because nil user id')
 		return true
 	end
 
 	if who_id > 0 then
-		pr('quit because invalid user id %s', who_id)
 		return true
 	end
 
 	local npc = level.object_by_id(obj_id)
 
 	if not npc then
-		pr('quit because victim id has no object %s', who_id)
 		return true
 	end
 
@@ -89,7 +86,6 @@ function check(obj_id, who_id)
 		local section = item and item:section()
 
 		if section and drop_table[section] then
-			pr('item dropped legit, reset counter for %s', section)
 			counters[section] = 0
 		end
 	end
@@ -100,11 +96,10 @@ function check(obj_id, who_id)
 		local data = drop_table[k]
 
 		if not data then
-			printf("[Guaranteed Loot] Missing config for item: %s", tostring(k))
+			counters[k] = nil
 
 		elseif type(data) == 'number' then
 			if v >= data then
-				pr('guaranteed drop for %s', k)
 
 				counters[k] = 0
 
@@ -116,29 +111,18 @@ function check(obj_id, who_id)
 			local guaranteed_drop_num = data[2]
 
 			if not start_ch_num or not guaranteed_drop_num then
-				printf("[Guaranteed Loot] Broken values for item: %s", tostring(k))
+				warn("[Guaranteed Loot] Broken values for item: %s", tostring(k))
 
 			elseif guaranteed_drop_num <= start_ch_num then
-				printf("[Guaranteed Loot] Invalid range for item: %s", tostring(k))
+				warn("[Guaranteed Loot] Invalid range for item: %s", tostring(k))
 
 			elseif v >= start_ch_num then
 				local step = 1 / (guaranteed_drop_num - start_ch_num)
 				local diff = v - start_ch_num + 1
 
-				pr(
-					'%s chance start is %s, we are at check %s, chance increase per step is %s',
-					k,
-					start_ch_num,
-					v,
-					step
-				)
-
 				local roll = math.random()
 
-				pr('chance was %s, roll is %s', step * diff, roll)
-
 				if roll < (step * diff) then
-					pr('guaranteed drop for %s', k)
 
 					counters[k] = 0
 
@@ -147,7 +131,7 @@ function check(obj_id, who_id)
 			end
 
 		else
-			printf("[Guaranteed Loot] Invalid config type for item: %s", tostring(k))
+			warn("[Guaranteed Loot] Invalid config type for item: %s", tostring(k))
 		end
 	end
 
@@ -155,18 +139,13 @@ function check(obj_id, who_id)
 end
 
 function npc_on_use(obj,who)
-	pr('npc_on_use triggered')
-
-	if abort then return end
+	if abort or not obj or obj:alive() then return end
 
 	if used_npc[obj:id()] then
-		pr('npc already looted, quit')
 		return
 	end
 
 	used_npc[obj:id()] = true
-
-	pr('looting %s', obj:id())
 
 	for k,v in pairs(drop_table) do
 		if counters[k] then

@@ -339,6 +339,7 @@ local function pass_update()
 				if not ok then
 					c.dead = true
 					warn("pruchod objektu (%s): %s", tostring(c.name), tostring(err))
+					if c.fail then pcall(c.fail) end
 				end
 			end
 		end
@@ -365,13 +366,75 @@ function peer()
 	return ok and r == true
 end
 
-function alife_pass(name, each, done, delay)
+function alife_pass(name, each, done, delay, fail)
 	if type(each) ~= "function" or peer() then return false end
 	if not pass and #pass_wait == 0 then
 		pass_ready = math.max(pass_ready, time_global() + (tonumber(delay) or PASS_DELAY))
 	end
-	pass_wait[#pass_wait + 1] = { name = name, each = each, done = done }
+	pass_wait[#pass_wait + 1] = { name = name, each = each, done = done, fail = fail }
 	return true
+end
+
+local GONE_MS, SETTLE_MS = 10000, 3000
+local gone = {}
+
+function gone_mark(id, sec)
+	if id then gone[id] = { sec = sec, t = time_global() } end
+end
+
+function is_gone(id, sec)
+	local g = id and gone[id]
+	if not g then return false end
+	local age = time_global() - g.t
+	if age > GONE_MS or age < 0 then
+		gone[id] = nil
+		return false
+	end
+	return sec == nil or g.sec == sec
+end
+
+function consume(id, sec)
+	if not id or is_gone(id, sec) then return false end
+	local se = alife_object(id)
+	if not se then return false end
+	sec = sec or se:section_name()
+	local ok = alife_release(se)
+	if ok == true or alife_object(id) == nil then
+		gone_mark(id, sec)
+		return true
+	end
+	return false
+end
+
+function track_release(fn, ...)
+	local rel = _G.alife_release
+	_G.alife_release = function(se, ...)
+		local id, sec
+		if se then
+			if type(se.id) == "function" then id, sec = se:id(), se:section() else id, sec = se.id, se:section_name() end
+		end
+		local r = rel(se, ...)
+		if r == true then gone_mark(id, sec) end
+		return r
+	end
+	local ok, r = pcall(fn, ...)
+	_G.alife_release = rel
+	return ok, r
+end
+
+function settled()
+	local now = time_global()
+	local wait = false
+	for id, g in pairs(gone) do
+		local age = now - g.t
+		local o = level.object_by_id(id)
+		if age > GONE_MS or age < 0 or not (o and o:section() == g.sec) then
+			gone[id] = nil
+		elseif age < SETTLE_MS then
+			wait = true
+		end
+	end
+	return not wait
 end
 
 local menus = {}

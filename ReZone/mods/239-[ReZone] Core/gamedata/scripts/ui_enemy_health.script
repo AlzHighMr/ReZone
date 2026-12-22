@@ -12,8 +12,6 @@ end
 
 function on_game_start()
 
-    if not is_enabled() then return end
-
     RegisterScriptCallback("monster_on_hit_callback",on_hit)
     RegisterScriptCallback("npc_on_hit_callback",on_hit)
     RegisterScriptCallback("heli_on_hit_callback",on_hit)
@@ -69,6 +67,18 @@ local strings = {
 	SM_PSYSUCKER = "encyclopedia_mutants_psysucker",
 }
 
+local function monster_name(obj)
+    local sec = obj:section() or ""
+    if string.find(sec,"rotan") then return game.translate_string("encyclopedia_mutants_rat") end
+    if string.find(sec,"psy_dog") then return game.translate_string("encyclopedia_mutants_psydog") end
+    local s = strings[ini_sys:r_string_ex(sec,"kind") or ""] or strings[ini_sys:r_string_ex(sec,"species") or ""]
+    if s then return game.translate_string(s) end
+    local sp = rezone_core and rezone_core.species_of and rezone_core.species_of(obj)
+    local id = sp and ("ui_mcm_rz_sp_" .. sp)
+    local text = id and game.translate_string(id)
+    return text and text ~= id and text or ""
+end
+
 function hbar(bi,id)
 
     if not is_enabled() then return true end
@@ -123,15 +133,7 @@ function hbar(bi,id)
             if br then text = text .. "  " .. br end
 
         elseif (IsMonster and IsMonster(nil,cls)) then
-
-            if string.find(obj:section() or "","rotan") then
-                text = "encyclopedia_mutants_rat"
-            elseif string.find(obj:section() or "","psy_dog") then
-                text = "encyclopedia_mutants_psydog"
-            else
-                local what = ini_sys and (ini_sys:r_string_ex(obj:section(),"kind") or ini_sys:r_string_ex(obj:section(),"species"))
-                text = what and game.translate_string(strings[what]) or ""
-            end
+            text = monster_name(obj)
 
         else
             local sid = get_object_story_id and get_object_story_id(obj:id())
@@ -147,6 +149,7 @@ function hbar(bi,id)
         RemoveTimeEvent(0,"enemy_health_remove")
         local function remove_me()
             cs_remove()
+            return true
         end
         CreateTimeEvent(0,"enemy_health_remove",30,remove_me)
 

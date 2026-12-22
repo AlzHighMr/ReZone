@@ -62,7 +62,7 @@ local function collect_floods(flag)
 	end, function()
 		busy = false
 		pcall(release_floods, flag)
-	end, 0)
+	end, 0, function() busy = false end)
 end
 
 local function clean_floods()
@@ -94,7 +94,7 @@ local function clean_floods()
 		end
 		by = nil
 		if any then collect_floods(flag) else busy = false end
-	end)
+	end, nil, function() busy = false end)
 	if not ok then busy = false end
 end
 

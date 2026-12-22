@@ -289,8 +289,7 @@ local function on_restock(npc)
 		end
 	end)
 	for id, v in pairs(swap) do
-		alife_release_id(id)
-		alife_create_item(v[1], npc, { ammo = v[2] })
+		if alife_release_id(id) then alife_create_item(v[1], npc, { ammo = v[2] }) end
 	end
 	if kind == "mechanic" then
 		if ini_sys:section_exist("powder_fire") and not has_item(npc, "powder_fire") then
@@ -324,8 +323,7 @@ local function on_take(obj)
 	local n, bs = obj:ammo_get_count(), obj:ammo_box_size()
 	if bs and bs > 0 and n > bs then
 		local sec = obj:section()
-		alife_release(obj)
-		alife_create_item(sec, db.actor, { ammo = n })
+		if core.consume(obj:id(), sec) then alife_create_item(sec, db.actor, { ammo = n }) end
 	end
 end
 
@@ -416,27 +414,26 @@ local function breakdown(list, tool)
 		local sec = box:section()
 		local rec = recipe_of(sec)
 		local p = (not rec) and parts_of(sec)
+		local n = box:ammo_get_count()
+		if (rec or p) and not core.consume(box:id(), sec) then
+			rec, p = nil, nil
+		end
 		if rec then
-
-			local n = box:ammo_get_count()
-
 			local outs = (sec:find("_bad$") or not parts_of(sec) or upgraded(sec)) and 1 or craft_out
 			local frac = n / (box_of(sec) * outs)
 			for _, ing in ipairs(rec) do
 				local got = round_rnd(ing.units * frac * share)
 				if got > 0 then out[ing.sec] = (out[ing.sec] or 0) + got end
 			end
-			utils_item.discharge(box)
 			if tool then utils_item.degrade(tool, tonumber(parts_ini:r_string_ex(sec, "degrade")) or 0.001) end
 		elseif p then
-			local n, coef = box:ammo_get_count(), salvage(sec)
+			local coef = salvage(sec)
 			for i = 1, #p.list - 1, 2 do
 				local part, per = p.list[i], tonumber(p.list[i + 1]) or 1
 				local ch, got = coef * part_chance(part), 0
 				for _ = 1, n do if random() < ch then got = got + per end end
 				if got > 0 then out[part] = (out[part] or 0) + got end
 			end
-			utils_item.discharge(box)
 			if tool then utils_item.degrade(tool, tonumber(parts_ini:r_string_ex(sec, "degrade")) or 0.001) end
 		end
 	end
@@ -470,6 +467,7 @@ local function do_breakdown(obj, batch)
 	end
 	local name = ui_item.get_sec_name(sec)
 	local t = breakdown(list, tool)
+	if not next(t) and not core.is_gone(obj:id(), sec) then return end
 	game_statistics.increment_statistic("items_disassembled")
 	actor_effects.play_item_fx("disassemble_metal_fast")
 	CreateTimeEvent("rz_ammo", "bd" .. obj:id(), actor_effects.is_animations_on() and 3 or 0, function()
@@ -552,14 +550,18 @@ local function register_menus()
 		if obj:section() == "ammo_7.62x54_7h1" then
 			local ids, total = {}, 0
 			db.actor:iterate_inventory(function(_, it)
-				if it:section() == "ammo_7.62x54_7h1" and #ids < 5 then ids[#ids + 1] = it:id() total = total + it:ammo_get_count() end
+				if it:section() == "ammo_7.62x54_7h1" and #ids < 5 and not core.is_gone(it:id(), "ammo_7.62x54_7h1") then
+					ids[#ids + 1] = { it:id(), it:ammo_get_count() }
+				end
 			end)
-			for _, id in ipairs(ids) do alife_release_id(id) end
+			for _, v in ipairs(ids) do
+				if core.consume(v[1], "ammo_7.62x54_7h1") then total = total + v[2] end
+			end
 			if total > 0 then alife_create_item("ammo_pkm_100", db.actor, { ammo = total }) end
 		else
 			local n = obj:ammo_get_count()
+			if not core.consume(obj:id(), obj:section()) then return end
 			create_ammo("ammo_7.62x54_7h1", db.actor:position(), db.actor:level_vertex_id(), db.actor:game_vertex_id(), AC_ID, n)
-			alife_release(obj)
 		end
 	end)
 
@@ -567,26 +569,28 @@ local function register_menus()
 		if in_inv(bag, mode) and powders_of(obj:section()) then return "st_crush" end
 	end, function(obj)
 		local cond = obj:condition() or 1
-		for p, r in pairs(powders_of(obj:section())) do
+		local sec = obj:section()
+		if not core.consume(obj:id(), sec) then return end
+		for p, r in pairs(powders_of(sec)) do
 			local n = math.ceil((r[1] + random(0, max(r[2] - r[1], 0))) * cond)
 			if n > 0 then create_ammo(p, db.actor:position(), db.actor:level_vertex_id(), db.actor:game_vertex_id(), AC_ID, n) end
 		end
-		alife_release(obj)
 	end)
 
 	core.add_menu(function(obj, bag, mode)
 		if in_inv(bag, mode) and obj:section() == "prt_i_ammo" then return "st_item_disassemble" end
 	end, function(obj)
-		give_parts(sort_scrap(), ui_item.get_sec_name("prt_i_ammo"))
-		alife_release(obj)
+		if core.consume(obj:id(), "prt_i_ammo") then give_parts(sort_scrap(), ui_item.get_sec_name("prt_i_ammo")) end
 	end)
 	core.add_menu(function(obj, bag, mode)
 		if in_inv(bag, mode) and obj:section() == "prt_i_ammo" and count_sec("prt_i_ammo") > 1 then return "st_batch_breakdown" end
 	end, function(obj)
-		local t, ids = {}, {}
+		local t, ids = nil, {}
 		db.actor:iterate_inventory(function(_, it) if it:section() == "prt_i_ammo" then ids[#ids + 1] = it:id() end end)
-		for _, id in ipairs(ids) do t = sort_scrap(t) alife_release_id(id) end
-		give_parts(t, ui_item.get_sec_name("prt_i_ammo"))
+		for _, id in ipairs(ids) do
+			if core.consume(id, "prt_i_ammo") then t = sort_scrap(t) end
+		end
+		if t then give_parts(t, ui_item.get_sec_name("prt_i_ammo")) end
 	end)
 end
 

@@ -1,6 +1,10 @@
 local tm = {}
 local config_by_name = {}
 
+local function warn(...)
+	if rezone_core and rezone_core.dbg then rezone_core.dbg(...) end
+end
+
 function on_game_start()
 	RegisterScriptCallback("save_state",trade_save)
 	RegisterScriptCallback("load_state",trade_load)
@@ -59,7 +63,7 @@ function setup_buy_sell_conditions(npc,id,config)
 	local condlist = xr_logic.parse_condlist(npc, "trader", "buy_condition", config:r_string_ex("trader", "buy_condition") or "")
 	local str = condlist and xr_logic.pick_section_from_condlist(db.actor, npc, condlist)
 	if (str == nil or str == "" or str == "nil") then
-		printf("Wrong section in buy_condition condlist for npc [%s]!", npc:name())
+		warn("Wrong section in buy_condition condlist for npc [%s]!", npc:name())
 		return
 	end
 
@@ -69,7 +73,7 @@ function setup_buy_sell_conditions(npc,id,config)
 	condlist = xr_logic.parse_condlist(npc, "trader", "sell_condition", config:r_string_ex("trader", "sell_condition") or "")
 	str = condlist and xr_logic.pick_section_from_condlist(db.actor, npc, condlist)
 	if(str == nil or str == "" or str == "nil") then
-		printf("Wrong section in sell_condition condlist for npc [%s]!", npc:name())
+		warn("Wrong section in sell_condition condlist for npc [%s]!", npc:name())
 		return
 	end
 
@@ -79,7 +83,7 @@ function setup_buy_sell_conditions(npc,id,config)
 	condlist = xr_logic.parse_condlist(npc, "trader", "buy_item_condition_factor", config:r_string_ex("trader", "buy_item_condition_factor") or "0.7")
 	str = condlist and xr_logic.pick_section_from_condlist(db.actor, npc, condlist)
 	if (str == nil or str == "") then
-		printf("Wrong section in buy_item_condition_factor condlist for npc [%s]!", npc:name())
+		warn("Wrong section in buy_item_condition_factor condlist for npc [%s]!", npc:name())
 		return
 	end
 
@@ -96,7 +100,7 @@ function setup_buy_sell_conditions(npc,id,config)
 	condlist = xr_logic.parse_condlist(npc, "trader", "buy_item_exponent", config:r_string_ex("trader", "buy_item_exponent") or "0.75")
 	str = condlist and xr_logic.pick_section_from_condlist(db.actor, npc, condlist)
 	if (str == nil or str == "") then
-		printf("Wrong section in buy_item_exponent condlist for npc [%s]!", npc:name())
+		warn("Wrong section in buy_item_exponent condlist for npc [%s]!", npc:name())
 		return
 	end
 
@@ -107,7 +111,7 @@ function setup_buy_sell_conditions(npc,id,config)
 	condlist = xr_logic.parse_condlist(npc, "trader", "sell_item_exponent", config:r_string_ex("trader", "sell_item_exponent") or "0.75")
 	str = condlist and xr_logic.pick_section_from_condlist(db.actor, npc, condlist)
 	if (str == nil or str == "") then
-		printf("Wrong section in sell_item_exponent condlist for npc [%s]!", npc:name())
+		warn("Wrong section in sell_item_exponent condlist for npc [%s]!", npc:name())
 		return
 	end
 
@@ -155,25 +159,38 @@ function mark_restock(npc, id, force_refresh)
 	tm[id].resupply_time = c2t(game.get_game_time())
 end
 
+local UPDATE_MS, DEGRADE_MS = 1000, 3000
+local last_update, last_degrade = {}, {}
+
+local function too_soon(t, id, ms)
+	local now = time_global()
+	local l = t[id]
+	if l and now >= l and now - l < ms then return true end
+	t[id] = now
+	return false
+end
+
+local function degrade_stock(_, itm)
+	if itm:condition() < 0.99 then return end
+	local sec = itm:section()
+	if (IsWeapon(itm) and (sec ~= "wpn_binoc_inv")) or IsOutfit(itm) or IsHeadgear(itm) or IsItem("device",sec) then
+		itm:set_condition(math.random(78,98)/100)
+	end
+end
+
 function update(npc, itm, force_refresh)
 	local id = npc and npc:id()
 	if not (id) then
 		return
 	end
+	if itm == true then force_refresh = true end
 
-	local function degrade_condition(npc, itm)
-		local sec = itm:section()
-		if (IsWeapon(itm) and (sec ~= "wpn_binoc_inv")) or IsOutfit(itm) or IsHeadgear(itm) or IsItem("device",sec) then
-			local con = itm:condition()
-			if (con >= 0.99) then
-
-				itm:set_condition(math.random(78,99)/100)
-			end
-		end
+	if too_soon(last_update, id, UPDATE_MS) and not force_refresh then
+		return
 	end
 
-	if npc then
-		npc:iterate_inventory(degrade_condition,npc)
+	if not too_soon(last_degrade, id, DEGRADE_MS) then
+		npc:iterate_inventory(degrade_stock,npc)
 	end
 
 	if not (tm[id] and tm[id].cfg_ltx) then
@@ -203,7 +220,7 @@ function update(npc, itm, force_refresh)
 	local condlist = xr_logic.parse_condlist(npc, "trader", "buy_supplies", str)
 	str = condlist and xr_logic.pick_section_from_condlist(db.actor, npc, condlist)
 	if(str=="" or str==nil) then
-		printf("Wrong section in buy_supplies condlist for npc [%s]!", npc:name())
+		warn("Wrong section in buy_supplies condlist for npc [%s]!", npc:name())
 		mark_restock(npc, id, force_refresh)
 		return
 	end
@@ -227,6 +244,11 @@ function update(npc, itm, force_refresh)
 
 	npc:buy_supplies(config, str)
 	tm[id].current_buy_supplies = str
+	CreateTimeEvent("rz_trade_stock", id, 0.5, function()
+		local obj = level.object_by_id(id)
+		if obj and tm[id] and (IsStalker(obj) or IsTrader(obj)) then obj:iterate_inventory(degrade_stock, obj) end
+		return true
+	end)
 
 	if (not tm[id].checked) then
 		tm[id].checked = true

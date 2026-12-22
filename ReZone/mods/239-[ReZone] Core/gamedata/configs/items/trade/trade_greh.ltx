@@ -1,3 +1,7 @@
+;==============================================================
+;                       SIN (RED FOREST)
+;==============================================================
+
 #include "presets\trade_discounts.ltx"
 #include "presets\trade_presets.ltx"
 #include "presets\trade_presets_attachments.ltx"
@@ -8,6 +12,8 @@
 #include "presets\trade_presets_wp_t5.ltx"
 #include "presets\trade_presets_outfits.ltx"
 
+;------------------------- NASTAVENI --------------------------
+
 [trader]
 buy_condition =  trade_generic_buy
 sell_condition = trade_generic_sell
@@ -17,6 +23,8 @@ buy_item_exponent = 2.25
 sell_item_exponent = 0.75
 
 discounts = discount_mechanic
+
+;----------------------- VYKUP OD HRACE -----------------------
 
 [trade_generic_buy]:merchant
 
@@ -100,7 +108,11 @@ af_ring                 = 1.20, 0.50.20
 af_sponge               = 1.20, 0.50.20
 af_death_lamp           = 1.20, 0.50.20
 
+;------------------------ PRODEJ HRACI ------------------------
+
 [trade_generic_sell]:merchant
+
+;--------------------------- ZBOZI ----------------------------
 
 [supplies_1]:common_stock,rz_wp_t1,rz_out_greh_t1
 

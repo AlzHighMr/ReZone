@@ -1,6 +1,12 @@
+;==============================================================
+;                        BEARD (ZATON)
+;==============================================================
+
 #include "presets\trade_discounts.ltx"
 #include "presets\trade_presets.ltx"
 #include "presets\trade_presets_barman.ltx"
+
+;------------------------- NASTAVENI --------------------------
 
 [trader]
 buy_condition = trade_generic_buy
@@ -12,7 +18,11 @@ sell_item_exponent = 0.75
 
 discounts = discount_beard
 
+;----------------------- VYKUP OD HRACE -----------------------
+
 [trade_generic_buy]: barman, artefacts_h
+
+;[mutant_parts]
 mutant_part_flesh_meat                      = 0.6, 0.6
 mutant_part_boar_chop                       = 0.3, 0.3
 mutant_part_dog_meat                        = 0.6, 0.6
@@ -49,6 +59,8 @@ mutant_part_cat_claw                        = 0.3, 0.3
 mutant_part_lurker_tail                     = 0.3, 0.3
 mutant_part_lurker_eye                      = 0.3, 0.3
 mutant_part_psysucker_hand                  = 0.3, 0.3
+
+;[mutant_hides]
 hide_chimera                                = 0.3, 0.3
 hide_pseudogiant                            = 0.3, 0.3
 hide_psy_dog                                = 0.3, 0.3
@@ -61,7 +73,11 @@ hide_flesh                                  = 0.3, 0.3
 hide_lurker                                 = 0.3, 0.3
 hide_psysucker                              = 0.3, 0.3
 
+;------------------------ PRODEJ HRACI ------------------------
+
 [trade_generic_sell]:supplier
+
+;--------------------------- ZBOZI ----------------------------
 
 [supplies_1]:common_stock,rz_barman_t1
 

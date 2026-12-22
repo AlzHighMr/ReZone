@@ -21,7 +21,7 @@ function toggle_pda()
 end
 
 function on_key_press(key)
-    if key == DIK_keys.DIK_ESCAPE or dik_to_bind(key) == 51 then
+    if key == DIK_keys.DIK_ESCAPE or dik_to_bind(key) == key_bindings.kACTIVE_JOBS then
         toggle_pda()
     end
 end

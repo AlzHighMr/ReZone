@@ -1,25 +1,43 @@
+;==============================================================
+;                           ZARIZENI
+;==============================================================
+
 ![1]
+
+;[devices]
 x_device_torch_dummy            = 1, recipe_basic_0,  flashlight_broken,1,  headlamp,1,  prt_i_resistors,3,  prt_i_capacitors,3
 x_device_torch_nv_1             = 1, recipe_basic_0,  device_torch_dummy,1,  prt_i_resistors,6,  prt_i_capacitors,6,  prt_i_copper,4
 x_device_torch_nv_2             = 2, recipe_advanced_2,  device_torch_nv_1,1,  prt_i_resistors,9,  prt_i_capacitors,9,  prt_i_transistors,5
 x_device_torch_nv_3             = 3, recipe_expert_2,  device_torch_nv_2,1,  prt_i_resistors,10,  prt_i_capacitors,10,  prt_i_transistors,6
 x_detector_simple               = 1, recipe_basic_0,  broken_detector,1,  prt_i_resistors,8,  prt_i_transistors,7,  prt_i_capacitors,8
+
+;[detectors]
 x_detector_geiger               = 1, recipe_basic_0,  broken_detector,1,  prt_i_resistors,6,  prt_i_capacitors,6,  prt_i_transistors,5
 x_detector_advanced             = 2, recipe_advanced_0,  detector_simple,1,  prt_i_resistors,8,  prt_i_transistors,12,  prt_i_capacitors,10
 x_detector_radio                = 2, recipe_advanced_1,  walkie,3,  prt_i_resistors,5,  prt_i_capacitors,6,  prt_i_transistors,5
 x_detector_elite                = 3, recipe_expert_2,  detector_advanced,1,  prt_i_resistors,20,  prt_i_transistors,17,  prt_i_capacitors,15
 x_detector_scientific           = 3, recipe_expert_4,  detector_elite,1,  prt_i_resistors,28,  prt_i_transistors,31,  prt_i_capacitors,23
+
+;[devices]
 x_device_pda_2                  = 3, recipe_expert_1,  device_pda_1,1,  prt_i_resistors,8,  prt_i_transistors,10,  prt_i_capacitors,8
 x_device_pda_3                  = 3, recipe_expert_4,  device_pda_2,1,  prt_i_resistors,13,  prt_i_transistors,15,  prt_i_capacitors,16
+
+;[containers]
 x_af_aac                        = 3, recipe_expert_0,  af_iam,1,  prt_i_resistors,3,  prt_i_transistors,6,  prt_i_capacitors,4
 x_af_iam                        = 2, recipe_advanced_0,  lead_box,1,  prt_i_resistors,5,  prt_i_transistors,4,  prt_i_capacitors,3
 x_af_aam                        = 3, recipe_expert_1,  af_aac,1,  prt_i_resistors,8,  prt_i_transistors,7,  prt_i_capacitors,5
+
+;[exo]
 x_exo_power_supply              = 1, recipe_basic_3,  batteries_exo,1,  itm_backpack,1,  prt_i_copper,4,  prt_i_scrap,4
 x_exo_power_supply_military     = 1, recipe_advanced_1,  exo_power_supply,1,  af_electra_sparkler_af_iam,1,  prt_i_copper,8,  prt_i_scrap,8
 x_exo_power_supply_proto        = 2, recipe_exo_1,  exo_power_supply_military,1,  af_surge,1,  af_dummy_battery_af_aam,1,  prt_i_transistors,4
 x_exo_power_supply_tank         = 2, recipe_exo_2,  exo_power_supply_military,1,  af_surge,1,  af_full_empty_af_aam,1,  prt_i_resistors,4
 x_exo_power_supply_sprint       = 3, recipe_exo_3,  exo_power_supply_military,1,  af_cooler,1,  af_electra_flash_af_aam,1,  prt_i_capacitors,4
 x_batteries_exo                 = 3, recipe_exo_3,  batteries_dead,5,  prt_i_resistors,8,  prt_i_transistors,7,  prt_i_capacitors,5
+
+;==============================================================
+;                            VYBAVA
+;==============================================================
 
 ![2]
 !x_compression_bag
@@ -31,19 +49,35 @@ x_batteries_exo                 = 3, recipe_exo_3,  batteries_dead,5,  prt_i_res
 !x_itm_tent
 !x_itm_sleepbag
 !x_kit_hunt
+
+;[optics]
 x_ac10632                       = 1, recipe_basic_0,  prt_i_glass,4,  prt_i_scrap,4
 x_wpn_addon_scope_pu            = 1, recipe_basic_0,  prt_i_glass,6,  prt_i_scrap,6,  mirror,1
 x_acog                          = 1, recipe_basic_0,  prt_i_glass,8,  prt_i_scrap,8,  mirror,2
 x_specter                       = 1, recipe_basic_0,  prt_i_glass,12,  prt_i_scrap,12,  mirror,4
+
+;[camping]
 x_fieldcooker                   = 3, recipe_expert_0,  army_bowler,1,  explo_balon_gas,6,  prt_i_scrap,10,  prt_i_fasteners,8
 x_cooking                       = 1, recipe_basic_0,  cutlery,3,  prt_i_scrap,3
 x_army_bowler                   = 1, recipe_basic_0,  cooking,3,  prt_i_scrap,5,  prt_i_fasteners,3,  cutlery,3
+
+;[tools]
 x_leatherman_tool               = 1, recipe_basic_0,  prt_i_scrap,3,  prt_i_fasteners,2,  swiss_knife,1,  ball_hammer,1
+
+;[devices]
 x_wpn_binoc_inv                 = 1, recipe_basic_0,  welding_goggles,1,  mirror,3
+
+;[melee]
 x_wpn_axe                       = 1, recipe_basic_1,  prt_i_scrap,5,  prt_i_wood,4,  ball_hammer,2
 x_wpn_axe3                      = 1, recipe_basic_1,  prt_i_scrap,6,  prt_i_wood,6,  ball_hammer,3
+
+;[containers]
 x_lead_box                      = 1, recipe_basic_0,  prt_i_scrap,8,  prt_i_fasteners,4,  ball_hammer,1
+
+;[crafting]
 x_prt_o_support_1               = 3, recipe_advanced_4,  prt_i_scrap,10,  af_grid,1,  heavy_sewing_thread,1
+
+;[belt]
 x_af_freon                      = 2, recipe_advanced_1,  detector_advanced,1,  prt_i_scrap,5,  prt_i_fasteners,4,  af_iam,1
 x_af_freon_up                   = 3, recipe_expert_1,  af_freon,3,  af_baloon,1
 x_af_plates                     = 2, recipe_advanced_1,  prt_o_ballistic_13,4,  prt_o_ballistic_9,3,  prt_i_scrap,3,  prt_i_fasteners,3
@@ -58,6 +92,10 @@ x_af_cooler                     = 2, recipe_advanced_2,  e_syringe,2,  detector_
 x_af_cooler_up                  = 3, recipe_expert_1,  af_cooler,2,  af_fuzz_kolobok,1
 x_af_camelbak                   = 2, recipe_advanced_4,  prt_i_scrap,5,  prt_o_ballistic_9,4,  prt_o_ballistic_13,3,  prt_o_retardant_13,3
 x_af_camelbak_up                = 3, recipe_expert_2,  af_camelbak,1,  af_dummy_battery,1
+
+;==============================================================
+;                            OPRAVY
+;==============================================================
 
 ![3]
 x_sharpening_stones             = 1, recipe_basic_0,  swiss_knife,1,  prt_i_scrap,2,  steel_wool,1
@@ -83,6 +121,10 @@ x_helmet_repair_kit             = 2, recipe_expert_1,  heavy_sewing_thread,1,  s
 x_medium_repair_kit             = 2, recipe_expert_1,  sewing_kit_b,3,  heavy_sewing_thread,2,  glue_b,3,  grooming,3
 x_heavy_repair_kit              = 3, recipe_expert_4,  sewing_kit_a,4,  heavy_sewing_thread,2,  glue_a,3,  light_repair_kit,1
 x_exo_repair_kit                = 3, recipe_expert_4,  sewing_kit_h,5,  heavy_sewing_thread,4,  glue_e,4,  medium_repair_kit,1
+
+;==============================================================
+;                          VYLEPSENI
+;==============================================================
 
 ![4]
 !x_upgr_o_1_health
@@ -190,6 +232,10 @@ x_upgr_w_2_optical              = 2, recipe_basic_3,  toolkit_p,4,  prt_i_glass,
 x_upgr_w_3_internal             = 3, recipe_expert_1,  leatherman_tool,6,  gun_oil,4,  prt_i_scrap,20
 x_upgr_w_3_external             = 3, recipe_expert_1,  rasp_tool,3,  armor_repair_fa,2,  prt_i_fasteners,12
 x_upgr_w_3_optical              = 3, recipe_expert_1,  toolkit_p,2,  prt_i_glass,15,  duct_tape,8,  1p29,1
+
+;==============================================================
+;                             LEKY
+;==============================================================
 
 ![5]
 !x_stimpack

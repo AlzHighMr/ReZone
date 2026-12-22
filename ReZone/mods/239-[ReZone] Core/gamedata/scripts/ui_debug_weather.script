@@ -1546,7 +1546,6 @@ function WeatherEditor:Close()
 	Unregister_UI("WeatherEditor")
 
 	if (level.present()) then
-		printf("- main_menu off")
 		exec_console_cmd("main_menu off")
 	end
 end

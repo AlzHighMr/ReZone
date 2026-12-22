@@ -1,6 +1,12 @@
+;==============================================================
+;                      SAKHAROV (YANTAR)
+;==============================================================
+
 #include "presets\trade_discounts.ltx"
 #include "presets\trade_presets.ltx"
 #include "presets\trade_presets_ecolog.ltx"
+
+;------------------------- NASTAVENI --------------------------
 
 [trader]
 buy_condition =  trade_generic_buy
@@ -12,7 +18,11 @@ sell_item_exponent = 0.75
 
 discounts = discount_scientist
 
+;----------------------- VYKUP OD HRACE -----------------------
+
 [trade_generic_buy]:scientist,artefacts_h
+
+;[mutant_parts]
 mutant_part_snork_hand			= 2.5, 2.5
 mutant_part_chimera_meat		= 2.5, 2.5
 mutant_part_chimera_kogot		= 2.5, 2.5
@@ -28,12 +38,15 @@ mutant_part_heart_bloodsucker	= 2.5, 2.5
 mutant_part_brain_burer			= 2.5, 2.5
 mutant_part_heart_chimera		= 2.5, 2.5
 mutant_part_psysucker_hand	    = 2.5, 2.5
+
+;[mutant_hides]
 hide_chimera				    = 2.5, 2.5
 hide_burer				        = 2.5, 2.5
 hide_controller				    = 2.5, 2.5
 hide_bloodsucker			    = 2.5, 2.5
 hide_psysucker				    = 2.5, 2.5
 
+;[artefacts]
 af_ameba_mica                               = 0.4, 0.4
 af_ameba_slime                              = 0.4, 0.4
 af_ameba_slug                               = 0.4, 0.4
@@ -81,7 +94,11 @@ af_ring                                     = 0.4, 0.4
 af_sponge                                   = 0.4, 0.4
 af_death_lamp                               = 0.5, 0.5
 
+;------------------------ PRODEJ HRACI ------------------------
+
 [trade_generic_sell]:scientist,artefacts_h
+
+;--------------------------- ZBOZI ----------------------------
 
 [supplies_1]:common_stock,rz_ecolog_t1
 

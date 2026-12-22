@@ -1,7 +1,13 @@
+;==============================================================
+;                    FORESTER (RED FOREST)
+;==============================================================
+
 #include "presets\trade_discounts.ltx"
 #include "presets\trade_presets.ltx"
 #include "presets\trade_presets_butcher.ltx"
 #include "presets\trade_presets_ecolog.ltx"
+
+;------------------------- NASTAVENI --------------------------
 
 [trader]
 buy_condition                 = trade_generic_buy
@@ -13,15 +19,23 @@ sell_item_exponent            = 0.75
 
 discounts                     = discount_forester
 
+;----------------------- VYKUP OD HRACE -----------------------
+
 [trade_generic_buy]:trasher
 itm_pda_common
 itm_pda_rare
 itm_pda_uncommon
 pri_a25_explosive_charge_item
 
+;------------------------ PRODEJ HRACI ------------------------
+
 [trade_generic_sell]
 
+;--------------------------- ZBOZI ----------------------------
+
 [supplies_1]:common_stock,rz_butcher,rz_ecolog_t1
+
+;[devices]
 device_gas_lamp                   = 1, 0.10
 device_gas_lamp_al_1red           = 1, 0.10
 device_gas_lamp_al_2orange        = 1, 0.10
@@ -42,6 +56,8 @@ device_metal_torch_al_6blue       = 1, 0.10
 device_metal_torch_al_7purple     = 1, 0.10
 device_metal_torch_al_8pink       = 1, 0.10
 device_metal_torch_al_9white      = 1, 0.10
+
+;[attachments]
 apsabigo                          = 1, 1
 silen98                           = 1, 1
 wpn_sil_forester                  = 1, 1

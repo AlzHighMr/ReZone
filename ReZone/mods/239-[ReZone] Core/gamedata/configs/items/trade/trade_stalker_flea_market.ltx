@@ -1,3 +1,7 @@
+;==============================================================
+;                     BLESI TRH (GARBAGE)
+;==============================================================
+
 #include "presets\trade_discounts.ltx"
 #include "presets\trade_presets.ltx"
 #include "presets\trade_presets_attachments.ltx"
@@ -7,6 +11,8 @@
 #include "presets\trade_presets_wp_t4.ltx"
 #include "presets\trade_presets_wp_t5.ltx"
 #include "presets\trade_presets_outfits.ltx"
+
+;------------------------- NASTAVENI --------------------------
 
 [trader]
 buy_condition                            = trade_generic_buy
@@ -18,15 +24,23 @@ price_profile                            = default
 sell_condition                           = trade_generic_sell
 discounts = discount_trasher
 
+;----------------------- VYKUP OD HRACE -----------------------
+
 [trade_generic_buy]:trasher
+
+;------------------------ PRODEJ HRACI ------------------------
 
 [trade_generic_sell]:trasher
 
+;[upgrades]
 itm_basickit
+
+;[pda]
 itm_pda_common
 itm_pda_rare
 itm_pda_uncommon
 
+;[mutant_parts]
 mutant_part_krovosos_jaw
 mutant_part_boar_leg
 mutant_part_chimera_kogot
@@ -46,13 +60,19 @@ mutant_part_cat_tail
 mutant_part_fracture_hand
 mutant_part_zombi_hand
 mutant_part_boar_chop
+
+;[mutant_food]
 mutant_part_general_meat
+
+;[mutant_parts]
 mutant_part_psevdodog_meat
 mutant_part_flesh_meat
 mutant_part_tushkano_meat
 mutant_part_chimera_meat
 mutant_part_krovosos_meat
 mutant_part_dog_meat
+
+;--------------------------- ZBOZI ----------------------------
 
 [supplies_1]:common_stock,rz_wp_t1,rz_out_stalker_t1
 hand_watch                        = 3, 0.60

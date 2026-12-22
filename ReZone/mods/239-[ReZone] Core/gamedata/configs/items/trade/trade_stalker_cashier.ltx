@@ -1,3 +1,7 @@
+;==============================================================
+;                      CASHIER (PRIPYAT)
+;==============================================================
+
 #include "presets\trade_discounts.ltx"
 #include "presets\trade_presets.ltx"
 #include "presets\trade_presets_attachments.ltx"
@@ -7,6 +11,8 @@
 #include "presets\trade_presets_wp_t4.ltx"
 #include "presets\trade_presets_wp_t5.ltx"
 #include "presets\trade_presets_outfits.ltx"
+
+;------------------------- NASTAVENI --------------------------
 
 [trader]
 buy_condition =  trade_generic_buy
@@ -18,9 +24,15 @@ sell_item_exponent = 0.75
 
 discounts = discount_cashier
 
+;----------------------- VYKUP OD HRACE -----------------------
+
 [trade_generic_buy]:supplier
 
+;------------------------ PRODEJ HRACI ------------------------
+
 [trade_generic_sell]:supplier
+
+;--------------------------- ZBOZI ----------------------------
 
 [supplies_1]:common_stock,rz_wp_t1,rz_out_stalker_t1
 

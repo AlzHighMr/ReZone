@@ -4,6 +4,7 @@ local MAX_QTY = 50
 local REFRESH_DELAY = 0.25
 local ICON_GROW = 1.6
 
+local core = rezone_core
 local GUI = nil
 local PINNED = {}
 local SRC = nil
@@ -288,10 +289,27 @@ function sources_of(sec, limit)
 	return table.concat(out, ", ")
 end
 
+local function msg_text(ui)
+	return code(ui.msg == ui.msg_bad and CLR.bad or CLR.ok) .. ui.msg
+end
+
+local function release(id, sec)
+	return core.consume(id, sec)
+end
+
+local function discharge(obj, n)
+	local id, sec = obj:id(), obj:section()
+	local left = utils_item.discharge(obj, n)
+	if left == 0 then core.gone_mark(id, sec) end
+	return left
+end
+
 function scan_inventory()
 	local inv = { cnt = {}, items = {}, full = {}, total = {} }
+	core.settled()
 	db.actor:iterate_inventory(function(_, item)
 		local s = item:section()
+		if core.is_gone(item:id(), s) then return end
 		inv.items[s] = (inv.items[s] or 0) + 1
 		if IsItem("ammo", s) then
 			local n, box = item:ammo_get_count(), item:ammo_box_size()
@@ -339,7 +357,7 @@ local function collect(sec, amount, used)
 	local is_ammo = IsItem("ammo", sec)
 	db.actor:iterate_inventory(function(_, item)
 		local id = item:id()
-		if item:section() == sec and not used[id] then
+		if item:section() == sec and not used[id] and not core.is_gone(id, sec) then
 			if is_ammo then
 				if item:ammo_get_count() >= item:ammo_box_size() then
 					found[#found + 1] = { id = id, cnt = 1 }
@@ -353,7 +371,7 @@ local function collect(sec, amount, used)
 	for _, f in ipairs(found) do
 		count = count + f.cnt
 		if count <= amount then
-			ids[#ids + 1] = f.id
+			ids[#ids + 1] = f
 		end
 		if count == amount then break end
 		if count > amount then
@@ -365,33 +383,51 @@ local function collect(sec, amount, used)
 	return ids, remain
 end
 
+local function give_back(taken)
+	for _, t in ipairs(taken) do
+		if IsItem("ammo", t.sec) then
+			alife_create_item(t.sec, db.actor, { ammo = IsItem("ammo", t.sec) })
+		elseif IsItem("multiuse", t.sec) then
+			alife_create_item(t.sec, db.actor, { uses = t.cnt })
+		else
+			alife_create_item(t.sec, db.actor, t.cond and { cond = t.cond } or nil)
+		end
+	end
+end
+
 function craft_once(e, used)
 	local plan = {}
 	for i, c in ipairs(e.comps) do
 		local ids, remain = collect(c[1], c[2], used)
 		if not ids then return false end
-		plan[i] = { ids = ids, remain = remain }
+		plan[i] = { sec = c[1], ids = ids, remain = remain }
 	end
+	local taken = {}
 	for _, p in ipairs(plan) do
-		for _, id in ipairs(p.ids) do
-			used[id] = true
-			alife_release_id(id)
-		end
-		if p.remain then
-			local obj = level.object_by_id(p.remain.id)
-			if obj and p.remain.cnt > 0 then
-				local left = utils_item.discharge(obj, p.remain.cnt)
-				if left == 0 then used[p.remain.id] = true end
+		for _, it in ipairs(p.ids) do
+			local obj = level.object_by_id(it.id)
+			local cond = obj and obj:condition()
+			if not release(it.id, p.sec) then
+				log("! %s se nepodarilo odebrat, vyroba %s zrusena", p.sec, e.sec)
+				give_back(taken)
+				return false, true
 			end
+			used[it.id] = true
+			taken[#taken + 1] = { sec = p.sec, cnt = it.cnt, cond = cond }
 		end
 	end
 	local box = IsItem("ammo", e.sec)
-	if box then
-		alife_create_item(e.sec, db.actor, { ammo = box })
-		if rezone_ammo and rezone_ammo.craft_extra then rezone_ammo.craft_extra(e.sec, box) end
-	else
-		alife_create_item(e.sec, db.actor)
+	local se = alife_create_item(e.sec, db.actor, box and { ammo = box } or nil)
+	if not se then
+		log("! %s se nepodarilo vytvorit", e.sec)
+		give_back(taken)
+		return false, true
 	end
+	for _, p in ipairs(plan) do
+		local obj = p.remain and p.remain.cnt > 0 and level.object_by_id(p.remain.id)
+		if obj and discharge(obj, p.remain.cnt) == 0 then used[p.remain.id] = true end
+	end
+	if box and rezone_ammo and rezone_ammo.craft_extra then rezone_ammo.craft_extra(e.sec, box) end
 	game_statistics.increment_statistic("items_crafted")
 	return true
 end
@@ -459,7 +495,7 @@ local function uses_of(sec)
 	local total, ids = 0, {}
 	if not sec then return 0, ids end
 	db.actor:iterate_inventory(function(_, item)
-		if item:section() == sec then
+		if item:section() == sec and not core.is_gone(item:id(), sec) then
 			local u = IsItem("multiuse", nil, item) and item:get_remaining_uses() or 1
 			if u and u > 0 then
 				ids[#ids + 1] = { id = item:id(), uses = u }
@@ -478,7 +514,7 @@ local function spend(sec, n)
 		local obj = level.object_by_id(it.id)
 		if obj then
 			local k = math.min(n, it.uses)
-			utils_item.discharge(obj, k)
+			discharge(obj, k)
 			n = n - k
 		end
 	end
@@ -491,7 +527,7 @@ end
 function repair_items()
 	local t = {}
 	db.actor:iterate_inventory(function(_, obj)
-		if itms_manager.ini_parts:r_string_ex("con_parts_list", parent_sec(obj:section())) then
+		if not core.is_gone(obj:id(), obj:section()) and itms_manager.ini_parts:r_string_ex("con_parts_list", parent_sec(obj:section())) then
 			t[#t + 1] = obj
 		end
 	end, nil)
@@ -518,7 +554,7 @@ function repair_info(obj)
 	for _, p in ipairs(rp.parts) do
 		local best = nil
 		db.actor:iterate_inventory(function(_, item)
-			if item:section() == p.sec and not used[item:id()] then
+			if item:section() == p.sec and not used[item:id()] and not core.is_gone(item:id(), p.sec) then
 				local c = math.ceil(item:condition() * 100)
 				if c > p.con and (not best or c > best.con) then best = { id = item:id(), con = c } end
 			end
@@ -550,28 +586,35 @@ end
 function do_repair(rp)
 	local obj = level.object_by_id(rp.id)
 	local n = repair_picks(rp)
-	if not obj or n == 0 or n > rp.kit_uses then return false end
+	if not obj or n == 0 or n > rp.kit_uses then return nil end
+	n = 0
+	for _, p in ipairs(rp.parts) do
+		if p.pick and p.spare then
+			if release(p.spare.id, p.sec) then
+				p.con = p.spare.con
+				n = n + 1
+			else
+				log("! dil %s se nepodarilo odebrat", p.sec)
+			end
+			p.pick = nil
+		end
+	end
+	if n == 0 then return false end
 	local final = repair_total(rp)
 	local result = { [rp.psec] = final }
 	for k, v in pairs(rp.extra or {}) do result[k] = v end
-	for _, p in ipairs(rp.parts) do
-		if p.pick and p.spare then
-			p.con = p.spare.con
-			alife_release_id(p.spare.id)
-		end
-		result[p.sec] = p.con
-	end
+	for _, p in ipairs(rp.parts) do result[p.sec] = p.con end
 	spend(rp.kit, n)
 	obj:set_condition(final / 100)
 	item_parts.set_parts_con(rp.id, result)
-	return true
+	return n, final
 end
 
 function upgrade_items()
 	local t = {}
 	db.actor:iterate_inventory(function(_, obj)
 		local u = ini_sys:r_string_ex(obj:section(), "upgrades")
-		if u and u ~= "" then t[#t + 1] = obj end
+		if u and u ~= "" and not core.is_gone(obj:id(), obj:section()) then t[#t + 1] = obj end
 	end, nil)
 	return t
 end
@@ -584,7 +627,7 @@ local function tools_of(main, dbg)
 	end
 	db.actor:iterate_inventory(function(_, obj)
 		local s = obj:section()
-		if IsItem("upgrade", s) or s == main then
+		if (IsItem("upgrade", s) or s == main) and not core.is_gone(obj:id(), s) then
 			t[s] = t[s] or {}
 			t[s][obj:id()] = utils_item.get_item_remaining_uses(obj) or 1
 		end
@@ -1365,7 +1408,7 @@ function UIRzCraft:ShowDetail()
 	self:ReqRow(row, ritem and e.rsp or nil, rname, e.known and "1/1" or "0/1", e.known and CLR.ok or CLR.bad, code(CLR.dim) .. rhint)
 	for i = row + 1, 6 do self:ReqRow(i) end
 
-	self.reason:SetText(self.msg and (code(CLR.ok) .. self.msg) or "")
+	self.reason:SetText(self.msg and (msg_text(self)) or "")
 	self:SetQty(self.qty)
 end
 
@@ -1386,10 +1429,16 @@ end
 function UIRzCraft:Later(fn)
 	self.busy = true
 	CreateTimeEvent("rz_craft_ui", "refresh", REFRESH_DELAY, function()
+		if not core.settled() then return false end
 		self.busy = false
 		if self:IsShown() then fn() end
 		return true
 	end)
+end
+
+function UIRzCraft:Fail()
+	self.msg = tr("st_rz_craft_fail")
+	self.msg_bad = self.msg
 end
 
 function UIRzCraft:DoCraft()
@@ -1406,11 +1455,16 @@ function UIRzCraft:DoCraft()
 		return
 	end
 	local n = math.max(1, math.min(self.qty, e.max))
-	local used, made = {}, 0
+	local used, made, failed = {}, 0, nil
 	for _ = 1, n do
-		if not craft_once(e, used) then break end
+		local ok, err = craft_once(e, used)
+		if not ok then
+			failed = err
+			break
+		end
 		made = made + 1
 	end
+	if failed then self:Fail() end
 	if made > 0 then
 		actor_effects.play_item_fx("craft_dummy")
 		self.msg = tr("st_rz_craft_done", e.name, made)
@@ -1432,7 +1486,9 @@ function UIRzCraft:DoChain(e)
 	local used = {}
 	for _, step in ipairs(plan) do
 		for _ = 1, step.n do
-			if not craft_once(step.e, used) then
+			local ok, err = craft_once(step.e, used)
+			if not ok then
+				if err then self:Fail() end
 				self:Later(function() self:Refresh(true) end)
 				return
 			end
@@ -1443,6 +1499,7 @@ function UIRzCraft:DoChain(e)
 	self.busy = true
 	self:UpdateButtons()
 	CreateTimeEvent("rz_craft_ui", "chain", REFRESH_DELAY, function()
+		if not core.settled() then return false end
 		self.busy = false
 		if not self:IsShown() then return true end
 		self:Refresh(true)
@@ -1592,7 +1649,7 @@ function UIRzCraft:ShowRepair()
 		self.rp_btn:Enable(false)
 		self.rp_all:Enable(false)
 		self.rp_all:TextControl():SetText(tr("st_rz_craft_rp_all"))
-		self.rp_reason:SetText(self.msg and (code(CLR.ok) .. self.msg) or (code(CLR.dim) .. tr("st_rz_craft_rp_pick")))
+		self.rp_reason:SetText(self.msg and (msg_text(self)) or (code(CLR.dim) .. tr("st_rz_craft_rp_pick")))
 		for i = 1, 6 do self:PartRow(i) end
 		return
 	end
@@ -1622,7 +1679,7 @@ function UIRzCraft:ShowRepair()
 	end
 	local r
 	if self.msg then
-		r = code(CLR.ok) .. self.msg
+		r = msg_text(self)
 	elseif #rp.parts == 0 then
 		r = code(CLR.dim) .. tr("st_rz_craft_rp_noparts")
 	elseif not rp.kit or rp.kit_uses == 0 then
@@ -1684,17 +1741,19 @@ function UIRzCraft:DoRepair()
 	local rp = self.rp
 	if self.busy or not rp then return end
 	rp.kit_uses = uses_of(rp.kit)
-	local n = repair_picks(rp)
-	local after = repair_total(rp)
-	if do_repair(rp) then
+	local n, after = do_repair(rp)
+	if n then
 		actor_effects.play_item_fx("craft_dummy")
 		self.msg = tr("st_rz_craft_rp_done", sec_name(rp.sec), after)
 		log("opraveno %s, dilu %d, stav %d", rp.sec, n, after)
-		for _, p in ipairs(rp.parts) do p.pick = nil end
 		rp.keep_picks = nil
-		self:Later(function() self:RefreshRepair() end)
-		self:ShowRepair()
+	elseif n == false then
+		self:Fail()
+	else
+		return
 	end
+	self:Later(function() self:RefreshRepair() end)
+	self:ShowRepair()
 end
 
 function UIRzCraft:RefreshUpgrade()
@@ -1786,7 +1845,7 @@ function UIRzCraft:ShowUpgrade()
 		self.up_sel_desc:SetText(code(CLR.dim) .. tr("st_rz_craft_up_intro"))
 		self.up_sel_req:SetText("")
 		self.up_btn:Enable(false)
-		self.up_reason:SetText(self.msg and (code(CLR.ok) .. self.msg) or (code(CLR.dim) .. tr("st_rz_craft_up_pick")))
+		self.up_reason:SetText(self.msg and (msg_text(self)) or (code(CLR.dim) .. tr("st_rz_craft_up_pick")))
 		return
 	end
 	local obj = level.object_by_id(up.id)
@@ -1808,7 +1867,7 @@ function UIRzCraft:ShowUpgrade()
 		self.up_sel_desc:SetText(code(CLR.dim) .. tr("st_rz_craft_up_intro"))
 		self.up_sel_req:SetText("")
 		self.up_btn:Enable(false)
-		self.up_reason:SetText(self.msg and (code(CLR.ok) .. self.msg) or "")
+		self.up_reason:SetText(self.msg and (msg_text(self)) or "")
 		return
 	end
 	self.up_sel_name:SetText(info.name and game.translate_string(info.name) or info.section)
@@ -1829,7 +1888,7 @@ function UIRzCraft:ShowUpgrade()
 	self.up_sel_req:SetText(table.concat(req, " \\n"))
 	self.up_btn:Enable(state == "can" and not self.busy)
 	if self.msg then
-		self.up_reason:SetText(code(CLR.ok) .. self.msg)
+		self.up_reason:SetText(msg_text(self))
 	else
 		self.up_reason:SetText("")
 	end

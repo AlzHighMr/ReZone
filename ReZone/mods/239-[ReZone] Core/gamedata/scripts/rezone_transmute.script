@@ -23,21 +23,7 @@ local STATE = {
 
 local bases, price_mult, price_min
 local GUI = nil
-local GONE_MS = 10000
-local gone = {}
-
-local function prune()
-	local now = time_global()
-	for id, g in pairs(gone) do
-		local o = level.object_by_id(id)
-		if now - g.t > GONE_MS or now < g.t or not (o and o:section() == g.sec) then gone[id] = nil end
-	end
-end
-
-local function is_gone(id, sec)
-	local g = gone[id]
-	return g ~= nil and g.sec == sec
-end
+local core = rezone_core
 
 local function argb(c) return GetARGB(c[1], c[2], c[3], c[4]) end
 local function code(c) return string.format("%%c[%d,%d,%d,%d]", c[1], c[2], c[3], c[4]) end
@@ -139,11 +125,11 @@ function scan(limit)
 	local list, cont = {}, 0
 	if not db.actor then return list, cont end
 	local money = db.actor:money()
-	prune()
+	core.settled()
 	db.actor:iterate_inventory(function(_, item)
 		local sec = item:section()
 		local base, lvl = parse(sec)
-		if base and not is_gone(item:id(), sec) then
+		if base and not core.is_gone(item:id(), sec) then
 			local e = { id = item:id(), sec = sec, base = base, lvl = lvl, cond = item:condition(), name = sec_name(sec) }
 			evaluate(e, limit, money)
 			list[#list + 1] = e
@@ -423,8 +409,21 @@ function UIRzTransmute:Later(fn)
 	self.busy = true
 	self.btn_go:Enable(false)
 	CreateTimeEvent("rz_transmute", "refresh", REFRESH_DELAY, function()
+		if not core.settled() then return false end
 		self.busy = false
 		if self:IsShown() then fn() end
+		return true
+	end)
+end
+
+local function to_belt(id)
+	local stop = time_global() + 3000
+	CreateTimeEvent("rz_transmute", "belt" .. id, REFRESH_DELAY, function()
+		local obj = level.object_by_id(id)
+		if not obj and time_global() < stop then return false end
+		pcall(function()
+			if obj and not db.actor:is_on_belt(obj) then db.actor:move_to_belt(obj) end
+		end)
 		return true
 	end)
 end
@@ -438,7 +437,7 @@ end
 function UIRzTransmute:DoGo()
 	local e = self.sel
 	if self.busy or not (e and db.actor) then return end
-	local item = not is_gone(e.id, e.sec) and level.object_by_id(e.id)
+	local item = not core.is_gone(e.id, e.sec) and level.object_by_id(e.id)
 	local owner = item and item:parent()
 	if not (item and owner and owner:id() == AC_ID and item:section() == e.sec) then
 		self.sel = nil
@@ -449,12 +448,9 @@ function UIRzTransmute:DoGo()
 		self:ShowDetail()
 		return
 	end
-	local se = alife_object(e.id)
-	if not se then return self:Fail() end
 	local belt = db.actor:is_on_belt(item)
 	local cond = item:condition()
-	local ok = alife_release(se)
-	if not (ok == true or alife_object(e.id) == nil) then
+	if not core.consume(e.id, e.sec) then
 		log("! %s se nepodarilo uvolnit", e.sec)
 		return self:Fail()
 	end
@@ -464,7 +460,6 @@ function UIRzTransmute:DoGo()
 		alife_create_item(e.sec, db.actor, { cond = cond })
 		return self:Fail()
 	end
-	gone[e.id] = { sec = e.sec, t = time_global() }
 	local npc = self.npc_id and level.object_by_id(self.npc_id)
 	if npc and npc:alive() then
 		dialogs.relocate_money(npc, e.cost, "out")
@@ -477,15 +472,8 @@ function UIRzTransmute:DoGo()
 	self.want = nid
 	self.sel = nil
 	self.msg, self.msg_bad = tr("st_rz_trm_done", sec_name(e.next)), nil
-	self:Later(function()
-		if belt then
-			pcall(function()
-				local obj = level.object_by_id(nid)
-				if obj and not db.actor:is_on_belt(obj) then db.actor:move_to_belt(obj) end
-			end)
-		end
-		self:Refresh()
-	end)
+	if belt then to_belt(nid) end
+	self:Later(function() self:Refresh() end)
 end
 
 function UIRzTransmute:HoverObj()

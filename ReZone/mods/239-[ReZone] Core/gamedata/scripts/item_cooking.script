@@ -1,4 +1,5 @@
 local _size = 2
+__rz_cook_patched = true
 
 local function actor_on_item_use(obj)
 	local sec = obj:section()
@@ -54,8 +55,6 @@ function UICook:__init() super()
 	self.fuel = {}
 	self.objs = {}
 	self.cooking_campfire_tier     = self.ini:r_float_ex("settings","campfire_cook_tier") or 1
-
-	self:Load_MealRecipes()
 
 	self:InitControls()
 	self:InitCallBacks()
@@ -132,6 +131,8 @@ function UICook:Reset(obj,section)
 	self.obj = obj
 
 	empty_table(self.objs)
+	empty_table(self.meals)
+	self:Load_MealRecipes()
 
 	self.cooking_campfire          = ini_sys:r_bool_ex(section,"cooking_campfire") or false
 	self.cooking_limited		   = ini_sys:r_bool_ex(self.section,"cooking_limited") or false
@@ -256,7 +257,7 @@ function UICook:Load_MealRecipes()
 
 	local n = self.ini:line_count("fuel")
 	for i=0,n-1 do
-		result, id, value = self.ini:r_line_ex("fuel",i,"","")
+		local result, id, value = self.ini:r_line_ex("fuel",i,"","")
 		if ini_sys:section_exist(id) and value then
 			self.fuel[id] = tonum(value) or 1
 		end
@@ -264,7 +265,7 @@ function UICook:Load_MealRecipes()
 
 	n = self.ini:line_count("meal_list")
 	for i=0,n-1 do
-		result, id, value = self.ini:r_line_ex("meal_list",i,"","")
+		local result, id, value = self.ini:r_line_ex("meal_list",i,"","")
 		if id and value then
 			id = string.sub(id,3)
 			if ini_sys:section_exist(id) then
@@ -309,7 +310,7 @@ function UICook:Load_ActorItems()
 
 	db.actor:iterate_inventory( function(temp, obj)
 		local sec = obj:section()
-		if needed[sec] or self.fuel[sec] then
+		if (needed[sec] or self.fuel[sec]) and not rezone_core.is_gone(obj:id(), sec) then
 			local id = obj:id()
 			if (not self.objs[sec]) then
 				self.objs[sec] = {}
@@ -375,7 +376,8 @@ end
 
 function UICook:GetAvailFuel(fuel_tier, get_sec)
 	if self.is_campfire and (fuel_tier <= self.cooking_campfire_tier) then
-		return get_sec and false or "tch_fuel_1_ico"
+		if get_sec then return false end
+		return "tch_fuel_1_ico"
 	else
 
 		for sec,_ in pairs(self.cooking_fuel) do
@@ -384,7 +386,8 @@ function UICook:GetAvailFuel(fuel_tier, get_sec)
 			end
 		end
 	end
-	return get_sec and false or "tch_fuel_" .. fuel_tier .. "_ico"
+	if get_sec then return false end
+	return "tch_fuel_" .. fuel_tier .. "_ico"
 end
 
 function UICook:GetSelectedMeal()
@@ -457,15 +460,19 @@ function UICook:OnCook()
 		return
 	end
 
-	if (not is_campfire) then
-		local sec_fuel = self:GetAvailFuel(meal.fuel_tier, true)
+	empty_table(self.objs)
+	self:Load_ActorItems()
+	if (not self:CheckAvail_main(meal)) then
+		self.btn_cook:Enable(false)
+		return
+	end
 
-		local id_fuel = sec_fuel and random_key_table(self.objs[sec_fuel])
-		if id_fuel then
-			local obj_fuel = level.object_by_id(id_fuel)
-			if obj_fuel then
-				utils_item.discharge(obj_fuel)
-			end
+	if not (self.is_campfire and meal.fuel_tier <= self.cooking_campfire_tier) then
+		local sec_fuel = self:GetAvailFuel(meal.fuel_tier, true)
+		local id_fuel = sec_fuel and self.objs[sec_fuel] and next(self.objs[sec_fuel])
+		local obj_fuel = id_fuel and level.object_by_id(id_fuel)
+		if obj_fuel and utils_item.discharge(obj_fuel) == 0 then
+			rezone_core.gone_mark(id_fuel, sec_fuel)
 		end
 	end
 
@@ -480,13 +487,11 @@ function UICook:OnCook()
 				end
 
 				if ((amt - uses) >= 0) then
-					local se_obj = alife_object(id)
-					if se_obj then
+					if rezone_core.consume(id, sec) then
 						if ((amt - uses) == 0) then
 							stop = true
 						end
 						amt = amt - uses
-						alife_release(se_obj)
 					end
 				else
 					stop = true
@@ -502,7 +507,8 @@ function UICook:OnCook()
 	alife_create_item(meal.sec, db.actor)
 
 	if self.cooking_limited then
-		utils_item.discharge(self.obj)
+		local kit_id, kit_sec = self.obj:id(), self.obj:section()
+		if utils_item.discharge(self.obj) == 0 then rezone_core.gone_mark(kit_id, kit_sec) end
 	end
 
 	if (self.cooking_use_actor_effects and actor_effects) then

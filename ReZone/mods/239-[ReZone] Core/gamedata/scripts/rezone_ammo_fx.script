@@ -94,7 +94,7 @@ local function blow_at(pos)
 	CreateTimeEvent("rz_blow", "b" .. se.id, 0, function(id)
 		local o = level.object_by_id(id)
 		if o then o:explode(0) return true end
-		return false
+		return alife_object(id) == nil
 	end, se.id)
 end
 
@@ -350,7 +350,7 @@ BLAST.launcher = function(pos, a)
 	CreateTimeEvent("rz_bomb", "b" .. se.id, 0, function(id)
 		local o = level.object_by_id(id)
 		if o then o:explode(0) return true end
-		return false
+		return alife_object(id) == nil
 	end, se.id)
 end
 BLAST.cluster = function(pos, a)
@@ -363,7 +363,7 @@ BLAST.cluster = function(pos, a)
 		if se then
 			CreateTimeEvent("rz_cluster", "c" .. se.id, 0, function(id)
 				local o = level.object_by_id(id)
-				if not o then return false end
+				if not o then return alife_object(id) == nil end
 				local shell = o:get_physics_shell()
 				if shell then
 					shell:apply_force(2000 + random_float(-1, 1) * 20000, 2000 + random() * 20000, 2000 + random_float(-1, 1) * 20000)
@@ -481,11 +481,12 @@ local function on_death(npc)
 	if splode[id] then
 		splode[id] = nil
 		CreateTimeEvent("rz_head", "h" .. id, 0, function()
-			if not npc:alive() then
-				pcall(npc.set_bone_visible, npc, "bip01_head", false, true)
-				particle_bone(npc, 15, "anomaly2\\effects\\body_tear_blood_05")
-				particle_bone(npc, 15, "anomaly2\\effects\\body_tear_blood_01")
-				sound_at("headshot", npc)
+			local o = level.object_by_id(id)
+			if o and IsStalker(o) and not o:alive() then
+				pcall(o.set_bone_visible, o, "bip01_head", false, true)
+				particle_bone(o, 15, "anomaly2\\effects\\body_tear_blood_05")
+				particle_bone(o, 15, "anomaly2\\effects\\body_tear_blood_01")
+				sound_at("headshot", o)
 			end
 			return true
 		end)

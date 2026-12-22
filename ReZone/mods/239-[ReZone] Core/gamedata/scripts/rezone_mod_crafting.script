@@ -300,7 +300,8 @@ local function block_close(cls, name)
 end
 
 local function obj_alive(id)
-	return id and level.object_by_id(id) ~= nil
+	local o = id and level.object_by_id(id)
+	return o ~= nil and o ~= false and not rezone_core.is_gone(id, o:section())
 end
 
 local function keep_open(cls, action, refresh, close_fn, tag)
@@ -308,14 +309,18 @@ local function keep_open(cls, action, refresh, close_fn, tag)
 	if type(orig) ~= "function" then return end
 	cls[action] = function(self, ...)
 		if not opt("keep_open") then return orig(self, ...) end
+		if self.__rz_wait and time_global() < self.__rz_wait then return end
 		holding = true
-		local ok, err = pcall(orig, self, ...)
+		local ok, err = rezone_core.track_release(orig, self, ...)
 		holding = false
 		if not ok then
 			rezone_core.dbg("! [ReZone Crafting] %s: %s", tag, tostring(err))
 			return
 		end
+		self.__rz_wait = time_global() + 5000
 		CreateTimeEvent("rz_keep_open", tag, KEEP_DELAY, function()
+			if not rezone_core.settled() then return false end
+			self.__rz_wait = nil
 			if not (self and self.IsShown and self:IsShown()) then return true end
 			local ok2, keep = pcall(refresh, self)
 			if not ok2 then rezone_core.dbg("! [ReZone Crafting] obnova %s: %s", tag, tostring(keep)) end

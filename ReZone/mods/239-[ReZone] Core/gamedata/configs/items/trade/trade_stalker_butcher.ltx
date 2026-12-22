@@ -1,6 +1,12 @@
+;==============================================================
+;                      BUTCHER (GARBAGE)
+;==============================================================
+
 #include "presets\trade_discounts.ltx"
 #include "presets\trade_presets.ltx"
 #include "presets\trade_presets_butcher.ltx"
+
+;------------------------- NASTAVENI --------------------------
 
 [trader]
 buy_condition                            = trade_generic_buy
@@ -12,13 +18,19 @@ price_profile                            = default
 sell_condition                           = trade_generic_sell
 discounts = discount_butcher
 
+;------------------------ PRODEJ HRACI ------------------------
+
 [trade_generic_sell]
+
+;[pda]
 itm_pda_common
 itm_pda_rare
 itm_pda_uncommon
 
+;[repair_kits]
 sharpening_stones               = 0.85, 0.85
 
+;[mutant_parts]
 mutant_part_krovosos_jaw        = 4.2, 4.2
 mutant_part_boar_leg            = 4.2, 4.2
 mutant_part_chimera_kogot       = 4.2, 4.2
@@ -44,12 +56,19 @@ mutant_part_dog_meat            = 4.2, 4.2
 mutant_part_psevdodog_meat      = 4.2, 4.2
 mutant_part_chimera_meat        = 4.2, 4.2
 
+;[melee]
 wpn_knife                       = 1, 0.50
 wpn_knife2                      = 1, 0.50
 wpn_knife3                      = 1, 0.50
+
+;[camping]
 kit_hunt                        = 1, 0.50
 
+;----------------------- VYKUP OD HRACE -----------------------
+
 [trade_generic_buy]:none
+
+;[meds]
 medkit_army                    = 1, 0.8
 medkit_scientic                = 1, 0.8
 drug_coagulant                 = 2, 0.50
@@ -58,8 +77,10 @@ drug_antidot                   = 2, 0.50
 drug_radioprotector            = 2, 0.50
 drug_anabiotic                 = 3, 2
 
+;[snipers]
 wpn_wa2000                     = 2.5, 2.5
 
+;[mutant_parts]
 mutant_part_krovosos_jaw       = 2.5, 2.5
 mutant_part_boar_leg           = 2.5, 2.5
 mutant_part_chimera_kogot      = 2.5, 2.5
@@ -92,6 +113,7 @@ mutant_part_lurker_tail        = 2.5, 2.5
 mutant_part_lurker_eye         = 2.5, 2.5
 mutant_part_psysucker_hand     = 2.5, 2.5
 
+;[mutant_hides]
 hide_chimera                   = 2.5, 2.5
 hide_pseudogiant               = 2.5, 2.5
 hide_psy_dog                   = 2.5, 2.5
@@ -104,8 +126,13 @@ hide_flesh                     = 2.5, 2.5
 hide_lurker                    = 2.5, 2.5
 hide_psysucker                 = 2.5, 2.5
 
+;[mutant_parts]
 mutant_part_boar_chop          = 2.5, 2.5
+
+;[mutant_food]
 mutant_part_general_meat       = 2.5, 2.5
+
+;[mutant_parts]
 mutant_part_psevdodog_meat     = 2.5, 2.5
 mutant_part_flesh_meat         = 2.5, 2.5
 mutant_part_tushkano_meat      = 2.5, 2.5
@@ -114,6 +141,8 @@ mutant_part_krovosos_meat      = 2.5, 2.5
 mutant_part_dog_meat           = 2.5, 2.5
 mutant_part_psysucker_meat     = 2.5, 2.5
 mutant_part_lurker_meat        = 2.5, 2.5
+
+;--------------------------- ZBOZI ----------------------------
 
 [supplies_generic]:common_stock,rz_butcher
 

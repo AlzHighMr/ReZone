@@ -1,15 +1,29 @@
 [endgame_recipes]
 recipe_ammo_4                                                = 0.04
 
+;==============================================================
+;                         OSOBNI VECI
+;==============================================================
+
 [private]
+
+;[misc]
 bolt                                                 	     = 0.08
 bolt_bullet                                                  = 0.08
+
+;[money]
 roubles                                                      = 0.6
+
+;[pda]
 itm_pda_common				                                 = 0.03
 itm_pda_uncommon			                                 = 0.025
 itm_pda_rare				                                 = 0.01
+
+;[misc]
 guitar_a				                                     = 0.01
 harmonica_a				                                     = 0.01
+
+;[tools]
 itm_mapkit_1                                                 = 0.0020
 itm_mapkit_2                                                 = 0.0020
 itm_mapkit_3                                                 = 0.0020
@@ -21,6 +35,10 @@ itm_mapkit_8                                                 = 0.0020
 itm_mapkit_9                                                 = 0.0020
 
 [private_experienced]:private
+
+;==============================================================
+;                     OSOBNI VECI - LONERS
+;==============================================================
 
 [stalker_private]:private
 letter_memoirs_1_of_2									     = 0.01
@@ -39,6 +57,10 @@ letter_letter_to_outside                                     = 0.01
 [stalker_private_master]:private_experienced,stalker_private
 [stalker_private_legend]:private_experienced,stalker_private,endgame_recipes
 
+;==============================================================
+;                      OSOBNI VECI - ARMY
+;==============================================================
+
 [army_private]:private
 letter_military_stalker                                      = 0.01
 letter_military_log                                          = 0.01
@@ -52,6 +74,10 @@ letter_military_log                                          = 0.01
 [army_private_master]:private_experienced,army_private
 [army_private_legend]:private_experienced,army_private,endgame_recipes
 
+;==============================================================
+;                    OSOBNI VECI - BANDITS
+;==============================================================
+
 [bandit_private]:private
 [bandit_private_novice]:bandit_private
 [bandit_private_trainee]:bandit_private
@@ -61,6 +87,10 @@ letter_military_log                                          = 0.01
 [bandit_private_expert]:private_experienced,bandit_private
 [bandit_private_master]:private_experienced,bandit_private
 [bandit_private_legend]:private_experienced,bandit_private,endgame_recipes
+
+;==============================================================
+;                   OSOBNI VECI - CLEAR SKY
+;==============================================================
 
 [csky_private]:private
 [csky_private_novice]:csky_private
@@ -72,6 +102,10 @@ letter_military_log                                          = 0.01
 [csky_private_master]:private_experienced,csky_private
 [csky_private_legend]:private_experienced,csky_private,endgame_recipes
 
+;==============================================================
+;                      OSOBNI VECI - DUTY
+;==============================================================
+
 [dolg_private]:private
 [dolg_private_novice]:dolg_private
 [dolg_private_trainee]:dolg_private
@@ -81,6 +115,10 @@ letter_military_log                                          = 0.01
 [dolg_private_expert]:private_experienced,dolg_private
 [dolg_private_master]:private_experienced,dolg_private
 [dolg_private_legend]:private_experienced,dolg_private,endgame_recipes
+
+;==============================================================
+;                   OSOBNI VECI - ECOLOGISTS
+;==============================================================
 
 [ecolog_private]:private
 letter_ecologist_report_1_of_3                               = 0.01
@@ -96,6 +134,10 @@ letter_ecologist_report_3_of_3                               = 0.01
 [ecolog_private_master]:private_experienced,ecolog_private
 [ecolog_private_legend]:private_experienced,ecolog_private,endgame_recipes
 
+;==============================================================
+;                    OSOBNI VECI - FREEDOM
+;==============================================================
+
 [freedom_private]:private
 letter_freedom_manual_1_of_2                                 = 0.01
 letter_freedom_manual_2_of_2                                 = 0.01
@@ -109,6 +151,10 @@ letter_freedom_manual_2_of_2                                 = 0.01
 [freedom_private_master]:private_experienced,freedom_private
 [freedom_private_legend]:private_experienced,freedom_private,endgame_recipes
 
+;==============================================================
+;                  OSOBNI VECI - MERCENARIES
+;==============================================================
+
 [killer_private]:private
 letter_mercenary                                             = 0.01
 
@@ -121,11 +167,19 @@ letter_mercenary                                             = 0.01
 [killer_private_master]:private_experienced,killer_private,endgame_recipes
 [killer_private_legend]:private_experienced,killer_private,endgame_recipes
 
+;==============================================================
+;                    OSOBNI VECI - MONOLITH
+;==============================================================
+
 [monolith_private]:private
+
+;[misc]
 letter_monolith_prayer_1_of_3                                = 0.01
 letter_monolith_prayer_2_of_3                                = 0.01
 letter_monolith_prayer_3_of_3                                = 0.01
 letter_monolithian_thoughts                                  = 0.01
+
+;[tools]
 itm_mapkit_1                                                 = 0.0
 itm_mapkit_2                                                 = 0.0
 itm_mapkit_3                                                 = 0.0
@@ -145,6 +199,10 @@ itm_mapkit_9                                                 = 0.0
 [monolith_private_master]:private_experienced,monolith_private,endgame_recipes
 [monolith_private_legend]:private_experienced,monolith_private,endgame_recipes
 
+;==============================================================
+;                   OSOBNI VECI - RENEGADES
+;==============================================================
+
 [renegade_private]:private
 itm_pda_common				                                 = 0
 itm_pda_uncommon			                                 = 0
@@ -159,10 +217,18 @@ itm_pda_rare				                                 = 0
 [renegade_private_master]:private_experienced,renegade_private
 [renegade_private_legend]:private_experienced,renegade_private
 
+;==============================================================
+;                      OSOBNI VECI - SIN
+;==============================================================
+
 [greh_private]:private
+
+;[pda]
 itm_pda_common				                                 = 0
 itm_pda_uncommon			                                 = 0
 itm_pda_rare				                                 = 0
+
+;[tools]
 itm_mapkit_1                                                 = 0.0
 itm_mapkit_2                                                 = 0.0
 itm_mapkit_3                                                 = 0.0
@@ -182,6 +248,10 @@ itm_mapkit_9                                                 = 0.0
 [greh_private_master]:private_experienced,greh_private,endgame_recipes
 [greh_private_legend]:private_experienced,greh_private,endgame_recipes
 
+;==============================================================
+;                      OSOBNI VECI - ISG
+;==============================================================
+
 [isg_private]:private
 itm_pda_common				                                 = 0
 itm_pda_uncommon			                                 = 0
@@ -195,6 +265,10 @@ itm_pda_rare				                                 = 0
 [isg_private_expert]:private_experienced,isg_private
 [isg_private_master]:private_experienced,isg_private,endgame_recipes
 [isg_private_legend]:private_experienced,isg_private,endgame_recipes
+
+;==============================================================
+;                    OSOBNI VECI - ZOMBIED
+;==============================================================
 
 [zombied_private]
 bolt                                                 	     = 0.05
@@ -210,26 +284,48 @@ roubles                                                      = 0.5
 [zombied_private_master]:zombied_private
 [zombied_private_legend]:zombied_private,endgame_recipes
 
+;==============================================================
+;                      OSOBNI VECI - SIN
+;==============================================================
+
 [greh_npc_private]:greh_private
 itm_pda_common				                                 = 0
 itm_pda_uncommon			                                 = 0
 itm_pda_rare				                                 = 0
+
+;==============================================================
+;                      OSOBNI VECI - ARMY
+;==============================================================
 
 [army_npc_private]:army_private
 itm_pda_common				                                 = 0
 itm_pda_uncommon			                                 = 0
 itm_pda_rare				                                 = 0
 
+;==============================================================
+;                  LOOT - ZAKLAD PRO VSECHNY
+;==============================================================
+
 [base]
+
+;[meds]
 yadylin                      = 0.02
+
+;[tools]
 leatherman_tool              = 0.003
 swiss_knife                  = 0.025
+
+;[camping]
 grooming                     = 0.055
+
+;[misc]
 hand_watch                   = 0.015
 ball_hammer                  = 0.035
 duct_tape                    = 0.045
 gloves                       = 0.01
 broken_detector              = 0.02
+
+;[meds]
 drug_sleepingpills__1        = 0.01
 salicidic_acid               = 0.01
 morphine                     = 0.01
@@ -248,22 +344,38 @@ drug_psy_blockade__1         = 0.00001
 drug_antidot__1              = 0.0001
 drug_radioprotector__1       = 0.0001
 drug_anabiotic               = 0.000001
+
+;[drinks]
 drink_crow                   = 0.000001
+
+;[food]
 breadold                     = 0.002
 bread                        = 0.000001
 kolbasa                      = 0.002
 conserva                     = 0.000001
 sausage                      = 0.000001
+
+;[smokes]
 cigarettes_russian__1        = 0.000001
+
+;[drinks]
 flask__1                     = 0.002
 bottle_metal__1              = 0.001
+
+;[smokes]
 cigar1__1                    = 0.000001
 cigar2__1                    = 0.000001
 cigar3__1                    = 0.000001
+
+;[misc]
 batteries_dead               = 0.001
+
+;[camping]
 matches                      = 0.001
 itm_sleepbag                 = 0.01
 compression_bag              = 0.01
+
+;[misc]
 shovel_old                   = 0.01
 shovel_mili                  = 0.01
 beadspread                   = 0.01
@@ -275,7 +387,11 @@ headlamp                     = 0.01
 mirror                       = 0.01
 welding_goggles              = 0.01
 jewelry_box                  = 0.01
+
+;[camping]
 cooking__1                   = 0.01
+
+;[misc]
 picture_woman                = 0.01
 flashlight_broken            = 0.01
 underwear                    = 0.01
@@ -287,10 +403,14 @@ synthrope                    = 0.01
 cutlery                      = 0.01
 radio                        = 0.0001
 grease                       = 0.001
+
+;[mutant_parts]
 mutant_part_flesh_meat       = 0.001
 mutant_part_boar_chop        = 0.001
 mutant_part_dog_meat         = 0.001
 mutant_part_tushkano_meat    = 0.001
+
+;[mutant_food]
 meat_tushkano                = 0.01
 meat_dog                     = 0.01
 meat_pseudodog               = 0.0001
@@ -299,10 +419,16 @@ meat_boar                    = 0.01
 meat_bloodsucker             = 0.00001
 meat_snork                   = 0.00001
 meat_chimera                 = 0.000001
+
+;[mutant_hides]
 hide_boar                    = 0.000001
 hide_flesh                   = 0.000001
+
+;[crafting]
 prt_i_plastic                = 0.06
 prt_i_glass                  = 0.03
+
+;[repair_kits]
 sewing_thread__1             = 0.005
 heavy_sewing_thread__1       = 0.006
 ramrod_tool__1               = 0.009
@@ -312,6 +438,8 @@ toolkit_p__1                 = 0.003
 toolkit_s__1                 = 0.003
 sewing_kit_a__1              = 0.003
 sewing_kit_h__1              = 0.003
+
+;[crafting]
 casing_p                     = 0.02
 casing_s                     = 0.02
 casing_r5                    = 0.01
@@ -329,12 +457,20 @@ bullet_r7                    = 0.01
 bullet_r7_ap                 = 0.005
 
 [base_experienced]:base
+
+;[misc]
 duct_tape                    = 0.06
 gloves                       = 0.02
+
+;[meds]
 bandage                      = 0.08
 medkit__1                    = 0.02
+
+;[crafting]
 prt_i_plastic                = 0.06
 prt_i_glass                  = 0.03
+
+;[repair_kits]
 sewing_thread__1             = 0.005
 heavy_sewing_thread__1       = 0.006
 ramrod_tool__1               = 0.006
@@ -344,6 +480,8 @@ toolkit_p__1                 = 0.003
 toolkit_s__1                 = 0.003
 sewing_kit_a__1              = 0.003
 sewing_kit_h__1              = 0.003
+
+;[crafting]
 casing_p                     = 0.06
 casing_s                     = 0.04
 casing_r5                    = 0.02
@@ -389,25 +527,47 @@ vodka__1                                                     = 0.0
 vodka2__1                                                    = 0.0
 energy_drink                                                 = 0.0
 
+;==============================================================
+;                        LOOT - LONERS
+;==============================================================
+
 [stalker]:base
 
 [stalker_novice]:stalker
+
+;[melee]
 wpn_knife				                                     = 0.05
+
+;[smokes]
 cigarettes_russian__1                                        = 0.000001
 cigarettes__1                                                = 0.01
+
+;[drinks]
 flask__1                                                     = 0.07
 bottle_metal__1                                              = 0.03
+
+;[meds]
 tetanus                                                      = 0.01
+
+;[smokes]
 cigar1__1                                                    = 0.000001
 cigar2__1                                                    = 0.000001
 cigar3__1                                                    = 0.000001
+
+;[food]
 tushonka                                                     = 0.006
+
+;[meds]
 glucose_s                                                    = 0.01
+
+;[camping]
 charcoal__2                                                  = 0.02
 charcoal__1                                                  = 0.01
 box_matches__1                                               = 0.05
 box_matches__2                                               = 0.02
 compression_bag                                              = 0.01
+
+;[misc]
 shovel_old                                                   = 0.03
 shovel_mili                                                  = 0.01
 beadspread                                                   = 0.02
@@ -418,7 +578,11 @@ boots                                                        = 0.01
 headlamp                                                     = 0.02
 mirror                                                       = 0.02
 welding_goggles                                              = 0.01
+
+;[camping]
 cooking__1                                                   = 0.01
+
+;[misc]
 picture_woman                                                = 0.05
 flashlight_broken                                            = 0.01
 underwear                                                    = 0.01
@@ -431,10 +595,14 @@ cutlery                                                      = 0.01
 radio                                                        = 0.02
 radio2                                                       = 0.02
 grease                                                       = 0.01
+
+;[mutant_parts]
 mutant_part_flesh_meat					                     = 0.01
 mutant_part_boar_chop					                     = 0.01
 mutant_part_dog_meat					                     = 0.01
 mutant_part_tushkano_meat				                     = 0.01
+
+;[mutant_food]
 meat_tushkano		                                         = 0.02
 meat_dog			                                         = 0.02
 meat_flesh			                                         = 0.02
@@ -445,38 +613,68 @@ wpn_knife			                                         = 0.03
 wpn_knife2			                                         = 0.01
 
 [stalker_experienced]:stalker
+
+;[melee]
 wpn_knife					                                 = 0.01
 wpn_knife2					                                 = 0.01
 wpn_knife3					                                 = 0.01
+
+;[meds]
 drug_sleepingpills__1                                        = 0.01
 salicidic_acid                                               = 0.01
 morphine                                                     = 0.01
 stimpack                                                     = 0.03
 drug_coagulant__1                                            = 0.01
 drug_radioprotector__1                                       = 0.01
+
+;[food]
 breadold                                                     = 0.01
 kolbasa                                                      = 0.006
 chocolate_p                                                  = 0.0065
 mint__1                                                      = 0.01
+
+;[meds]
 caffeine__1                                                  = 0.01
+
+;[smokes]
 cigarettes_russian__1                                        = 0.02
+
+;[drinks]
 vodka__1                                                     = 0.01
 water_drink                                                  = 0.01
+
+;[food]
 protein                                                      = 0.01
+
+;[drinks]
 flask__1                                                     = 0.07
 bottle_metal__1                                              = 0.03
 vodka_quality__1                                             = 0.01
+
+;[meds]
 tetanus                                                      = 0.01
+
+;[smokes]
 cigar1__1                                                    = 0.01
 cigar2__1                                                    = 0.01
 cigar3__1                                                    = 0.01
+
+;[meds]
 glucose_s                                                    = 0.01
+
+;[camping]
 charcoal__2                                                  = 0.01
 charcoal__1                                                  = 0.03
+
+;[misc]
 batteries_dead                                               = 0.02
+
+;[camping]
 box_matches__1                                               = 0.05
 box_matches__2                                               = 0.02
 compression_bag                                              = 0.02
+
+;[misc]
 shovel_old                                                   = 0.02
 shovel_mili                                                  = 0.02
 beadspread                                                   = 0.03
@@ -487,7 +685,11 @@ boots                                                        = 0.01
 headlamp                                                     = 0.02
 mirror                                                       = 0.02
 welding_goggles                                              = 0.01
+
+;[camping]
 cooking__1                                                   = 0.02
+
+;[misc]
 picture_woman                                                = 0.01
 flashlight_broken                                            = 0.01
 underwear                                                    = 0.03
@@ -498,11 +700,19 @@ cutlery                                                      = 0.03
 radio                                                        = 0.02
 radio2                                                       = 0.02
 grease                                                       = 0.02
+
+;[repair_kits]
 gun_oil__1				                                     = 0.015
 gun_oil_ru_d__1			                                     = 0.015
 gun_oil_ru__1			                                     = 0.015
+
+;[misc]
 explo_metalcan_powder			                             = 0.015
+
+;[devices]
 detector_simple			                                     = 0.01
+
+;[mutant_parts]
 mutant_part_boar_leg						                 = 0.01
 mutant_part_dog_tail						                 = 0.01
 mutant_part_flesh_eye						                 = 0.01
@@ -515,11 +725,15 @@ mutant_part_flesh_meat					                     = 0.01
 mutant_part_boar_chop					                     = 0.01
 mutant_part_dog_meat					                     = 0.01
 mutant_part_tushkano_meat				                     = 0.01
+
+;[mutant_food]
 meat_tushkano		                                         = 0.02
 meat_dog			                                         = 0.02
 meat_flesh			                                         = 0.01
 meat_boar			                                         = 0.01
 meat_snork			                                         = 0.01
+
+;[mutant_hides]
 hide_boar						                             = 0.01
 hide_flesh						                             = 0.01
 
@@ -876,9 +1090,13 @@ detector_simple			                                     = 0.04
 detector_advanced		                                     = 0.03
 
 [stalker_legend]:stalker,stalker_master
+
+;[melee]
 wpn_knife4			                                         = 0.01
 wpn_knife3			                                         = 0.01
 wpn_knife5			                                         = 0.01
+
+;[artefacts]
 af_black_spray	                                     = 0.001
 af_bracelet		                                 = 0.001
 af_empty			                                 = 0.003
@@ -902,30 +1120,55 @@ af_soul					                         = 0.003
 af_electra_flash			                         = 0.003
 af_electra_moonlight		                         = 0.003
 
+;==============================================================
+;                        LOOT - BANDITS
+;==============================================================
+
 [bandit]:base
 
+;[food]
 kolbasa                                                      = 0.001
 chocolate_p                                                  = 0.001
 breadold                                                     = 0.001
+
+;[mutant_food]
 meat_tushkano		                                         = 0.0001
 meat_dog			                                         = 0.0001
+
+;[meds]
 drug_sleepingpills__1                                        = 0.01
 stimpack                                                     = 0.001
+
+;[smokes]
 cigar1__1                                                    = 0.0001
 cigar2__1                                                    = 0.0001
 cigar3__1                                                    = 0.0001
 cigarettes__1                                                = 0.02
 cigarettes_russian__1                                        = 0.04
+
+;[drinks]
 beer                                                         = 0.05
+
+;[smokes]
 joint                                                        = 0.01
+
+;[drinks]
 flask__1                                                     = 0.001
 bottle_metal__1                                              = 0.02
+
+;[camping]
 charcoal__1                                                  = 0.01
+
+;[misc]
 batteries_dead                                               = 0.015
+
+;[camping]
 box_matches__1                                               = 0.05
 box_matches__2                                               = 0.02
 itm_sleepbag                                                 = 0.0
 compression_bag                                              = 0.01
+
+;[misc]
 shovel_old                                                   = 0.02
 jar                                                          = 0.02
 beadspread                                                   = 0.01
@@ -941,6 +1184,8 @@ cutlery                                                      = 0.01
 grease                                                       = 0.01
 steel_wool				                                     = 0.01
 explo_metalcan_powder			                             = 0.01
+
+;[mutant_parts]
 mutant_part_flesh_meat					                     = 0.02
 mutant_part_boar_chop					                     = 0.01
 mutant_part_dog_meat					                     = 0.03
@@ -956,30 +1201,56 @@ wpn_knife				                                     = 0.03
 wpn_knife2				                                     = 0.025
 
 [bandit_experienced]:bandit
+
+;[melee]
 wpn_knife			                                         = 0.02
 wpn_knife2			                                         = 0.02
+
+;[meds]
 drug_sleepingpills__1                                        = 0.01
 stimpack                                                     = 0.01
+
+;[food]
 breadold                                                     = 0.02
 kolbasa                                                      = 0.006
 chocolate_p                                                  = 0.0065
+
+;[smokes]
 cigarettes_lucky__1                                          = 0.01
 cigarettes_russian__1                                        = 0.05
+
+;[drinks]
 beer                                                         = 0.01
 vodka__1                                                     = 0.03
 vodka2__1                                                    = 0.02
+
+;[smokes]
 cigarettes__1                                                = 0.02
 joint                                                        = 0.01
+
+;[meds]
 akvatab__1                                                   = 0.00001
+
+;[drinks]
 bottle_metal__1                                              = 0.04
+
+;[smokes]
 cigar1__1                                                    = 0.03
 cigar2__1                                                    = 0.03
 cigar3__1                                                    = 0.03
+
+;[camping]
 charcoal__1                                                  = 0.02
+
+;[misc]
 batteries_dead                                               = 0.02
+
+;[camping]
 box_matches__1                                               = 0.05
 box_matches__2                                               = 0.02
 compression_bag                                              = 0.01
+
+;[misc]
 shovel_old                                                   = 0.04
 shovel_mili                                                  = 0.01
 jar                                                          = 0.03
@@ -992,7 +1263,11 @@ headlamp                                                     = 0.01
 mirror                                                       = 0.01
 welding_goggles                                              = 0.01
 jewelry_box                                                  = 0.01
+
+;[camping]
 cooking__1                                                   = 0.03
+
+;[misc]
 flashlight_broken                                            = 0.03
 underwear                                                    = 0.03
 porn                                                         = 0.1
@@ -1005,12 +1280,16 @@ radio2                                                       = 0.01
 grease                                                       = 0.01
 steel_wool				                                     = 0.01
 explo_metalcan_powder			                             = 0.01
+
+;[mutant_parts]
 mutant_part_flesh_meat					                     = 0.02
 mutant_part_boar_chop					                     = 0.01
 mutant_part_dog_meat					                     = 0.03
 mutant_part_psevdodog_meat				                     = 0.01
 mutant_part_snork_hand					                     = 0.02
 mutant_part_tushkano_meat				                     = 0.02
+
+;[mutant_food]
 meat_tushkano		                                         = 0.03
 meat_dog			                                         = 0.02
 meat_snork			                                         = 0.01
@@ -1201,30 +1480,51 @@ meat_snork			                                         = 0.01
 
 [bandit_legend]:bandit,bandit_master
 
+;==============================================================
+;                       LOOT - CLEAR SKY
+;==============================================================
+
 [csky]:base
 
+;[misc]
 broken_detector											     = 0.05
+
+;[meds]
 drug_sleepingpills__1                                        = 0.01
 salicidic_acid                                               = 0.01
 morphine                                                     = 0.01
 antirad                                                      = 0.01
 stimpack                                                     = 0.02
 drug_antidot__1                                              = 0.01
+
+;[food]
 breadold                                                     = 0.01
 chocolate_p                                                  = 0.0065
+
+;[drinks]
 tea__1                                                       = 0.01
 flask__1                                                     = 0.05
 bottle_metal__1                                              = 0.03
+
+;[smokes]
 cigarettes__1                                                = 0.015
 cigarettes_russian__1                                        = 0.02
 cigar1__1                                                    = 0.015
 cigar2__1                                                    = 0.015
 cigar3__1                                                    = 0.015
+
+;[camping]
 charcoal__1                                                  = 0.01
+
+;[misc]
 batteries_dead                                               = 0.02
+
+;[camping]
 box_matches__1                                               = 0.05
 box_matches__2                                               = 0.02
 compression_bag                                              = 0.0
+
+;[misc]
 shovel_old                                                   = 0.03
 shovel_mili                                                  = 0.02
 beadspread                                                   = 0.01
@@ -1242,8 +1542,14 @@ cutlery                                                      = 0.01
 radio                                                        = 0.03
 radio2                                                       = 0.03
 grease                                                       = 0.01
+
+;[repair_kits]
 sharpening_stones__1		                                 = 0.01
+
+;[misc]
 steel_wool				                                     = 0.01
+
+;[mutant_parts]
 mutant_part_boar_leg						                 = 0.04
 mutant_part_dog_tail						                 = 0.04
 mutant_part_flesh_eye						                 = 0.02
@@ -1257,18 +1563,28 @@ mutant_part_boar_chop					                     = 0.03
 mutant_part_dog_meat					                     = 0.04
 mutant_part_psevdodog_meat				                     = 0.01
 mutant_part_tushkano_meat				                     = 0.02
+
+;[mutant_food]
 meat_tushkano		                                         = 0.03
 meat_dog			                                         = 0.02
 meat_pseudodog		                                         = 0.01
 meat_flesh			                                         = 0.015
 meat_boar			                                         = 0.015
+
+;[mutant_hides]
 hide_boar						                             = 0.02
 hide_flesh						                             = 0.02
 
 [csky_novice]:csky
+
+;[melee]
 wpn_knife				                                     = 0.02
 wpn_knife2				                                     = 0.01
+
+;[camping]
 compression_bag                                              = 0.01
+
+;[misc]
 shovel_old                                                   = 0.03
 shovel_mili                                                  = 0.02
 beadspread                                                   = 0.03
@@ -1276,7 +1592,11 @@ walkie                                                       = 0.015
 journal                                                      = 0.01
 boots                                                        = 0.015
 headlamp                                                     = 0.015
+
+;[camping]
 cooking__1                                                   = 0.01
+
+;[misc]
 picture_woman                                                = 0.03
 flashlight_broken                                            = 0.02
 underwear                                                    = 0.01
@@ -1291,8 +1611,12 @@ grease                                                       = 0.01
 [csky_trainee]:csky,csky_novice
 
 [csky_experienced]:csky
+
+;[melee]
 wpn_knife3				                                     = 0.01
 wpn_knife2				                                     = 0.02
+
+;[meds]
 drug_sleepingpills__1                                        = 0.012
 salicidic_acid                                               = 0.012
 morphine                                                     = 0.012
@@ -1301,30 +1625,50 @@ stimpack                                                     = 0.02
 drug_coagulant__1                                            = 0.012
 drug_antidot__1                                              = 0.01
 drug_radioprotector__1                                       = 0.01
+
+;[food]
 breadold                                                     = 0.01
 kolbasa                                                      = 0.006
 chocolate_p                                                  = 0.0065
 mint__1                                                      = 0.01
+
+;[drinks]
 vodka__1                                                     = 0.01
 vodka2__1                                                    = 0.01
 tea__1                                                       = 0.01
+
+;[meds]
 akvatab__1                                                   = 0.00001
+
+;[drinks]
 flask__1                                                     = 0.06
 bottle_metal__1                                              = 0.03
+
+;[meds]
 caffeine__1                                                  = 0.01
+
+;[smokes]
 cigarettes__1                                                = 0.022
 cigarettes_lucky__1                                          = 0.01
 cigarettes_russian__1                                        = 0.03
 cigar1__1                                                    = 0.018
 cigar2__1                                                    = 0.018
 cigar3__1                                                    = 0.018
+
+;[camping]
 kerosene__3                                                  = 0.01
 charcoal__2                                                  = 0.01
 charcoal__1                                                  = 0.03
 box_matches__1                                               = 0.05
 box_matches__2                                               = 0.02
+
+;[misc]
 batteries_dead                                               = 0.02
+
+;[camping]
 compression_bag                                              = 0.03
+
+;[misc]
 shovel_old                                                   = 0.03
 shovel_mili                                                  = 0.03
 beadspread                                                   = 0.03
@@ -1334,7 +1678,11 @@ journal                                                      = 0.015
 boots                                                        = 0.02
 headlamp                                                     = 0.02
 mirror                                                       = 0.02
+
+;[camping]
 cooking__1                                                   = 0.02
+
+;[misc]
 picture_woman                                                = 0.02
 flashlight_broken                                            = 0.02
 underwear                                                    = 0.02
@@ -1345,10 +1693,18 @@ cutlery                                                      = 0.015
 radio                                                        = 0.02
 radio2                                                       = 0.02
 grease                                                       = 0.02
+
+;[repair_kits]
 sharpening_stones__1		                                 = 0.01
+
+;[misc]
 steel_wool				                                     = 0.03
 explo_metalcan_powder			                             = 0.02
+
+;[devices]
 detector_simple			                                     = 0.01
+
+;[mutant_parts]
 mutant_part_boar_leg						                 = 0.05
 mutant_part_dog_tail						                 = 0.05
 mutant_part_flesh_eye						                 = 0.03
@@ -1363,11 +1719,15 @@ mutant_part_dog_meat					                     = 0.05
 mutant_part_psevdodog_meat				                     = 0.01
 mutant_part_snork_hand					                     = 0.01
 mutant_part_tushkano_meat				                     = 0.05
+
+;[mutant_food]
 meat_tushkano		                                         = 0.02
 meat_dog			                                         = 0.02
 meat_pseudodog		                                         = 0.01
 meat_flesh			                                         = 0.015
 meat_boar			                                         = 0.015
+
+;[mutant_hides]
 hide_boar						                             = 0.02
 hide_flesh						                             = 0.02
 
@@ -1680,7 +2040,11 @@ hide_boar						                             = 0.04
 hide_flesh						                             = 0.04
 
 [csky_legend]:csky,csky_master
+
+;[melee]
 wpn_knife4				                                     = 0.05
+
+;[containers]
 af_medusa_af_iam			                                 = 0.005
 af_cristall_af_iam			                                 = 0.005
 af_blood_af_iam				                                 = 0.005
@@ -1703,6 +2067,10 @@ af_glass_af_aam						                         = 0.005
 af_dummy_battery_af_aam				                         = 0.005
 af_dummy_dummy_af_aam				                         = 0.005
 af_ice_af_aam						                         = 0.005
+
+;==============================================================
+;                      LOOT - MERCENARIES
+;==============================================================
 
 [killer]:base
 af_camelbak			                                         = 0.01
@@ -2089,7 +2457,13 @@ af_dummy_dummy				                         = 0.005
 af_ice						                         = 0.005
 af_compass					                         = 0.005
 
+;==============================================================
+;                      LOOT - ECOLOGISTS
+;==============================================================
+
 [ecolog]:base
+
+;[artefacts]
 af_medusa					                         = 0.005
 af_cristall_flower			                         = 0.005
 af_cristall				                         = 0.005
@@ -2100,12 +2474,20 @@ af_electra_flash			                         = 0.003
 af_empty			                                 = 0.003
 af_pin			                                     = 0.003
 af_itcher			                                 = 0.003
+
+;[belt]
 af_surge			                                         = 0.01
 af_frames			                                         = 0.01
 af_freon			                                         = 0.01
 af_cooler			                                         = 0.01
+
+;[containers]
 lead_box			                                         = 0.02
+
+;[misc]
 broken_detector											     = 0.05
+
+;[meds]
 drug_sleepingpills__1                                        = 0.08
 salicidic_acid                                               = 0.02
 morphine                                                     = 0.02
@@ -2123,6 +2505,8 @@ drug_psy_blockade__1                                         = 0.02
 drug_antidot__1                                              = 0.03
 drug_radioprotector__1                                       = 0.05
 drug_anabiotic                                               = 0.03
+
+;[food]
 conserva                                                     = 0.02
 raisins                                                      = 0.1
 chocolate_p                                                  = 0.0065
@@ -2130,29 +2514,49 @@ ration_ru__1                                                 = 0.005
 ration_ukr__1                                                = 0.005
 protein                                                      = 0.03
 mint__1                                                      = 0.01
+
+;[drinks]
 mineral_water__1                                             = 0.01
 energy_drink                                                 = 0.01
 water_drink                                                  = 0.01
+
+;[meds]
 akvatab__1                                                   = 0.02
 caffeine__1                                                  = 0.05
 tetanus                                                      = 0.01
 adrenalin                                                    = 0.02
+
+;[smokes]
 cigarettes__1                                                = 0.01
 cigarettes_lucky__1                                          = 0.01
 cigarettes_russian__1                                        = 0.01
 cigar1__1                                                    = 0.01
 cigar2__1                                                    = 0.01
 cigar3__1                                                    = 0.01
+
+;[food]
 tushonka                                                     = 0.02
+
+;[meds]
 glucose                                                      = 0.02
 glucose_s                                                    = 0.1
+
+;[devices]
 device_torch_dummy                                           = 0.01
 device_flashlight                                            = 0.01
+
+;[camping]
 box_matches__1                                               = 0.05
 box_matches__2                                               = 0.02
 fieldcooker                                                  = 0.01
+
+;[misc]
 batteries_dead                                               = 0.1
+
+;[camping]
 compression_bag                                              = 0.01
+
+;[misc]
 shovel_old                                                   = 0.0
 shovel_mili                                                  = 0.01
 walkie                                                       = 0.03
@@ -2168,6 +2572,8 @@ cutlery                                                      = 0.01
 radio                                                        = 0.01
 radio2                                                       = 0.01
 grease                                                       = 0.05
+
+;[repair_kits]
 gun_oil__1				                                     = 0.05
 cleaning_kit_p__1			                                 = 0.02
 cleaning_kit_s__1			                                 = 0.02
@@ -2179,7 +2585,11 @@ solvent__1				                                     = 0.02
 glue_b__1					                                 = 0.02
 glue_a__1					                                 = 0.02
 glue_e__1					                                 = 0.02
+
+;[devices]
 detector_simple			                                     = 0.05
+
+;[detectors]
 detector_advanced		                                     = 0.02
 
 [ecolog_novice]:ecolog
@@ -2197,6 +2607,10 @@ detector_advanced		                                     = 0.02
 [ecolog_master]:ecolog_expert
 
 [ecolog_legend]:ecolog_master
+
+;==============================================================
+;                         LOOT - ARMY
+;==============================================================
 
 [army]:base
 
@@ -2505,20 +2919,29 @@ armor_repair_fa__1			                                 = 0.05
 
 [army_legend]:army,army_master
 
+;==============================================================
+;                         LOOT - DUTY
+;==============================================================
+
 [dolg]:base
 
+;[ammo]
 ammo_9x18_fmj			                                     = 0.01
 ammo_9x18_pmm			                                     = 0.0
 ammo_12x70_buck			                                     = 0.01
 ammo_12x76_zhekan		                                     = 0.01
 ammo_5.45x39_ap			                                     = 0.01
 ammo_5.45x39_fmj		                                     = 0.01
+
+;[meds]
 drug_sleepingpills__1                                        = 0.01
 salicidic_acid                                               = 0.01
 morphine                                                     = 0.01
 stimpack                                                     = 0.02
 drug_coagulant__1                                            = 0.01
 drug_radioprotector__1                                       = 0.01
+
+;[food]
 breadold                                                     = 0.01
 bread                                                        = 0.01
 conserva                                                     = 0.01
@@ -2527,23 +2950,43 @@ corn                                                         = 0.01
 salmon                                                       = 0.01
 raisins                                                      = 0.01
 chocolate_p                                                  = 0.0065
+
+;[meds]
 caffeine__1                                                  = 0.01
+
+;[smokes]
 cigarettes_russian__1                                        = 0.03
+
+;[drinks]
 vodka__1                                                     = 0.01
+
+;[meds]
 akvatab__1                                                   = 0.01
+
+;[drinks]
 flask__1                                                     = 0.05
 bottle_metal__1                                              = 0.03
+
+;[smokes]
 cigar1__1                                                    = 0.02
 cigar2__1                                                    = 0.02
 cigar3__1                                                    = 0.02
+
+;[camping]
 kerosene__3                                                  = 0.01
 charcoal__1                                                  = 0.01
+
+;[misc]
 batteries_dead                                               = 0.02
+
+;[camping]
 box_matches__1                                               = 0.05
 box_matches__2                                               = 0.02
 fieldcooker                                                  = 0.01
 itm_sleepbag                                                 = 0.01
 compression_bag                                              = 0.03
+
+;[misc]
 shovel_old                                                   = 0.05
 shovel_mili                                                  = 0.01
 beadspread                                                   = 0.05
@@ -2554,7 +2997,11 @@ boots                                                        = 0.01
 headlamp                                                     = 0.03
 mirror                                                       = 0.03
 welding_goggles                                              = 0.02
+
+;[camping]
 cooking__1                                                   = 0.05
+
+;[misc]
 picture_woman                                                = 0.01
 flashlight_broken                                            = 0.02
 underwear                                                    = 0.05
@@ -2570,6 +3017,8 @@ grease                                                       = 0.02
 grease					                                     = 0.02
 steel_wool				                                     = 0.02
 explo_metalcan_powder			                             = 0.01
+
+;[mutant_parts]
 mutant_part_boar_leg						                 = 0.03
 mutant_part_dog_tail						                 = 0.03
 mutant_part_flesh_eye						                 = 0.03
@@ -2585,12 +3034,16 @@ mutant_part_dog_meat					                     = 0.04
 mutant_part_psevdodog_meat				                     = 0.01
 mutant_part_snork_hand					                     = 0.02
 mutant_part_tushkano_meat				                     = 0.03
+
+;[mutant_food]
 meat_tushkano		                                         = 0.02
 meat_dog			                                         = 0.02
 meat_pseudodog		                                         = 0.01
 meat_flesh			                                         = 0.02
 meat_boar			                                         = 0.02
 meat_snork			                                         = 0.03
+
+;[mutant_hides]
 hide_boar						                             = 0.02
 hide_flesh						                             = 0.02
 
@@ -2603,19 +3056,27 @@ wpn_knife3			                                         = 0.01
 wpn_knife2			                                         = 0.03
 
 [dolg_experienced]:dolg
+
+;[melee]
 wpn_knife2			                                         = 0.03
 wpn_knife3			                                         = 0.03
+
+;[ammo]
 ammo_9x18_fmj			                                     = 0.01
 ammo_9x18_pmm			                                     = 0.01
 ammo_12x70_buck			                                     = 0.01
 ammo_12x76_zhekan		                                     = 0.01
 ammo_5.45x39_ap			                                     = 0.01
 ammo_5.45x39_fmj		                                     = 0.01
+
+;[meds]
 drug_sleepingpills__1                                        = 0.01
 salicidic_acid                                               = 0.01
 morphine                                                     = 0.01
 stimpack                                                     = 0.015
 drug_coagulant__1                                            = 0.012
+
+;[food]
 breadold                                                     = 0.01
 bread                                                        = 0.01
 conserva                                                     = 0.01
@@ -2627,28 +3088,52 @@ chocolate_p                                                  = 0.0065
 ration_ru__1                                                 = 0.005
 ration_ukr__1                                                = 0.005
 mint__1                                                      = 0.01
+
+;[meds]
 caffeine__1                                                  = 0.01
+
+;[smokes]
 cigarettes_lucky__1                                          = 0.01
 cigarettes_russian__1                                        = 0.03
+
+;[drinks]
 vodka__1                                                     = 0.01
 vodka2__1                                                    = 0.01
 tea__1                                                       = 0.01
+
+;[meds]
 akvatab__1                                                   = 0.01
+
+;[drinks]
 flask__1                                                     = 0.05
 bottle_metal__1                                              = 0.03
+
+;[smokes]
 cigar1__1                                                    = 0.02
 cigar2__1                                                    = 0.02
 cigar3__1                                                    = 0.02
+
+;[drinks]
 drink_crow                                                   = 0.01
+
+;[meds]
 glucose_s                                                    = 0.01
+
+;[camping]
 kerosene__2                                                  = 0.05
 charcoal__2                                                  = 0.05
+
+;[misc]
 batteries_dead                                               = 0.04
+
+;[camping]
 box_matches__1                                               = 0.05
 box_matches__2                                               = 0.02
 fieldcooker                                                  = 0.01
 itm_sleepbag                                                 = 0.01
 compression_bag                                              = 0.1
+
+;[misc]
 shovel_old                                                   = 0.1
 shovel_mili                                                  = 0.02
 beadspread                                                   = 0.05
@@ -2659,7 +3144,11 @@ boots                                                        = 0.015
 headlamp                                                     = 0.1
 mirror                                                       = 0.03
 welding_goggles                                              = 0.03
+
+;[camping]
 cooking__1                                                   = 0.05
+
+;[misc]
 picture_woman                                                = 0.02
 flashlight_broken                                            = 0.03
 underwear                                                    = 0.1
@@ -2670,15 +3159,23 @@ cutlery                                                      = 0.1
 radio                                                        = 0.03
 radio2                                                       = 0.01
 grease                                                       = 0.04
+
+;[repair_kits]
 gun_oil__1				                                     = 0.01
 sharpening_stones__1		                                 = 0.01
 gun_oil_ru_d__1			                                     = 0.01
 gun_oil_ru__1			                                     = 0.01
+
+;[misc]
 grease					                                     = 0.02
 steel_wool				                                     = 0.03
 explo_metalcan_powder			                             = 0.04
+
+;[explosives]
 mine_new						                                 = 0.01
 ied_rpg_new					                                     = 0.01
+
+;[mutant_parts]
 mutant_part_krovosos_jaw			                         = 0.01
 mutant_part_boar_leg						                 = 0.03
 mutant_part_dog_tail						                 = 0.03
@@ -2696,6 +3193,8 @@ mutant_part_dog_meat					                     = 0.04
 mutant_part_psevdodog_meat				                     = 0.01
 mutant_part_snork_hand					                     = 0.02
 mutant_part_tushkano_meat				                     = 0.03
+
+;[mutant_food]
 meat_tushkano		                                         = 0.03
 meat_dog			                                         = 0.03
 meat_pseudodog		                                         = 0.02
@@ -2703,6 +3202,8 @@ meat_flesh			                                         = 0.02
 meat_boar			                                         = 0.02
 meat_bloodsucker	                                         = 0.01
 meat_snork			                                         = 0.02
+
+;[mutant_hides]
 hide_psy_dog					                             = 0.01
 hide_pseudodog					                             = 0.01
 hide_boar						                             = 0.02
@@ -2862,9 +3363,17 @@ wpn_knife5			                                         = 0.05
 
 [dolg_legend]:dolg,dolg_master
 
+;==============================================================
+;                        LOOT - FREEDOM
+;==============================================================
+
 [freedom]:base
+
+;[melee]
 wpn_knife			                                         = 0.05
 wpn_knife2			                                         = 0.01
+
+;[ammo]
 ammo_9x18_fmj			                                     = 0.01
 ammo_9x18_pmm			                                     = 0.01
 ammo_9x19_pbp			                                     = 0.01
@@ -2880,6 +3389,8 @@ ammo_5.56x45_ap			                                     = 0.01
 ammo_7.62x54_7h14		                                     = 0.01
 ammo_7.62x54_7h1		                                     = 0.01
 ammo_7.62x54_ap			                                     = 0.01
+
+;[meds]
 drug_sleepingpills__1                                        = 0.02
 salicidic_acid                                               = 0.01
 morphine                                                     = 0.01
@@ -2887,6 +3398,8 @@ stimpack                                                     = 0.01
 drug_coagulant__1                                            = 0.015
 drug_psy_blockade__1                                         = 0.01
 drug_radioprotector__1                                       = 0.01
+
+;[food]
 breadold                                                     = 0.01
 kolbasa                                                      = 0.006
 conserva                                                     = 0.01
@@ -2895,36 +3408,60 @@ raisins                                                      = 0.01
 chocolate_p                                                  = 0.0065
 mre__1                                                       = 0.005
 mint__1                                                      = 0.03
+
+;[meds]
 caffeine__1                                                  = 0.02
+
+;[smokes]
 hand_rolling_tobacco__1                                      = 0.01
 cigar                                                        = 0.01
 cigarettes_lucky__1                                          = 0.03
 cigarettes_russian__1                                        = 0.01
+
+;[drinks]
 beer                                                         = 0.01
 vodka__1                                                     = 0.01
 vodka2__1                                                    = 0.01
 energy_drink                                                 = 0.01
 water_drink                                                  = 0.01
+
+;[smokes]
 cigarettes__1                                                = 0.035
 joint                                                        = 0.05
+
+;[drinks]
 flask__1                                                     = 0.05
 bottle_metal__1                                              = 0.05
+
+;[meds]
 cocaine                                                      = 0.01
 adrenalin                                                    = 0.01
+
+;[smokes]
 tobacco__1                                                   = 0.01
 marijuana                                                    = 0.033
 cigar1__1                                                    = 0.02
 cigar2__1                                                    = 0.02
 cigar3__1                                                    = 0.02
+
+;[meds]
 salicidic_acid                                               = 0.01
 morphine                                                     = 0.01
+
+;[camping]
 kerosene__3                                                  = 0.02
 charcoal__1                                                  = 0.04
+
+;[misc]
 batteries_dead                                               = 0.05
+
+;[camping]
 box_matches__1                                           	 = 0.05
 box_matches__2                                               = 0.02
 itm_sleepbag                                                 = 0.01
 compression_bag                                              = 0.05
+
+;[misc]
 shovel_old                                                   = 0.05
 shovel_mili                                                  = 0.01
 beadspread                                                   = 0.03
@@ -2935,7 +3472,11 @@ boots                                                        = 0.02
 headlamp                                                     = 0.03
 mirror                                                       = 0.03
 welding_goggles                                              = 0.03
+
+;[camping]
 cooking__1                                                   = 0.05
+
+;[misc]
 picture_woman                                                = 0.03
 flashlight_broken                                            = 0.03
 underwear                                                    = 0.03
@@ -2949,7 +3490,11 @@ radio                                                        = 0.03
 radio2                                                       = 0.03
 grease					                                     = 0.03
 steel_wool				                                     = 0.025
+
+;[repair_kits]
 armor_repair_fa__1			                                 = 0.01
+
+;[mutant_parts]
 mutant_part_boar_leg						                 = 0.01
 mutant_part_dog_tail						                 = 0.01
 mutant_part_flesh_eye						                 = 0.01
@@ -2964,6 +3509,8 @@ mutant_part_dog_meat					                     = 0.03
 mutant_part_psevdodog_meat				                     = 0.01
 mutant_part_snork_hand					                     = 0.01
 mutant_part_tushkano_meat				                     = 0.02
+
+;[mutant_food]
 meat_tushkano		                                         = 0.02
 meat_dog			                                         = 0.02
 meat_pseudodog		                                         = 0.01
@@ -2976,8 +3523,12 @@ meat_snork			                                         = 0.01
 [freedom_trainee]:freedom
 
 [freedom_experienced]:freedom
+
+;[melee]
 wpn_knife3				                                     = 0.01
 wpn_knife2				                                     = 0.01
+
+;[ammo]
 ammo_9x18_fmj			                                     = 0.01
 ammo_9x18_pmm			                                     = 0.01
 ammo_9x19_pbp			                                     = 0.01
@@ -2993,12 +3544,16 @@ ammo_5.56x45_ap			                                     = 0.01
 ammo_7.62x54_7h14		                                     = 0.01
 ammo_7.62x54_7h1		                                     = 0.01
 ammo_7.62x54_ap			                                     = 0.01
+
+;[meds]
 drug_sleepingpills__1                                        = 0.025
 salicidic_acid                                               = 0.02
 morphine                                                     = 0.02
 stimpack                                                     = 0.01
 drug_coagulant__1                                            = 0.02
 drug_psy_blockade__1                                         = 0.02
+
+;[food]
 breadold                                                     = 0.01
 bread                                                        = 0.01
 kolbasa                                                      = 0.006
@@ -3009,36 +3564,60 @@ chocolate_p                                                  = 0.0065
 mre__1                                                       = 0.005
 ration_ru__1                                                 = 0.005
 mint__1                                                      = 0.03
+
+;[meds]
 caffeine__1                                                  = 0.025
+
+;[smokes]
 hand_rolling_tobacco__1                                      = 0.025
 cigar                                                        = 0.015
 cigarettes_lucky__1                                          = 0.025
 cigarettes_russian__1                                        = 0.01
+
+;[drinks]
 beer                                                         = 0.02
 vodka__1                                                     = 0.02
 vodka2__1                                                    = 0.01
 energy_drink                                                 = 0.02
 water_drink                                                  = 0.01
+
+;[smokes]
 cigarettes__1                                                = 0.05
 joint                                                        = 0.1
+
+;[drinks]
 flask__1                                                     = 0.05
 bottle_metal__1                                              = 0.07
+
+;[meds]
 cocaine                                                      = 0.02
 adrenalin                                                    = 0.02
+
+;[smokes]
 tobacco__1                                                   = 0.02
 marijuana                                                    = 0.05
 cigar1__1                                                    = 0.025
 cigar2__1                                                    = 0.025
 cigar3__1                                                    = 0.025
+
+;[meds]
 salicidic_acid                                               = 0.02
 morphine                                                     = 0.02
+
+;[camping]
 kerosene__2                                                  = 0.020
 charcoal__2                                                  = 0.02
+
+;[misc]
 batteries_dead                                               = 0.05
+
+;[camping]
 box_matches__1                                               = 0.05
 box_matches__2                                               = 0.02
 itm_sleepbag                                                 = 0.01
 compression_bag                                              = 0.05
+
+;[misc]
 shovel_old                                                   = 0.05
 shovel_mili                                                  = 0.01
 beadspread                                                   = 0.07
@@ -3049,7 +3628,11 @@ boots                                                        = 0.02
 headlamp                                                     = 0.03
 mirror                                                       = 0.03
 welding_goggles                                              = 0.03
+
+;[camping]
 cooking__1                                                   = 0.07
+
+;[misc]
 picture_woman                                                = 0.05
 flashlight_broken                                            = 0.04
 underwear                                                    = 0.07
@@ -3061,6 +3644,8 @@ synthrope                                                    = 0.05
 cutlery                                                      = 0.1
 radio                                                        = 0.05
 radio2                                                       = 0.05
+
+;[repair_kits]
 gun_oil__1				                                     = 0.01
 cleaning_kit_p__1			                                 = 0.01
 cleaning_kit_s__1			                                 = 0.01
@@ -3070,16 +3655,28 @@ sharpening_stones__1		                                 = 0.01
 gun_oil_ru_d__1			                                     = 0.01
 gun_oil_ru__1			                                     = 0.01
 solvent__1				                                     = 0.01
+
+;[misc]
 grease					                                     = 0.05
 steel_wool				                                     = 0.02
+
+;[repair_kits]
 glue_b__1					                                 = 0.01
 glue_a__1					                                 = 0.01
 glue_e__1					                                 = 0.01
 sewing_kit_b__1			                                     = 0.01
 armor_repair_fa__1			                                 = 0.03
+
+;[misc]
 explo_metalcan_powder			                             = 0.03
+
+;[devices]
 detector_simple			                                     = 0.02
+
+;[detectors]
 detector_advanced		                                     = 0.01
+
+;[mutant_parts]
 mutant_part_boar_leg						                 = 0.01
 mutant_part_dog_tail						                 = 0.01
 mutant_part_flesh_eye						                 = 0.01
@@ -3095,6 +3692,8 @@ mutant_part_dog_meat					                     = 0.02
 mutant_part_psevdodog_meat				                     = 0.01
 mutant_part_snork_hand					                     = 0.01
 mutant_part_tushkano_meat				                     = 0.02
+
+;[mutant_food]
 meat_tushkano		                                         = 0.02
 meat_dog			                                         = 0.02
 meat_pseudodog		                                         = 0.01
@@ -3105,13 +3704,19 @@ meat_snork			                                         = 0.02
 [freedom_professional]:freedom,freedom_experienced
 
 [freedom_veteran]:freedom,base_experienced
+
+;[melee]
 wpn_knife3			                                         = 0.01
 wpn_knife5			                                         = 0.01
+
+;[artefacts]
 af_pin			                                     = 0.003
 af_medusa					                         = 0.003
 af_cristall_flower			                         = 0.003
 af_cristall				                         = 0.003
 af_blood					                         = 0.003
+
+;[ammo]
 ammo_9x18_fmj			                                     = 0.01
 ammo_9x18_pmm			                                     = 0.01
 ammo_9x19_pbp			                                     = 0.01
@@ -3127,6 +3732,8 @@ ammo_5.56x45_ap			                                     = 0.01
 ammo_7.62x54_7h14		                                     = 0.01
 ammo_7.62x54_7h1		                                     = 0.01
 ammo_7.62x54_ap			                                     = 0.01
+
+;[meds]
 drug_sleepingpills__1                                        = 0.025
 salicidic_acid                                               = 0.025
 morphine                                                     = 0.025
@@ -3137,7 +3744,11 @@ drug_coagulant__1                                            = 0.02
 drug_psy_blockade__1                                         = 0.02
 drug_antidot__1                                              = 0.01
 drug_radioprotector__1                                       = 0.01
+
+;[drinks]
 drink_crow	                                                 = 0.01
+
+;[food]
 breadold                                                     = 0.01
 bread                                                        = 0.01
 kolbasa                                                      = 0.006
@@ -3148,41 +3759,69 @@ chocolate_p                                                  = 0.0065
 mre__1                                                       = 0.005
 ration_ru__1                                                 = 0.005
 mint__1                                                      = 0.03
+
+;[meds]
 caffeine__1                                                  = 0.025
+
+;[smokes]
 hand_rolling_tobacco__1                                      = 0.025
 cigar                                                        = 0.015
 cigarettes_lucky__1                                          = 0.025
 cigarettes_russian__1                                        = 0.01
+
+;[drinks]
 beer                                                         = 0.01
 vodka__1                                                     = 0.02
 vodka2__1                                                    = 0.01
 energy_drink                                                 = 0.02
 water_drink                                                  = 0.01
+
+;[smokes]
 cigarettes__1                                                = 0.05
 joint                                                        = 0.15
+
+;[drinks]
 tea__1                                                       = 0.01
 flask__1                                                     = 0.08
 bottle_metal__1                                              = 0.04
 vodka_quality__1                                             = 0.01
+
+;[meds]
 cocaine                                                      = 0.03
 tetanus                                                      = 0.01
 adrenalin                                                    = 0.02
+
+;[smokes]
 tobacco__1                                                   = 0.02
 marijuana                                                    = 0.05
 cigar1__1                                                    = 0.025
 cigar2__1                                                    = 0.025
 cigar3__1                                                    = 0.025
+
+;[meds]
 salicidic_acid                                               = 0.025
 morphine                                                     = 0.02
 glucose_s                                                    = 0.01
+
+;[camping]
 kerosene__1                                                  = 0.01
 charcoal__2                                                  = 0.01
+
+;[misc]
 batteries_dead                                               = 0.05
+
+;[camping]
 box_matches__1                                               = 0.05
 box_matches__2                                               = 0.02
+
+;[backpacks]
 itm_backpack                                                 = 0.01
+
+;[camping]
 itm_sleepbag                                                 = 0.01
 compression_bag                                              = 0.07
+
+;[misc]
 shovel_old                                                   = 0.025
 shovel_mili                                                  = 0.075
 beadspread                                                   = 0.1
@@ -3193,7 +3832,11 @@ boots                                                        = 0.04
 headlamp                                                     = 0.04
 mirror                                                       = 0.03
 welding_goggles                                              = 0.03
+
+;[camping]
 cooking__1                                                   = 0.1
+
+;[misc]
 picture_woman                                                = 0.05
 flashlight_broken                                            = 0.07
 underwear                                                    = 0.1
@@ -3205,6 +3848,8 @@ synthrope                                                    = 0.07
 cutlery                                                      = 0.12
 radio                                                        = 0.05
 radio2                                                       = 0.05
+
+;[repair_kits]
 gun_oil__1				                                     = 0.01
 cleaning_kit_p__1			                                 = 0.01
 cleaning_kit_s__1			                                 = 0.01
@@ -3214,19 +3859,33 @@ sharpening_stones__1		                                 = 0.01
 gun_oil_ru_d__1			                                     = 0.01
 gun_oil_ru__1			                                     = 0.01
 solvent__1				                                     = 0.01
+
+;[misc]
 grease					                                     = 0.05
 steel_wool				                                     = 0.02
+
+;[repair_kits]
 glue_b__1					                                 = 0.02
 glue_a__1					                                 = 0.02
 glue_e__1					                                 = 0.01
 sewing_kit_b__1			                                     = 0.04
 armor_repair_fa__1			                                 = 0.065
+
+;[misc]
 explo_metalcan_powder			                             = 0.03
+
+;[explosives]
 mine_new						                                 = 0.01
 ied_rpg_new					                                     = 0.01
 ied_new					                                         = 0.01
+
+;[devices]
 detector_simple			                                     = 0.03
+
+;[detectors]
 detector_advanced		                                     = 0.01
+
+;[mutant_parts]
 mutant_part_boar_leg						                 = 0.01
 mutant_part_dog_tail						                 = 0.01
 mutant_part_flesh_eye						                 = 0.01
@@ -3242,6 +3901,8 @@ mutant_part_dog_meat					                     = 0.02
 mutant_part_psevdodog_meat				                     = 0.01
 mutant_part_snork_hand					                     = 0.01
 mutant_part_tushkano_meat				                     = 0.02
+
+;[mutant_food]
 meat_tushkano		                                         = 0.02
 meat_dog			                                         = 0.02
 meat_pseudodog		                                         = 0.02
@@ -3424,6 +4085,10 @@ meat_snork			                                         = 0.02
 
 [freedom_legend]:freedom,freedom_master
 
+;==============================================================
+;                        LOOT - ZOMBIED
+;==============================================================
+
 [zombied]
 drug_sleepingpills__1                                        = 0.01
 bandage                                                      = 0.03
@@ -3501,8 +4166,16 @@ wpn_knife3			                                         = 0.0
 
 [zombied_legend]:zombied
 
+;==============================================================
+;                       LOOT - MONOLITH
+;==============================================================
+
 [monolith]:base,clean_body
+
+;[melee]
 wpn_knife5			                                         = 0.01
+
+;[meds]
 bandage                                                      = 0.1
 medkit__1                                                    = 0.05
 medkit_army__1                                               = 0.01
@@ -3510,18 +4183,32 @@ stimpack                                                     = 0.03
 stimpack_army                                                = 0.01
 drug_coagulant__1                                            = 0.05
 drug_radioprotector__1                                       = 0.01
+
+;[food]
 breadold                                                     = 0.02
 chocolate_p                                                  = 0.0065
 mre__1                                                       = 0.005
+
+;[meds]
 caffeine__1                                                  = 0.03
+
+;[drinks]
 flask__1                                                     = 0.06
+
+;[camping]
 kerosene__3                                                  = 0.03
 charcoal__1                                                  = 0.03
+
+;[misc]
 batteries_dead                                               = 0.07
+
+;[camping]
 box_matches__1                                               = 0.05
 box_matches__2                                               = 0.02
 itm_sleepbag                                                 = 0.0
 compression_bag                                              = 0.05
+
+;[misc]
 shovel_old                                                   = 0.01
 shovel_mili                                                  = 0.05
 beadspread                                                   = 0.05
@@ -3529,13 +4216,19 @@ walkie                                                       = 0.05
 journal                                                      = 0.01
 boots                                                        = 0.01
 headlamp                                                     = 0.01
+
+;[camping]
 cooking__1                                                   = 0.1
+
+;[misc]
 flashlight_broken                                            = 0.05
 tarpaulin                                                    = 0.03
 rope                                                         = 0.03
 synthrope                                                    = 0.03
 cutlery                                                      = 0.15
 grease                                                       = 0.05
+
+;[repair_kits]
 gun_oil__1				                                     = 0.04
 cleaning_kit_p__1			                                 = 0.02
 cleaning_kit_s__1			                                 = 0.02
@@ -3545,23 +4238,35 @@ sharpening_stones__1		                                 = 0.01
 gun_oil_ru_d__1			                                     = 0.03
 gun_oil_ru__1			                                     = 0.03
 solvent__1				                                     = 0.02
+
+;[misc]
 grease					                                     = 0.03
 steel_wool				                                     = 0.040
+
+;[repair_kits]
 glue_b__1					                                 = 0.02
 glue_a__1					                                 = 0.02
 glue_e__1					                                 = 0.02
 sewing_kit_b__1			                                     = 0.02
 armor_repair_fa__1			                                 = 0.04
+
+;[explosives]
 mine_new						                             = 0.01
 ied_rpg_new					                                 = 0.01
 ied_new					                                     = 0.01
+
+;[devices]
 detector_simple			                                     = 0.02
+
+;[mutant_parts]
 mutant_part_flesh_meat					                     = 0.05
 mutant_part_boar_chop					                     = 0.028
 mutant_part_dog_meat					                     = 0.04
 mutant_part_psevdodog_meat				                     = 0.01
 mutant_part_snork_hand					                     = 0.04
 mutant_part_tushkano_meat				                     = 0.02
+
+;[mutant_food]
 meat_tushkano		                                         = 0.02
 meat_dog			                                         = 0.03
 meat_pseudodog		                                         = 0.010
@@ -3575,8 +4280,14 @@ meat_snork			                                         = 0.01
 [monolith_trainee]:monolith,clean_body
 
 [monolith_experienced]:monolith,clean_body
+
+;[melee]
 wpn_knife5			                                         = 0.02
+
+;[belt]
 af_camelbak			                                         = 0.02
+
+;[meds]
 bandage                                                      = 0.1
 medkit__1                                                    = 0.04
 medkit_army__1                                               = 0.02
@@ -3584,6 +4295,8 @@ stimpack                                                     = 0.045
 stimpack_army                                                = 0.02
 stimpack_scientic                                            = 0.01
 drug_coagulant__1                                            = 0.03
+
+;[food]
 breadold                                                     = 0.03
 bread                                                        = 0.03
 kolbasa                                                      = 0.05
@@ -3593,17 +4306,35 @@ chocolate_p                                                  = 0.004
 mre__1                                                       = 0.003
 ration_ru__1                                                 = 0.004
 ration_ukr__1                                                = 0.004
+
+;[meds]
 caffeine__1                                                  = 0.035
+
+;[drinks]
 flask__1                                                     = 0.1
+
+;[meds]
 salicidic_acid                                               = 0.01
 morphine                                                     = 0.01
+
+;[food]
 tushonka                                                     = 0.006
+
+;[misc]
 batteries_dead                                               = 0.02
+
+;[camping]
 box_matches__1                                               = 0.05
 box_matches__2                                               = 0.02
+
+;[backpacks]
 itm_backpack                                                 = 0.01
+
+;[camping]
 itm_sleepbag                                                 = 0.01
 compression_bag                                              = 0.07
+
+;[misc]
 shovel_old                                                   = 0.01
 shovel_mili                                                  = 0.07
 beadspread                                                   = 0.05
@@ -3611,13 +4342,19 @@ walkie                                                       = 0.075
 journal                                                      = 0.01
 boots                                                        = 0.01
 headlamp                                                     = 0.01
+
+;[camping]
 cooking__1                                                   = 0.15
+
+;[misc]
 flashlight_broken                                            = 0.05
 tarpaulin                                                    = 0.05
 rope                                                         = 0.05
 synthrope                                                    = 0.05
 cutlery                                                      = 0.10
 grease                                                       = 0.04
+
+;[repair_kits]
 gun_oil__1				                                     = 0.04
 cleaning_kit_p__1			                                 = 0.03
 cleaning_kit_s__1			                                 = 0.03
@@ -3627,22 +4364,34 @@ sharpening_stones__1		                                 = 0.03
 gun_oil_ru_d__1			                                     = 0.03
 gun_oil_ru__1			                                     = 0.03
 solvent__1				                                     = 0.03
+
+;[misc]
 steel_wool				                                     = 0.06
+
+;[repair_kits]
 glue_b__1					                                 = 0.020
 glue_a__1					                                 = 0.020
 glue_e__1					                                 = 0.020
 sewing_kit_b__1			                                     = 0.02
 armor_repair_fa__1			                                 = 0.040
+
+;[explosives]
 mine_new						                             = 0.02
 ied_rpg_new					                                 = 0.01
 ied_new					                                     = 0.02
+
+;[devices]
 detector_simple			                                     = 0.01
+
+;[mutant_parts]
 mutant_part_flesh_meat					                     = 0.01
 mutant_part_boar_chop					                     = 0.01
 mutant_part_dog_meat					                     = 0.03
 mutant_part_psevdodog_meat				                     = 0.01
 mutant_part_snork_hand					                     = 0.01
 mutant_part_tushkano_meat				                     = 0.03
+
+;[mutant_food]
 meat_tushkano		                                         = 0.03
 meat_dog			                                         = 0.02
 meat_pseudodog		                                         = 0.02
@@ -3654,8 +4403,14 @@ meat_snork			                                         = 0.02
 [monolith_professional]:monolith,monolith_experienced,clean_body
 
 [monolith_veteran]:monolith,base_experienced,clean_body
+
+;[melee]
 wpn_knife5			                                         = 0.025
+
+;[belt]
 af_camelbak			                                         = 0.02
+
+;[meds]
 salicidic_acid                                               = 0.02
 morphine                                                     = 0.04
 bandage                                                      = 0.1
@@ -3667,6 +4422,8 @@ stimpack_army                                                = 0.075
 stimpack_scientic                                            = 0.035
 drug_coagulant__1                                            = 0.075
 drug_radioprotector__1                                       = 0.02
+
+;[food]
 breadold                                                     = 0.01
 kolbasa                                                      = 0.02
 conserva                                                     = 0.01
@@ -3675,17 +4432,33 @@ chocolate_p                                                  = 0.0065
 mre__1                                                       = 0.005
 ration_ru__1                                                 = 0.005
 ration_ukr__1                                                = 0.005
+
+;[meds]
 caffeine__1                                                  = 0.03
+
+;[drinks]
 flask__1                                                     = 0.15
+
+;[camping]
 kerosene__2                                                  = 0.03
 charcoal__1                                                  = 0.01
+
+;[misc]
 batteries_dead                                               = 0.075
+
+;[camping]
 box_matches__1                                               = 0.05
 box_matches__2                                               = 0.02
+
+;[backpacks]
 itm_backpack                                                 = 0.01
+
+;[camping]
 itm_actor_backpack                                           = 0.01
 itm_sleepbag                                                 = 0.02
 compression_bag                                              = 0.08
+
+;[misc]
 shovel_old                                                   = 0.01
 shovel_mili                                                  = 0.08
 beadspread                                                   = 0.15
@@ -3693,13 +4466,19 @@ walkie                                                       = 0.15
 journal                                                      = 0.01
 boots                                                        = 0.03
 headlamp                                                     = 0.01
+
+;[camping]
 cooking__1                                                   = 0.15
+
+;[misc]
 flashlight_broken                                            = 0.05
 tarpaulin                                                    = 0.05
 rope                                                         = 0.075
 synthrope                                                    = 0.075
 cutlery                                                      = 0.15
 grease                                                       = 0.05
+
+;[repair_kits]
 gun_oil__1				                                     = 0.065
 cleaning_kit_p__1			                                 = 0.04
 cleaning_kit_s__1			                                 = 0.04
@@ -3709,18 +4488,30 @@ sharpening_stones__1		                                 = 0.06
 gun_oil_ru_d__1			                                     = 0.03
 gun_oil_ru__1			                                     = 0.03
 solvent__1				                                     = 0.03
+
+;[misc]
 grease					                                     = 0.040
 steel_wool				                                     = 0.05
+
+;[repair_kits]
 glue_b__1					                                 = 0.03
 glue_a__1					                                 = 0.03
 glue_e__1					                                 = 0.03
 sewing_kit_b__1			                                     = 0.035
 armor_repair_fa__1			                                 = 0.065
+
+;[misc]
 explo_metalcan_powder			                             = 0.08
+
+;[explosives]
 mine_new						                             = 0.02
 ied_rpg_new					                                 = 0.01
 ied_new					                                     = 0.02
+
+;[devices]
 detector_simple			                                     = 0.04
+
+;[mutant_parts]
 mutant_part_flesh_meat					                     = 0.03
 mutant_part_boar_chop					                     = 0.02
 mutant_part_dog_meat					                     = 0.05
@@ -3728,6 +4519,8 @@ mutant_part_psevdodog_meat				                     = 0.01
 mutant_part_krovosos_meat				                     = 0.01
 mutant_part_snork_hand					                     = 0.04
 mutant_part_tushkano_meat				                     = 0.04
+
+;[mutant_food]
 meat_tushkano		                                         = 0.03
 meat_dog			                                         = 0.03
 meat_pseudodog		                                         = 0.015
@@ -3739,8 +4532,14 @@ meat_snork			                                         = 0.03
 [monolith_expert]:monolith,monolith_veteran,clean_body
 
 [monolith_master]:monolith,base_experienced,clean_body
+
+;[melee]
 wpn_knife4			                                         = 0.03
+
+;[belt]
 af_camelbak			                                         = 0.02
+
+;[meds]
 salicidic_acid                                               = 0.02
 morphine                                                     = 0.04
 bandage                                                      = 0.3
@@ -3751,6 +4550,8 @@ stimpack                                                     = 0.07
 stimpack_army                                                = 0.07
 stimpack_scientic                                            = 0.03
 drug_coagulant__1                                            = 0.1
+
+;[food]
 breadold                                                     = 0.01
 kolbasa                                                      = 0.006
 conserva                                                     = 0.07
@@ -3759,18 +4560,36 @@ chocolate_p                                                  = 0.0045
 mre__1                                                       = 0.004
 ration_ru__1                                                 = 0.004
 ration_ukr__1                                                = 0.004
+
+;[meds]
 caffeine__1                                                  = 0.04
+
+;[drinks]
 flask__1                                                     = 0.15
+
+;[meds]
 glucose                                                      = 0.06
 glucose_s                                                    = 0.06
+
+;[camping]
 kerosene__2                                                  = 0.03
 charcoal__1                                                  = 0.01
+
+;[misc]
 batteries_dead                                               = 0.075
+
+;[camping]
 box_matches__1                                               = 0.05
 box_matches__2                                               = 0.02
+
+;[backpacks]
 itm_backpack                                                 = 0.01
+
+;[camping]
 itm_sleepbag                                                 = 0.01
 compression_bag                                              = 0.04
+
+;[misc]
 shovel_old                                                   = 0.01
 shovel_mili                                                  = 0.065
 beadspread                                                   = 0.1
@@ -3778,13 +4597,19 @@ walkie                                                       = 0.035
 journal                                                      = 0.015
 boots                                                        = 0.01
 headlamp                                                     = 0.01
+
+;[camping]
 cooking__1                                                   = 0.15
+
+;[misc]
 flashlight_broken                                            = 0.05
 tarpaulin                                                    = 0.05
 rope                                                         = 0.065
 synthrope                                                    = 0.065
 cutlery                                                      = 0.10
 grease                                                       = 0.04
+
+;[repair_kits]
 gun_oil__1				                                     = 0.04
 cleaning_kit_p__1			                                 = 0.04
 cleaning_kit_s__1			                                 = 0.04
@@ -3794,17 +4619,27 @@ sharpening_stones__1		                                 = 0.04
 gun_oil_ru_d__1			                                     = 0.04
 gun_oil_ru__1			                                     = 0.04
 solvent__1				                                     = 0.04
+
+;[misc]
 grease					                                     = 0.04
 steel_wool				                                     = 0.065
+
+;[repair_kits]
 glue_b__1					                                 = 0.04
 glue_a__1					                                 = 0.04
 glue_e__1					                                 = 0.04
 sewing_kit_b__1			                                     = 0.04
 armor_repair_fa__1			                                 = 0.04
+
+;[explosives]
 mine_new						                                 = 0.02
 ied_rpg_new					                                     = 0.01
 ied_new					                                         = 0.02
+
+;[devices]
 detector_simple			                                     = 0.04
+
+;[mutant_parts]
 mutant_part_flesh_meat					                     = 0.03
 mutant_part_boar_chop					                     = 0.02
 mutant_part_dog_meat					                     = 0.05
@@ -3812,6 +4647,8 @@ mutant_part_psevdodog_meat				                     = 0.01
 mutant_part_krovosos_meat				                     = 0.01
 mutant_part_snork_hand					                     = 0.04
 mutant_part_tushkano_meat				                     = 0.05
+
+;[mutant_food]
 meat_tushkano		                                         = 0.03
 meat_dog			                                         = 0.03
 meat_pseudodog		                                         = 0.015
@@ -3821,6 +4658,10 @@ meat_bloodsucker	                                         = 0.01
 meat_snork			                                         = 0.03
 
 [monolith_legend]:monolith_master,clean_body
+
+;==============================================================
+;                          LOOT - SIN
+;==============================================================
 
 [greh]:monolith
 
@@ -3840,6 +4681,10 @@ meat_snork			                                         = 0.03
 
 [greh_legend]:monolith_legend
 
+;==============================================================
+;                          LOOT - ISG
+;==============================================================
+
 [isg]:army
 
 [isg_novice]:army_novice
@@ -3857,6 +4702,10 @@ meat_snork			                                         = 0.03
 [isg_master]:army_master
 
 [isg_legend]:army_legend
+
+;==============================================================
+;                       LOOT - RENEGADES
+;==============================================================
 
 [renegade]:bandit
 
@@ -3876,6 +4725,14 @@ meat_snork			                                         = 0.03
 
 [renegade_legend]:bandit_legend
 
+;==============================================================
+;                          LOOT - SIN
+;==============================================================
+
 [greh_npc]:monolith
+
+;==============================================================
+;                         LOOT - ARMY
+;==============================================================
 
 [army_npc]:army

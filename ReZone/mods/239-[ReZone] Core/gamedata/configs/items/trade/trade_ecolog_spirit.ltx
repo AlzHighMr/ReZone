@@ -1,6 +1,12 @@
+;==============================================================
+;                       SPIRIT (YANTAR)
+;==============================================================
+
 #include "presets\trade_discounts.ltx"
 #include "presets\trade_presets.ltx"
 #include "presets\trade_presets_barman.ltx"
+
+;------------------------- NASTAVENI --------------------------
 
 [trader]
 buy_condition = trade_generic_buy
@@ -12,7 +18,11 @@ sell_item_exponent = 0.75
 
 discounts = discount_sprit
 
+;----------------------- VYKUP OD HRACE -----------------------
+
 [trade_generic_buy]:barman
+
+;[mutant_parts]
 mutant_part_flesh_meat                      = 1.8, 0.50
 mutant_part_boar_chop                       = 1.8, 0.50
 mutant_part_dog_meat                        = 1.8, 0.50
@@ -49,6 +59,8 @@ mutant_part_cat_claw                        = 0.4, 0.4
 mutant_part_lurker_tail                     = 0.4, 0.4
 mutant_part_lurker_eye                      = 0.4, 0.4
 mutant_part_psysucker_hand                  = 0.5, 0.5
+
+;[mutant_hides]
 hide_chimera                                = 0.5, 0.5
 hide_pseudogiant                            = 0.5, 0.5
 hide_psy_dog                                = 0.4, 0.4
@@ -61,6 +73,7 @@ hide_flesh                                  = 0.4, 0.4
 hide_lurker                                 = 0.4, 0.4
 hide_psysucker                              = 0.5, 0.5
 
+;[artefacts]
 af_ameba_mica                               = 0.3, 0.3
 af_ameba_slime                              = 0.3, 0.3
 af_ameba_slug                               = 0.3, 0.3
@@ -106,9 +119,12 @@ af_lobster_eyes                             = 0.3, 0.3
 af_pin                                      = 0.3, 0.3
 af_ring                                     = 0.3, 0.3
 af_sponge                                   = 0.3, 0.3
+
+;[drinks]
 vodka
 vodka2
 
+;[food]
 bread					= 1, 0.50
 breadold				= 1, 0.50
 kolbasa					= 1, 0.50
@@ -129,6 +145,10 @@ ration_ru				= 1, 0.50
 ration_ukr				= 1, 0.50
 tushonka				= 1, 0.50
 
+;------------------------ PRODEJ HRACI ------------------------
+
 [trade_generic_sell]:barman
+
+;--------------------------- ZBOZI ----------------------------
 
 [supplies_1]:common_stock,rz_barman_t1

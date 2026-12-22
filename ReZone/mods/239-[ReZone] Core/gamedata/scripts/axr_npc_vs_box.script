@@ -8,6 +8,9 @@ local is_box = {
 }
 selected = {}
 
+local any_box = false
+for _, on in pairs(is_box) do any_box = any_box or on end
+
 class "evaluator_npc_vs_box" (property_evaluator)
 function evaluator_npc_vs_box:__init(npc,name,storage) super (nil, name)
 	self.st = storage
@@ -125,7 +128,7 @@ function add_to_binder(npc,ini,scheme,section,storage,temp)
 	local manager = npc:motivation_action_manager()
 	if not manager then return end
 
-	if (not npc:alive()) or (character_community(npc) == "zombied" or npc:section() == "actor_visual_stalker") then
+	if (not any_box) or (not npc:alive()) or (character_community(npc) == "zombied" or npc:section() == "actor_visual_stalker") then
 		manager:add_evaluator(evaid,property_evaluator_const(false))
 		temp.needs_configured = false
 		return

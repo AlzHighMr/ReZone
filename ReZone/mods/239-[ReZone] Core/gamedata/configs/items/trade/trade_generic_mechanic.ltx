@@ -1,7 +1,13 @@
+;==============================================================
+;                       OBECNY MECHANIK
+;==============================================================
+
 #include "presets\trade_discounts.ltx"
 #include "presets\trade_presets.ltx"
 #include "presets\trade_presets_mechanic.ltx"
 #include "presets\trade_presets_hideout_furniture.ltx"
+
+;------------------------- NASTAVENI --------------------------
 
 [trader]
 buy_condition = trade_generic_buy
@@ -13,13 +19,19 @@ sell_item_exponent = 0.75
 
 discounts = discount_mechanic
 
+;----------------------- VYKUP OD HRACE -----------------------
+
 [trade_generic_buy]:mechanic, toolkits_h
 itm_pda_common
 itm_pda_rare
 itm_pda_uncommon
 pri_a25_explosive_charge_item
 
+;------------------------ PRODEJ HRACI ------------------------
+
 [trade_generic_sell]:mechanic, toolkits_h
+
+;--------------------------- ZBOZI ----------------------------
 
 [supplies_1]:common_stock,rz_mechanic_t1,hideout_furniture
 

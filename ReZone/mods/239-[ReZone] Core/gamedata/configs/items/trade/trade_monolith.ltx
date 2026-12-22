@@ -1,3 +1,7 @@
+;==============================================================
+;                 MONOLITH (PRIPYAT, JUPITER)
+;==============================================================
+
 #include "presets\trade_discounts.ltx"
 #include "presets\trade_presets.ltx"
 #include "presets\trade_presets_attachments.ltx"
@@ -13,6 +17,8 @@
 #include "presets\trade_presets_wp_t5.ltx"
 #include "presets\trade_presets_outfits.ltx"
 
+;------------------------- NASTAVENI --------------------------
+
 [trader]
 buy_condition =  trade_generic_buy
 sell_condition = trade_generic_sell
@@ -23,9 +29,15 @@ sell_item_exponent = 0.75
 
 discounts = discount_mechanic
 
+;----------------------- VYKUP OD HRACE -----------------------
+
 [trade_generic_buy]:merchant
 
+;------------------------ PRODEJ HRACI ------------------------
+
 [trade_generic_sell]:merchant
+
+;--------------------------- ZBOZI ----------------------------
 
 [supplies_1]:common_stock,rz_nato_t1,rz_wp_t1,rz_out_monolith_t1
 

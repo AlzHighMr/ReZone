@@ -1,5 +1,4 @@
 local DIR = "ui\\rz_mm_bg\\"
-local OLD_PATH = "rezone/rz_other/rz_menu/mm_bg_video"
 local SEC, KEY = "rezone_menu", "mm_bg_video"
 local BTN = "rz_mm_bg_btn"
 
@@ -68,11 +67,7 @@ function stored()
 	local c = axr_main and axr_main.config
 	if not c then return "default" end
 	local v = c:r_value(SEC, KEY, 0)
-	if v == nil or v == "" then
-		local old = c:r_value("mcm", OLD_PATH, 0)
-		v = (old ~= nil and old ~= "") and tostring(old) or "default"
-		pcall(function() c:w_value(SEC, KEY, v); c:save() end)
-	end
+	if v == nil or v == "" then return "default" end
 	return tostring(v)
 end
 

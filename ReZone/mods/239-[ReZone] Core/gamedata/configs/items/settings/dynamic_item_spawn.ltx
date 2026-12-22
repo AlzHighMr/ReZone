@@ -2,6 +2,8 @@
 enabled = true
 
 [possible_uses]
+
+	;[meds]
 	medkit	     		       = 1, 2
 	caffeine	     		   = 1, 2
 	drug_sleepingpills		   = 1, 2
@@ -10,14 +12,22 @@ enabled = true
 	antiemetic	 		       = 1, 1
 	drug_coagulant      	   = 1, 3
 	antirad_kalium     		   = 1, 1
+
+	;[drinks]
 	vodka	      		       = 1, 2
 	vodka2	     		       = 1, 2
 	flask	      		       = 1, 2
+
+	;[smokes]
 	cigarettes_russian 		   = 1, 2
+
+	;[meds]
 	drug_psy_blockade		   = 1, 2
 	drug_antidot			   = 1, 1
 	drug_radioprotector		   = 1, 1
 	antibio_sulfad			   = 1, 1
+
+	;[repair_kits]
 	toolkit_p	               = 1, 3
 	toolkit_s	               = 1, 2
 	toolkit_r5	               = 1, 2
@@ -31,6 +41,8 @@ enabled = true
 	cleaning_kit_r5            = 1, 1
 	cleaning_kit_r7            = 1, 1
 	heavy_sewing_thread	       = 1, 1
+
+	;[meds]
 	jgut                       = 1, 1
 	drug_charcoal              = 1, 1
 	ground_coffee              = 1, 1
@@ -46,6 +58,8 @@ enabled = true
 	misc
 
 [medical]
+
+;[meds]
 drug_charcoal       = 3
 purification_tablet = 2
 akvatab			    = 2
@@ -54,20 +68,28 @@ analgetic			= 3
 antiemetic		    = 3
 antirad		        = 1
 caffeine		    = 2
+
+;[smokes]
 cigarettes_russian 	= 2
 cigar1			 	= 2
 cigar3			    = 2
 cigar2			    = 2
 joint			    = 1
 marijuana		    = 2
+
+;[meds]
 drug_antidot		= 2
 drug_booster	   	= 1
 drug_coagulant 		= 3
 drug_psy_blockade   = 1
 drug_radioprotector = 2
 drug_sleepingpills 	= 3
+
+;[food]
 protein				= 3
 surginst            = 7
+
+;[meds]
 tetanus             = 3
 bandage			    = 4
 medkit			    = 3
@@ -101,18 +123,30 @@ eft_cmskit          = 2
     ground_coffee 		= 3
 
 [misc]
+
+    ;[camping]
     empty_canteen       = 4
     surginst            = 7
     compression_bag     = 4
+
+    ;[misc]
     shovel_old             = 2
     welding_goggles         = 3
     underwear               = 3
     synthrope               = 6
     mirror                  = 1
     gloves                  = 6
+
+    ;[camping]
     explo_balon_gas		    = 2
+
+	;[devices]
 	device_glowstick	    = 1
+
+	;[camping]
 	box_matches			    = 4
+
+	;[misc]
 	hand_watch			    = 1
 	jewelry_box			    = 1
 	batteries_dead		    = 6
@@ -130,6 +164,8 @@ eft_cmskit          = 2
 	steel_wool	      		= 6
 	porn	      		    = 6
 	e_syringe	       		= 10
+
+	;[crafting]
 	prt_o_fabrics_1 	    = 3
 	prt_o_fabrics_2 	    = 3
 	prt_o_fabrics_3		    = 3
@@ -196,7 +232,11 @@ eft_cmskit          = 2
 	bullet_r7_ap	                    	= 3
 
 [kit]
+
+    ;[meds]
     itm_drugkit         = 1
+
+    ;[tools]
     itm_mapkit_1        = 4
     itm_mapkit_2        = 4
     itm_mapkit_3        = 4
@@ -206,14 +246,26 @@ eft_cmskit          = 2
     itm_mapkit_7        = 2
     itm_mapkit_8        = 2
     itm_mapkit_9        = 2
+
+    ;[camping]
     cooking             = 3
     charcoal			= 4
 	kerosene			= 4
+
+	;[misc]
 	hand_watch			= 4
+
+	;[camping]
 	grooming			= 6
+
+	;[tools]
 	swiss_knife			= 5
 	leatherman_tool		= 3
+
+	;[misc]
 	duct_tape	       	= 6
+
+	;[repair_kits]
 	glue_a			    = 4
 	glue_b			    = 2
 	glue_e			    = 2
@@ -228,9 +280,15 @@ eft_cmskit          = 2
 	cleaning_kit_r5			= 2
 	cleaning_kit_r7			= 2
 	gun_oil             = 2
+
+	;[misc]
 	tarpaulin			= 4
 	cutlery             = 5
+
+    ;[camping]
     army_bowler         = 1
+
+	;[recipes]
 	recipe_advanced_1   = 1
 	recipe_advanced_2   = 1
 	recipe_basic_1      = 2
@@ -238,10 +296,15 @@ eft_cmskit          = 2
 	recipe_drug_1       = 2
 	recipe_expert_1     = 2
 
+	;[upgrades]
 	itm_basickit			= 1
 	itm_advancedkit			= 1
 	itm_expertkit			= 1
+
+	;[tools]
 	itm_ammokit			= 1
+
+	;[repair_kits]
 	toolkit_s			= 2
 	toolkit_r5			= 2
 	toolkit_r7			= 2
@@ -250,7 +313,11 @@ eft_cmskit          = 2
 	medium_repair_kit		= 1
 
 [ammo]
+
+	;[misc]
 	explo_metalcan_powder                   = 7
+
+	;[crafting]
 	powder_1		                    	= 10
 	powder_2		                    	= 9
 	powder_3		                    	= 8
@@ -266,6 +333,8 @@ eft_cmskit          = 2
 	casing_r7	                    		= 2
 	casing_p	                    		= 6
 	casing_s                    			= 8
+
+	;[ammo]
 	ammo_9x18_fmj                           = 7
 	ammo_9x18_pmm                           = 6
 	ammo_9x18_ap                            = 4

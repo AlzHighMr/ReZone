@@ -1,6 +1,12 @@
+;==============================================================
+;                      HERMANN (JUPITER)
+;==============================================================
+
 #include "presets\trade_discounts.ltx"
 #include "presets\trade_presets.ltx"
 #include "presets\trade_presets_ecolog.ltx"
+
+;------------------------- NASTAVENI --------------------------
 
 [trader]
 buy_condition =  trade_generic_buy
@@ -12,9 +18,15 @@ sell_item_exponent = 0.75
 
 discounts = discount_scientist
 
+;----------------------- VYKUP OD HRACE -----------------------
+
 [trade_generic_buy]:scientist,artefacts_h
 
+;------------------------ PRODEJ HRACI ------------------------
+
 [trade_generic_sell]:scientist,artefacts_h
+
+;--------------------------- ZBOZI ----------------------------
 
 [supplies_1]:common_stock,rz_ecolog_t1
 

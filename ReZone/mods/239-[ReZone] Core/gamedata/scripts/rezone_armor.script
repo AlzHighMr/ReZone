@@ -374,7 +374,7 @@ function change_bleeding(a, delta)
 end
 
 local function bleed_update()
-	UnregisterScriptCallback("actor_on_update", bleed_update)
+	if not pend then return end
 	local q = pend
 	pend = nil
 	local a = db.actor
@@ -420,10 +420,7 @@ local function actor_on_before_hit(s_hit, bone_id, flags)
 		if ha > arm then arm = ha end
 	end
 	if not bleed_on then return end
-	if not pend then
-		pend = { b0 = a.bleeding or 0, kw = 0, all = 0 }
-		RegisterScriptCallback("actor_on_update", bleed_update)
-	end
+	if not pend then pend = { b0 = a.bleeding or 0, kw = 0, all = 0 } end
 	local w = p0 * ff
 	pend.all = pend.all + w
 	if not (arm > 0.001 and ap <= arm) then
@@ -450,6 +447,7 @@ function on_game_start()
 	patch_ui()
 	hook_upgrades()
 	RegisterScriptCallback("actor_on_before_hit", actor_on_before_hit)
+	RegisterScriptCallback("actor_on_update", bleed_update)
 	RegisterScriptCallback("ActorMenu_on_mode_changed", on_mode)
 	RegisterScriptCallback("actor_on_first_update", helmet_guard)
 	core.on_change(load)

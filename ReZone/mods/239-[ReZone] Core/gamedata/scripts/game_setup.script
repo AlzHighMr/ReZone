@@ -450,7 +450,7 @@ local function actor_on_item_take(obj)
 			end
 
 		else
-			print_debug("- Game Setup | taken world item [%s](%s) - info name: %s", section, id, uses, name)
+			print_debug("- Game Setup | taken world item [%s](%s) - info name: %s", section, id, name)
 		end
 
 		itms_manager.send_itm_msg(section)

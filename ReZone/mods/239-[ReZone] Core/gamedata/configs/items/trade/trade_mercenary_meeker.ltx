@@ -1,3 +1,7 @@
+;==============================================================
+;                       MEEKER (PRIPYAT)
+;==============================================================
+
 #include "presets\trade_discounts.ltx"
 #include "presets\trade_presets.ltx"
 #include "presets\trade_presets_attachments.ltx"
@@ -7,6 +11,8 @@
 #include "presets\trade_presets_nato_t4.ltx"
 #include "presets\trade_presets_nato_t5.ltx"
 #include "presets\trade_presets_outfits.ltx"
+
+;------------------------- NASTAVENI --------------------------
 
 [trader]
 buy_condition                            = trade_generic_buy
@@ -19,8 +25,11 @@ sell_item_exponent = 0.75
 price_profile                            = default
 discounts = discount_supplier
 
+;------------------------ PRODEJ HRACI ------------------------
+
 [trade_generic_sell]
 
+;[ammo]
 ammo_5.56x45_ss190  = 0.8, 0.50
 ammo_5.56x45_ap  = 1, 0.50
 ammo_5.45x39_fmj  = 0.8, 0.50
@@ -29,7 +38,11 @@ ammo_12x76_zhekan  = 0.8, 0.50
 ammo_12x70_buck  = 0.8, 0.50
 ammo_11.43x23_fmj  = 0.8, 0.50
 ammo_11.43x23_hydro  = 1, 0.50
+
+;[explosives]
 grenade_f1 = = 1, 0.50
+
+;[ammo]
 ammo_gauss = 2, 4
 ammo_9x39_pab9  = 1, 0.50
 ammo_9x39_ap  = 1.2, 0.50
@@ -39,31 +52,57 @@ ammo_m209   = 2, 3
 ammo_og-7b = 2, 3
 ammo_7.62x54_7h1 = 3, 1.0
 
+;[assault_rifle]
 wpn_abakan = 1, 0.50
+
+;[pistols]
 wpn_desert_eagle = 1.6, 0.50
+
+;[assault_rifle]
 wpn_fn2000 = 1.5, 2
 wpn_g36 = 1.2, 0.50
 wpn_groza = 1.3, 0.50
 wpn_lr300 = 1.3, 0.50
+
+;[machine_guns]
 wpn_pkm = 1.8, 2
+
+;[shotguns]
 wpn_protecta = 1.4, 0.50
+
+;[launchers]
 wpn_rpg7 = 2, 3
+
+;[shotguns]
 wpn_spas12 = 1.2, 0.50
+
+;[snipers]
 wpn_svd = 1.4, 0.50
 wpn_svu = 1.4, 0.50
+
+;[assault_rifle]
 wpn_val = 1.5, 0.50
 wpn_vintorez = 1.4, 0.50
 
+;[detectors]
 detector_elite = 0.7, 0.50
 
+;[camping]
 itm_sleepbag = 1, 2
+
+;[backpacks]
 itm_backpack = 1, 2
 
+;[food]
 bread = 1, 3
 kolbasa = 1, 3
 conserva = 1, 3
+
+;[drinks]
 vodka = 1, 3
 energy_drink = 1, 0.50
+
+;[meds]
 bandage = 0.8, 0.50
 antirad = 1.5, 0.50
 medkit = 1, 0.50
@@ -75,37 +114,68 @@ drug_psy_blockade = 1.5, 0.50
 drug_antidot = 1, 0.50
 drug_radioprotector = 1, 0.50
 drug_anabiotic = 2, 4
+
+;[outfits]
 military_outfit = 1.2, 0.50
 monolith_outfit = 1.5, 0.50
 exo_outfit = 1.2, 0.50
 monolith_exo_outfit = 2, 3
+
+;[helmets]
 helm_battle = 1.1, 0.50
+
+;[outfits]
 scientific_outfit = 1.2, 0.50
 monolith_scientific_outfit = 2, 4
 
+;----------------------- VYKUP OD HRACE -----------------------
+
 [trade_generic_buy]
 
+;[pda]
 itm_pda_common
 itm_pda_rare
 itm_pda_uncommon
+
+;[quest_items]
 pri_a25_explosive_charge_item
 
 anomaly_scaner
+
+;[misc]
 army_patch                               = 2, 0.50
+
+;[quest_items]
 bad_psy_helmet
+
+;[misc]
 bandit_patch                             = 2, 0.50
+
+;[quest_items]
 cit_doctors_key
+
+;[misc]
 csky_patch                               = 0.59, 0.46
+
+;[quest_items]
 decoder
+
+;[misc]
 dolg_patch
 ecolog_patch
 freedom_patch
+
+;[quest_items]
 good_psy_helmet
 main_story_1_quest_case
 main_story_2_lab_x18_documents
 main_story_3_lab_x16_documents
+
+;[misc]
 killer_patch                               = 1, 0.50
 monolith_patch                           = 0.62, 0.59
+
+;[mutant_parts]
 mutant_part_boar_leg                     = 0.42, 0.39
 mutant_part_burer_hand                   = 1, 0.79
 mutant_part_cat_tail                     = 0.42, 0.39
@@ -124,22 +194,29 @@ mutant_part_snork_hand                   = 0.62, 0.59
 mutant_part_snork_leg                    = 0.62, 0.59
 mutant_part_tushkano_head                = 0.42, 0.39
 mutant_part_zombi_hand                   = 0.62, 0.59
+
+;[quest_items]
 pri_a15_documents
 pri_a15_wpn_ak74
 pri_a15_wpn_ak74u
 pri_a15_wpn_svu
 pri_a15_wpn_wincheaster1300
 pri_decoder_documents
+
+;[misc]
 stalker_patch                            = 0.29, 0.16
 
+;[devices]
 detector_simple                          = 0.33, 0.25
 
+;[detectors]
 detector_advanced                        = 0.36, 0.35
 
 detector_elite                           = 0.48, 0.38
 
 detector_scientific                      = 0.63, 0.56
 
+;[artefacts]
 af_baloon                                = 0.4,0.4
 af_blood                                 = 0.4,0.4
 af_cristall                              = 0.4,0.4
@@ -175,22 +252,35 @@ af_electra_moonlight                     = 1, 0.76
 af_electra_sparkler                      = 0.45, 0.32
 af_fuzz_kolobok                          = 0.43, 0.38
 
+;[meds]
 antirad                                  = 0.35, 0.29
 bandage                                  = 0.31, 0.22
+
+;[food]
 bread                                    = 0.29, 0.26
 conserva                                 = 0.46, 0.35
+
+;[meds]
 drug_anabiotic                           = 0.33, 0.23
 drug_antidot                             = 0.63, 0.54
 drug_booster                             = 0.47, 0.47
 drug_coagulant                           = 0.36, 0.32
 drug_psy_blockade                        = 0.64, 0.49
 drug_radioprotector                      = 0.48, 0.41
+
+;[drinks]
 energy_drink                             = 0.47, 0.47
 itm_outfit_toolkit                       = 0.64, 0.61
+
+;[food]
 kolbasa                                  = 0.29, 0.21
+
+;[meds]
 medkit                                   = 0.41, 0.41
 medkit_army                              = 0.31, 0.24
 medkit_scientic                          = 0.67, 0.67
+
+;[mutant_parts]
 mutant_part_boar_chop                    = 2, 0.50
 mutant_part_chimera_meat                 = 2, 0.50
 mutant_part_dog_meat                     = 2, 0.50
@@ -198,12 +288,23 @@ mutant_part_flesh_meat                   = 2, 0.50
 mutant_part_krovosos_meat                = 2, 0.50
 mutant_part_psevdodog_meat               = 2, 0.50
 mutant_part_tushkano_meat                = 2, 0.50
+
+;[drinks]
 vodka                                    = 2, 0.50
 
+;[camping]
 itm_actor_backpack                       = 0.44, 0.3
+
+;[backpacks]
 itm_backpack                             = 0.51, 0.41
+
+;[camping]
 itm_sleepbag                             = 0.34, 0.33
+
+;[backpacks]
 test_container                           = 0.32, 0.19
+
+;[explosives]
 mine_new                                 = 0.52, 0.37
 
 grenade_f1                               = 0.25, 0.18
@@ -211,6 +312,7 @@ grenade_gd-05                            = 0.21, 0.11
 
 grenade_rgd5                             = 0.28, 0.16
 
+;[ammo]
 ammo_11.43x23_fmj                         = 0.7, 0.67
 ammo_11.43x23_hydro                       = 0.61, 0.56
 ammo_12x70_buck                           = 0.66, 0.58
@@ -236,14 +338,20 @@ ammo_vog-25                              = 0.62, 0.5
 
 ammo_m209                                = 0.47, 0.41
 
+;[attachments]
 wpn_addon_scope                          = 0.25, 0.23
+
+;[optics]
 wpn_addon_scope_galil                    = 0.24, 0.24
 
+;[silencers]
 wpn_addon_silencer                       = 0.3, 0.16
 
+;[grenade_launchers]
 wpn_addon_grenade_launcher               = 0.2, 0.07
 wpn_addon_grenade_launcher_m203          = 0.22, 0.18
 
+;[assault_rifle]
 wpn_abakan                               = 0.19, 0.05
 wpn_ak74                                 = 0.22, 0.09
 wpn_ak74u                                = 0.18, 0.16
@@ -254,13 +362,18 @@ wpn_groza                                = 0.24, 0.16
 wpn_groza_nimble                         = 0.23, 0.18
 wpn_l85                                  = 0.23, 0.14
 wpn_lr300                                = 0.25, 0.16
+
+;[machine_guns]
 wpn_pkm                                  = 0.2, 0.2
 wpn_pkm_zulus                            = 0.18, 0.17
+
+;[assault_rifle]
 wpn_sig550                               = 0.19, 0.11
 wpn_sig550_luckygun                      = 0.23, 0.11
 wpn_vintorez                             = 1, 0.6
 wpn_vintorez_nimble                      = 0.2, 0.08
 
+;[shotguns]
 wpn_protecta                             = 1, 0.7
 wpn_protecta_nimble                      = 1, 0.8
 wpn_spas12                               = 0.18, 0.18
@@ -268,21 +381,31 @@ wpn_spas12_nimble                        = 0.24, 0.11
 wpn_wincheaster1300                      = 0.25, 0.25
 wpn_wincheaster1300_trapper              = 0.23, 0.11
 
+;[devices]
 wpn_binoc                                = 0.22, 0.16
 
+;[shotguns]
 wpn_bm16                                 = 0.21, 0.12
 wpn_toz34                                = 0.22, 0.14
 
+;[assault_rifle]
 wpn_fn2000                               = 0.25, 0.17
 wpn_fn2000_nimble                        = 0.22, 0.22
 
+;[pistols]
 wpn_hpsa                                 = 0.22, 0.08
 
+;[melee]
 wpn_knife                                = 0.25, 0.19
 
+;[pistols]
 wpn_beretta                              = 0.24, 0.1
+
+;[smg]
 wpn_mp5                                  = 0.23, 0.08
 wpn_mp5_nimble                           = 0.24, 0.22
+
+;[pistols]
 wpn_sig220                               = 0.24, 0.24
 wpn_sig220_nimble                        = 0.18, 0.14
 wpn_usp                                  = 0.18, 0.13
@@ -298,10 +421,12 @@ wpn_pb                                   = 0.21, 0.1
 wpn_pm                                   = 0.2, 0.17
 wpn_pm_actor                             = 0.19, 0.12
 
+;[launchers]
 wpn_rg-6                                 = 0.7, 0.5
 
 wpn_rpg7                                 = 0.9, 0.7
 
+;[snipers]
 pri_a17_gauss_rifle
 wpn_gauss                                = 1, 0.50
 wpn_svd                                  = 1, 0.8
@@ -310,8 +435,10 @@ wpn_svd_nimble                           = 1, 0.8
 wpn_svu                                  = 1, 0.8
 wpn_svu_nimble                           = 1, 0.8
 
+;[assault_rifle]
 wpn_val                                  = 0.8, 0.5
 
+;[outfits]
 bandit_novice_outfit                     = 0.64, 0.61
 banditmerc_outfit                        = 0.4, 0.39
 cs_heavy_outfit                          = 0.34, 0.19
@@ -342,6 +469,7 @@ svoboda_light_outfit                     = 0.66, 0.65
 svoboda_scientific_outfit                = 0.36, 0.24
 trenchcoat_outfit                        = 0.6, 0.52
 
+;[helmets]
 helm_battle                              = 0.26, 0.21
 helm_hardhat                             = 0.28, 0.21
 helm_hardhat_snag                        = 0.33, 0.24
@@ -350,7 +478,11 @@ helm_protective                          = 0.39, 0.26
 helm_respirator                          = 0.26, 0.11
 helm_respirator_joker                    = 0.64, 0.59
 helm_tactic                              = 0.54, 0.42
+
+;[launchers]
 wpn_rpg7_missile                         = 1, 2
+
+;--------------------------- ZBOZI ----------------------------
 
 [supplies_1]:common_stock,rz_nato_t1,rz_out_killer_t1
 [supplies_2]:supplies_1,rz_nato_t2,rz_out_killer_t2,rz_att_t2

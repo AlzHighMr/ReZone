@@ -1,6 +1,12 @@
+;==============================================================
+;                       HAWAII (JUPITER)
+;==============================================================
+
 #include "presets\trade_discounts.ltx"
 #include "presets\trade_presets.ltx"
 #include "presets\trade_presets_barman.ltx"
+
+;------------------------- NASTAVENI --------------------------
 
 [trader]
 buy_condition = trade_generic_buy
@@ -12,7 +18,11 @@ sell_item_exponent = 0.75
 
 discounts = discount_hawaii
 
+;----------------------- VYKUP OD HRACE -----------------------
+
 [trade_generic_buy]:barman
+
+;[mutant_parts]
 mutant_part_flesh_meat                      = 0.6, 0.6
 mutant_part_boar_chop                       = 0.3, 0.3
 mutant_part_dog_meat                        = 0.6, 0.6
@@ -49,6 +59,8 @@ mutant_part_cat_claw                        = 0.3, 0.3
 mutant_part_lurker_tail                     = 0.3, 0.3
 mutant_part_lurker_eye                      = 0.3, 0.3
 mutant_part_psysucker_hand                  = 0.3, 0.3
+
+;[mutant_hides]
 hide_chimera                                = 0.3, 0.3
 hide_pseudogiant                            = 0.3, 0.3
 hide_psy_dog                                = 0.3, 0.3
@@ -61,11 +73,16 @@ hide_flesh                                  = 0.3, 0.3
 hide_lurker                                 = 0.3, 0.3
 hide_psysucker                              = 0.3, 0.3
 
+;[smokes]
 hand_rolling_tobacco			= 1.2, 1.2
 cigar					= 1.2, 1.2
 cigarettes_lucky			= 1.2, 1.2
 cigarettes_russian			= 1.2, 1.2
+
+;[camping]
 matches					= 1.2, 1.2
+
+;[smokes]
 tobacco					= 1.2, 1.2
 marijuana				= 1.2, 1.2
 joint					= 1.2, 1.2
@@ -74,6 +91,7 @@ cigar1					= 1.2, 1.2
 cigar2					= 1.2, 1.2
 cigar3					= 1.2, 1.2
 
+;[artefacts]
 af_ameba_mica                               = 0.3, 0.3
 af_ameba_slime                              = 0.3, 0.3
 af_ameba_slug                               = 0.3, 0.3
@@ -120,8 +138,13 @@ af_pin                                      = 0.3, 0.3
 af_ring                                     = 0.3, 0.3
 af_sponge                                   = 0.3, 0.3
 
+;[misc]
 greh_patch = 3,3
 
+;------------------------ PRODEJ HRACI ------------------------
+
 [trade_generic_sell]:barman
+
+;--------------------------- ZBOZI ----------------------------
 
 [supplies_1]:common_stock,rz_barman_t1

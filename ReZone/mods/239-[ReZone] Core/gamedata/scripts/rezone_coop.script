@@ -14,6 +14,7 @@ local registered = {}
 local wrapped = {}
 local relay_in = false
 local last_sent = {}
+local sent_n = 0
 local handlers = {}
 
 local function dbg(fmt, ...)
@@ -141,6 +142,11 @@ local function relay(name, npc, p)
 	local now = time_global()
 	if last_sent[key] and now - last_sent[key] < 500 then return end
 	last_sent[key] = now
+	sent_n = sent_n + 1
+	if sent_n > 200 then
+		sent_n = 0
+		for k, t in pairs(last_sent) do if now - t > 1000 then last_sent[k] = nil end end
+	end
 	local ok = pcall(ev.send, EV_FX, "", key)
 	dbg("efekt %s z logiky %s poslan hracum (%s)", name, tostring(id), ok and "ok" or "chyba")
 end
@@ -256,7 +262,7 @@ local function full_scan()
 		scan_busy = false
 		for id, sec in pairs(found) do tracked[id] = sec end
 		if gen == scan_gen then scanned = true end
-	end, 0)
+	end, 0, function() scan_busy = false end)
 	if not ok then scan_busy = false end
 end
 

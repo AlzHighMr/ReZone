@@ -15,7 +15,7 @@ function msg_box_ui:__init(obj,disable_msg,item) super()
 	end
 
 	if (not self.name or not ini:section_exist(self.name)) then
-		printf("sr_teleport_sections.ltx: section doesn't exist %s",obj and obj:name())
+		if rezone_core then rezone_core.dbg("sr_teleport_sections.ltx: chybi sekce %s",tostring(self.name)) end
 		return
 	end
 
@@ -34,7 +34,7 @@ function msg_box_ui:__init(obj,disable_msg,item) super()
 	self:Register(self.message_box, "msg_box")
 
 	self:InitCallBacks()
-	if not (is_empty(xr_combat_ignore.fighting_with_actor_npcs)) then
+	if disable_msg or not is_empty(xr_combat_ignore.fighting_with_actor_npcs) then
 		self:InitControls()
 	else
 		self:OnMsgOk()

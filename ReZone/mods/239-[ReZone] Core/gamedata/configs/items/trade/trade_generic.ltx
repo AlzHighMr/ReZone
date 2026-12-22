@@ -1,5 +1,11 @@
+;==============================================================
+;                       OBECNY OBCHODNIK
+;==============================================================
+
 #include "presets\trade_discounts.ltx"
 #include "presets\trade_presets.ltx"
+
+;------------------------- NASTAVENI --------------------------
 
 [trader]
 buy_condition =  trade_generic_buy
@@ -11,6 +17,10 @@ sell_item_exponent = 0.80
 
 discounts = discount_stalker
 
+;----------------------- VYKUP OD HRACE -----------------------
+
 [trade_generic_buy]:trasher
+
+;------------------------ PRODEJ HRACI ------------------------
 
 [trade_generic_sell]:trasher

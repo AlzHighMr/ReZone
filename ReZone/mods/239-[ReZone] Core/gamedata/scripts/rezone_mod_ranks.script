@@ -254,7 +254,7 @@ local function rank_npcs()
 		if math.abs(cfg.mult - mult) > 0.001 then return rank_npcs() end
 		pcall(migrate_npcs, ids)
 		pcall(fix_generic, ids)
-	end)
+	end, nil, function() rank_busy = false end)
 	if not ok then rank_busy = false end
 end
 
