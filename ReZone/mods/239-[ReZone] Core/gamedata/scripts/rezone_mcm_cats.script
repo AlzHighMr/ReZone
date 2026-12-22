@@ -1,6 +1,6 @@
 local P = "rezone/rz_other/rz_menu/mcm_cats"
 local CORE = "rezone"
-local IDS = { rezone = true, trilogy_story = true, rz_cs_covers = true, rz_tac_wheel = true, ssfx_module = true, efp_ui = true }
+local IDS = { rezone = true, trilogy_story = true, rz_cs_covers = true, rz_tac_wheel = true, ssfx_module = true, efp_ui = true, rax_ammo_check = true, magazines = true }
 local ADD = { id = "rz_mcm_cat_addons", text = "ui_mcm_rz_cat_addons", sh = true, gr = {}, rz_cat = "add" }
 local BACK = { id = "rz_mcm_cat_rezone", text = "ui_mcm_rz_cat_rezone", sh = true, gr = {}, rz_cat = "rz" }
 
