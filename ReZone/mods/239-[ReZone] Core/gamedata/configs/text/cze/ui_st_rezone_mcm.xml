@@ -406,16 +406,22 @@
 		<text>Helmy</text>
 	</string>
 	<string id="ui_mcm_rz_stock_info">
-		<text>Zásoby obchodníkù (-1 = bez omezení)</text>
+		<text>Zásoby obchodníkù (-1 = bez omezení; u zbraní 2 = 1 až 2 rùzné kusy)</text>
 	</string>
 	<string id="ui_mcm_rz_stock">
 		<text>Omezit zásoby obchodníkù</text>
 	</string>
 	<string id="ui_mcm_rz_stock_desc">
-		<text>Projeví se pøi pøíštím doplnìní zásob (vanilla každých 24 h). Nesahá na spoleèníky, na to, co má obchodník na sobì, ani na úkolové pøedmìty.</text>
+		<text>Zapnuto: omezí se všechno zboží u všech obchodníkù. Vypnuto: omezí se jen zbranì, a to jen v pøíbìzích (trilogie a DLC). Snížení platí hned u obchodníka poblízku, nové kusy pøibudou až pøi doplnìní zásob (podle obtížnosti 24, 48 nebo 72 h). Nesahá na spoleèníky, na to, co má obchodník na sobì, ani na úkolové pøedmìty.</text>
 	</string>
-	<string id="ui_mcm_rz_st_guns">
-		<text>Pušky, samopaly, brokovnice</text>
+	<string id="ui_mcm_rz_st_rifles">
+		<text>Pušky, kulomety a granátomety</text>
+	</string>
+	<string id="ui_mcm_rz_st_smgs">
+		<text>Samopaly</text>
+	</string>
+	<string id="ui_mcm_rz_st_shotguns">
+		<text>Brokovnice</text>
 	</string>
 	<string id="ui_mcm_rz_st_snipers">
 		<text>Odstøelovaèky</text>
@@ -457,7 +463,7 @@
 		<text>Munice (% krabic, které zùstanou)</text>
 	</string>
 	<string id="ui_mcm_rz_st_random">
-		<text>Náhoda (± % k limitu)</text>
+		<text>Náhoda (± % k limitu, neplatí pro zbranì)</text>
 	</string>
 	<string id="ui_mcm_menu_rz_ball">
 		<text>Balistika a odolnost</text>

@@ -2,9 +2,11 @@ local core = rezone_core
 local PAGE = rezone_mcm.path("rz_trade")
 
 GROUPS = {
-	{ "st_guns",       4 },
-	{ "st_snipers",    1 },
-	{ "st_pistols",    3 },
+	{ "st_rifles",     2 },
+	{ "st_smgs",       2 },
+	{ "st_shotguns",   2 },
+	{ "st_snipers",    2 },
+	{ "st_pistols",    2 },
 	{ "st_melee",      2 },
 	{ "st_explosives", 7 },
 	{ "st_attach",     3 },
@@ -21,7 +23,10 @@ RANDOM_DEFAULT = 20
 
 local cfg = { on = false }
 
-local LONG = { w_rifle = true, w_smg = true, w_shotgun = true, w_explosive = true }
+local WEAPON = { w_rifle = "st_rifles", w_explosive = "st_rifles", w_smg = "st_smgs", w_shotgun = "st_shotguns",
+                 w_sniper = "st_snipers", w_pistol = "st_pistols", w_melee = "st_melee" }
+local IS_WEAPON = {}
+for _, g in pairs(WEAPON) do IS_WEAPON[g] = true end
 local EXPLOSIVE_CLS = { G_F1 = true, G_F1_S = true, G_RGD5 = true, G_RGD5_S = true,
                         S_M209 = true, S_VOG25 = true, S_OG7B = true }
 local FOOD = { i_food = true, i_drink = true, i_mutant_cooked = true }
@@ -40,16 +45,10 @@ function group_of(sec)
 		g = false
 	elseif SYS_GetParam(1, sec, "is_mag", false) then
 		g = "st_mags"
-	elseif EXPLOSIVE_CLS[cls] then
+	elseif EXPLOSIVE_CLS[cls] or (kind == "w_explosive" and not string.find(sec, "^wpn_")) then
 		g = "st_explosives"
-	elseif kind == "w_sniper" then
-		g = "st_snipers"
-	elseif LONG[kind] then
-		g = "st_guns"
-	elseif kind == "w_pistol" then
-		g = "st_pistols"
-	elseif kind == "w_melee" then
-		g = "st_melee"
+	elseif WEAPON[kind] then
+		g = WEAPON[kind]
 	elseif kind == "w_misc" and not NOT_ATTACH[sec] then
 		g = "st_attach"
 	elseif kind == "o_helmet" or cls == "E_HLMET" or cls == "EQU_HLMET" then
@@ -80,41 +79,80 @@ local function shuffle(t)
 	end
 end
 
-local function limit_with_random(n)
+local function limit_with_random(n, exact)
 	local dev = cfg.random or 0
-	if dev <= 0 or n <= 0 then return n end
+	if exact or dev <= 0 or n <= 0 then return n end
 	local d = math.floor(n * dev / 100 + 0.5)
 	return math.max(0, n + math.random(-d, d))
 end
 
-function pick_removals(items)
-	local remove = {}
-	for grp, ids in pairs(items) do
-		local keep
-		if grp == "ammo" then
-			local pct = cfg.ammo or 100
-			keep = (pct < 0) and #ids or math.floor(#ids * pct / 100 + 0.5)
+local function weapon_count(n, exact)
+	if exact or n < 2 then return n end
+	return math.random(n - 1, n)
+end
+
+local function family(sec)
+	local p = SYS_GetParam(0, sec, "parent_section", "") or ""
+	return p ~= "" and p or sec
+end
+
+local function pick_weapons(list, keep, remove)
+	local seen = {}
+	for _, it in ipairs(list) do
+		local f = family(it[2])
+		if keep > 0 and not seen[f] then
+			seen[f] = true
+			keep = keep - 1
 		else
-			local lim = cfg.limits[grp]
-			keep = (lim == nil or lim < 0) and #ids or limit_with_random(lim)
+			remove[#remove + 1] = it[1]
 		end
-		if keep < #ids then
-			shuffle(ids)
-			for i = keep + 1, #ids do remove[#remove + 1] = ids[i] end
+	end
+end
+
+function pick_removals(items, weapons_only, exact)
+	local remove = {}
+	for grp, list in pairs(items) do
+		if IS_WEAPON[grp] then
+			local lim = cfg.limits[grp]
+			if lim and lim >= 0 then
+				shuffle(list)
+				pick_weapons(list, weapon_count(lim, exact), remove)
+			end
+		elseif not weapons_only then
+			local keep
+			if grp == "ammo" then
+				local pct = cfg.ammo or 100
+				keep = (pct < 0) and #list or math.floor(#list * pct / 100 + 0.5)
+			else
+				local lim = cfg.limits[grp]
+				keep = (lim == nil or lim < 0) and #list or limit_with_random(lim, exact)
+			end
+			if keep < #list then
+				shuffle(list)
+				for i = keep + 1, #list do remove[#remove + 1] = list[i][1] end
+			end
 		end
 	end
 	return remove
 end
 
-local function is_companion(npc)
-	local ltx = trade_manager.get_trade_profile and trade_manager.get_trade_profile(npc:id(), "cfg_ltx")
-	return ltx and string.find(ltx, "companion") and true or false
+local function story()
+	return rezone_economy and rezone_economy.story_mode and rezone_economy.story_mode() == true
+end
+
+local function limit_mode(npc)
+	if not cfg.page or core.peer() then return nil end
+	local kind = core.trader_kind(npc)
+	if not kind or kind == "generic" or kind == "companion" then return nil end
+	if cfg.on then return "all" end
+	return story() and "weapons" or nil
 end
 
 function destock(id)
-	if not cfg.on or core.peer() then return true end
 	local npc = level.object_by_id(id)
-	if not (npc and IsStalker(npc) and npc:alive()) or is_companion(npc) then return true end
+	if not (npc and (IsStalker(npc) or IsTrader(npc)) and npc:alive()) then return true end
+	local mode = limit_mode(npc)
+	if not mode then return true end
 
 	local worn = {}
 	for slot = 0, 14 do
@@ -132,43 +170,116 @@ function destock(id)
 			local g = group_of(obj:section())
 			if g then
 				items[g] = items[g] or {}
-				items[g][#items[g] + 1] = obj:id()
+				items[g][#items[g] + 1] = { obj:id(), obj:section() }
 				total = total + 1
 			end
 		end
 	end, npc)
 
-	local rem = pick_removals(items)
+	local prof = trade_manager.get_trade_profile(id)
+	local rem = pick_removals(items, mode == "weapons", prof ~= nil and prof.rz_cut ~= nil)
 	for _, rid in ipairs(rem) do
 		local o = level.object_by_id(rid)
 		if o then alife_release(o) end
 	end
-	if core.DEBUG then core.log("zasoby: %s - %d ze %d veci odebrano", npc:name(), #rem, total) end
+	if prof then prof.rz_cut = mode .. cfg.sig end
+	if core.DEBUG then core.log("zasoby: %s (%s) - %d ze %d veci odebrano", npc:name(), mode, #rem, total) end
 	return true
+end
+
+local function window_open()
+	local ui = rawget(_G, "ui_inventory")
+	local gui = ui and ui.GUI
+	return gui ~= nil and gui:IsShown() == true
+end
+
+local function cut_event(id)
+	if window_open() then return false end
+	local ok, err = pcall(destock, id)
+	if not ok then core.warn("zasoby: %s", tostring(err)) end
+	return true
+end
+
+local CHECK_MS = 1000
+local checked = {}
+local function check(npc, id, prof)
+	local now = time_global()
+	local t = checked[id]
+	if t and now >= t and now - t < CHECK_MS then return end
+	checked[id] = now
+	local mode = limit_mode(npc)
+	if mode and prof.rz_cut ~= mode .. cfg.sig then
+		CreateTimeEvent("rz_stock_cut", id, 1.0, cut_event, id)
+	end
 end
 
 local registered = false
 local function patch()
 	if registered then return end
+	local tm = trade_manager
+	if not (tm and tm.update and tm.get_trade_profile) then
+		core.warn("zasoby: trade_manager nema ocekavane funkce")
+		return
+	end
 	registered = true
-	core.on_restock(function(npc) destock(npc:id()) end)
+	local orig = tm.update
+	tm.update = function(npc, ...)
+		local id = npc and npc.id and npc:id()
+		local prof = id and tm.get_trade_profile(id)
+		local before = prof and prof.resupply_time
+		local r = orig(npc, ...)
+		prof = id and tm.get_trade_profile(id)
+		if prof then
+			if prof.resupply_time ~= before then prof.rz_cut, checked[id] = nil, nil end
+			local ok, err = pcall(check, npc, id, prof)
+			if not ok then core.warn("zasoby: %s", tostring(err)) end
+		end
+		return r
+	end
 	core.log("zasoby: napojeno na doplneni zasob")
+end
+
+local function patch_debug_refresh()
+	if not rawget(_G, "DEV_DEBUG") then return end
+	local D = ui_debug_launcher
+	if not (D and type(D.force_trade_rf) == "function") then return end
+	local orig = D.force_trade_rf
+	local function refresh()
+		local o = level.get_target_obj and level.get_target_obj()
+		if not (o and IsTrader(o)) then return orig() end
+		trade_manager.update(o, true)
+		D.send_output("-[%s] trade inventory refreshed", o:name())
+	end
+	D.force_trade_rf = refresh
+	for _, e in ipairs(D.content and D.content.target or {}) do
+		if e.functor and e.functor[1] == orig then e.functor[1] = refresh end
+	end
 end
 
 function load()
 	local g = core.page(PAGE)
-	cfg.on = g("enabled") ~= false and g("stock") == true
+	cfg.page = g("enabled") ~= false
+	cfg.on = cfg.page and g("stock") == true
 	cfg.limits = {}
+	local sig = {}
 	for _, it in ipairs(GROUPS) do
-		cfg.limits[it[1]] = tonumber(g(it[1])) or it[2]
+		local v = tonumber(g(it[1])) or it[2]
+		cfg.limits[it[1]] = v
+		if cfg.on or IS_WEAPON[it[1]] then sig[#sig + 1] = v end
 	end
 	cfg.ammo = tonumber(g("st_ammo")) or AMMO_DEFAULT
 	cfg.random = tonumber(g("st_random")) or RANDOM_DEFAULT
-	if cfg.on then patch() end
-	core.log("zasoby obchodniku: %s", cfg.on and "omezene" or "vanilla")
+	if cfg.on then
+		sig[#sig + 1] = cfg.ammo
+		sig[#sig + 1] = cfg.random
+	end
+	cfg.sig = table.concat(sig, ",")
+	core.log("zasoby obchodniku: %s", cfg.on and "omezene" or "vanilla, v pribehu omezene zbrane")
 end
 
 function on_game_start()
 	core.on_change(load)
 	load()
+	patch()
+	pcall(patch_debug_refresh)
 end

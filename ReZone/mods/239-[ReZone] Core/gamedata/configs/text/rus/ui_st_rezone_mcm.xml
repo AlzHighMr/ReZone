@@ -406,16 +406,25 @@
 		<text>Шлемы</text>
 	</string>
 	<string id="ui_mcm_rz_stock_info">
-		<text>Запасы торговцев (-1 = без ограничений)</text>
+		<text>Товар торговцев (-1 = без ограничения; для оружия 2 = от 1 до 2 разных)</text>
 	</string>
 	<string id="ui_mcm_rz_stock">
 		<text>Ограничить товар торговцев</text>
 	</string>
 	<string id="ui_mcm_rz_stock_desc">
-		<text>Действует при следующем пополнении (ваниль каждые 24 ч). Не трогает спутников, снаряжение торговца и квестовые предметы.</text>
+		<text>Вкл.: ограничен весь товар у всех торговцев. Выкл.: ограничено только оружие и только в сюжетах (трилогия и DLC). Уменьшение действует сразу у торговца рядом, новые предметы появятся при пополнении (24, 48 или 72 ч в зависимости от сложности). Не трогает спутников, снаряжение торговца и квестовые предметы.</text>
 	</string>
-	<string id="ui_mcm_rz_st_guns">
-		<text>Винтовки, ПП, дробовики</text>
+	<string id="ui_mcm_rz_st_rifles">
+		<text>Винтовки, пулемёты и гранатомёты</text>
+	</string>
+	<string id="ui_mcm_rz_st_smgs">
+		<text>Пистолеты-пулемёты</text>
+	</string>
+	<string id="ui_mcm_rz_st_shotguns">
+		<text>Дробовики</text>
+	</string>
+	<string id="ui_mcm_rz_st_snipers">
+		<text>Снайперские винтовки</text>
 	</string>
 	<string id="ui_mcm_rz_st_pistols">
 		<text>Пистолеты</text>
@@ -454,7 +463,7 @@
 		<text>Патроны (% оставшихся пачек)</text>
 	</string>
 	<string id="ui_mcm_rz_st_random">
-		<text>Случайность (± % к лимиту)</text>
+		<text>Случайность (± % к лимиту, не для оружия)</text>
 	</string>
 	<string id="ui_mcm_menu_rz_ball">
 		<text>Баллистика и живучесть</text>

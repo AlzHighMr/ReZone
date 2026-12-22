@@ -406,16 +406,22 @@
 		<text>Helmets</text>
 	</string>
 	<string id="ui_mcm_rz_stock_info">
-		<text>Trader stock (-1 = no limit)</text>
+		<text>Trader stock (-1 = no limit; for weapons 2 = 1 to 2 different ones)</text>
 	</string>
 	<string id="ui_mcm_rz_stock">
 		<text>Limit trader stock</text>
 	</string>
 	<string id="ui_mcm_rz_stock_desc">
-		<text>Applies at the next restock (vanilla every 24 h). Does not touch companions, what the trader wears, or quest items.</text>
+		<text>On: all goods of all traders are limited. Off: only weapons are limited, and only in stories (trilogy and DLC). Lowering applies right away to a trader nearby, new items appear at the next restock (24, 48 or 72 h depending on difficulty). Does not touch companions, what the trader wears, or quest items.</text>
 	</string>
-	<string id="ui_mcm_rz_st_guns">
-		<text>Rifles, SMGs, shotguns</text>
+	<string id="ui_mcm_rz_st_rifles">
+		<text>Rifles, machine guns and launchers</text>
+	</string>
+	<string id="ui_mcm_rz_st_smgs">
+		<text>SMGs</text>
+	</string>
+	<string id="ui_mcm_rz_st_shotguns">
+		<text>Shotguns</text>
 	</string>
 	<string id="ui_mcm_rz_st_snipers">
 		<text>Sniper rifles</text>
@@ -457,7 +463,7 @@
 		<text>Ammo (% of boxes kept)</text>
 	</string>
 	<string id="ui_mcm_rz_st_random">
-		<text>Randomness (± % of the limit)</text>
+		<text>Randomness (± % of the limit, not for weapons)</text>
 	</string>
 	<string id="ui_mcm_menu_rz_ball">
 		<text>Ballistics and toughness</text>
