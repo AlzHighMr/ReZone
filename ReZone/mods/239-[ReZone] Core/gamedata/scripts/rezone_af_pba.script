@@ -14,8 +14,6 @@ FAMILIES = {
 	{ perk = "af_cocoon",      members = { "af_monolith" } },
 }
 
-local BREED_TYPES = { "rad", "cw", "reg", "tier" }
-
 local function pba_present()
 	local ok, fs = pcall(getFS)
 	if (not ok) or (not fs) then return false end
@@ -37,9 +35,7 @@ function Inject()
 				if (ini_sys:section_exist(sec)) then p.sections[sec] = true n = n + 1 end
 			end
 			add(top)
-			for _, t in ipairs(BREED_TYPES) do
-				for lv = 1, 3 do add(top .. "_brd_" .. t .. lv) end
-			end
+			for lv = 1, 3 do add(top .. "_brd_tier" .. lv) end
 			for _, m in ipairs(f.members) do add(m .. "_brd_tier3") end
 		else
 			if rezone_core then rezone_core.dbg("! ReZone Artefacts: PBA perk %s not found", f.perk) end

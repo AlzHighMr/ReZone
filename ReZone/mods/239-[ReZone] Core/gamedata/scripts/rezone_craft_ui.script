@@ -1075,7 +1075,7 @@ function UIRzCraft:AllRecipes()
 	return out
 end
 
-local TILE_W, TILE_STEP, TILE_COLS = 108, 112, 4
+local TILE_STEP, TILE_COLS = 112, 4
 local ROW_H = 122
 
 function UIRzCraft:EnsureRows(n)

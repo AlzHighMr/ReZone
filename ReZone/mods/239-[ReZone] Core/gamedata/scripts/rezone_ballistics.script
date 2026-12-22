@@ -1,4 +1,4 @@
-local floor, max, min, random = math.floor, math.max, math.min, math.random
+local max, random = math.max, math.random
 
 PATH = rezone_mcm.path("rz_ball") .. "/"
 DEFAULTS = { preset = 0 }

@@ -1,4 +1,4 @@
-local random, floor, max, min = math.random, math.floor, math.max, math.min
+local random, floor, max = math.random, math.floor, math.max
 local gc = game.translate_string
 local RB = rezone_ballistics
 local core = rezone_core

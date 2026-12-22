@@ -1,5 +1,4 @@
 local core = rezone_core
-local PAGE = rezone_mcm.path("rz_meds")
 
 local no_limit = true
 local BOOSTER_KEYS = { section = "string", period = "number", pwr = "number", psy = "number", bld = "number", hp = "number", rad = "number" }

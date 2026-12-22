@@ -55,8 +55,3 @@ function list()
 	end)
 	return all
 end
-
-function by_map(map)
-	for _, s in ipairs(list()) do if s.map == map then return s end end
-	return nil
-end

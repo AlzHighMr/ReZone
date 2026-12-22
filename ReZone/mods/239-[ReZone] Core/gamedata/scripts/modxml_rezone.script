@@ -36,6 +36,30 @@ local function news_style(name, xml_obj)
 	end
 end
 
+local TRM
+local function transmuters()
+	if TRM then return TRM end
+	TRM = {}
+	local ini = ini_file("rezone\\af_transmute.ltx")
+	if not (ini and ini:section_exist("transmuters")) then return TRM end
+	for i = 0, ini:line_count("transmuters") - 1 do
+		local _, k, v = ini:r_line_ex("transmuters", i, "", "")
+		local n = tonumber(v)
+		if k and k ~= "" and (n == 2 or n == 3) then TRM[k] = n end
+	end
+	return TRM
+end
+
+local function add_transmute(xml_obj)
+	local t = transmuters()
+	if not next(t) then return end
+	for _, sc in ipairs(xml_obj:query("specific_character") or {}) do
+		local id = string.gsub(tostring((xml_obj:getElementAttr(sc) or {}).id or ""), '"', "")
+		local n = t[id]
+		if n then xml_obj:insertFromXMLString("<actor_dialog>rz_trm_dialog_" .. n .. "</actor_dialog>", sc) end
+	end
+end
+
 function on_xml_read()
 	RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
 		if xml_file_name == [[ui\textures_descr\ui_pda_encyclopedia.xml]] then
@@ -48,11 +72,8 @@ function on_xml_read()
 			xml_obj:insertFromXMLFile([[ui\ui_rz_secrets_cam.xml]])
 		elseif string.find(string.lower(xml_file_name), "maingame_pda_msg", 1, true) then
 			pcall(news_style, xml_file_name, xml_obj)
-		elseif xml_file_name == [[gameplay\character_desc_red_forest.xml]] then
-			local res = xml_obj:query("specific_character[id=red_forester_tech]")
-			if res and res[1] then
-				xml_obj:insertFromXMLString("<actor_dialog>rz_breed_dialog</actor_dialog>", res[1])
-			end
+		elseif string.find(xml_file_name, "^gameplay[\\/]character_desc") then
+			pcall(add_transmute, xml_obj)
 		end
 		if rezone_mod_ranks and rezone_mod_ranks.xml_hook then rezone_mod_ranks.xml_hook(xml_file_name, xml_obj) end
 		if string.find(xml_file_name, "ui_mm_main", 1, true) then

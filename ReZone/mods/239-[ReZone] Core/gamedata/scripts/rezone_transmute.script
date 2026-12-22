@@ -1,0 +1,511 @@
+local CFG = "rezone\\af_transmute.ltx"
+local XML_FILE = "ui_rz_transmute.xml"
+local MAX_LVL = 3
+local COLS, STEP = 5, 122
+local REFRESH_DELAY = 0.35
+local CONT = { "_lead_box", "_af_iam", "_af_aac", "_af_aam" }
+
+local CLR = {
+	hi   = { 255, 235, 225, 200 },
+	txt  = { 255, 200, 200, 190 },
+	dim  = { 255, 150, 148, 140 },
+	mute = { 255, 105, 104, 98 },
+	ok   = { 255, 120, 205, 95 },
+	warn = { 255, 230, 185, 75 },
+	bad  = { 255, 225, 85, 65 },
+}
+local STATE = {
+	[1] = { "ok", "hi" },
+	[2] = { "warn", "txt" },
+	[3] = { "mute", "mute" },
+	[4] = { "mute", "mute" },
+}
+
+local bases, price_mult, price_min
+local GUI = nil
+
+local function argb(c) return GetARGB(c[1], c[2], c[3], c[4]) end
+local function code(c) return string.format("%%c[%d,%d,%d,%d]", c[1], c[2], c[3], c[4]) end
+
+local function tr(id, ...)
+	local s = game.translate_string(id)
+	if select("#", ...) > 0 then return string.format(s, ...) end
+	return s
+end
+
+local function log(fmt, ...)
+	if rezone_core and rezone_core.log then rezone_core.log("transmutace: " .. fmt, ...) end
+end
+
+local function sec_name(sec) return (sec and ui_item.get_sec_name(sec)) or sec or "" end
+
+local function money_str(n)
+	local s = tostring(math.floor(n or 0))
+	local neg = string.sub(s, 1, 1) == "-"
+	if neg then s = string.sub(s, 2) end
+	local out = ""
+	while #s > 3 do
+		out = " " .. string.sub(s, -3) .. out
+		s = string.sub(s, 1, -4)
+	end
+	return (neg and "-" or "") .. s .. out
+end
+
+local function load()
+	if bases then return end
+	bases = {}
+	local ini = ini_file(CFG)
+	if ini and ini:section_exist("bases") then
+		for i = 0, ini:line_count("bases") - 1 do
+			local _, sec, v = ini:r_line_ex("bases", i, "", "")
+			local c = tonumber(v)
+			if sec and c and ini_sys:section_exist(sec) then bases[sec] = c end
+		end
+	end
+	price_mult = {}
+	for v in string.gmatch(ini and ini:r_string_ex("prices", "mult") or "0.5, 0.75, 1.0", "[^,%s]+") do
+		price_mult[#price_mult + 1] = tonumber(v) or 1
+	end
+	price_min = ini and ini:r_float_ex("prices", "min") or 0
+end
+
+function parse(sec)
+	load()
+	if not sec then return end
+	if bases[sec] then return sec, 0 end
+	local b, l = string.match(sec, "^(.+)_brd_tier(%d)$")
+	l = tonumber(l)
+	if b and bases[b] and l and l >= 1 and l <= MAX_LVL then return b, l end
+end
+
+function tier_sec(base, lvl)
+	if lvl == 0 then return base end
+	return base .. "_brd_tier" .. lvl
+end
+
+function price(base, lvl)
+	load()
+	local p = math.floor((bases[base] or 0) * (price_mult[lvl] or 1) / 100 + 0.5) * 100
+	return math.max(p, price_min)
+end
+
+local function in_container(sec)
+	for i = 1, #CONT do
+		local c = CONT[i]
+		if #sec > #c and string.sub(sec, -#c) == c then
+			return parse(string.sub(sec, 1, #sec - #c)) ~= nil
+		end
+	end
+	return false
+end
+
+function evaluate(e, limit, money)
+	e.next, e.cost = nil, nil
+	if e.lvl < MAX_LVL then
+		local nx = tier_sec(e.base, e.lvl + 1)
+		if ini_sys:section_exist(nx) then
+			e.next = nx
+			e.cost = price(e.base, e.lvl + 1)
+		end
+	end
+	if not e.next then
+		e.state = 4
+	elseif e.lvl >= limit then
+		e.state = 3
+	elseif money >= e.cost then
+		e.state = 1
+	else
+		e.state = 2
+	end
+	return e.state
+end
+
+function scan(limit)
+	local list, cont = {}, 0
+	if not db.actor then return list, cont end
+	local money = db.actor:money()
+	db.actor:iterate_inventory(function(_, item)
+		local sec = item:section()
+		local base, lvl = parse(sec)
+		if base then
+			local e = { id = item:id(), sec = sec, base = base, lvl = lvl, cond = item:condition(), name = sec_name(sec) }
+			evaluate(e, limit, money)
+			list[#list + 1] = e
+		elseif in_container(sec) then
+			cont = cont + 1
+		end
+	end, db.actor)
+	table.sort(list, function(a, b)
+		if a.state ~= b.state then return a.state < b.state end
+		if a.name ~= b.name then return a.name < b.name end
+		return a.id < b.id
+	end)
+	return list, cont
+end
+
+function stat_lines(cur, nxt)
+	local out = {}
+	if not (utils_ui and utils_ui.get_stats_value and utils_ui.get_stats_string_value) then return out end
+	utils_ui.prepare_stats_table()
+	local t = utils_ui.stats_table and utils_ui.stats_table.artefact
+	if not t then return out end
+	local keys = {}
+	for k, g in pairs(t) do
+		if k ~= "condition" and type(g) == "table" then keys[#keys + 1] = k end
+	end
+	table.sort(keys, function(a, b) return (t[a].index or 99) < (t[b].index or 99) end)
+	for _, k in ipairs(keys) do
+		local g = t[k]
+		local a = utils_ui.get_stats_value(nil, cur, g, k) or 0
+		local b = utils_ui.get_stats_value(nil, nxt, g, k) or 0
+		if math.abs(a - b) > 1e-9 then
+			local at = (a ~= 0 and utils_ui.get_stats_string_value(nil, cur, g, k, true)) or "0"
+			local bt = (b ~= 0 and utils_ui.get_stats_string_value(nil, nxt, g, k, true)) or "0"
+			local ga, gb = a, b
+			if g.sign_inverse then ga, gb = -a, -b end
+			out[#out + 1] = { name = game.translate_string(g.name or k), a = at, b = bt, better = gb > ga }
+		end
+	end
+	return out
+end
+
+function enabled()
+	if not (rezone_core and rezone_core.get and rezone_mcm and rezone_mcm.path) then return true end
+	return rezone_core.get(rezone_mcm.path("rz_af") .. "/transmute") ~= false
+end
+
+
+class "UIRzTransmute" (CUIScriptWnd)
+
+local INIT = { s = "InitStatic", t = "InitTextWnd", b = "Init3tButton", sv = "InitScrollView" }
+local LIST = {
+	{ "s", "back" }, { "s", "col_a" }, { "s", "col_c" }, { "s", "head_bg" }, { "s", "head_line" },
+	{ "t", "title" }, { "t", "npc_info" }, { "t", "money" }, { "b", "btn_close" },
+	{ "t", "cap_list" }, { "sv", "grid" }, { "t", "empty" }, { "t", "hint" },
+	{ "s", "cur_box" }, { "s", "cur_ico" }, { "t", "cur_name" }, { "t", "cur_info" },
+	{ "t", "cap_next" }, { "s", "nxt_box" }, { "s", "nxt_ico" }, { "t", "nxt_name" }, { "t", "nxt_info" },
+	{ "t", "cap_stats" }, { "t", "stats" }, { "s", "sep" }, { "t", "price" }, { "b", "btn_go" }, { "t", "reason" },
+}
+
+local function box_of(w)
+	local p = w:GetWndPos()
+	return { x = p.x, y = p.y, w = w:GetWidth(), h = w:GetHeight() }
+end
+
+local function fit_icon(st, box, sec, maxs)
+	if not (st and sec and ini_sys:section_exist(sec)) then
+		if st then st:Show(false) end
+		return
+	end
+	local a = utils_xml.get_item_axis(sec)
+	if not (a and a.w and a.h and a.w > 0 and a.h > 0) then
+		st:Show(false)
+		return
+	end
+	st:InitTexture(utils_xml.get_icons_texture(sec))
+	st:SetTextureRect(Frect():set(a.x1, a.y1, a.x1 + a.w, a.y1 + a.h))
+	st:SetStretchTexture(true)
+	local kx = utils_xml.is_widescreen() and utils_xml.screen_ratio() or 1
+	local ww, hh = a.w * kx, a.h
+	local s = math.min((box.w - 6) / ww, (box.h - 6) / hh, maxs or 1)
+	ww, hh = ww * s, hh * s
+	st:SetWndSize(vector2():set(ww, hh))
+	st:SetWndPos(vector2():set(box.x + (box.w - ww) / 2, box.y + (box.h - hh) / 2))
+	st:Show(true)
+end
+
+local function short(s, n)
+	if #s <= n then return s end
+	return string.sub(s, 1, n - 3) .. "..."
+end
+
+function UIRzTransmute:__init() super()
+	self.rows, self.tiles = {}, {}
+	self.list, self.cont = {}, 0
+	self:InitControls()
+	self:InitCallBacks()
+end
+
+function UIRzTransmute:__finalize()
+end
+
+function UIRzTransmute:InitControls()
+	self:SetWndRect(Frect():set(0, 0, 1024, 768))
+	local xml = CScriptXmlInit()
+	self.xml = xml
+	xml:ParseFile(XML_FILE)
+	for _, it in ipairs(LIST) do
+		local w = xml[INIT[it[1]]](xml, "rz_trm:" .. it[2], self)
+		if it[1] == "b" then self:Register(w, it[2]) end
+		self[it[2]] = w
+	end
+	self.cur_area = box_of(self.cur_box)
+	self.nxt_area = box_of(self.nxt_box)
+	self.title:SetText(tr("st_rz_trm_title"))
+	self.cap_next:SetText(tr("st_rz_trm_next"))
+	self.cap_stats:SetText(tr("st_rz_trm_stats"))
+	self.info = utils_ui.UIInfoItem(self, 400)
+end
+
+function UIRzTransmute:InitCallBacks()
+	self:AddCallback("btn_close", ui_events.BUTTON_CLICKED, function() self:Close() end, self)
+	self:AddCallback("btn_go", ui_events.BUTTON_CLICKED, function() self:DoGo() end, self)
+end
+
+function UIRzTransmute:Reset(npc_id, limit)
+	self.npc_id = npc_id
+	self.limit = math.max(1, math.min(limit or MAX_LVL, MAX_LVL))
+	local npc = npc_id and level.object_by_id(npc_id)
+	self.npc_name = npc and npc:character_name() or ""
+	self.npc_info:SetText(tr("st_rz_trm_npc", self.npc_name, self.limit))
+	self.sel, self.msg, self.want, self.busy = nil, nil, nil, false
+	self:Refresh()
+end
+
+function UIRzTransmute:EnsureRows(n)
+	local xml = self.xml
+	while #self.rows < n do
+		local row = xml:InitStatic("rz_trm:tile_row", nil)
+		self.rows[#self.rows + 1] = row
+		for c = 0, COLS - 1 do
+			local k = #self.tiles + 1
+			local x = c * STEP
+			local t = { k = k }
+			t.sel = xml:InitStatic("rz_trm:tile_sel", row)
+			t.box = xml:InitStatic("rz_trm:tile_box", row)
+			t.ico = xml:InitStatic("rz_trm:tile_ico", row)
+			t.name = xml:InitTextWnd("rz_trm:tile_name", row)
+			t.bar = xml:InitStatic("rz_trm:tile_bar", row)
+			t.btn = xml:Init3tButton("rz_trm:tile_btn", row)
+			for _, w in ipairs({ t.sel, t.box, t.name, t.bar, t.btn }) do
+				local p = w:GetWndPos()
+				w:SetWndPos(vector2():set(p.x + x, p.y))
+			end
+			local ip = t.ico:GetWndPos()
+			t.area = { x = ip.x + x, y = ip.y, w = t.ico:GetWidth(), h = t.ico:GetHeight() }
+			local name = "rz_trm_tile_" .. k
+			self:Register(t.btn, name)
+			self:AddCallback(name, ui_events.BUTTON_CLICKED, function() self:OnTile(k) end, self)
+			self.tiles[k] = t
+		end
+	end
+end
+
+function UIRzTransmute:FillTile(t, e)
+	t.e = e
+	local vis = e ~= nil
+	for _, w in ipairs({ t.box, t.name, t.bar, t.btn }) do w:Show(vis) end
+	t.sel:Show(vis and self.sel ~= nil and self.sel.id == e.id)
+	if not vis then
+		t.ico:Show(false)
+		return
+	end
+	fit_icon(t.ico, t.area, e.sec, 1)
+	local st = STATE[e.state] or STATE[4]
+	t.name:SetText(short(e.name, 34))
+	t.name:SetTextColor(argb(CLR[st[2]]))
+	t.bar:SetTextureColor(argb(CLR[st[1]]))
+end
+
+function UIRzTransmute:Refresh()
+	local list, cont = scan(self.limit)
+	self.list, self.cont = list, cont
+	local pick
+	if self.want then
+		for _, e in ipairs(list) do
+			if e.sec == self.want then pick = e break end
+		end
+		self.want = nil
+	elseif self.sel then
+		for _, e in ipairs(list) do
+			if e.id == self.sel.id then pick = e break end
+		end
+	end
+	self.sel = pick
+	local nrows = math.ceil(#list / COLS)
+	self:EnsureRows(nrows)
+	local pos = self.grid:GetCurrentScrollPos()
+	self.grid:Clear()
+	for r = 1, nrows do self.grid:AddWindow(self.rows[r], false) end
+	for k, t in ipairs(self.tiles) do self:FillTile(t, list[k]) end
+	self.grid:SetScrollPos(math.max(self.grid:GetMinScrollPos(), math.min(pos, self.grid:GetMaxScrollPos())))
+	local can = 0
+	for _, e in ipairs(list) do if e.state == 1 then can = can + 1 end end
+	self.cap_list:SetText(code(CLR.dim) .. tr("st_rz_trm_list", #list, can))
+	self.empty:SetText(#list == 0 and (code(CLR.dim) .. tr("st_rz_trm_empty")) or "")
+	self.hint:SetText(cont > 0 and (code(CLR.dim) .. tr("st_rz_trm_cont", cont)) or "")
+	self.money:SetText(tr("st_rz_trm_money", money_str(db.actor:money())))
+	self:ShowDetail()
+end
+
+function UIRzTransmute:OnTile(k)
+	local t = self.tiles[k]
+	local e = t and t.e
+	if not e then return end
+	if not (self.sel and self.sel.id == e.id) then
+		self.sel = e
+		self.msg = nil
+		utils_obj.play_sound("interface\\items\\inv_items_cloth_" .. tostring(math.random(2, 3)))
+	end
+	for _, x in ipairs(self.tiles) do x.sel:Show(x.e ~= nil and x.e.id == e.id) end
+	self:ShowDetail()
+end
+
+function UIRzTransmute:ShowDetail()
+	local e = self.sel
+	local function tier_txt(l)
+		if l == 0 then return tr("st_rz_trm_tier_base") end
+		return tr("st_rz_trm_tier", l, MAX_LVL)
+	end
+	if not e then
+		for _, w in ipairs({ self.cur_name, self.cur_info, self.nxt_name, self.nxt_info, self.stats, self.price }) do w:SetText("") end
+		self.cur_ico:Show(false)
+		self.nxt_ico:Show(false)
+		self.reason:SetText(self.msg and (code(CLR.ok) .. self.msg) or (code(CLR.dim) .. tr("st_rz_trm_pick")))
+		self.btn_go:Enable(false)
+		return
+	end
+	fit_icon(self.cur_ico, self.cur_area, e.sec, 1.6)
+	self.cur_name:SetText(e.name)
+	self.cur_info:SetText(code(CLR.txt) .. tier_txt(e.lvl) .. " \\n" .. code(CLR.dim) .. tr("st_rz_trm_cond", math.floor(e.cond * 100 + 0.5)))
+	if e.next then
+		fit_icon(self.nxt_ico, self.nxt_area, e.next, 1.6)
+		self.nxt_name:SetText(sec_name(e.next))
+		self.nxt_info:SetText(code(CLR.txt) .. tier_txt(e.lvl + 1))
+		local lines = stat_lines(e.sec, e.next)
+		local txt = {}
+		for _, l in ipairs(lines) do
+			txt[#txt + 1] = code(CLR.dim) .. tr("st_rz_trm_stat", l.name, code(CLR.txt) .. l.a .. code(CLR.dim), code(l.better and CLR.ok or CLR.bad) .. l.b)
+		end
+		self.stats:SetText(#txt > 0 and table.concat(txt, " \\n") or (code(CLR.dim) .. tr("st_rz_trm_nostats")))
+		local money = db.actor:money()
+		self.price:SetText(code(money >= e.cost and CLR.txt or CLR.bad) .. tr("st_rz_trm_price", money_str(e.cost)))
+	else
+		self.nxt_ico:Show(false)
+		self.nxt_name:SetText("")
+		self.nxt_info:SetText("")
+		self.stats:SetText("")
+		self.price:SetText("")
+	end
+	local r
+	if self.msg then
+		r = code(CLR.ok) .. self.msg
+	elseif e.state == 2 then
+		r = code(CLR.warn) .. tr("st_rz_trm_r_money", money_str(e.cost - db.actor:money()))
+	elseif e.state == 3 then
+		r = code(CLR.dim) .. tr("st_rz_trm_r_limit", self.limit)
+	elseif e.state == 4 then
+		r = code(CLR.dim) .. tr("st_rz_trm_r_max")
+	else
+		r = ""
+	end
+	self.reason:SetText(r)
+	self.btn_go:Enable(e.state == 1 and not self.busy)
+end
+
+function UIRzTransmute:Later(fn)
+	self.busy = true
+	self.btn_go:Enable(false)
+	CreateTimeEvent("rz_transmute", "refresh", REFRESH_DELAY, function()
+		self.busy = false
+		if self:IsShown() then fn() end
+		return true
+	end)
+end
+
+function UIRzTransmute:DoGo()
+	local e = self.sel
+	if self.busy or not (e and db.actor) then return end
+	local item = level.object_by_id(e.id)
+	local owner = item and item:parent()
+	if not (item and owner and owner:id() == AC_ID and item:section() == e.sec) then
+		self.sel = nil
+		self:Refresh()
+		return
+	end
+	if evaluate(e, self.limit, db.actor:money()) ~= 1 then
+		self:ShowDetail()
+		return
+	end
+	local npc = self.npc_id and level.object_by_id(self.npc_id)
+	if npc and npc:alive() then
+		dialogs.relocate_money(npc, e.cost, "out")
+	else
+		db.actor:give_money(-e.cost)
+		news_manager.relocate_money(db.actor, "out", e.cost)
+	end
+	local belt = db.actor:is_on_belt(item)
+	local cond = item:condition()
+	alife_release_id(e.id)
+	alife_create_item(e.next, db.actor, { cond = cond })
+	log("%s -> %s za %s RU", e.sec, e.next, e.cost)
+	self.want = e.next
+	self.msg = tr("st_rz_trm_done", sec_name(e.next))
+	local want = e.next
+	self:Later(function()
+		if belt then
+			pcall(function()
+				local obj = db.actor:object(want)
+				if obj and not db.actor:is_on_belt(obj) then db.actor:move_to_belt(obj) end
+			end)
+		end
+		self:Refresh()
+	end)
+end
+
+function UIRzTransmute:HoverObj()
+	for _, t in ipairs(self.tiles) do
+		if t.e and t.btn:IsShown() and t.btn:IsCursorOverWindow() then return level.object_by_id(t.e.id) end
+	end
+	local e = self.sel
+	if e and self.cur_box:IsCursorOverWindow() then return level.object_by_id(e.id) end
+	if e and e.next and self.nxt_box:IsCursorOverWindow() then return nil, e.next end
+end
+
+function UIRzTransmute:Update()
+	CUIScriptWnd.Update(self)
+	local obj, sec = self:HoverObj()
+	if obj or sec then
+		self.info:Update(obj, sec)
+	else
+		self.info:Update()
+	end
+end
+
+function UIRzTransmute:OnKeyboard(dik, action)
+	local res = CUIScriptWnd.OnKeyboard(self, dik, action)
+	if res == false and action == ui_events.WINDOW_KEY_PRESSED and dik == DIK_keys.DIK_ESCAPE then
+		self:Close()
+		return true
+	end
+	return res
+end
+
+function UIRzTransmute:Close()
+	self.info:Update()
+	self:HideDialog()
+	Unregister_UI("UIRzTransmute")
+end
+
+function open(npc_id, limit)
+	if not (db.actor and db.actor:alive()) then return end
+	if not GUI then GUI = UIRzTransmute() end
+	if GUI:IsShown() then return GUI end
+	GUI:Reset(npc_id, limit)
+	GUI:ShowDialog(true)
+	Register_UI("UIRzTransmute", "rezone_transmute")
+	return GUI
+end
+
+local function open_later(a, b, limit)
+	local npc = dialogs.who_is_npc(a, b)
+	local id = npc and npc:id()
+	CreateTimeEvent("rz_transmute", "open", 0, function()
+		local ok, err = pcall(open, id, limit)
+		if not ok then log("! okno: %s", tostring(err)) end
+		return true
+	end)
+end
+
+function open_3(a, b) pcall(open_later, a, b, 3) end
+function open_2(a, b) pcall(open_later, a, b, 2) end

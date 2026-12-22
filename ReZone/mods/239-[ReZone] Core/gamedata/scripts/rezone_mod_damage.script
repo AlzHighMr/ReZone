@@ -138,7 +138,6 @@ local function set_registered(on)
 end
 
 function load()
-	if rezone_mcm.migrate_resist then pcall(rezone_mcm.migrate_resist) end
 	local g = core.page(PAGE)
 	by_type = {}
 	local any = false
@@ -155,41 +154,7 @@ function load()
 	set_rad(on and HIT_ID.radiation ~= nil and math.abs(rad_mult - 1) > EPS)
 end
 
-local function migrate_cop_rad()
-	local c = axr_main and axr_main.config
-	if not c or c:r_value("rezone_internal", "pdmg_cop_v6", 1, false) then return end
-	local pre = tonumber(c:r_value("mcm", PAGE .. "/preset", 2)) or 0
-	local v = tonumber(c:r_value("mcm", PAGE .. "/radiation", 2))
-	if pre == 1 and v and (math.abs(v - 1.25) < 0.001 or math.abs(v - 1.3) < 0.001 or math.abs(v - 1.75) < 0.001) then
-		c:w_value("mcm", PAGE .. "/radiation", 0.75)
-		if ui_mcm and ui_mcm.set then pcall(ui_mcm.set, PAGE .. "/radiation", 0.75) end
-	end
-	c:w_value("rezone_internal", "pdmg_cop_v6", true)
-	c:save()
-end
-
-local function migrate_cop()
-	local c = axr_main and axr_main.config
-	if not c or c:r_value("rezone_internal", "pdmg_cop_v2", 1, false) then return end
-	local pre = tonumber(c:r_value("mcm", PAGE .. "/preset", 2)) or 0
-	if pre == 1 then
-		local function fix(key, old, new)
-			local v = tonumber(c:r_value("mcm", PAGE .. "/" .. key, 2))
-			if v and math.abs(v - old) < 0.001 then
-				c:w_value("mcm", PAGE .. "/" .. key, new)
-				if ui_mcm and ui_mcm.set then pcall(ui_mcm.set, PAGE .. "/" .. key, new) end
-			end
-		end
-		fix("wound", 0.4, 1.0)
-		fix("strike", 0.5, 0.75)
-	end
-	c:w_value("rezone_internal", "pdmg_cop_v2", true)
-	c:save()
-end
-
 function on_game_start()
-	pcall(migrate_cop)
-	pcall(migrate_cop_rad)
 	core.on_change(load)
 	load()
 end

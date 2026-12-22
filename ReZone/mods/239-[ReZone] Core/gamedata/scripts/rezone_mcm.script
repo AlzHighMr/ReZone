@@ -1,4 +1,4 @@
-VERSION = "2.7.76"
+VERSION = "2.8.0"
 
 ROOT = "rezone"
 TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_other"
@@ -16,13 +16,6 @@ PAGE_TAB = {
 function path(pg)
 	return ROOT .. "/" .. (PAGE_TAB[pg] or TAB_OT) .. "/" .. pg
 end
-
-local OLD_TAB = {
-	rz_trade = "rz_gameplay", rz_prices = "rz_gameplay", rz_loot = "rz_gameplay",
-	rz_ball = "rz_gameplay", rz_vision = "rz_gameplay", rz_afsp = "rz_gameplay",
-	rz_pdmg = "rz_health", rz_sthp = "rz_health", rz_muthp = "rz_health", rz_mutdmg = "rz_health", rz_af = "rz_health",
-	rz_pop = "rz_population",
-}
 
 MUTANT_SPECIES = {
 	"dog", "pseudodog", "flesh", "boar", "snork", "tushkano", "rat", "cat", "zombie",
@@ -337,6 +330,8 @@ local function hp_artefacts()
 		line("l4"),
 		desc("dhide", "ui_mcm_rzaf_hide_info"),
 		track("hide_wear", 1, 0, 3, 0.05, "rzaf_hide_wear"),
+		line("l5"),
+		check("transmute", true, "rzaf_transmute"),
 	})
 end
 
@@ -517,87 +512,6 @@ local function main_master()
 	})
 end
 
-local function migrate_tabs(tabs)
-	local c = axr_main and axr_main.config
-	if not c or c:r_value("rezone_internal", "tabs_v246", 1, false) then return end
-	local n = 0
-	for _, tab in ipairs(tabs) do
-		for _, pg in ipairs(tab.gr) do
-			local old = OLD_TAB[pg.id]
-			for _, o in ipairs(old and pg.gr or {}) do
-				if o.id and o.type and o.type ~= "slide" and o.type ~= "desc" and o.type ~= "line" and o.type ~= "button" then
-					local typ = o.val or 0
-					local v = c:r_value("mcm", ROOT .. "/" .. old .. "/" .. pg.id .. "/" .. o.id, typ)
-					local new = path(pg.id) .. "/" .. o.id
-					if v ~= nil and c:r_value("mcm", new, typ) == nil then
-						c:w_value("mcm", new, v)
-						n = n + 1
-					end
-				end
-			end
-		end
-	end
-	c:w_value("rezone_internal", "tabs_v246", true)
-	c:save()
-	if n > 0 then rezone_core.dbg("[ReZone] MCM: prevedeno %d ulozenych voleb do novych zalozek", n) end
-end
-
-local STHP_IDS = { "enabled", "all", "novice", "trainee", "experienced", "professional", "veteran", "expert", "master", "legend" }
-local function migrate_sthp()
-	local c = axr_main and axr_main.config
-	if not c or c:r_value("rezone_internal", "sthp_v257", 1, false) then return end
-	local function get(paths, typ)
-		for _, pth in ipairs(paths) do
-			local v = c:r_value("mcm", pth, typ)
-			if v ~= nil then return v end
-		end
-	end
-	local base = path("rz_ball") .. "/st_"
-	for _, id in ipairs(STHP_IDS) do
-		local typ = id == "enabled" and 1 or 2
-		local v = get({ ROOT .. "/" .. TAB_COMBAT .. "/rz_sthp/" .. id, ROOT .. "/rz_health/rz_sthp/" .. id }, typ)
-		if v ~= nil and c:r_value("mcm", base .. id, typ) == nil then c:w_value("mcm", base .. id, v) end
-	end
-	local nt = get({ path("rz_ball") .. "/npc_tough", ROOT .. "/rz_gameplay/rz_ball/npc_tough" }, 2)
-	if nt and math.abs(nt - 1) > 0.001 then
-		local all = c:r_value("mcm", base .. "all", 2) or 1
-		c:w_value("mcm", base .. "all", all * nt)
-		c:w_value("mcm", base .. "enabled", true)
-		rezone_core.dbg("[ReZone] Odolnost NPC z balistiky (%.2f) prevedena do Odolnost stalkeru", nt)
-	end
-	c:w_value("rezone_internal", "sthp_v257", true)
-	c:save()
-end
-
-local function clean_old(tabs)
-	local c = axr_main and axr_main.config
-	if not (c and c.collect_section and c.remove_line) then return end
-	if c:r_value("rezone_internal", "clean_v2684", 1, false) then return end
-	local valid = {}
-	local function walk(n, pth)
-		local cur = pth .. "/" .. n.id
-		if n.gr then
-			for _, x in ipairs(n.gr) do walk(x, cur) end
-		else
-			valid[cur] = true
-		end
-	end
-	for _, tab in ipairs(tabs) do walk(tab, ROOT) end
-	local all = c:collect_section("mcm") or {}
-	local n = 0
-	for k in pairs(all) do
-		if type(k) == "string" and k:find("^" .. ROOT .. "/") and not valid[k] then
-			c:remove_line("mcm", k)
-			n = n + 1
-		end
-	end
-	if c:line_exist("rezone_internal", "pop_tab_moved") then c:remove_line("rezone_internal", "pop_tab_moved") end
-	if c:line_exist("rezone_internal", "clean_v260") then c:remove_line("rezone_internal", "clean_v260") end
-	c:w_value("rezone_internal", "clean_v2684", true)
-	c:save()
-	if n > 0 then rezone_core.dbg("[ReZone] MCM: smazano %d starych ulozenych voleb", n) end
-end
-
 local function add(t, cond, fn)
 	if not cond then return end
 	local ok, r = pcall(fn)
@@ -620,94 +534,6 @@ local function add_reset(tabs)
 			end
 		end
 	end
-end
-
-local LOOT_RANKS = { "novice", "trainee", "experienced", "professional", "veteran", "expert", "master", "legend" }
-local function migrate_loot()
-	local c = axr_main and axr_main.config
-	if not c or c:r_value("rezone_internal", "loot_v2684", 1, false) then return end
-	local base = path("rz_loot") .. "/"
-	for _, k in ipairs({ "w", "o" }) do
-		local v = {}
-		for _, e in ipairs({ "lo_min", "lo_max", "hi_min", "hi_max" }) do v[e] = c:r_value("mcm", base .. k .. "_" .. e, 2) end
-		if v.lo_min or v.lo_max or v.hi_min or v.hi_max then
-			local d = rezone_loot_presets.PRESETS[rezone_loot_presets.DEFAULT]
-			for i, r in ipairs(LOOT_RANKS) do
-				local t = (i - 1) / (#LOOT_RANKS - 1)
-				for _, e in ipairs({ "min", "max" }) do
-					local lo = v["lo_" .. e] or d[k .. "_novice_" .. e]
-					local hi = v["hi_" .. e] or d[k .. "_legend_" .. e]
-					local key = base .. k .. "_" .. r .. "_" .. e
-					if c:r_value("mcm", key, 2) == nil then c:w_value("mcm", key, math.floor(lo + (hi - lo) * t + 0.5)) end
-				end
-			end
-		end
-	end
-	c:w_value("rezone_internal", "loot_v2684", true)
-	c:save()
-end
-
-local function migrate_af()
-	local c = axr_main and axr_main.config
-	if not (c and c.collect_section and c.remove_line) or c:r_value("rezone_internal", "af_v2684", 1, false) then return end
-	local all = c:collect_section("mcm") or {}
-	local old = ROOT .. "/rz_survival/rz_af/"
-	local n = 0
-	for k, v in pairs(all) do
-		if type(k) == "string" and k:sub(1, #old) == old then
-			local new = path("rz_af") .. "/" .. k:sub(#old + 1)
-			if not c:line_exist("mcm", new) then
-				c:w_value("mcm", new, v)
-				n = n + 1
-			end
-			c:remove_line("mcm", k)
-		end
-	end
-	c:w_value("rezone_internal", "af_v2684", true)
-	c:save()
-	if n > 0 and rezone_core then rezone_core.dbg("[ReZone] MCM: %d voleb artefaktu presunuto do Ekonomiky", n) end
-end
-
-local function migrate_off()
-	local c = axr_main and axr_main.config
-	if not c or c:r_value("rezone_internal", "off_v2685", 1, false) then return end
-	local pp = path("rz_prices") .. "/"
-	c:w_value("mcm", pp .. "enabled", false)
-	c:w_value("mcm", pp .. "preset", rezone_prices.DEFAULT)
-	for k, v in pairs(rezone_prices.PRESETS[rezone_prices.DEFAULT]) do c:w_value("mcm", pp .. k, v) end
-	c:w_value("mcm", path("rz_hunt") .. "/enabled", false)
-	c:w_value("rezone_internal", "off_v2685", true)
-	c:save()
-end
-
-local RES_MOVE = { { "rz_pdmg", "rz_pdmg", nil }, { "rz_muthp", "rz_muthp", nil }, { "rz_ball", "rz_sthp", "^st_" } }
-function migrate_resist()
-	local c = axr_main and axr_main.config
-	if not (c and c.collect_section and c.remove_line) or c:r_value("rezone_internal", "resist_v2671", 1, false) then return end
-	local all = c:collect_section("mcm") or {}
-	local n = 0
-	for k, v in pairs(all) do
-		if type(k) == "string" then
-			for _, mv in ipairs(RES_MOVE) do
-				local old = ROOT .. "/" .. TAB_COMBAT .. "/" .. mv[1] .. "/"
-				if k:sub(1, #old) == old then
-					local id = k:sub(#old + 1)
-					if not mv[3] or id:find(mv[3]) then
-						local new = path(mv[2]) .. "/" .. id
-						if not c:line_exist("mcm", new) then
-							c:w_value("mcm", new, v)
-							n = n + 1
-						end
-						c:remove_line("mcm", k)
-					end
-				end
-			end
-		end
-	end
-	if c:line_exist("rezone_internal", "resist_v2670") then c:remove_line("rezone_internal", "resist_v2670") end
-	c:w_value("rezone_internal", "resist_v2671", true)
-	c:save()
-	if n > 0 and rezone_core then rezone_core.dbg("[ReZone] MCM: %d voleb presunuto do zalozky Odolnosti", n) end
 end
 
 function build_tree()
@@ -748,15 +574,7 @@ function build_tree()
 	for _, tb in ipairs({ { TAB_MAIN, main }, { TAB_ECO, eco }, { TAB_COMBAT, combat }, { TAB_RES, res }, { TAB_WORLD, world }, { TAB_OT, ot } }) do
 		if #tb[2] > 0 then tabs[#tabs + 1] = { id = tb[1], gr = tb[2] } end
 	end
-	pcall(migrate_tabs, tabs)
-	pcall(migrate_sthp)
-	pcall(migrate_resist)
-	pcall(migrate_loot)
-	pcall(migrate_af)
-	pcall(migrate_off)
 	if rezone_master and rezone_master.reset_fn then pcall(add_reset, tabs) end
-
-	if db and db.actor then pcall(clean_old, tabs) end
 	return { id = ROOT, gr = tabs }
 end
 
@@ -767,10 +585,4 @@ function on_mcm_load()
 	local ok, tree = pcall(build_tree)
 	if ok and type(tree) == "table" and #tree.gr > 0 then return tree end
 	if not ok and rezone_core and rezone_core.dbg then pcall(rezone_core.dbg, "[ReZone] MCM: %s", tostring(tree)) end
-end
-
-function on_game_start()
-	pcall(migrate_resist)
-	pcall(migrate_af)
-	pcall(migrate_off)
 end

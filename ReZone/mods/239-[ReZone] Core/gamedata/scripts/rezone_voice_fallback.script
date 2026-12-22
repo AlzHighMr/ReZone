@@ -3,7 +3,6 @@ MAX_VARIANT = 6
 
 local has_cache = {}
 local alt_cache = {}
-local swapped = {}
 
 local function log(fmt, ...)
 	if rezone_core and rezone_core.log then rezone_core.log(fmt, ...) end
@@ -54,17 +53,10 @@ local function hook()
 			local alt = ok and fallback(cur)
 			if alt then
 				pcall(npc.sound_prefix, npc, alt)
-				swapped[alt] = (swapped[alt] or 0) + 1
 			end
 		end
 		return orig(npc, ...)
 	end
-end
-
-function diag_state()
-	local t = {}
-	for p, a in pairs(alt_cache) do if a then t[#t + 1] = p .. " -> " .. a end end
-	return { swaps = t, count = swapped }
 end
 
 function on_game_start()
