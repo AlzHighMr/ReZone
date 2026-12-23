@@ -567,8 +567,13 @@ local function hook_offline_sound()
 	end
 end
 
+local function fix_missing_state()
+	local s = state_lib and state_lib.states
+	if s and s.sit_korta and s.sit_knee then s.sit_korta = s.sit_knee end
+end
+
 function on_game_start()
-	pcall(fix_animpoint_assoc); pcall(hook_offline_sound)
+	pcall(fix_missing_state); pcall(fix_animpoint_assoc); pcall(hook_offline_sound)
 	hook_respawn(); hook_jobs(); hook_effects(); pcall(hook_dynamic_objects); pcall(hook_cutscene)
 	RegisterScriptCallback("on_try_respawn", on_try_respawn)
 	RegisterScriptCallback("actor_on_update", actor_on_update)
