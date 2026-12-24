@@ -31,7 +31,7 @@ ai_danger_grenade_mult 1.
 ai_danger_ricochet_mult 1.
 ai_die_in_anomaly 0
 ai_enemy_inertia_time_from_actor 6000
-ai_enemy_inertia_time_to_actor 7300
+ai_enemy_inertia_time_to_actor 2000
 ai_enemy_inertia_time_to_somebody 3000
 ai_enhanced_vision 0
 ai_fire_make_sense_interval 10000
@@ -47,7 +47,7 @@ ai_reload_threshold 0.5
 ai_search_inertia_time 15000
 ai_use_old_vision 0
 ai_use_torch_dynamic_lights on
-ai_vision_speed_boost 1.
+ai_vision_speed_boost 0.9
 ai_wait_in_smart_cover_time 30000
 aimmode_remember 1
 allow_accel_during_lookout 0
@@ -75,7 +75,7 @@ bind cam_2 kMINUS
 bind cam_3 kEQUALS
 bind cam_zoom_in kT
 bind cam_zoom_out kRBRACKET
-bind torch kL
+bind torch mouse3
 bind night_vision kN
 bind wpn_1 k1
 bind wpn_2 k2
@@ -113,7 +113,7 @@ bind custom13 k8
 bind custom14 k7
 bind custom15 kU
 bind custom17 kPAUSE
-bind custom18 mouse3
+bind custom18 kCOMMA
 bind custom19 kG
 bind safemode kB
 bind freelook kLMENU
@@ -242,9 +242,9 @@ g_decouple_horz_recoil 0
 g_dispersion_base 2.6
 g_dispersion_factor 3.
 g_draw_pickup_item_names 1
-g_dynamic_music on
+g_dynamic_music off
 g_end_modif 0.
-g_enemy_manager_useful_cache_time 309
+g_enemy_manager_useful_cache_time 409
 g_feel_grenade off
 g_firedir_third_person off
 g_firepos off
@@ -271,7 +271,7 @@ g_multi_item_pickup on
 g_nearwall 1
 g_nearwall_trace 0
 g_npcs_look_at_actor 1
-g_npcs_look_at_actor_min_distance 3.5
+g_npcs_look_at_actor_min_distance 2.5
 g_progressive_stamina_cost 0
 g_recon_hide_speed 10.
 g_recon_maxdist 50.
@@ -324,7 +324,7 @@ lua_parallel_gc 1
 lua_parallel_gc_call_amount 25
 lua_parallel_gc_debug 0
 lua_parallel_gcstep 75
-lua_use_functor_cache 0
+lua_use_functor_cache 1
 markswitch_color (0.000000, 0.000000, 0.000000, 0.000000)
 markswitch_count 1
 markswitch_current 0
@@ -410,7 +410,7 @@ r2_ls_dsm_kernel 0.7
 r2_ls_psm_kernel 0.7
 r2_ls_squality 1.
 r2_ls_ssm_kernel 0.7
-r2_mask_control (1.000000, 1.000000, 0.000000, 1.000000)
+r2_mask_control (0.000000, 0.000000, 0.000000, 0.000000)
 r2_mblur 0.
 r2_mblur_enabled off
 r2_mt on
@@ -446,17 +446,17 @@ r2_sun_focus on
 r2_sun_lumscale 2.
 r2_sun_lumscale_amb 1.5
 r2_sun_lumscale_color (1.000000, 1.000000, 1.000000)
-r2_sun_lumscale_hemi 1.5
+r2_sun_lumscale_hemi 1.25
 r2_sun_near 20.
 r2_sun_near_border 0.75
-r2_sun_quality st_opt_high
+r2_sun_quality st_opt_low
 r2_sun_tsm on
 r2_sun_tsm_bias -0.01
 r2_sun_tsm_proj 0.3
-r2_sunshafts_min 0.03
+r2_sunshafts_min 0.15
 r2_sunshafts_mode screen_space
-r2_sunshafts_quality st_opt_medium
-r2_sunshafts_value 0.5
+r2_sunshafts_quality st_opt_low
+r2_sunshafts_value 0.7
 r2_terrain_z_prepass off
 r2_tnmp_a 0.15
 r2_tnmp_b 0.5
@@ -471,7 +471,7 @@ r2_tnmp_w 1.12
 r2_tonemap on
 r2_tonemap_adaptation 3.5
 r2_tonemap_amount 1.
-r2_tonemap_lowlum 0.38
+r2_tonemap_lowlum 0.35
 r2_tonemap_middlegray 2.
 r2_volumetric_lights on
 r2_wait_sleep 0
@@ -494,7 +494,7 @@ r4_atlas_msaa 4x
 r4_atlas_resolution 0.66667
 r4_atlas_width 2048
 r4_enable_tessellation on
-r4_full_detail_distance_scale 0.5
+r4_full_detail_distance_scale 0.8
 r4_hdr10_bloom_blur_passes 20
 r4_hdr10_bloom_blur_scale 1.
 r4_hdr10_bloom_intensity 0.06
@@ -544,7 +544,7 @@ r__bloom_thresh (0.700000, 0.800000, 0.900000, 0.000000)
 r__bloom_weight (0.330000, 0.330000, 0.330000, 0.000000)
 r__clear_models_on_unload off
 r__clear_resources_on_unload on
-r__color_grading (0.100000, 0.100000, 0.130000)
+r__color_grading (0.100000, 0.100000, 0.100000)
 r__detail_density 0.66
 r__detail_height 0.9
 r__detail_radius 110
@@ -578,7 +578,7 @@ r__ssa_discard_fade_k 4.
 r__supersample 1
 r__tex_evict_age_frames 1800
 r__tex_evict_batch_size 200
-r__tex_evict_enabled 1
+r__tex_evict_enabled 0
 r__tex_evict_interval 600
 r__tf_aniso 16
 r__tf_mipbias -0.5
@@ -607,7 +607,7 @@ s3ds_param_1 (4.000000, 4.000000, 0.300000, 0.000000)
 s3ds_param_2 (0.550000, 1.250000, 0.000000, 1.500000)
 s3ds_param_3 (0.000000, 0.000000, 0.200000, 0.030000)
 s3ds_param_4 (1.000000, 1.000000, 1.000000, 0.000000)
-scheduler_batch_size 256
+scheduler_batch_size 608
 scheduler_log 0
 scope_2dtexactive 0
 scope_blur_inner 0.1
@@ -631,7 +631,7 @@ shader_param_3 (0.838000, 0.847000, 0.852000, 0.100000)
 shader_param_4 (1.120000, 1.120000, 1.130000, -0.420000)
 shader_param_5 (0.000000, 0.000000, 0.000000, 0.000000)
 shader_param_6 (0.000000, 0.000000, 0.000000, 0.000000)
-shader_param_7 (0.000000, 0.000000, 1.000000, 0.000000)
+shader_param_7 (100.000000, 0.500000, 0.000000, 0.000000)
 shader_param_8 (0.000000, 0.000000, 0.000000, 0.000000)
 show_actor_body 0
 sil_glow_color (1.000000, 0.000000, 0.000000)
@@ -655,36 +655,36 @@ snd_efx_environment_change_time 1.66
 snd_efx_reverb_overwrite 1
 snd_efx_reverb_overwrite_air_absorption_gain_hf 0.9943
 snd_efx_reverb_overwrite_decay_hf_limit 0
-snd_efx_reverb_overwrite_decay_hf_ratio 0.83
-snd_efx_reverb_overwrite_decay_lf_ratio 1.
-snd_efx_reverb_overwrite_decay_time 0.1
-snd_efx_reverb_overwrite_density 1.
-snd_efx_reverb_overwrite_diffusion 1.
-snd_efx_reverb_overwrite_echo_depth 0.
-snd_efx_reverb_overwrite_echo_time 0.25
-snd_efx_reverb_overwrite_gain 0.
-snd_efx_reverb_overwrite_gain_hf 0.
-snd_efx_reverb_overwrite_gain_lf 0.
-snd_efx_reverb_overwrite_hf_reference 5000.
-snd_efx_reverb_overwrite_late_reverb_delay 0.011
-snd_efx_reverb_overwrite_late_reverb_gain 1.2589
-snd_efx_reverb_overwrite_lf_reference 250.
+snd_efx_reverb_overwrite_decay_hf_ratio 0.67801
+snd_efx_reverb_overwrite_decay_lf_ratio 1.25545
+snd_efx_reverb_overwrite_decay_time 1.42392
+snd_efx_reverb_overwrite_density 0.49388
+snd_efx_reverb_overwrite_diffusion 0.85342
+snd_efx_reverb_overwrite_echo_depth 0.05632
+snd_efx_reverb_overwrite_echo_time 0.14848
+snd_efx_reverb_overwrite_gain 0.24931
+snd_efx_reverb_overwrite_gain_hf 0.63904
+snd_efx_reverb_overwrite_gain_lf 0.40323
+snd_efx_reverb_overwrite_hf_reference 3955.18677
+snd_efx_reverb_overwrite_late_reverb_delay 0.02153
+snd_efx_reverb_overwrite_late_reverb_gain 1.66325
+snd_efx_reverb_overwrite_lf_reference 344.99072
 snd_efx_reverb_overwrite_modulation_depth 0.
 snd_efx_reverb_overwrite_modulation_time 0.25
-snd_efx_reverb_overwrite_reflections_delay 0.007
-snd_efx_reverb_overwrite_reflections_gain 0.05
+snd_efx_reverb_overwrite_reflections_delay 0.00974
+snd_efx_reverb_overwrite_reflections_gain 0.56352
 snd_efx_reverb_overwrite_room_rolloff_factor 0.
 snd_max_ai_distance_multiplier 1.
 snd_max_distance_multiplier 1.
 snd_pitch_variation_power 0.
 snd_targets 1024
-snd_volume_eff 0.6
+snd_volume_eff 0.5
 snd_volume_music 0.3
 spawn_antifreeze 1
 spawn_antifreeze_debug 0
-ssfx_ao (1.333333, 5.000000, 0.800000, 1.000000)
+ssfx_ao (1.111111, 5.000000, 1.000000, 1.000000)
 ssfx_ao_quality 4
-ssfx_ao_setup1 (100.000000, 1.000000, 0.800000, 0.100000)
+ssfx_ao_setup1 (150.000000, 1.000000, 0.800000, 0.130000)
 ssfx_blood_decals (0.600000, 0.600000, 0.000000, 0.000000)
 ssfx_bloom_1 (3.500000, 3.000000, 0.000000, 0.900000)
 ssfx_bloom_2 (1.700000, 1.350000, 1.200000, 0.800000)
@@ -695,11 +695,11 @@ ssfx_dev_1 (0.000000, 0.000000, 0.000000, 0.000000)
 ssfx_dev_2 (0.000000, 0.000000, 0.000000, 0.000000)
 ssfx_dev_3 (0.000000, 0.000000, 0.000000, 0.000000)
 ssfx_dlss_preset default
-ssfx_florafixes_1 (0.250000, 0.900000, 0.200000, 0.900000)
-ssfx_florafixes_2 (0.600000, 0.000000, 0.000000, 0.000000)
+ssfx_florafixes_1 (0.200000, 0.800000, 0.200000, 0.800000)
+ssfx_florafixes_2 (1.000000, 0.000000, 0.000000, 0.000000)
 ssfx_floravariation (0.000000, 0.000000, 0.000000, 0.000000)
 ssfx_flowmap_setup (0.000720, -0.000720, 0.497000, 0.501000)
-ssfx_fog (20.000000, 1.600000, 0.030000, 0.000000)
+ssfx_fog (20.000000, 1.300000, 0.030000, 0.000000)
 ssfx_fog_scattering 0.6
 ssfx_gloss_factor 0.336
 ssfx_gloss_method 1
@@ -720,7 +720,7 @@ ssfx_int_grass_params_2 (1.000000, 5.000000, 0.300000, 2.000000)
 ssfx_is_underground 0
 ssfx_lightsetup_1 (1.000000, 0.000000, 0.000000, 0.000000)
 ssfx_lut (1.000000, 0.000000, 0.000000, 0.000000)
-ssfx_motionblur (6.000000, 0.100000, 0.000000, 0.100000)
+ssfx_motionblur (6.000000, 0.000000, 0.000000, 0.000000)
 ssfx_pom (16.000000, 12.000000, 0.035000, 0.500000)
 ssfx_pom_refine 0
 ssfx_rain_1 (1.700000, 0.060000, 1.000000, 1.000000)
@@ -739,16 +739,16 @@ ssfx_sss_quality (12.000000, 4.000000, 1.000000, 1.000000)
 ssfx_taa (1.000000, 0.300000, 0.700000, 0.000000)
 ssfx_terrain_grass_align 1
 ssfx_terrain_grass_slope 1.
-ssfx_terrain_offset (-0.100000, -0.050000, -0.100000, 0.000000)
+ssfx_terrain_offset (0.000000, 0.000000, 0.000000, 0.000000)
 ssfx_terrain_pom (12.000000, 20.000000, 0.020000, 0.900000)
 ssfx_terrain_pom_refine 1
 ssfx_terrain_quality (8.000000, 0.000000, 0.000000, 0.000000)
 ssfx_upscaler fsr
 ssfx_upscaler_automipmap 1
-ssfx_upscaler_resolution quality
+ssfx_upscaler_resolution dlaa/nativeaa
 ssfx_upscaler_sharp 0.8
-ssfx_volumetric (1.000000, 0.500000, 3.000000, 0.070000)
-ssfx_water (1.000000, 0.200000, 1.000000, 1.000000)
+ssfx_volumetric (0.000000, 0.500000, 3.000000, 0.070000)
+ssfx_water (2.000000, 0.350000, 1.000000, 0.500000)
 ssfx_water_quality (1.000000, 2.000000, 0.000000)
 ssfx_water_setup1 (0.500000, 10.000000, 1.000000, 0.050000)
 ssfx_water_setup2 (0.900000, 6.000000, 0.300000, 0.500000)
@@ -756,7 +756,7 @@ ssfx_wetness_multiplier (1.400000, 0.500000, 0.000000)
 ssfx_wetsurfaces_1 (0.900000, 1.000000, 1.000000, 1.000000)
 ssfx_wetsurfaces_2 (1.200000, 0.650000, 0.200000, 1.000000)
 ssfx_wind_grass (9.700000, 1.500000, 1.600000, 0.500000)
-ssfx_wind_trees (11.100000, 0.170000, 0.900000, 0.250000)
+ssfx_wind_trees (11.100000, 0.170000, 0.900000, 0.100000)
 ssfx_wpn_dof_1 (0.000000, 0.000000, 0.000000, 0.000000)
 ssfx_wpn_dof_2 0.
 step_particle_distance 50.
