@@ -1,28 +1,31 @@
-# Re:Zone 1.1 (Beta) – novinky z listopadu
+# Re:Zone 1.1
 Datum: 30.11.2026
 Obrázek: ReZone/background.jpg
 Odkazy: Discord | https://discord.gg/Adws7Y2T8f, Web | https://re-zone.github.io/
 
-Trilogie 4.31 opravuje questy ve všech třech příbězích a ReZone 2.6.18 přináší nové nastavení obchodníků, výrobu munice a realističtější zásahy.
+DLSS, FSR a 6 DLC's a mnohem více... 
 
 ## Hlavní
-- **Shadow of Chernobyl**, **Clear Sky** a **Call of Pripyat** jako příběhy v Anomaly
+**Re:Zone launcher** který zvládne stažení modpacku a automatické aktualizace, možnost stažení dodatečných modů, snadnou změnu texture packu nebo vegetace a nebo třeba updatovat exes či pokračovat v posledním uložené pozici a má mod organizer pro pokročilé uživatele. 
 
-## Trilogie 4.31
-- Opravy questů ve všech třech příbězích: černá obrazovka u cutscén CoP při psí efektech, banditi a armáda na ATP v SoC, dveře základny v Pripyati, útok armády na továrnu na Agropromu, české názvy a texty
-- Úpravy trilogie, které dřív platily i ve hře bez příběhu (dveře na Janově a v Pripyati, mutanti v podzemí, smarty na Jupiteru a Zatonu), teď platí jen v příběhu
+**Důležité : ** Můžete laucher použivat třeba jenom na instalaci volitelných modů a jen udělat update a použivat klasický Mod organizer  2 a Anomaly laucher ale nikdy nesmí být zapnuté obojí najednou jinak se špatně hra synchronizuje díky tomu že ty změny bude blokovat spuštění originalní MO2
 
-## ReZone 2.6.18
-- Reputace na úroveň zásob obchodníků jde nastavit v MCM (400 / 500 / 750 / 1000 / 1500)
-- Výroba munice: ze součástek jen základní náboje, lepší druhy přestavbou, nová záložka Speciální munice
-- Realistické zásahy do hlavy, kovový odraz kulek od tvého brnění, nové posuvníky radiace a ukazatel radiace v mSv
-- Lovci artefaktů jsou experimentální a ve výchozím stavu vypnutí, útoky NPC nožem jsou v samostatném modu
-- Brotherhood: waypointy ukazují na skutečné cíle, padělek zlaté rybky je v kontejneru, opravy úkolů
+**6 DLC** (Beta)
+(GSC Trilogie)
+- Shadow of Chernobyl
+- Clear Sky 
+- Call of Pripyat
 
-## Ostatní
-- Nové ReZone MCM menu: všechno důležité nastavení na jednom místě
-- Nová hudba na kanálu 2
-- Více kompatibilit mezi mody: můžeš si přidat i addony s vlastním all.spawn, jako New Levels, Pripyat Full nebo Meadow Redux
+(Vivient mods trilogie)
+- Incubator
+- Dreamcatcher 
+- Attribute
+
+- Update Atmospherics na 2.69 Screen Space Shaders na verzi 24 (DLSS/FSR)
+
+## Trilogie fungují následovně :
+V laucheru musíš jít do **Volitelné mody** a zvolit si **Stalker Trilogy** a nebo **Vivient Trilogy**. 
+Po instalaci **Vivient Trilogy** je nutné začít novou hru protože přidava nové lokace.
 
 # Launcher 2.4
 Datum: 21.12.2026
