@@ -1,0 +1,73 @@
+; ReZone NPC Spawns 3.0 - joby s animacemi pro smart jup_a6 (pridava je rz_spawns.script, prior 16)
+; pozice overene na level.ai
+
+[logic@rz_jup_a6_1]
+active = beh@rz_jup_a6_1
+
+[beh@rz_jup_a6_1]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 22000, fold_arms | pos:-49.7,3.479,199.5 look:-46.7,4.479,199.5
+pt2 = 49000, smoking_sit | pos:-49.7,3.479,199.5 look:-46.7,4.479,199.5
+pt3 = 32000, eat_bread | pos:-49.7,3.479,199.5 look:-46.7,4.479,199.5
+pt4 = 37000, use_pda | pos:-49.7,3.479,199.5 look:-46.7,4.479,199.5
+pt5 = 35000, eat_kolbasa | pos:-49.7,3.479,199.5 look:-46.7,4.479,199.5
+pt6 = 49000, smoking_stand | pos:-49.7,3.479,199.5 look:-46.7,4.479,199.5
+
+[logic@rz_jup_a6_2]
+active = beh@rz_jup_a6_2
+
+[beh@rz_jup_a6_2]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 36000, guard | pos:-52.5,3.479,200.9 look:-69.286,4.979,219.427
+pt2 = 28000, binocular | pos:-52.5,3.479,200.9 look:-69.286,4.979,219.427
+pt3 = 39000, guard | pos:-52.5,3.479,200.9 look:-69.286,4.979,219.427
+pt4 = 36000, smoking_stand | pos:-52.5,3.479,200.9 look:-69.286,4.979,219.427
+pt5 = 19000, binocular | pos:-52.5,3.479,200.9 look:-69.286,4.979,219.427
+
+[logic@rz_jup_a6_3]
+active = beh@rz_jup_a6_3
+
+[beh@rz_jup_a6_3]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 31000, drink_vodka_stand | pos:-52.5,3.479,197.4 look:-51.006,4.479,199.251
+pt2 = 12000, smeh | pos:-52.5,3.479,197.4 look:-51.006,4.479,199.251
+pt3 = 41000, sit_korta | pos:-52.5,3.479,197.4 look:-51.006,4.479,199.251
+pt4 = 32000, sit_ass_drink_vodka | pos:-52.5,3.479,197.4 look:-51.006,4.479,199.251
+pt5 = 42000, sit_korta | pos:-52.5,3.479,197.4 look:-51.006,4.479,199.251
+pt6 = 31000, drink_vodka_stand | pos:-52.5,3.479,197.4 look:-51.006,4.479,199.251

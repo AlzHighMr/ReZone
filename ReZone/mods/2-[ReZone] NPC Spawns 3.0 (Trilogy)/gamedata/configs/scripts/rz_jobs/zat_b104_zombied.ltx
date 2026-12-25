@@ -1,0 +1,73 @@
+; ReZone NPC Spawns 3.0 - joby s animacemi pro smart zat_b104_zombied (pridava je rz_spawns.script, prior 16)
+; pozice overene na level.ai
+
+[logic@rz_zat_b104_zombied_1]
+active = beh@rz_zat_b104_zombied_1
+
+[beh@rz_zat_b104_zombied_1]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 46000, use_pda | pos:-327.6,8.809,385 look:-324.6,9.809,385
+pt2 = 23000, fold_arms | pos:-327.6,8.809,385 look:-324.6,9.809,385
+pt3 = 66000, smoking_sit | pos:-327.6,8.809,385 look:-324.6,9.809,385
+pt4 = 64000, sit_korta | pos:-327.6,8.809,385 look:-324.6,9.809,385
+pt5 = 28000, eat_bread | pos:-327.6,8.809,385 look:-324.6,9.809,385
+pt6 = 66000, smoking_sit | pos:-327.6,8.809,385 look:-324.6,9.809,385
+
+[logic@rz_zat_b104_zombied_2]
+active = beh@rz_zat_b104_zombied_2
+
+[beh@rz_zat_b104_zombied_2]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 38000, guard | pos:-330.4,8.973,383.6 look:-346.589,10.473,364.55
+pt2 = 28000, binocular | pos:-330.4,8.973,383.6 look:-346.589,10.473,364.55
+pt3 = 33000, smoking_stand | pos:-330.4,8.973,383.6 look:-346.589,10.473,364.55
+pt4 = 21000, binocular | pos:-330.4,8.973,383.6 look:-346.589,10.473,364.55
+pt5 = 28000, fold_arms | pos:-330.4,8.973,383.6 look:-346.589,10.473,364.55
+
+[logic@rz_zat_b104_zombied_3]
+active = beh@rz_zat_b104_zombied_3
+
+[beh@rz_zat_b104_zombied_3]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 28000, prisyad | pos:-331.8,8.456,387.8 look:-329.176,9.456,385.041
+pt2 = 22000, fold_arms | pos:-331.8,8.456,387.8 look:-329.176,9.456,385.041
+pt3 = 24000, eat_energy | pos:-331.8,8.456,387.8 look:-329.176,9.456,385.041
+pt4 = 19000, fold_arms | pos:-331.8,8.456,387.8 look:-329.176,9.456,385.041
+pt5 = 41000, otzhiman | pos:-331.8,8.456,387.8 look:-329.176,9.456,385.041
+pt6 = 23000, fold_arms | pos:-331.8,8.456,387.8 look:-329.176,9.456,385.041

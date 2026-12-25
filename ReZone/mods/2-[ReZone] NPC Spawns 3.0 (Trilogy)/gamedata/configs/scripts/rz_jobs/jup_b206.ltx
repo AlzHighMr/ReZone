@@ -1,0 +1,73 @@
+; ReZone NPC Spawns 3.0 - joby s animacemi pro smart jup_b206 (pridava je rz_spawns.script, prior 16)
+; pozice overene na level.ai
+
+[logic@rz_jup_b206_1]
+active = beh@rz_jup_b206_1
+
+[beh@rz_jup_b206_1]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 27000, eat_bread | pos:57.4,10.593,-18.2 look:60.4,11.593,-18.2
+pt2 = 26000, eat_kolbasa | pos:57.4,10.593,-18.2 look:60.4,11.593,-18.2
+pt3 = 48000, sit_knee | pos:57.4,10.593,-18.2 look:60.4,11.593,-18.2
+pt4 = 56000, smoking_stand | pos:57.4,10.593,-18.2 look:60.4,11.593,-18.2
+pt5 = 58000, sit_korta | pos:57.4,10.593,-18.2 look:60.4,11.593,-18.2
+pt6 = 53000, sit_knee | pos:57.4,10.593,-18.2 look:60.4,11.593,-18.2
+
+[logic@rz_jup_b206_2]
+active = beh@rz_jup_b206_2
+
+[beh@rz_jup_b206_2]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 37000, smoking_stand | pos:53.9,10.273,-18.2 look:28.909,11.773,-17.527
+pt2 = 20000, binocular | pos:53.9,10.273,-18.2 look:28.909,11.773,-17.527
+pt3 = 45000, guard_chasovoy | pos:53.9,10.273,-18.2 look:28.909,11.773,-17.527
+pt4 = 27000, binocular | pos:53.9,10.273,-18.2 look:28.909,11.773,-17.527
+pt5 = 44000, guard_chasovoy | pos:53.9,10.273,-18.2 look:28.909,11.773,-17.527
+
+[logic@rz_jup_b206_3]
+active = beh@rz_jup_b206_3
+
+[beh@rz_jup_b206_3]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 41000, sit_korta | pos:63.7,9.705,-20.3 look:55.736,10.705,-18.249
+pt2 = 46000, smoking_stand | pos:63.7,9.705,-20.3 look:55.736,10.705,-18.249
+pt3 = 20000, fold_arms | pos:63.7,9.705,-20.3 look:55.736,10.705,-18.249
+pt4 = 32000, drink_vodka_stand | pos:63.7,9.705,-20.3 look:55.736,10.705,-18.249
+pt5 = 32000, use_pda | pos:63.7,9.705,-20.3 look:55.736,10.705,-18.249
+pt6 = 25000, drink_vodka_stand | pos:63.7,9.705,-20.3 look:55.736,10.705,-18.249

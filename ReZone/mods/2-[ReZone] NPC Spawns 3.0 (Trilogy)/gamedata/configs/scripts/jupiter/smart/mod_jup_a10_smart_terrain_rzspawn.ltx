@@ -1,0 +1,19 @@
+![smart_terrain]
+respawn_params = respawn@jup_a10_smart_terrain_rz
+
+[respawn@jup_a10_smart_terrain_rz]
+spawn_all_weak_rz
+spawn_all_normal_rz
+spawn_isg_rz
+
+[spawn_all_weak_rz]
+spawn_squads = zombied_sim_squad_mix, simulation_zombie, simulation_mix_zombie, simulation_tushkano, simulation_dog, simulation_mix_dogs, simulation_respawn_north_normal, simulation_pseudodog, simulation_cat, simulation_cat, simulation_mix_boar_flesh, simulation_flesh, simulation_boar, simulation_respawn_north_normal
+spawn_num = 1
+
+[spawn_all_normal_rz]
+spawn_squads = zombied_sim_squad_mix, simulation_zombie_3_6, simulation_mix_zombie, simulation_mix_dogs, simulation_mix_dogs, simulation_respawn_boss, simulation_respawn_north_strong, simulation_pseudodog, simulation_cat, simulation_mix_boar_flesh, simulation_flesh, simulation_boar, simulation_fracture, simulation_lurker, simulation_snork, simulation_bloodsucker, simulation_psysucker, simulation_respawn_boss, simulation_respawn_north_strong
+spawn_num = 1
+
+[spawn_isg_rz]
+spawn_squads = isg_sim_squad_novice, isg_sim_squad_advanced, isg_sim_squad_veteran
+spawn_num = {+degtyarev_further_cooperation_undercover_agent_bad} 2, {+isg_entered_the_zone} 2, 0

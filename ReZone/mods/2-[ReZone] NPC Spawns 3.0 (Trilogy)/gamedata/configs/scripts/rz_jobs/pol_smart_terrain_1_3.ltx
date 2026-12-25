@@ -1,0 +1,49 @@
+; ReZone NPC Spawns 3.0 - joby s animacemi pro smart pol_smart_terrain_1_3 (pridava je rz_spawns.script, prior 16)
+; pozice overene na level.ai
+
+[logic@rz_pol_smart_terrain_1_3_1]
+active = beh@rz_pol_smart_terrain_1_3_1
+
+[beh@rz_pol_smart_terrain_1_3_1]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 25000, eat_kolbasa | pos:-88.2,-0.053,145.6 look:-85.2,0.947,145.6
+pt2 = 36000, sit_knee | pos:-88.2,-0.053,145.6 look:-85.2,0.947,145.6
+pt3 = 46000, smoking_stand | pos:-88.2,-0.053,145.6 look:-85.2,0.947,145.6
+pt4 = 34000, eat_bread | pos:-88.2,-0.053,145.6 look:-85.2,0.947,145.6
+pt5 = 29000, fold_arms | pos:-88.2,-0.053,145.6 look:-85.2,0.947,145.6
+pt6 = 66000, smoking_sit | pos:-88.2,-0.053,145.6 look:-85.2,0.947,145.6
+
+[logic@rz_pol_smart_terrain_1_3_2]
+active = beh@rz_pol_smart_terrain_1_3_2
+
+[beh@rz_pol_smart_terrain_1_3_2]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 19000, binocular | pos:-91.7,-0.005,145.6 look:-116.286,1.495,150.131
+pt2 = 24000, fold_arms | pos:-91.7,-0.005,145.6 look:-116.286,1.495,150.131
+pt3 = 39000, smoking_stand | pos:-91.7,-0.005,145.6 look:-116.286,1.495,150.131
+pt4 = 22000, binocular | pos:-91.7,-0.005,145.6 look:-116.286,1.495,150.131
+pt5 = 44000, guard_chasovoy | pos:-91.7,-0.005,145.6 look:-116.286,1.495,150.131

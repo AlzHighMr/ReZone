@@ -1,0 +1,49 @@
+; ReZone NPC Spawns 3.0 - joby s animacemi pro smart jup_sim_9 (pridava je rz_spawns.script, prior 16)
+; pozice overene na level.ai
+
+[logic@rz_jup_sim_9_1]
+active = beh@rz_jup_sim_9_1
+
+[beh@rz_jup_sim_9_1]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 23000, fold_arms | pos:-388.5,-3.154,112 look:-385.5,-2.154,112
+pt2 = 29000, eat_energy | pos:-388.5,-3.154,112 look:-385.5,-2.154,112
+pt3 = 28000, guard | pos:-388.5,-3.154,112 look:-385.5,-2.154,112
+pt4 = 41000, otzhiman | pos:-388.5,-3.154,112 look:-385.5,-2.154,112
+pt5 = 35000, use_pda | pos:-388.5,-3.154,112 look:-385.5,-2.154,112
+pt6 = 40000, smoking_stand | pos:-388.5,-3.154,112 look:-385.5,-2.154,112
+
+[logic@rz_jup_sim_9_2]
+active = beh@rz_jup_sim_9_2
+
+[beh@rz_jup_sim_9_2]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 22000, binocular | pos:-391.3,-3.1,113.4 look:-408.539,-1.6,131.506
+pt2 = 43000, smoking_stand | pos:-391.3,-3.1,113.4 look:-408.539,-1.6,131.506
+pt3 = 39000, guard | pos:-391.3,-3.1,113.4 look:-408.539,-1.6,131.506
+pt4 = 32000, smoking_stand | pos:-391.3,-3.1,113.4 look:-408.539,-1.6,131.506
+pt5 = 26000, binocular | pos:-391.3,-3.1,113.4 look:-408.539,-1.6,131.506

@@ -1,0 +1,73 @@
+; ReZone NPC Spawns 3.0 - joby s animacemi pro smart zat_b38 (pridava je rz_spawns.script, prior 16)
+; pozice overene na level.ai
+
+[logic@rz_zat_b38_1]
+active = beh@rz_zat_b38_1
+
+[beh@rz_zat_b38_1]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 50000, sit_knee | pos:-399,11.155,-9.1 look:-396,12.155,-9.1
+pt2 = 26000, fold_arms | pos:-399,11.155,-9.1 look:-396,12.155,-9.1
+pt3 = 48000, sit_korta | pos:-399,11.155,-9.1 look:-396,12.155,-9.1
+pt4 = 26000, eat_kolbasa | pos:-399,11.155,-9.1 look:-396,12.155,-9.1
+pt5 = 20000, fold_arms | pos:-399,11.155,-9.1 look:-396,12.155,-9.1
+pt6 = 29000, eat_bread | pos:-399,11.155,-9.1 look:-396,12.155,-9.1
+
+[logic@rz_zat_b38_2]
+active = beh@rz_zat_b38_2
+
+[beh@rz_zat_b38_2]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 24000, fold_arms | pos:-401.8,10.996,-10.5 look:-421.165,12.496,-26.311
+pt2 = 33000, guard_chasovoy | pos:-401.8,10.996,-10.5 look:-421.165,12.496,-26.311
+pt3 = 28000, fold_arms | pos:-401.8,10.996,-10.5 look:-421.165,12.496,-26.311
+pt4 = 36000, guard_chasovoy | pos:-401.8,10.996,-10.5 look:-421.165,12.496,-26.311
+pt5 = 43000, smoking_stand | pos:-401.8,10.996,-10.5 look:-421.165,12.496,-26.311
+
+[logic@rz_zat_b38_3]
+active = beh@rz_zat_b38_3
+
+[beh@rz_zat_b38_3]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 31000, prisyad | pos:-399,0.562,-5.6 look:-400.341,1.562,-9.309
+pt2 = 35000, guard | pos:-399,0.562,-5.6 look:-400.341,1.562,-9.309
+pt3 = 20000, fold_arms | pos:-399,0.562,-5.6 look:-400.341,1.562,-9.309
+pt4 = 25000, eat_energy | pos:-399,0.562,-5.6 look:-400.341,1.562,-9.309
+pt5 = 38000, smoking_stand | pos:-399,0.562,-5.6 look:-400.341,1.562,-9.309
+pt6 = 30000, guard | pos:-399,0.562,-5.6 look:-400.341,1.562,-9.309

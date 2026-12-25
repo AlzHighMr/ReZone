@@ -1,0 +1,49 @@
+; ReZone NPC Spawns 3.0 - joby s animacemi pro smart jup_a10_smart_terrain (pridava je rz_spawns.script, prior 16)
+; pozice overene na level.ai
+
+[logic@rz_jup_a10_smart_terrain_1]
+active = beh@rz_jup_a10_smart_terrain_1
+
+[beh@rz_jup_a10_smart_terrain_1]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 26000, eat_energy | pos:44.8,23.939,-190.4 look:47.8,24.939,-190.4
+pt2 = 45000, smoking_stand | pos:44.8,23.939,-190.4 look:47.8,24.939,-190.4
+pt3 = 20000, eat_energy | pos:44.8,23.939,-190.4 look:47.8,24.939,-190.4
+pt4 = 26000, guard | pos:44.8,23.939,-190.4 look:47.8,24.939,-190.4
+pt5 = 45000, otzhiman | pos:44.8,23.939,-190.4 look:47.8,24.939,-190.4
+pt6 = 38000, smoking_stand | pos:44.8,23.939,-190.4 look:47.8,24.939,-190.4
+
+[logic@rz_jup_a10_smart_terrain_2]
+active = beh@rz_jup_a10_smart_terrain_2
+
+[beh@rz_jup_a10_smart_terrain_2]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 41000, guard_chasovoy | pos:41.3,23.964,-190.4 look:16.501,25.464,-187.233
+pt2 = 39000, guard | pos:41.3,23.964,-190.4 look:16.501,25.464,-187.233
+pt3 = 22000, binocular | pos:41.3,23.964,-190.4 look:16.501,25.464,-187.233
+pt4 = 38000, smoking_stand | pos:41.3,23.964,-190.4 look:16.501,25.464,-187.233
+pt5 = 47000, guard_chasovoy | pos:41.3,23.964,-190.4 look:16.501,25.464,-187.233

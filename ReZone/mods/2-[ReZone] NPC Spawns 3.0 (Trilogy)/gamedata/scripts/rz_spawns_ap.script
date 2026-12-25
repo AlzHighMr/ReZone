@@ -1,0 +1,93 @@
+local D = rz_spawns_data
+
+local AP_KEYS = {ap_conquest = true, ap_swarm = true, ap_infest = true}
+
+local present
+local function ap_on()
+	if present == nil then
+		present = (getFS and getFS():exist("$game_scripts$", "ap_core_broker.script")
+			and getFS():exist("$game_scripts$", "ap_ext_smart_mutator.script")) and true or false
+	end
+	return present
+end
+
+local dbg
+local function log(fmt, ...)
+	if dbg == nil then dbg = (getFS and getFS():exist("$game_scripts$", "trilogy_diag.script")) and true or false end
+	if not dbg then return end
+	local ok, s = pcall(string.format, fmt, ...)
+	printf("[rz_spawns_ap] %s", ok and s or tostring(fmt))
+end
+
+function scripted(id)
+	if not (id and ap_on()) then return false end
+	local ok, t = pcall(function() return ap_core_broker.get_scripted_squads() end)
+	return ok and type(t) == "table" and t[id] ~= nil or false
+end
+
+function story_smart(id)
+	local m = rz_spawns
+	local p = m and m.active_port and m.active_port()
+	if not (p and id) then return false end
+	if m.is_held_id and m.is_held_id(id) then return true end
+	local crit = D.crit and D.crit[p]
+	if not crit then return false end
+	local bd = SIMBOARD and SIMBOARD.smarts and SIMBOARD.smarts[id]
+	local sm = bd and bd.smrt
+	local name = sm and sm:name()
+	return name and crit[name] == true or false
+end
+
+local function failed()
+	local c = ap_core_const and ap_core_const.RESULT
+	return c and c.FAILED_RULES or "failed_rules"
+end
+
+local function hook_ap()
+	if not ap_on() then return end
+	local mut = ap_ext_smart_mutator
+	if type(mut) == "table" and type(mut.is_taken) == "function" and not rawget(mut, "__rz_spawns") then
+		rawset(mut, "__rz_spawns", true)
+		local orig = mut.is_taken
+		mut.is_taken = function(smart_id, ...)
+			local ok, r = pcall(story_smart, smart_id)
+			if ok and r then return true end
+			return orig(smart_id, ...)
+		end
+	end
+	local br = ap_core_broker
+	if type(br) == "table" and type(br.register_squad) == "function" and not rawget(br, "__rz_spawns") then
+		rawset(br, "__rz_spawns", true)
+		local orig = br.register_squad
+		br.register_squad = function(squad, smart, opts, ...)
+			if squad and smart then
+				local ok, r = pcall(story_smart, smart.id)
+				if ok and r then
+					log("AlifePlus: squad %s nepusten na pribehovy smart %s", tostring(squad.id), tostring(smart.id))
+					return {code = failed(), reason = "rz_story_hold", id = squad.id}
+				end
+			end
+			return orig(squad, smart, opts, ...)
+		end
+	end
+end
+
+local function on_try_respawn(smart, flags)
+	local fc = smart and smart.faction_controlled
+	if fc and AP_KEYS[fc] then smart.faction_controlled = nil end
+end
+
+local function actor_on_first_update()
+	pcall(hook_ap)
+end
+
+function on_game_start()
+	if not ap_on() then return end
+	pcall(hook_ap)
+	RegisterScriptCallback("on_try_respawn", on_try_respawn)
+	RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
+end
+
+function _try_respawn(smart, flags) on_try_respawn(smart, flags) end
+function _hook() hook_ap() end
+function _reset() present = nil end

@@ -1,0 +1,49 @@
+; ReZone NPC Spawns 3.0 - joby s animacemi pro smart pri_a17 (pridava je rz_spawns.script, prior 16)
+; pozice overene na level.ai
+
+[logic@rz_pri_a17_1]
+active = beh@rz_pri_a17_1
+
+[beh@rz_pri_a17_1]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 24000, eat_energy | pos:224,-0.205,32.2 look:227,0.795,32.2
+pt2 = 39000, otzhiman | pos:224,-0.205,32.2 look:227,0.795,32.2
+pt3 = 33000, prisyad | pos:224,-0.205,32.2 look:227,0.795,32.2
+pt4 = 28000, guard | pos:224,-0.205,32.2 look:227,0.795,32.2
+pt5 = 46000, smoking_stand | pos:224,-0.205,32.2 look:227,0.795,32.2
+pt6 = 24000, use_pda | pos:224,-0.205,32.2 look:227,0.795,32.2
+
+[logic@rz_pri_a17_2]
+active = beh@rz_pri_a17_2
+
+[beh@rz_pri_a17_2]
+behavior_state = beh_move
+target = waypoint
+walk_dist = 100
+jog_dist = 220
+wait_anim = guard
+walk_anim = patrol
+jog_anim = patrol
+run_anim = rush
+delay_anim = guard
+path_end = loop
+gather_items_enabled = false
+help_wounded_enabled = true
+corpse_detection_enabled = false
+pt1 = 18000, binocular | pos:221.2,-0.205,33.6 look:206.651,1.295,53.93
+pt2 = 43000, smoking_stand | pos:221.2,-0.205,33.6 look:206.651,1.295,53.93
+pt3 = 37000, guard_chasovoy | pos:221.2,-0.205,33.6 look:206.651,1.295,53.93
+pt4 = 32000, smoking_stand | pos:221.2,-0.205,33.6 look:206.651,1.295,53.93
+pt5 = 34000, guard | pos:221.2,-0.205,33.6 look:206.651,1.295,53.93
