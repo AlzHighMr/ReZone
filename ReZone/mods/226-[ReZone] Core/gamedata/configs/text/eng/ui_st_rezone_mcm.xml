@@ -307,13 +307,13 @@
 		<text>Sets the sliders below, tweak them afterwards.</text>
 	</string>
 	<string id="ui_mcm_lst_rz_loot_vanilla">
-		<text>Vanilla Anomaly</text>
+		<text>Medium and Hard (Anomaly)</text>
 	</string>
 	<string id="ui_mcm_lst_rz_loot_trilogy">
-		<text>Easy and Medium (usable gear)</text>
+		<text>Easy (usable items)</text>
 	</string>
 	<string id="ui_mcm_lst_rz_loot_hard">
-		<text>Hard (almost all for parts)</text>
+		<text>Almost everything for parts</text>
 	</string>
 	<string id="ui_mcm_rz_loot_weapons">
 		<text>Weapons (condition %)</text>
@@ -510,9 +510,6 @@
 	<string id="ui_mcm_lst_rz_pd_cop">
 		<text>Easy (Call of Pripyat)</text>
 	</string>
-	<string id="ui_mcm_lst_rz_pd_normal">
-		<text>Normal (vanilla)</text>
-	</string>
 	<string id="ui_mcm_lst_rz_pd_trilogy">
 		<text>Medium (Anomaly)</text>
 	</string>
@@ -537,6 +534,36 @@
 	<string id="ui_mcm_menu_rz_master">
 		<text>Game preset</text>
 	</string>
+	<string id="ui_mcm_rz_master_sync">
+		<text>Set everything by my difficulty</text>
+	</string>
+	<string id="ui_mcm_rz_master_sync_desc">
+		<text>Sets all ReZone pages at once by the game and progression difficulty you have right now. It also overwrites options you changed by hand. Then confirm with Apply.</text>
+	</string>
+	<string id="st_rz_diff_1">
+		<text>Easy</text>
+	</string>
+	<string id="st_rz_diff_2">
+		<text>Medium</text>
+	</string>
+	<string id="st_rz_diff_3">
+		<text>Hard</text>
+	</string>
+	<string id="st_rz_diff_now">
+		<text>Your difficulty: game %s, progression %s</text>
+	</string>
+	<string id="st_rz_diff_saved">
+		<text>Last set by difficulty: game %s, progression %s</text>
+	</string>
+	<string id="st_rz_diff_same">
+		<text>Everything is set by your difficulty.</text>
+	</string>
+	<string id="st_rz_diff_changes">
+		<text>Options that differ from your difficulty: %d</text>
+	</string>
+	<string id="st_rz_diff_tip">
+		<text>Difficulty changed: game %s, progression %s. Match the ReZone settings in MCM on the Game preset page.</text>
+	</string>
 	<string id="ui_mcm_rz_master_title">
 		<text>Game preset</text>
 	</string>
@@ -544,7 +571,7 @@
 		<text>Game preset</text>
 	</string>
 	<string id="ui_mcm_rz_master_desc">
-		<text>Custom = nothing changes, your settings on the individual pages apply.\n\nEasy (Call of Pripyat): CoP ballistics, realistic head hits, low wear of suits (0.25), weapons and parts (0.5) and plates (0.6), CoP player damage (bullets x0.4, anomalies x0.75, radiation x0.75, gained 20 % slower), mutants hit 15 % softer, NPCs see you worse through vegetation (stalkers 0.5, mutants 0.15), weaker artefact penalties, more ammo materials, traders buy from 40 % condition, CoP field artefacts, no strong stalkers early on, EFTH difficulty Call of Pripyat. Zone population: Calm Zone.\n\nMedium (Anomaly): Anomaly ballistics, bullets x0.6, other player damage x0.9, radiation like in Anomaly, mutants hit 10 % softer, suit wear 0.5 and plate wear 0.8, weapons and parts unchanged, vanilla Anomaly prices, mildly limited trader stock, traders buy from 60 % condition, vanilla artefact penalties, NPCs see you a bit worse through vegetation, Anomaly field artefacts, no strong stalkers early on, EFTH difficulty Normal. Zone population: Living Zone.\n\nHard (Hardcore): player damage, stalker and mutant toughness and mutant damage like vanilla Anomaly, slightly worse radiation (health drain x1.25, gained 15 % faster), lethal headshots, suit wear 0.75, plate wear 1.0, faster weapon wear (1.3), vanilla artefact penalties, limited stock, traders buy from 75 % condition, little usable loot and materials, NPCs see you like in Anomaly, Hardcore field artefacts, EFTH difficulty Hardcore. Zone population: Dangerous Zone.\n\nExcept for radiation on Hard, in every preset you take less punishment than in vanilla Anomaly and your shots never deal less damage than in vanilla.</text>
+		<text>Custom: your manual settings apply.\n\nEasy: easier than Anomaly. You take less damage, gear lasts longer and traders buy even badly worn items.\n\nMedium: like Anomaly on Medium.\n\nHard: slightly easier than Anomaly on Hard. NPCs in ReZone aim better, so bullets take less of your health.</text>
 	</string>
 	<string id="ui_mcm_lst_rz_master_custom">
 		<text>Custom (manual)</text>
@@ -733,16 +760,16 @@
 		<text>Sets the sliders at once, you can fine-tune them afterwards.</text>
 	</string>
 	<string id="ui_mcm_lst_rz_afsp_p_vanilla">
-		<text>Vanilla</text>
+		<text>Medium and Hard (Anomaly)</text>
 	</string>
 	<string id="ui_mcm_lst_rz_afsp_p_cop">
 		<text>Easy (Call of Pripyat)</text>
 	</string>
 	<string id="ui_mcm_lst_rz_afsp_p_trilogy">
-		<text>Medium (Anomaly)</text>
+		<text>Slightly rarer</text>
 	</string>
 	<string id="ui_mcm_lst_rz_afsp_p_hardcore">
-		<text>Hard (Hardcore)</text>
+		<text>Rare</text>
 	</string>
 	<string id="ui_mcm_rz_afsp_chance">
 		<text>Artefact chance</text>
@@ -1081,19 +1108,19 @@
 		<text>level_vertex_id invalid (outside AI mesh) – for world and corpse move the marker to the ground</text>
 	</string>
 	<string id="ui_mcm_rz_hit_radiation_desc">
-		<text>How strongly accumulated radiation drains your health. 1 = like Anomaly (Medium), 0.75 = Easy, 1.25 = Hard. Above 1 the drain grows with the dose: light exposure barely matters, a high dose kills faster. Does not change how fast you gain radiation.</text>
+		<text>How strongly accumulated radiation drains your health. 1 = like Anomaly (Medium and Hard), 0.75 = Easy. Above 1 the drain grows with the dose: a small dose hardly matters, a high dose kills faster. Does not change how fast you gain radiation.</text>
 	</string>
 	<string id="ui_mcm_rz_hit_rad_gain">
 		<text>Radiation – gain</text>
 	</string>
 	<string id="ui_mcm_rz_hit_rad_gain_desc">
-		<text>How fast you gain radiation from radioactive areas and anomalies. 1 = by difficulty: Easy 20 % slower than Anomaly, Medium like Anomaly, Hard 15 % faster.</text>
+		<text>How fast you gain radiation from radioactive places and anomalies. 1 = by difficulty: Easy 20 % slower than Anomaly, Medium and Hard like Anomaly.</text>
 	</string>
 	<string id="ui_mcm_rz_rad_sick">
 		<text>Radiation - symptoms</text>
 	</string>
 	<string id="ui_mcm_rz_rad_sick_desc">
-		<text>The more radiation you carry, the less stamina you can keep and the more often you groan in pain with a brief blur. On Medium and Hard each groan also costs a little health. Everything goes away once the radiation is cleaned. Set by difficulty. Values are in configs\rezone\radiation.ltx.</text>
+		<text>The more radiation you carry, the less stamina you can keep and the more often you groan in pain. Each groan costs a little health and briefly blurs your vision. It starts at 400 (Easy), 350 (Medium) or 300 (Hard). Everything goes away once the radiation is cleaned. Set by difficulty. Values are in configs\rezone\radiation.ltx.</text>
 	</string>
 	<string id="ui_mcm_lst_rz_rad_sick_off">
 		<text>Off</text>
@@ -1303,7 +1330,7 @@
 		<text>When a new game starts, ReZone is set up from what the player picks on the faction select screen. Difficulty controls combat, health and the world, Economy controls prices, loot, artefacts, ammo materials and suit, weapon and plate wear.</text>
 	</string>
 	<string id="ui_mcm_rz_master_link_info">
-		<text>On a new game the preset follows the Anomaly difficulty: Easy = Easy, Medium = Medium, Hard and Hardcore = Hard. An ongoing game is not changed.</text>
+		<text>In a new game the preset follows the Anomaly difficulty: Easy = Easy, Medium = Medium, Hard and Hardcore = Hard. If you change the difficulty later in a running game, use the button above.</text>
 	</string>
 	<string id="st_rz_sstash_name">
 		<text>Rare stash</text>
@@ -1313,15 +1340,6 @@
 	</string>
 	<string id="ui_mcm_rz_master_keep_desc">
 		<text>On = changing the preset only overwrites options you have not changed by hand. Off = the preset overwrites everything.</text>
-	</string>
-	<string id="ui_mcm_rz_master_modified">
-		<text>Some options were changed by hand and differ from the difficulty. Use Restore from difficulty on that page to bring them back.</text>
-	</string>
-	<string id="ui_mcm_rz_master_reset">
-		<text>Restore from difficulty</text>
-	</string>
-	<string id="ui_mcm_rz_master_reset_desc">
-		<text>Sets the options on this page back to the chosen difficulty. Saved on Apply.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_resist">
 		<text>Resistances</text>

@@ -3,8 +3,8 @@ HIT_TYPES = {
 	"light_burn", "shock", "chemical_burn", "radiation", "telepatic",
 }
 
-NAMES = { [1] = "cop", [2] = "normal", [3] = "trilogy", [4] = "hardcore" }
-DEFAULT = 2
+NAMES = { [1] = "cop", [3] = "trilogy", [4] = "hardcore" }
+DEFAULT = 3
 
 local function P(fw,    w,     st,   ex,      b,    lb,     sh,   cb,     r,       t,    rs)
 	return { fire_wound = fw, wound = w, strike = st, explosion = ex, burn = b,
@@ -14,7 +14,6 @@ end
 PRESETS = {
 
 	[1] = P(0.40, 0.90, 0.75, 0.30, 0.65, 0.75, 0.75, 0.75, 0.75, 0.75, 1),
-	[2] = P(1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 2),
-	[3] = P(0.60, 0.90, 0.90, 0.90, 0.90, 0.90, 0.90, 0.90, 1.00, 0.90, 2),
-	[4] = P(1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.25, 1.00, 3),
+	[3] = P(0.90, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 2),
+	[4] = P(0.80, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 3),
 }

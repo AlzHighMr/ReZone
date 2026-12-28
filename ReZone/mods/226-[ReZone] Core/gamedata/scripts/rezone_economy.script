@@ -97,7 +97,7 @@ end
 function mode_key()
 	if story_mode() then return "story" end
 	local e = 2
-	local ok, v = pcall(game_difficulties.get_eco_factor, "type")
+	local ok, _, v = pcall(rezone_master.difficulty)
 	if ok and tonumber(v) then e = tonumber(v) end
 	if e <= 1 then return "easy" end
 	if e >= 3 then return "hard" end

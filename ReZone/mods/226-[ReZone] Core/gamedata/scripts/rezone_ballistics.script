@@ -407,10 +407,15 @@ local function err_once(r)
 	if rezone_core then rezone_core.dbg("! ReZone balistika: %s", m) end
 end
 
+local function untouchable(npc)
+	local ok, v = pcall(npc.invulnerable, npc)
+	return ok and v == true
+end
+
 local function stalker_cb(npc, s_hit, bone_id)
 	flags.ret_value = true
 	local ctx
-	if cfg("enabled") == false then
+	if cfg("enabled") == false or untouchable(npc) then
 
 	elseif duplicate(s_hit, npc) then
 		s_hit.power = 0.0001

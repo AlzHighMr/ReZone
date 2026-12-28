@@ -7,8 +7,8 @@ local KEYS = {
 	{ key = "scope_alive_detector", off = "", is_on = function(v) return v ~= "" end },
 }
 
+local MARK_SEC, MARK_KEY = "actor_condition", "rz_binoc_off"
 local enabled = true
-local touched = nil
 local warned = false
 
 local function can_write()
@@ -27,8 +27,12 @@ local function read(sec, key)
 	return (v:gsub("^%s+", ""):gsub("%s+$", ""))
 end
 
+local function marked()
+	return ini_sys:section_exist(MARK_SEC) and read(MARK_SEC, MARK_KEY) == "1"
+end
+
 local function disable_all()
-	touched = touched or {}
+	if marked() then return end
 	local n = 0
 
 	local todo = {}
@@ -45,25 +49,26 @@ local function disable_all()
 			write(sec, okey, ini_sys:r_string_ex(sec, k.key) or EMPTY)
 		end
 		write(sec, k.key, k.off)
-		touched[sec] = true
 		n = n + 1
 	end
+	write(MARK_SEC, MARK_KEY, "1")
 	core.log("dalekohled: detekce cilu vypnuta (%d hodnot)", n)
 end
 
 local function restore_all()
-	if not touched then return end
-	for sec in pairs(touched) do
+	if not marked() then return end
+	local todo = {}
+	ini_sys:section_for_each(function(sec)
 		for _, k in ipairs(KEYS) do
-			local okey = "rz_orig_" .. k.key
-			if ini_sys:line_exist(sec, okey) then
-				local ov = ini_sys:r_string_ex(sec, okey) or EMPTY
-				write(sec, k.key, ov == EMPTY and "" or ov)
-			end
+			if ini_sys:line_exist(sec, "rz_orig_" .. k.key) then todo[#todo + 1] = { sec, k.key } end
 		end
+	end)
+	for _, t in ipairs(todo) do
+		local ov = ini_sys:r_string_ex(t[1], "rz_orig_" .. t[2]) or EMPTY
+		write(t[1], t[2], ov == EMPTY and "" or ov)
 	end
-	touched = nil
-	core.log("dalekohled: detekce cilu vracena (vanilla)")
+	write(MARK_SEC, MARK_KEY, "0")
+	core.log("dalekohled: detekce cilu vracena (%d hodnot)", #todo)
 end
 
 local function apply()

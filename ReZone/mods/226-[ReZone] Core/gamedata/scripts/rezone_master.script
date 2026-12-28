@@ -8,13 +8,6 @@ local BASE_E = "rz_master_base_e"
 
 NAMES = { [0] = "custom", [1] = "cop", [2] = "trilogy", [3] = "hardcore" }
 
-PAGES = {
-	"rz_trade", "rz_loot",
-	"rz_ball", "rz_wpnwear", "rz_pdmg", "rz_sthp", "rz_muthp", "rz_mutdmg", "rz_vision",
-	"rz_pop", "rz_afsp", "rz_hunt",
-	"rz_af",
-}
-
 local function copy_into(set, prefix, t)
 	for k, v in pairs(t) do set[prefix .. k] = v end
 end
@@ -26,15 +19,15 @@ local MAP = {
 	        wear = 0.25, pl_wear = 0.6, parts_loot = 1.25, dis_yield = 0.6, wpn = 0.5,
 	        stock = false, buy = 40, punish = 0.75, risk = 0.75 },
 
-	[2] = { ball = 1, pdmg = 3, loot = 2, efth = 2, afsp = 3, rl = true,
-	        tough = 1.0, mut = 1.0, mutdmg = 0.9, vis = { 0.25, 0.25, 0.1 },
-	        wear = 0.5, pl_wear = 0.8, parts_loot = 1.0, dis_yield = 0.5, wpn = 1.0,
-	        stock = true, buy = 60, punish = 1.0, risk = 1.0 },
-
-	[3] = { ball = 2, pdmg = 4, loot = 3, efth = 4, afsp = 4, rl = false,
+	[2] = { ball = 1, pdmg = 3, loot = 1, efth = 2, afsp = 1, rl = false,
 	        tough = 1.0, mut = 1.0, mutdmg = 1.0, vis = { 0, 0, 0 },
-	        wear = 0.75, pl_wear = 1.0, parts_loot = 0.75, dis_yield = 0.4, wpn = 1.3,
-	        stock = true, buy = 75, punish = 1.0, risk = 1.25 },
+	        wear = 1.0, pl_wear = 0.8, parts_loot = 1.0, dis_yield = 0.5, wpn = 1.0,
+	        stock = false, buy = 50, punish = 1.0, risk = 1.0 },
+
+	[3] = { ball = 2, pdmg = 4, loot = 1, efth = 4, afsp = 1, rl = false,
+	        tough = 1.0, mut = 1.0, mutdmg = 1.0, vis = { 0, 0, 0 },
+	        wear = 1.0, pl_wear = 1.0, parts_loot = 0.75, dis_yield = 0.4, wpn = 1.0,
+	        stock = false, buy = 50, punish = 1.0, risk = 1.25 },
 }
 
 local STOCK = {
@@ -99,12 +92,12 @@ local function build(id)
 	s["rz_econ/rz_trade/buy_cond"] = m.buy
 	s["rz_econ/rz_trade/helm_no_trade"] = false
 
-	s["rz_econ/rz_loot/enabled"] = true
+	s["rz_econ/rz_loot/enabled"] = m.loot ~= 1
 	s["rz_econ/rz_loot/preset"] = m.loot
 	copy_into(s, "rz_econ/rz_loot/", rezone_loot_presets.PRESETS[m.loot])
 
 	if rezone_mod_afspawn then
-		s["rz_world/rz_afsp/enabled"] = true
+		s["rz_world/rz_afsp/enabled"] = m.afsp ~= 1
 		s["rz_world/rz_afsp/preset"] = m.afsp
 		copy_into(s, "rz_world/rz_afsp/", rezone_mod_afspawn.PRESETS[m.afsp])
 	end
@@ -199,31 +192,109 @@ local function has(full)
 	return ok and h
 end
 
-function modified_count()
-	local p = profile()
-	if not p then return 0 end
-	local n = 0
-	for k, v in pairs(p) do
+local DIFF = {
+	{ sec = "gdiff_", get = "get_game_factor", state = "diff_game", ref = { weight = "max_weight" },
+	  keys = { "actor_immunities", "hit_power", "dispersion_base", "dispersion_factor", "power_loss_bias", "weight" } },
+	{ sec = "econ_", get = "get_eco_factor", state = "diff_eco", ref = {},
+	  keys = { "goodwill", "rewards", "repair", "upgrade", "buy", "sell", "loots", "money_loots", "stash_chance", "weapon_degradation", "battery_consumption", "restock" } },
+}
+
+local function load_refs()
+	local ini = ini_file("plugins\\difficulty.ltx")
+	for _, d in ipairs(DIFF) do
+		d.vals = {}
+		for _, k in ipairs(d.keys) do
+			local v, lo, hi = {}, nil, nil
+			for n = 1, 3 do
+				local x = tonumber((ini:r_float_ex(d.sec .. n, d.ref[k] or k)))
+				if x then
+					v[n] = x
+					lo, hi = math.min(lo or x, x), math.max(hi or x, x)
+				end
+			end
+			if v[1] and v[2] and v[3] and hi > lo then d.vals[k] = { v = v, range = hi - lo } end
+		end
+	end
+end
+
+local function nearest(d)
+	if not d.vals then load_refs() end
+	local sum, seen = { 0, 0, 0 }, false
+	for k, r in pairs(d.vals) do
+		local x = tonumber((game_difficulties[d.get](k)))
+		if x then
+			seen = true
+			for n = 1, 3 do sum[n] = sum[n] + math.abs(x - r.v[n]) / r.range end
+		end
+	end
+	if not seen then return nil end
+	local st = alife_storage_manager.get_state()
+	st = st and st[d.state]
+	local best = type(st) == "table" and tonumber(st.type) or 1
+	best = math.max(1, math.min(3, math.floor(best)))
+	for n = 1, 3 do
+		if sum[n] < sum[best] - 0.0001 then best = n end
+	end
+	return best
+end
+
+local now_t, now_g, now_e = -1, nil, nil
+function difficulty()
+	if not rezone_core.in_game() then
+		return base_get()
+	end
+	local t = time_global()
+	if now_g and t >= now_t and t < now_t + 2000 then return now_g, now_e end
+	local ok1, g = pcall(nearest, DIFF[1])
+	local ok2, e = pcall(nearest, DIFF[2])
+	if not (ok1 and ok2 and g and e) then return base_get() end
+	now_t, now_g, now_e = t, g, e
+	return g, e
+end
+
+local function each_diff(set, fn)
+	for k, v in pairs(set) do
 		local full = full_path(k)
 		if has(full) then
 			local cur = current(full)
-			if cur ~= nil and not same(cur, v) then n = n + 1 end
+			if cur ~= nil and not same(cur, v) then fn(full, cur, v) end
 		end
 	end
+end
+
+function diff_count()
+	local g, e = difficulty()
+	if not g then return 0 end
+	local n = 0
+	each_diff(build_split(g, e), function() n = n + 1 end)
 	return n
 end
 
-function has_base()
-	return base_get() ~= nil
+local function label(n)
+	return game.translate_string("st_rz_diff_" .. n)
 end
 
-function is_modified()
-	return modified_count() > 0
+function status_text()
+	local g, e = difficulty()
+	if not g then return nil end
+	return string.format(game.translate_string(rezone_core.in_game() and "st_rz_diff_now" or "st_rz_diff_saved"), label(g), label(e))
+end
+
+function changes_text()
+	local n = diff_count()
+	if not difficulty() then return nil end
+	if n == 0 then return game.translate_string("st_rz_diff_same") end
+	return string.format(game.translate_string("st_rz_diff_changes"), n)
+end
+
+local function setting(path)
+	local v = current(path)
+	if v == nil then v = rezone_core.get(path) end
+	return v
 end
 
 local function keep_edits()
-	local v = rezone_core.get(KEEP)
-	return v ~= false
+	return setting(KEEP) ~= false
 end
 
 local function filter_kept(set)
@@ -283,19 +354,54 @@ local function redraw(gui)
 	end
 end
 
-function reset_fn(pg)
-	return function(gui)
-		local p = profile()
-		if not (p and gui and gui.CacheValue and gui.GetOption) then return end
-		local n = mark(gui, p, nil, rezone_mcm.path(pg) .. "/")
-		redraw(gui)
-		log("%s: obnoveno %d voleb podle obtiznosti", pg, n)
-	end
+local orig_cache = nil
+local pending = nil
+function sync_all(gui)
+	local g, e = difficulty()
+	if not (g and gui and gui.CacheValue and gui.GetOption) then return end
+	local set = build_split(g, e)
+	set["rz_main/rz_master/master"] = (g == e) and g or 0
+	local n = mark(gui, set, orig_cache)
+	pending = { g, e }
+	redraw(gui)
+	log("srovnano podle obtiznosti %s / %s: oznaceno %d voleb", NAMES[g], NAMES[e], n)
+end
+
+local function finish_sync()
+	local q = pending
+	if not q then return false end
+	pending = nil
+	local set = build_split(q[1], q[2])
+	local all, bad = 0, 0
+	for _ in pairs(set) do all = all + 1 end
+	each_diff(set, function() bad = bad + 1 end)
+	if bad > all * 0.2 then return false end
+	base_set(q[1], q[2])
+	applied_set((q[1] == q[2]) and q[1] or 0)
+	return true
+end
+
+local seen_g, seen_e = nil, nil
+local function watch_difficulty()
+	now_t = -1
+	now_g = nil
+	local g, e = difficulty()
+	if not g then return end
+	local changed = seen_g and (g ~= seen_g or e ~= seen_e)
+	seen_g, seen_e = g, e
+	if not changed or diff_count() == 0 then return end
+	CreateTimeEvent("rz_master", "difficulty_tip", 1, function()
+		local txt = string.format(game.translate_string("st_rz_diff_tip"), label(g), label(e))
+		pcall(news_manager.send_tip, db.actor, txt, nil, nil, 12000)
+		return true
+	end)
 end
 
 local busy = false
 local function on_option_change()
 	if busy or not (ui_mcm and ui_mcm.get and rezone_core.mcm_has(MASTER)) then return end
+	pcall(watch_difficulty)
+	if finish_sync() then return end
 	local id = tonumber(ui_mcm.get(MASTER)) or 0
 	if id == applied_get() then return end
 	applied_set(id)
@@ -312,6 +418,7 @@ function hook_gui()
 	if not (C and C.CacheValue) or C.__rz_master_hook then return end
 	local orig = C.CacheValue
 	C.__rz_master_hook = true
+	orig_cache = orig
 	C.CacheValue = function(self, path, opt, value, v)
 		orig(self, path, opt, value, v)
 		if path and opt and (path .. "/" .. opt) == MASTER then
@@ -336,7 +443,7 @@ local function link_new_game()
 		st.rz_diff_link = false
 		return
 	end
-	if rezone_core.get(LINK) == false then
+	if setting(LINK) == false then
 		st.rz_diff_link = false
 		return
 	end
@@ -372,6 +479,7 @@ end
 local function on_first_update()
 	pcall(link_new_game)
 	pcall(update_radiation)
+	pcall(watch_difficulty)
 	busy = false
 	on_option_change()
 end

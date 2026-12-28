@@ -132,7 +132,7 @@ end
 local function apply_buy_cond()
 	local ok, st = pcall(alife_storage_manager.get_state)
 	if not (ok and st) then return end
-	if not trade_on then
+	if not (trade_on and buy_cond and buy_cond > 0) then
 
 		if st.rz_buy_cond and st.trader_buy_condition_override == st.rz_buy_cond then
 			st.trader_buy_condition_override = 0
@@ -140,7 +140,6 @@ local function apply_buy_cond()
 		st.rz_buy_cond = nil
 		return
 	end
-	if not (buy_cond and buy_cond > 0) then return end
 	st.rz_buy_cond = buy_cond
 	if st.trader_buy_condition_override ~= buy_cond then
 		st.trader_buy_condition_override = buy_cond

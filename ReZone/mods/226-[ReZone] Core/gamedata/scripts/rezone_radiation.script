@@ -14,7 +14,8 @@ local NAMES = { "mild", "normal", "strong" }
 local ini = ini_file("rezone\\radiation.ltx")
 local function num(s, k, d) return tonumber((ini:r_float_ex(s, k))) or d end
 
-local FULL = num("dose", "full", 3000)
+local FULL = num("dose", "full", 2500)
+local CURVE = num("dose", "stamina_curve", 0.7)
 local LEVELS = { [0] = { off = true } }
 for i, n in ipairs(NAMES) do
 	LEVELS[i] = {
@@ -53,7 +54,7 @@ end
 
 function stamina_cap(dose, L)
 	L = L or lvl
-	return L.off and 1 or 1 - L.tired * part(dose, L.tired_from)
+	return L.off and 1 or 1 - L.tired * part(dose, L.tired_from) ^ CURVE
 end
 
 function groan_gap(dose, L)

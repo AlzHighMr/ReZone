@@ -307,13 +307,13 @@
 		<text>Nastaví posuvníky ní, pak je mùeš dál upravit.</text>
 	</string>
 	<string id="ui_mcm_lst_rz_loot_vanilla">
-		<text>Vanilla Anomaly</text>
+		<text>Støední a tìká (Anomaly)</text>
 	</string>
 	<string id="ui_mcm_lst_rz_loot_trilogy">
-		<text>Lehká a støední (pouitelné vìci)</text>
+		<text>Lehká (pouitelné vìci)</text>
 	</string>
 	<string id="ui_mcm_lst_rz_loot_hard">
-		<text>Tìká (skoro vše na díly)</text>
+		<text>Skoro vše na díly</text>
 	</string>
 	<string id="ui_mcm_rz_loot_weapons">
 		<text>Zbranì (stav v %)</text>
@@ -510,9 +510,6 @@
 	<string id="ui_mcm_lst_rz_pd_cop">
 		<text>Lehká (Call of Pripyat)</text>
 	</string>
-	<string id="ui_mcm_lst_rz_pd_normal">
-		<text>Normální (vanilla)</text>
-	</string>
 	<string id="ui_mcm_lst_rz_pd_trilogy">
 		<text>Støední (Anomaly)</text>
 	</string>
@@ -537,6 +534,36 @@
 	<string id="ui_mcm_menu_rz_master">
 		<text>Pøedvolba hry</text>
 	</string>
+	<string id="ui_mcm_rz_master_sync">
+		<text>Nastavit vše podle mé obtínosti</text>
+	</string>
+	<string id="ui_mcm_rz_master_sync_desc">
+		<text>Srovná všechny stránky ReZone najednou podle obtínosti hry a progrese, kterou máš právì teï. Pøepíše i volby, které jsi zmìnil ruènì. Potom potvrï tlaèítkem Pouít.</text>
+	</string>
+	<string id="st_rz_diff_1">
+		<text>Lehká</text>
+	</string>
+	<string id="st_rz_diff_2">
+		<text>Støední</text>
+	</string>
+	<string id="st_rz_diff_3">
+		<text>Tìká</text>
+	</string>
+	<string id="st_rz_diff_now">
+		<text>Tvoje obtínost: hra %s, progrese %s</text>
+	</string>
+	<string id="st_rz_diff_saved">
+		<text>Naposledy nastaveno podle obtínosti: hra %s, progrese %s</text>
+	</string>
+	<string id="st_rz_diff_same">
+		<text>Všechno je nastavené podle tvé obtínosti.</text>
+	</string>
+	<string id="st_rz_diff_changes">
+		<text>Poèet voleb, které se od tvé obtínosti liší: %d</text>
+	</string>
+	<string id="st_rz_diff_tip">
+		<text>Obtínost se zmìnila: hra %s, progrese %s. Nastavení ReZone srovnáš v MCM na stránce Pøedvolba hry.</text>
+	</string>
 	<string id="ui_mcm_rz_master_title">
 		<text>Pøedvolba hry</text>
 	</string>
@@ -544,7 +571,7 @@
 		<text>Pøedvolba hry</text>
 	</string>
 	<string id="ui_mcm_rz_master_desc">
-		<text>Vlastní = nic se nemìní, platí tvoje nastavení na jednotlivıch stránkách.\n\nLehká (Call of Pripyat): balistika CoP, realistické zásahy do hlavy, nízké opotøebení oblekù (0.25), zbraní a souèástek (0.5) i plátù (0.6), poškození hráèe CoP (kulky x0.4, anomálie x0.75, radiace x0.75, nabírá se o 20 % pomaleji), mutanti zraòují o 15 % ménì, NPC tì hùø vidí pøes vegetaci (stalkeøi 0.5, mutanti 0.15), slabší postih artefaktù, víc surovin na munici, vıkup od 40 % stavu, artefakty v polích jako v CoP, bez silnıch stalkerù na zaèátku, EFTH obtínost Call of Pripyat. Populace Zóny: Klidná zóna.\n\nStøední (Anomaly): balistika Anomaly, kulky x0.6, ostatní poškození hráèe x0.9, radiace jako v Anomaly, mutanti zraòují o 10 % ménì, opotøebení oblekù 0.5 a plátù 0.8, zbranì a souèástky beze zmìny, ceny jako vanilla Anomaly, mírnì omezené zásoby obchodníkù, vıkup od 60 % stavu, postih artefaktù vanilla, NPC tì o nìco hùø vidí pøes vegetaci, artefakty v polích Anomaly, bez silnıch stalkerù na zaèátku, EFTH obtínost Normální. Populace Zóny: ivá zóna.\n\nTìká (Hardcore): poškození hráèe, odolnost stalkerù a mutantù i zranìní od mutantù jako ve vanille Anomaly, radiace o nìco horší (úbytek zdraví x1.25, nabírá se o 15 % rychleji), smrtící zásahy do hlavy, opotøebení oblekù 0.75, plátù 1.0, rychlejší opotøebení zbraní (1.3), postih artefaktù vanilla, omezené zásoby, vıkup od 75 % stavu, málo pouitelné koøisti a surovin, NPC tì vidí jako v Anomaly, artefakty v polích Hardcore, EFTH obtínost Hardcore. Populace Zóny: Nebezpeèná zóna.\n\nKromì radiace na Tìké vydríš ve všech pøedvolbách víc ne ve vanille Anomaly a tvoje støely nikdy nezraòují ménì ne ve vanille.</text>
+		<text>Vlastní: platí tvoje ruèní nastavení.\n\nLehká: lehèí ne Anomaly. Bereš ménì poškození, vıstroj vydrí déle a obchodníci vykoupí i hodnì opotøebené vìci.\n\nStøední: jako Anomaly na støední obtínost.\n\nTìká: o nìco lehèí ne Anomaly na tìkou. NPC v ReZone míøí pøesnìji, proto ti kulky uberou ménì zdraví.</text>
 	</string>
 	<string id="ui_mcm_lst_rz_master_custom">
 		<text>Vlastní (ruèní nastavení)</text>
@@ -733,16 +760,16 @@
 		<text>Nastaví posuvníky najednou, pak si je mùeš doladit.</text>
 	</string>
 	<string id="ui_mcm_lst_rz_afsp_p_vanilla">
-		<text>Vanilla</text>
+		<text>Støední a tìká (Anomaly)</text>
 	</string>
 	<string id="ui_mcm_lst_rz_afsp_p_cop">
 		<text>Lehká (Call of Pripyat)</text>
 	</string>
 	<string id="ui_mcm_lst_rz_afsp_p_trilogy">
-		<text>Støední (Anomaly)</text>
+		<text>O nìco vzácnìjší</text>
 	</string>
 	<string id="ui_mcm_lst_rz_afsp_p_hardcore">
-		<text>Tìká (Hardcore)</text>
+		<text>Vzácné</text>
 	</string>
 	<string id="ui_mcm_rz_afsp_chance">
 		<text>Šance na artefakt</text>
@@ -1081,19 +1108,19 @@
 		<text>level_vertex_id neplatnı (mimo AI sí) – pro world a corpse posuò ukazatel na zem</text>
 	</string>
 	<string id="ui_mcm_rz_hit_radiation_desc">
-		<text>Jak silnì ti nasbíraná radiace ubírá zdraví. 1 = jako Anomaly (Støední), 0,75 = Lehká, 1,25 = Tìká. Nad 1 roste úbytek s dávkou: malé ozáøení skoro nevadí, vysoká dávka zabíjí rychleji. Nemìní, jak rychle radiaci nabíráš.</text>
+		<text>Jak silnì ti nasbíraná radiace ubírá zdraví. 1 = jako Anomaly (Støední a Tìká), 0,75 = Lehká. Nad 1 roste úbytek s dávkou: malé ozáøení skoro nevadí, vysoká dávka zabíjí rychleji. Nemìní, jak rychle radiaci nabíráš.</text>
 	</string>
 	<string id="ui_mcm_rz_hit_rad_gain">
 		<text>Radiace – nabírání</text>
 	</string>
 	<string id="ui_mcm_rz_hit_rad_gain_desc">
-		<text>Jak rychle radiaci nabíráš z radioaktivních míst a anomálií. 1 = podle obtínosti: Lehká o 20 % pomaleji ne Anomaly, Støední jako Anomaly, Tìká o 15 % rychleji.</text>
+		<text>Jak rychle radiaci nabíráš z radioaktivních míst a anomálií. 1 = podle obtínosti: Lehká o 20 % pomaleji ne Anomaly, Støední a Tìká jako Anomaly.</text>
 	</string>
 	<string id="ui_mcm_rz_rad_sick">
 		<text>Radiace – pøíznaky</text>
 	</string>
 	<string id="ui_mcm_rz_rad_sick_desc">
-		<text>Èím víc radiace v sobì máš, tím ménì vıdre udríš a tím èastìji zasténáš bolestí a na chvíli se ti rozmae vidìní. Na Støední a Tìké ti sténání ubere i trochu zdraví. Všechno zmizí, jakmile radiaci vyèistíš. Nastaví se podle obtínosti. Hodnoty jsou v configs\rezone\radiation.ltx.</text>
+		<text>Èím víc radiace v sobì máš, tím ménì vıdre udríš a tím èastìji zasténáš bolestí. Kadı sten ti ubere trochu zdraví a na chvíli rozmae vidìní. Zaèíná to na 400 (Lehká), 350 (Støední) nebo 300 (Tìká). Všechno zmizí, jakmile radiaci vyèistíš. Nastaví se podle obtínosti. Hodnoty jsou v configs\rezone\radiation.ltx.</text>
 	</string>
 	<string id="ui_mcm_lst_rz_rad_sick_off">
 		<text>Vypnuto</text>
@@ -1303,7 +1330,7 @@
 		<text>Pøi zaèátku nové hry se ReZone nastaví podle toho, co hráè vybere v obrazovce vıbìru frakce. Obtínost øídí boj, zdraví a svìt, Ekonomika øídí ceny, koøist, artefakty a opotøebení oblekù.</text>
 	</string>
 	<string id="ui_mcm_rz_master_link_info">
-		<text>Pøi nové høe se pøedvolba nastaví podle obtínosti Anomaly: Snadná = Lehká, Støední = Støední, Tìká a Hardcore = Tìká. Rozehranou hru to nezmìní.</text>
+		<text>Pøi nové høe se pøedvolba nastaví podle obtínosti Anomaly: Snadná = Lehká, Støední = Støední, Tìká a Hardcore = Tìká. Kdy obtínost zmìníš a v rozehrané høe, pouij tlaèítko nahoøe.</text>
 	</string>
 	<string id="st_rz_sstash_name">
 		<text>Vzácná skrıš</text>
@@ -1313,15 +1340,6 @@
 	</string>
 	<string id="ui_mcm_rz_master_keep_desc">
 		<text>Zapnuto = pøi zmìnì pøedvolby se pøepíšou jen volby, které jsi ruènì nezmìnil. Vypnuto = pøedvolba pøepíše všechno.</text>
-	</string>
-	<string id="ui_mcm_rz_master_modified">
-		<text>Nìkteré volby jsou ruènì upravené a liší se od obtínosti. Vrátíš je tlaèítkem Obnovit podle obtínosti na dané stránce.</text>
-	</string>
-	<string id="ui_mcm_rz_master_reset">
-		<text>Obnovit podle obtínosti</text>
-	</string>
-	<string id="ui_mcm_rz_master_reset_desc">
-		<text>Vrátí volby na této stránce na hodnoty zvolené obtínosti. Uloí se po Pouít.</text>
 	</string>
 	<string id="ui_mcm_menu_rz_resist">
 		<text>Odolnosti</text>

@@ -302,7 +302,8 @@ end
 
 local function on_restock(npc)
 	if core.peer() then return end
-	local kind = core.trader_kind(npc)
+	local kind, role = core.trader_kind(npc)
+	if kind == "generic" and role == "mechanic" then kind = role end
 	if kind ~= "supplier" and kind ~= "mechanic" then return end
 
 	local swap = {}

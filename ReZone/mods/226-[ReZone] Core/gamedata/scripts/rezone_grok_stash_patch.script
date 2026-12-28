@@ -25,5 +25,5 @@ end
 
 function on_game_start()
 	RegisterScriptCallback("actor_on_first_update", function() pcall(apply_corpse) end)
-	RegisterScriptCallback("on_option_change", function() pcall(apply_corpse) end)
+	rezone_core.on_change(apply_corpse)
 end

@@ -2,6 +2,7 @@ local core = rezone_core
 local PAGE = rezone_mcm.path("rz_vision")
 local KEY = "transparency_threshold"
 local OKEY = "rz_orig_" .. KEY
+local MARK_SEC, MARK_KEY = "actor_condition", "rz_vision_set"
 local STALKER_CLS = { AI_STL_S = true, ["AI_STL"] = true }
 
 local groups = nil
@@ -66,7 +67,7 @@ function load()
 	}
 	if g("enabled") == false then k.st_free, k.st_danger, k.mutant = 0, 0, 0 end
 	local any = k.st_free > 0 or k.st_danger > 0 or k.mutant > 0
-	local touched = ini_sys:section_exist("stalker_vision_free") and ini_sys:line_exist("stalker_vision_free", OKEY)
+	local touched = ini_sys:section_exist(MARK_SEC) and ini_sys:line_exist(MARK_SEC, MARK_KEY)
 	if not any and not touched then return end
 	if not can_write() then
 		if not warned then warned = true; core.warn("zrak: tato verze exe neumi menit nastaveni za behu (chybi modded exes)") end
@@ -80,6 +81,7 @@ function load()
 		apply_group(groups.st_free, k.st_free)
 		apply_group(groups.st_danger, k.st_danger)
 		apply_group(groups.mutant, k.mutant)
+		if changed > 0 and ini_sys:section_exist(MARK_SEC) then ini_sys:w_string(MARK_SEC, MARK_KEY, "1", "") end
 	end)
 	ini_sys:set_override_names(false)
 	ini_sys:set_readonly(true)

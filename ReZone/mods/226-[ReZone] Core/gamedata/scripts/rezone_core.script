@@ -253,7 +253,7 @@ function trader_kind(npc)
 	if not ltx then return end
 	ltx = string.lower(ltx):gsub("/", "\\")
 
-	if string.find(ltx, "trade_generic", 1, true) then return "generic" end
+	if string.find(ltx, "trade_generic", 1, true) then return "generic", string.match(ltx, "trade_generic_(%a+)") end
 	if string.find(ltx, "companion") then return "companion" end
 	if string.find(ltx, "mechanic") then return "mechanic" end
 	if string.find(ltx, "barman") then return "barman" end
@@ -277,11 +277,12 @@ function on_restock(fn)
 			local before = id and tm.get_trade_profile(id, "resupply_time")
 			local r = orig(npc, force_refresh, ...)
 			local after = id and tm.get_trade_profile(id, "resupply_time")
-			local kind = after and after ~= before and trader_kind(npc)
-			if kind and kind ~= "generic" then
+			local kind, role
+			if after and after ~= before then kind, role = trader_kind(npc) end
+			if kind and (kind ~= "generic" or role == "mechanic") then
 				CreateTimeEvent("rz_restock", "r" .. id, 1.0, function(nid)
 					local o = level.object_by_id(nid)
-					if o and IsStalker(o) and o:alive() then
+					if o and (IsStalker(o) or IsTrader(o)) and o:alive() then
 						for i = 1, #restock_fns do
 							local ok, err = pcall(restock_fns[i], o)
 							if not ok then warn("doplneni zasob: %s", tostring(err)) end
