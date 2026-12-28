@@ -544,7 +544,7 @@
 		<text>Game preset</text>
 	</string>
 	<string id="ui_mcm_rz_master_desc">
-		<text>Custom = nothing changes, your settings on the individual pages apply.\n\nEasy (Call of Pripyat): CoP ballistics, realistic head hits, low wear of suits (0.25), weapons and parts (0.5) and plates (0.6), CoP player damage (bullets x0.4, anomalies x0.75, radiation x0.75), mutants hit 15 % softer, NPCs see you worse through vegetation (stalkers 0.5, mutants 0.15), weaker artefact penalties, more ammo materials, traders buy from 40 % condition, CoP field artefacts, no strong stalkers early on, EFTH difficulty Call of Pripyat. Zone population: Calm Zone.\n\nMedium (Anomaly): Anomaly ballistics, bullets x0.6, other player damage x0.9, mutants hit 10 % softer, suit wear 0.5 and plate wear 0.8, weapons and parts unchanged, vanilla Anomaly prices, mildly limited trader stock, traders buy from 60 % condition, vanilla artefact penalties, NPCs see you a bit worse through vegetation, Anomaly field artefacts, no strong stalkers early on, EFTH difficulty Normal. Zone population: Living Zone.\n\nHard (Hardcore): player damage, stalker and mutant toughness and mutant damage like vanilla Anomaly, lethal headshots, suit wear 0.75, plate wear 1.0, faster weapon wear (1.3), vanilla artefact penalties, limited stock, traders buy from 75 % condition, little usable loot and materials, NPCs see you like in Anomaly, Hardcore field artefacts, EFTH difficulty Hardcore. Zone population: Dangerous Zone.\n\nIn every preset you take less punishment than in vanilla Anomaly and your shots never deal less damage than in vanilla.</text>
+		<text>Custom = nothing changes, your settings on the individual pages apply.\n\nEasy (Call of Pripyat): CoP ballistics, realistic head hits, low wear of suits (0.25), weapons and parts (0.5) and plates (0.6), CoP player damage (bullets x0.4, anomalies x0.75, radiation x0.75, gained 20 % slower), mutants hit 15 % softer, NPCs see you worse through vegetation (stalkers 0.5, mutants 0.15), weaker artefact penalties, more ammo materials, traders buy from 40 % condition, CoP field artefacts, no strong stalkers early on, EFTH difficulty Call of Pripyat. Zone population: Calm Zone.\n\nMedium (Anomaly): Anomaly ballistics, bullets x0.6, other player damage x0.9, radiation like in Anomaly, mutants hit 10 % softer, suit wear 0.5 and plate wear 0.8, weapons and parts unchanged, vanilla Anomaly prices, mildly limited trader stock, traders buy from 60 % condition, vanilla artefact penalties, NPCs see you a bit worse through vegetation, Anomaly field artefacts, no strong stalkers early on, EFTH difficulty Normal. Zone population: Living Zone.\n\nHard (Hardcore): player damage, stalker and mutant toughness and mutant damage like vanilla Anomaly, slightly worse radiation (health drain x1.25, gained 15 % faster), lethal headshots, suit wear 0.75, plate wear 1.0, faster weapon wear (1.3), vanilla artefact penalties, limited stock, traders buy from 75 % condition, little usable loot and materials, NPCs see you like in Anomaly, Hardcore field artefacts, EFTH difficulty Hardcore. Zone population: Dangerous Zone.\n\nExcept for radiation on Hard, in every preset you take less punishment than in vanilla Anomaly and your shots never deal less damage than in vanilla.</text>
 	</string>
 	<string id="ui_mcm_lst_rz_master_custom">
 		<text>Custom (manual)</text>
@@ -1081,13 +1081,31 @@
 		<text>level_vertex_id invalid (outside AI mesh) – for world and corpse move the marker to the ground</text>
 	</string>
 	<string id="ui_mcm_rz_hit_radiation_desc">
-		<text>How strongly accumulated radiation drains your health. Above 1 the drain escalates with the dose: light exposure barely matters, a high dose kills fast like in CoP. 1 = vanilla, 0.75 = Easy (Call of Pripyat) preset - radiation drains health slower, 3 = very dangerous. Does not change how fast you gain radiation.</text>
+		<text>How strongly accumulated radiation drains your health. 1 = like Anomaly (Medium), 0.75 = Easy, 1.25 = Hard. Above 1 the drain grows with the dose: light exposure barely matters, a high dose kills faster. Does not change how fast you gain radiation.</text>
 	</string>
 	<string id="ui_mcm_rz_hit_rad_gain">
 		<text>Radiation – gain</text>
 	</string>
 	<string id="ui_mcm_rz_hit_rad_gain_desc">
-		<text>How fast you gain radiation from radioactive areas and anomalies. 1 = vanilla.</text>
+		<text>How fast you gain radiation from radioactive areas and anomalies. 1 = by difficulty: Easy 20 % slower than Anomaly, Medium like Anomaly, Hard 15 % faster.</text>
+	</string>
+	<string id="ui_mcm_rz_rad_sick">
+		<text>Radiation - symptoms</text>
+	</string>
+	<string id="ui_mcm_rz_rad_sick_desc">
+		<text>The more radiation you carry, the less stamina you can keep and the more often you groan in pain with a brief blur. On Medium and Hard each groan also costs a little health. Everything goes away once the radiation is cleaned. Set by difficulty. Values are in configs\rezone\radiation.ltx.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_rad_sick_off">
+		<text>Off</text>
+	</string>
+	<string id="ui_mcm_lst_rz_rad_sick_mild">
+		<text>Mild (Easy)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_rad_sick_normal">
+		<text>Normal (Medium)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_rad_sick_strong">
+		<text>Strong (Hard)</text>
 	</string>
 	<string id="ui_mcm_menu_rz_hud">
 		<text>Radiation readout</text>
@@ -1240,7 +1258,7 @@
 		<text>Realistic head hits</text>
 	</string>
 	<string id="ui_mcm_rz_ball_head_kill_desc">
-		<text>A hit to the head, eyes or jaw of an NPC without a helmet kills in one shot (a bandana, respirator or gas mask does not protect). Helmets reduce head hits by protection: science suit barely, tactical helmet by about a third, exo and heavier by half or more, so you need more shots. Does not apply to your companions. A hit to the face (eyes, jaw or forehead from the front) gets through a helmet more easily than a hit from the side or the back: the visor and face part protect only about 60 %.</text>
+		<text>A hit to the head, eyes or jaw of an NPC without a helmet kills in one shot (a bandana, respirator or gas mask does not protect). Helmets reduce head hits by protection: science suit barely, tactical helmet by about a third, exo and heavier by half or more, so you need more shots. Does not apply to your companions. A hit to the face (eyes, jaw or forehead from the front) gets through a helmet more easily than a hit from the side or the back: the visor and face part protect only about 60 %. Armed zombies have their own setting below.</text>
 	</string>
 	<string id="ui_mcm_rz_trade_supply_step">
 		<text>Goodwill per supply level</text>
@@ -1412,6 +1430,21 @@
 	</string>
 	<string id="st_rz_br_head">
 		<text>%s, head %s</text>
+	</string>
+	<string id="ui_mcm_rz_ball_zombie">
+		<text>Armed zombie strength</text>
+	</string>
+	<string id="ui_mcm_rz_ball_zombie_desc">
+		<text>How much armed zombies withstand and how they aim. Anomaly = weak and barely hit anything. Medium (default) = body shots: 22 with 9x18, 20 with 9x19, 15 with 5.45, 13 with 5.56, fewer with bigger calibers, 1 to 4 shots to the head. SoC / CS = almost three times as many body shots and better aim, so go for the head. Applies only to your bullets and to zombies shooting at you, fights between NPCs do not change. Needs ReZone ballistics enabled. Shot counts by caliber are in configs\rezone\zombies.ltx.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_ball_zmb_anomaly">
+		<text>Anomaly</text>
+	</string>
+	<string id="ui_mcm_lst_rz_ball_zmb_medium">
+		<text>Medium</text>
+	</string>
+	<string id="ui_mcm_lst_rz_ball_zmb_original">
+		<text>SoC / CS</text>
 	</string>
 	<string id="ui_mcm_rz_ball_br_info">
 		<text>BR1–BR6 classes on suits, helmets and ammo: ammo defeats a lower class, never a higher one, and against the same class the exact value and suit wear decide. Wear lowers a suit's class. NPCs get armor from the suit and helmet they wear, so the same classes apply to them as to you. A plate on your belt raises your torso class by one (up to its maximum) while it has at least 20% condition.</text>

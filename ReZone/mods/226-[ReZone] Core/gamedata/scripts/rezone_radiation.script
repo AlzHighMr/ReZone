@@ -1,0 +1,147 @@
+local core = rezone_core
+local min, max, random = math.min, math.max, math.random
+
+local PAGE = rezone_mcm.path("rz_pdmg")
+local FX_PAGE = rezone_mcm.ROOT .. "/" .. rezone_mcm.TAB_OT .. "/rz_fx"
+local MSV = 10000 * 0.387
+local TICK, IDLE = 100, 500
+local EPS = 0.0001
+local PP_GROAN = 20387
+
+OFF, MILD, NORMAL, STRONG = 0, 1, 2, 3
+local NAMES = { "mild", "normal", "strong" }
+
+local ini = ini_file("rezone\\radiation.ltx")
+local function num(s, k, d) return tonumber((ini:r_float_ex(s, k))) or d end
+
+local FULL = num("dose", "full", 3000)
+local LEVELS = { [0] = { off = true } }
+for i, n in ipairs(NAMES) do
+	LEVELS[i] = {
+		tired_from = num(n, "stamina_from", 300),
+		tired = num(n, "stamina_loss", 0.45),
+		groan_from = num(n, "groan_from", 700),
+		rare = num(n, "groan_rare", 75),
+		often = num(n, "groan_often", 30),
+		hurt = num(n, "groan_health", 0),
+	}
+end
+
+local mult = 1
+local lvl = LEVELS[0]
+local blur = true
+local base_v
+local last_t, next_t, groan_t, log_t = 0, 0, 0, 0
+
+local function health_v()
+	if not base_v then
+		base_v = tonumber((SYS_GetParam(2, "actor_condition", "radiation_health_v", 0))) or 0
+		if base_v <= 0 then base_v = 0.0018 end
+	end
+	return base_v
+end
+
+local function part(dose, from)
+	return clamp((dose - from) / max(1, FULL - from), 0, 1)
+end
+
+function extra_loss(r, tf)
+	local f = mult
+	if f > 1 then f = 1 + (f - 1) * (0.4 + 2.4 * r) end
+	return (f - 1) * health_v() * r * tf
+end
+
+function stamina_cap(dose, L)
+	L = L or lvl
+	return L.off and 1 or 1 - L.tired * part(dose, L.tired_from)
+end
+
+function groan_gap(dose, L)
+	L = L or lvl
+	if L.off or dose < L.groan_from then return nil end
+	return L.rare + (L.often - L.rare) * part(dose, L.groan_from)
+end
+
+local sounds
+local function groan_sound()
+	if not sounds then
+		sounds = {}
+		for _, s in ipairs({ { "actor\\pain", 8 }, { "actor\\hurt", 7 } }) do
+			for i = 1, #sounds == 0 and s[2] or 0 do
+				if core.sound_exists(s[1] .. i) then sounds[#sounds + 1] = s[1] .. i end
+			end
+		end
+	end
+	if #sounds == 0 then return end
+	pcall(function() sound_object(sounds[random(#sounds)]):play(db.actor, 0, sound_object.s2d) end)
+end
+
+local function busy()
+	return level.is_input_captured and level.is_input_captured() or false
+end
+
+local function groan(a, dose)
+	groan_sound()
+	if blur then
+		level.add_pp_effector("rz_rad\\groan.ppe", PP_GROAN, false)
+		level.set_pp_effector_factor(PP_GROAN, 0.4 + 0.6 * part(dose, lvl.groan_from))
+	end
+	if lvl.hurt > 0 and a.health > 0.1 then a:change_health(-lvl.hurt) end
+end
+
+local function plan(t, gap) return t + gap * (700 + random(600)) end
+
+local function update()
+	local t = time_global()
+	if t < next_t then return end
+	local a = db.actor
+	local r = a and a:alive() and a.radiation or 0
+	if r <= 0 or get_console_cmd(1, "g_god") or a:is_talking() or (busy() and not Check_UI()) then
+		if r <= 0 then groan_t = 0 end
+		last_t, next_t = t, t + IDLE
+		return
+	end
+	local dt = min(0.5, (t - last_t) / 1000)
+	last_t, next_t = t, t + TICK
+
+	local dose = r * MSV
+	local loss = extra_loss(r, min(level.get_time_factor() or 6, 10))
+	if loss ~= 0 then a:change_health(-loss * dt) end
+
+	local cap = stamina_cap(dose)
+	if a.power > cap then a:change_power(-min(a.power - cap, 0.25 * dt)) end
+
+	local gap = groan_gap(dose)
+	if not gap then
+		groan_t = 0
+	elseif groan_t == 0 then
+		groan_t = plan(t, gap * 0.5)
+	elseif t >= groan_t then
+		if busy() then
+			groan_t = t + 3000
+		else
+			groan(a, dose)
+			groan_t = plan(t, gap)
+		end
+	end
+
+	if core.debug_on() and t >= log_t then
+		log_t = t + 10000
+		core.log("radiace: %d mSv, zdravi navic %.4f/s, strop vydrze %.2f", dose, loss, cap)
+	end
+end
+
+function load()
+	local g = core.page(PAGE)
+	mult = tonumber((g("radiation"))) or 1
+	lvl = LEVELS[tonumber((g("rad_sick"))) or NORMAL] or LEVELS[NORMAL]
+	blur = core.page(FX_PAGE)("rad") ~= true
+	pcall(function() if ui_options.get("video/player/radiation_effect") == false then blur = false end end)
+	last_t = time_global()
+	core.toggle_cb("actor_on_update", update, g("enabled") ~= false and (not lvl.off or math.abs(mult - 1) > EPS))
+end
+
+function on_game_start()
+	core.on_change(load)
+	load()
+end

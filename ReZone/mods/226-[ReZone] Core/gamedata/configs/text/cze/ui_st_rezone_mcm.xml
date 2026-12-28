@@ -544,7 +544,7 @@
 		<text>Pøedvolba hry</text>
 	</string>
 	<string id="ui_mcm_rz_master_desc">
-		<text>Vlastní = nic se nemìní, platí tvoje nastavení na jednotlivıch stránkách.\n\nLehká (Call of Pripyat): balistika CoP, realistické zásahy do hlavy, nízké opotøebení oblekù (0.25), zbraní a souèástek (0.5) i plátù (0.6), poškození hráèe CoP (kulky x0.4, anomálie x0.75, radiace x0.75), mutanti zraòují o 15 % ménì, NPC tì hùø vidí pøes vegetaci (stalkeøi 0.5, mutanti 0.15), slabší postih artefaktù, víc surovin na munici, vıkup od 40 % stavu, artefakty v polích jako v CoP, bez silnıch stalkerù na zaèátku, EFTH obtínost Call of Pripyat. Populace Zóny: Klidná zóna.\n\nStøední (Anomaly): balistika Anomaly, kulky x0.6, ostatní poškození hráèe x0.9, mutanti zraòují o 10 % ménì, opotøebení oblekù 0.5 a plátù 0.8, zbranì a souèástky beze zmìny, ceny jako vanilla Anomaly, mírnì omezené zásoby obchodníkù, vıkup od 60 % stavu, postih artefaktù vanilla, NPC tì o nìco hùø vidí pøes vegetaci, artefakty v polích Anomaly, bez silnıch stalkerù na zaèátku, EFTH obtínost Normální. Populace Zóny: ivá zóna.\n\nTìká (Hardcore): poškození hráèe, odolnost stalkerù a mutantù i zranìní od mutantù jako ve vanille Anomaly, smrtící zásahy do hlavy, opotøebení oblekù 0.75, plátù 1.0, rychlejší opotøebení zbraní (1.3), postih artefaktù vanilla, omezené zásoby, vıkup od 75 % stavu, málo pouitelné koøisti a surovin, NPC tì vidí jako v Anomaly, artefakty v polích Hardcore, EFTH obtínost Hardcore. Populace Zóny: Nebezpeèná zóna.\n\nVe všech pøedvolbách vydríš víc ne ve vanille Anomaly a tvoje støely nikdy nezraòují ménì ne ve vanille.</text>
+		<text>Vlastní = nic se nemìní, platí tvoje nastavení na jednotlivıch stránkách.\n\nLehká (Call of Pripyat): balistika CoP, realistické zásahy do hlavy, nízké opotøebení oblekù (0.25), zbraní a souèástek (0.5) i plátù (0.6), poškození hráèe CoP (kulky x0.4, anomálie x0.75, radiace x0.75, nabírá se o 20 % pomaleji), mutanti zraòují o 15 % ménì, NPC tì hùø vidí pøes vegetaci (stalkeøi 0.5, mutanti 0.15), slabší postih artefaktù, víc surovin na munici, vıkup od 40 % stavu, artefakty v polích jako v CoP, bez silnıch stalkerù na zaèátku, EFTH obtínost Call of Pripyat. Populace Zóny: Klidná zóna.\n\nStøední (Anomaly): balistika Anomaly, kulky x0.6, ostatní poškození hráèe x0.9, radiace jako v Anomaly, mutanti zraòují o 10 % ménì, opotøebení oblekù 0.5 a plátù 0.8, zbranì a souèástky beze zmìny, ceny jako vanilla Anomaly, mírnì omezené zásoby obchodníkù, vıkup od 60 % stavu, postih artefaktù vanilla, NPC tì o nìco hùø vidí pøes vegetaci, artefakty v polích Anomaly, bez silnıch stalkerù na zaèátku, EFTH obtínost Normální. Populace Zóny: ivá zóna.\n\nTìká (Hardcore): poškození hráèe, odolnost stalkerù a mutantù i zranìní od mutantù jako ve vanille Anomaly, radiace o nìco horší (úbytek zdraví x1.25, nabírá se o 15 % rychleji), smrtící zásahy do hlavy, opotøebení oblekù 0.75, plátù 1.0, rychlejší opotøebení zbraní (1.3), postih artefaktù vanilla, omezené zásoby, vıkup od 75 % stavu, málo pouitelné koøisti a surovin, NPC tì vidí jako v Anomaly, artefakty v polích Hardcore, EFTH obtínost Hardcore. Populace Zóny: Nebezpeèná zóna.\n\nKromì radiace na Tìké vydríš ve všech pøedvolbách víc ne ve vanille Anomaly a tvoje støely nikdy nezraòují ménì ne ve vanille.</text>
 	</string>
 	<string id="ui_mcm_lst_rz_master_custom">
 		<text>Vlastní (ruèní nastavení)</text>
@@ -1081,13 +1081,31 @@
 		<text>level_vertex_id neplatnı (mimo AI sí) – pro world a corpse posuò ukazatel na zem</text>
 	</string>
 	<string id="ui_mcm_rz_hit_radiation_desc">
-		<text>Jak silnì ti nasbíraná radiace ubírá zdraví. Nad 1 roste úbytek s dávkou: malé ozáøení skoro nevadí, vysoká dávka zabíjí rychle jako v CoP. 1 = vanilla, 0,75 = pøedvolba Lehká (Call of Pripyat) – radiace ubírá zdraví pomaleji, 3 = velmi nebezpeèná. Nemìní, jak rychle radiaci nabíráš.</text>
+		<text>Jak silnì ti nasbíraná radiace ubírá zdraví. 1 = jako Anomaly (Støední), 0,75 = Lehká, 1,25 = Tìká. Nad 1 roste úbytek s dávkou: malé ozáøení skoro nevadí, vysoká dávka zabíjí rychleji. Nemìní, jak rychle radiaci nabíráš.</text>
 	</string>
 	<string id="ui_mcm_rz_hit_rad_gain">
 		<text>Radiace – nabírání</text>
 	</string>
 	<string id="ui_mcm_rz_hit_rad_gain_desc">
-		<text>Jak rychle radiaci nabíráš z radioaktivních míst a anomálií. 1 = vanilla.</text>
+		<text>Jak rychle radiaci nabíráš z radioaktivních míst a anomálií. 1 = podle obtínosti: Lehká o 20 % pomaleji ne Anomaly, Støední jako Anomaly, Tìká o 15 % rychleji.</text>
+	</string>
+	<string id="ui_mcm_rz_rad_sick">
+		<text>Radiace – pøíznaky</text>
+	</string>
+	<string id="ui_mcm_rz_rad_sick_desc">
+		<text>Èím víc radiace v sobì máš, tím ménì vıdre udríš a tím èastìji zasténáš bolestí a na chvíli se ti rozmae vidìní. Na Støední a Tìké ti sténání ubere i trochu zdraví. Všechno zmizí, jakmile radiaci vyèistíš. Nastaví se podle obtínosti. Hodnoty jsou v configs\rezone\radiation.ltx.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_rad_sick_off">
+		<text>Vypnuto</text>
+	</string>
+	<string id="ui_mcm_lst_rz_rad_sick_mild">
+		<text>Mírné (Lehká)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_rad_sick_normal">
+		<text>Normální (Støední)</text>
+	</string>
+	<string id="ui_mcm_lst_rz_rad_sick_strong">
+		<text>Silné (Tìká)</text>
 	</string>
 	<string id="ui_mcm_menu_rz_hud">
 		<text>Ukazatel radiace</text>
@@ -1240,7 +1258,7 @@
 		<text>Realistické zásahy do hlavy</text>
 	</string>
 	<string id="ui_mcm_rz_ball_head_kill_desc">
-		<text>Zásah do hlavy, oèí nebo èelisti NPC bez helmy zabije jednou ranou (šátek, respirátor ani plynová maska nechrání). Helmy zásah do hlavy sniují podle ochrany: vìdeckı oblek skoro nic, taktická helma asi o tøetinu, exo a tìší o polovinu a víc, take potøebuješ víc ran. Neplatí pro tvé spoleèníky. Zásah do oblièeje (oèi, èelist nebo èelo zepøedu) projde helmou snáz ne zásah z boku nebo zezadu: hledí a oblièejová èást chrání jen asi na 60 %.</text>
+		<text>Zásah do hlavy, oèí nebo èelisti NPC bez helmy zabije jednou ranou (šátek, respirátor ani plynová maska nechrání). Helmy zásah do hlavy sniují podle ochrany: vìdeckı oblek skoro nic, taktická helma asi o tøetinu, exo a tìší o polovinu a víc, take potøebuješ víc ran. Neplatí pro tvé spoleèníky. Zásah do oblièeje (oèi, èelist nebo èelo zepøedu) projde helmou snáz ne zásah z boku nebo zezadu: hledí a oblièejová èást chrání jen asi na 60 %. Støílející zombíci mají vlastní nastavení níe.</text>
 	</string>
 	<string id="ui_mcm_rz_trade_supply_step">
 		<text>Reputace na kadı supply level</text>
@@ -1412,6 +1430,21 @@
 	</string>
 	<string id="st_rz_br_head">
 		<text>%s, hlava %s</text>
+	</string>
+	<string id="ui_mcm_rz_ball_zombie">
+		<text>Síla støílejících zombíkù</text>
+	</string>
+	<string id="ui_mcm_rz_ball_zombie_desc">
+		<text>Kolik vydrí zombíci se zbraní a jak míøí. Anomaly = slabí a skoro netrefí. Støední (vıchozí) = do tìla 22 ran z 9x18, 20 z 9x19, 15 z 5.45, 13 z 5.56, vìtší ráe ménì, do hlavy 1 a 4 rány. SoC / CS = do tìla skoro tøikrát tolik ran a pøesnìjší støelba, míøit musíš na hlavu. Platí jen pro tvoje støely a pro støelbu zombíkù na tebe, boje NPC mezi sebou se nemìní. Vyaduje zapnutou ReZone balistiku. Poèty ran podle ráe jsou v configs\rezone\zombies.ltx.</text>
+	</string>
+	<string id="ui_mcm_lst_rz_ball_zmb_anomaly">
+		<text>Anomaly</text>
+	</string>
+	<string id="ui_mcm_lst_rz_ball_zmb_medium">
+		<text>Støední</text>
+	</string>
+	<string id="ui_mcm_lst_rz_ball_zmb_original">
+		<text>SoC / CS</text>
 	</string>
 	<string id="ui_mcm_rz_ball_br_info">
 		<text>Tøídy BR1–BR6 u oblekù, helem a munice: munice prorazí niší tøídu, vyšší tøídu neprorazí, u stejné tøídy rozhoduje pøesná hodnota a opotøebení obleku. Opotøebení sniuje tøídu obleku. NPC mají pancíø podle obleku a helmy, které nosí, take platí stejné tøídy jako pro tebe. Plát na opasku zvedne tøídu trupu o jednu (do svého maxima), dokud má aspoò 20 % stavu.</text>

@@ -70,6 +70,7 @@ local function build(id)
 	s["rz_resist/rz_sthp/st_all"] = m.tough
 	s["rz_resist/rz_sthp/st_enabled"] = differs(m.tough)
 	s["rz_combat/rz_ball/head_kill"] = true
+	s["rz_combat/rz_ball/zombie"] = 1
 	s["rz_combat/rz_ball/wear"] = m.wear
 	s["rz_combat/rz_ball/pl_wear"] = m.pl_wear
 	s["rz_combat/rz_ball/parts_loot"] = m.parts_loot
@@ -354,8 +355,23 @@ local function link_new_game()
 	busy = false
 end
 
+local RAD_DONE = "rz_rad_2818"
+local RAD_OLD = { 0.75, 0.9, 1.0 }
+local function update_radiation()
+	local c, p, g = cfg(), profile(), base_get()
+	if not (c and p and g) or tonumber((c:r_value("rezone_internal", RAD_DONE, 2, 0))) == 1 then return end
+	local sick, loss = "rz_resist/rz_pdmg/rad_sick", "rz_resist/rz_pdmg/radiation"
+	if not (has(full_path(sick)) and has(full_path(loss))) then return end
+	if rezone_core.mcm_raw(full_path(sick)) == nil then pcall(ui_mcm.set, full_path(sick), p[sick]) end
+	if same(current(full_path(loss)), RAD_OLD[g]) then pcall(ui_mcm.set, full_path(loss), p[loss]) end
+	c:w_value("rezone_internal", RAD_DONE, 1)
+	c:save()
+	rezone_core.reload()
+end
+
 local function on_first_update()
 	pcall(link_new_game)
+	pcall(update_radiation)
 	busy = false
 	on_option_change()
 end

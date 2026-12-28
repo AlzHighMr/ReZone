@@ -1,4 +1,4 @@
-VERSION = "2.8.13"
+VERSION = "2.8.19"
 
 ROOT = "rezone"
 TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_other"
@@ -85,6 +85,9 @@ local function gp_ballistics()
 		track("pl_wear", 1, 0, 3, 0.05, "rz_ball_pl_wear"),
 		line("l_hd"),
 		check("head_kill", true, "rz_ball_head_kill"),
+		line("l_zmb"),
+		{ id = "zombie", type = "list", val = 2, def = 1, hint = "rz_ball_zombie",
+		  content = { { 0, "rz_ball_zmb_anomaly" }, { 1, "rz_ball_zmb_medium" }, { 2, "rz_ball_zmb_original" } } },
 		line("l_br"),
 		desc("br", "ui_mcm_rz_ball_br_info"),
 		check("bleed_stop", true, "rz_ball_bleed"),
@@ -350,7 +353,11 @@ local function hp_damage()
 		local k = pr.HIT_TYPES[i]
 		local def = pr.PRESETS[pr.DEFAULT][k] or 1
 		gr[#gr + 1] = track(k, def, 0, 3, 0.05, "rz_hit_" .. k)
-		if k == "radiation" then gr[#gr + 1] = track("rad_gain", 1, 0, 3, 0.05, "rz_hit_rad_gain") end
+		if k == "radiation" then
+			gr[#gr + 1] = track("rad_gain", 1, 0, 3, 0.05, "rz_hit_rad_gain")
+			gr[#gr + 1] = { id = "rad_sick", type = "list", val = 2, def = pr.PRESETS[pr.DEFAULT].rad_sick, hint = "rz_rad_sick",
+				content = { { 0, "rz_rad_sick_off" }, { 1, "rz_rad_sick_mild" }, { 2, "rz_rad_sick_normal" }, { 3, "rz_rad_sick_strong" } } }
+		end
 	end
 	return page("rz_pdmg", gr)
 end

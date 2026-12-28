@@ -4,11 +4,6 @@ local EPS = 0.0001
 
 local by_type = {}
 local registered = false
-local rad_mult = 1
-local rad_on = false
-local rad_hv = nil
-local rad_t, rad_last = 0, 0
-local rad_log = 0
 
 local HIT_ID = {}
 local HIT_NAME = {}
@@ -63,43 +58,6 @@ local function settle()
 	end
 end
 
-local function rad_update()
-	local a = db.actor
-	if not (a and a:alive()) then return end
-	local t = time_global()
-	if t < rad_t then return end
-	local dt = math.min(2, (t - rad_last) / 1000)
-	rad_t, rad_last = t + 500, t
-	local r = a.radiation or 0
-	if r <= 0 then return end
-	if rad_hv == nil then
-		rad_hv = tonumber(SYS_GetParam(2, "actor_condition", "radiation_health_v", 0)) or 0
-		if rad_hv <= 0 then rad_hv = 0.0018 end
-		core.log("poskozeni hrace: radiace zaklad %.5f/s, nasobek %.2f", rad_hv, rad_mult)
-	end
-	if get_console_cmd(1, "g_god") then return end
-	local f = rad_mult
-	if f > 1 then f = 1 + (f - 1) * (0.4 + 2.4 * r) end
-	local d = (f - 1) * rad_hv * r * dt
-	if d ~= 0 then a:change_health(-d) end
-	if core.debug_on() and t >= (rad_log or 0) then
-		rad_log = t + 10000
-		core.log("poskozeni hrace: radiace %.3f, navic %.5f/s (x %.2f)", r, (f - 1) * rad_hv * r, f)
-	end
-end
-
-local function set_rad(on)
-	if on == rad_on then return end
-	rad_on = on
-	rad_last = time_global()
-	rad_t = rad_last + 500
-	if on then
-		RegisterScriptCallback("actor_on_update", rad_update)
-	else
-		UnregisterScriptCallback("actor_on_update", rad_update)
-	end
-end
-
 local function after_calcs(shit, target, bone_id)
 	if not (shit and target and shit.power > 0) or target:id() ~= AC_ID then return end
 	local m = by_type[shit.type]
@@ -150,8 +108,6 @@ function load()
 	end
 	local on = g("enabled") ~= false
 	set_registered(on and any)
-	rad_mult = tonumber(g("radiation")) or 1
-	set_rad(on and HIT_ID.radiation ~= nil and math.abs(rad_mult - 1) > EPS)
 end
 
 function on_game_start()

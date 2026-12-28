@@ -45,7 +45,30 @@ function stat_accuracy(obj, sec)
 	local a = SYS_GetParam(2, sec, "k_disp") or 1
 	return (math.abs(a - 1) > 0.01 and (SYS_GetParam(2, sec, "buck_shot") or 1) == 1) and floor(100 * (1 - a)) or 0
 end
-function stat_speed(obj, sec) local f = SYS_GetParam(2, sec, "k_bullet_speed") or 1 return f ~= 1 and floor(100 * (f - 1)) or 0 end
+
+local flight_ini = ini_file("rezone\\bullet_flight.ltx")
+local flight_cache = {}
+function bullet_speed(sec)
+	local v = flight_cache[sec]
+	if v == nil then
+		local k = sec:gsub("^ammo_", ""):gsub("_verybad$", ""):gsub("_bad$", "")
+		while k and not flight_ini:r_float_ex("weapon_speed", k) do k = k:match("^(.+)_[^_]+$") end
+		v = k and flight_ini:r_float_ex("weapon_speed", k) * (SYS_GetParam(2, sec, "k_bullet_speed") or 1) or 0
+		flight_cache[sec] = v
+	end
+	return v
+end
+function bullet_drop(sec, dist)
+	local v = bullet_speed(sec)
+	if v <= 0 then return nil end
+	local air = max(SYS_GetParam(2, sec, "k_air_resistance") or 1, 0.001)
+	local d = 1 - 2 * air * dist / v
+	if d <= 0 then return nil end
+	local t = (1 - math.sqrt(d)) / air
+	return 0.5 * (SYS_GetParam(2, "bullet_manager", "gravity_const") or 9.81) * t * t
+end
+function stat_speed(obj, sec) return floor(bullet_speed(sec) / 5 + 0.5) * 5 end
+function stat_drop(obj, sec) local m = bullet_drop(sec, 100) return m and max(1, floor(100 * m + 0.5)) or 0 end
 function stat_recoil(obj, sec) local r = SYS_GetParam(2, sec, "k_cam_dispersion") or 1 return r ~= 1 and floor(100 * r) or 0 end
 function stat_wear(obj, sec) local w = aval(sec, "wear") or 1 return w ~= 1 and floor(100 * w) or 0 end
 function stat_tag(obj, sec) return astr(sec, "tag") and 1 or 0 end
@@ -62,11 +85,12 @@ local function ammo_stats()
 		hp       = stat(3, "float", "st_prop_k_hp", "ui_am_prop_restore_bleeding", "st_perc", true, true, "stat_hp"),
 		pellets  = stat(4, "float", "st_prop_projectiles", "ui_wp_prop_skorostrelnost", "", false, true, "stat_pellets"),
 		accuracy = stat(5, "float", "st_prop_k_disp", "ui_wp_prop_tochnost", "st_perc", true, false, "stat_accuracy"),
-		speed    = stat(6, "float", "st_prop_k_vel", "ui_wp_prop_nastilnost", "st_perc", true, false, "stat_speed"),
-		recoil   = stat(7, "float", "st_prop_recoil", "ui_wp_prop_otdacha", "st_perc", false, false, "stat_recoil"),
-		wear     = stat(8, "float", "st_prop_impair", "ui_wp_prop_nadezhnost", "st_perc", false, true, "stat_wear"),
-		radius   = stat(9, "float", "st_prop_radius", "ui_am_prop_explo", "m", false, false, "stat_radius"),
-		tag      = stat(10, "float", "st_prop_special", "ui_am_condition", "", false, false, "stat_tag"),
+		speed    = stat(6, "float", "st_prop_vel", "ui_wp_prop_skorostrelnost", "m/s", false, false, "stat_speed"),
+		drop     = stat(7, "float", "st_prop_drop", "ui_wp_prop_nastilnost", "cm", false, false, "stat_drop"),
+		recoil   = stat(8, "float", "st_prop_recoil", "ui_wp_prop_otdacha", "st_perc", false, false, "stat_recoil"),
+		wear     = stat(9, "float", "st_prop_impair", "ui_wp_prop_nadezhnost", "st_perc", false, true, "stat_wear"),
+		radius   = stat(10, "float", "st_prop_radius", "ui_am_prop_explo", "m", false, false, "stat_radius"),
+		tag      = stat(11, "float", "st_prop_special", "ui_am_condition", "", false, false, "stat_tag"),
 	}
 end
 

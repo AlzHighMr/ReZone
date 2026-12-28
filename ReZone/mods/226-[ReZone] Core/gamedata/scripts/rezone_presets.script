@@ -6,15 +6,15 @@ HIT_TYPES = {
 NAMES = { [1] = "cop", [2] = "normal", [3] = "trilogy", [4] = "hardcore" }
 DEFAULT = 2
 
-local function P(fw,    w,     st,   ex,      b,    lb,     sh,   cb,     r,       t)
+local function P(fw,    w,     st,   ex,      b,    lb,     sh,   cb,     r,       t,    rs)
 	return { fire_wound = fw, wound = w, strike = st, explosion = ex, burn = b,
-	         light_burn = lb, shock = sh, chemical_burn = cb, radiation = r, telepatic = t }
+	         light_burn = lb, shock = sh, chemical_burn = cb, radiation = r, telepatic = t, rad_sick = rs }
 end
 
 PRESETS = {
 
-	[1] = P(0.40, 0.90, 0.75, 0.30, 0.65, 0.75, 0.75, 0.75, 0.75, 0.75),
-	[2] = P(1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00),
-	[3] = P(0.60, 0.90, 0.90, 0.90, 0.90, 0.90, 0.90, 0.90, 0.90, 0.90),
-	[4] = P(1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00),
+	[1] = P(0.40, 0.90, 0.75, 0.30, 0.65, 0.75, 0.75, 0.75, 0.75, 0.75, 1),
+	[2] = P(1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 2),
+	[3] = P(0.60, 0.90, 0.90, 0.90, 0.90, 0.90, 0.90, 0.90, 1.00, 0.90, 2),
+	[4] = P(1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.25, 1.00, 3),
 }

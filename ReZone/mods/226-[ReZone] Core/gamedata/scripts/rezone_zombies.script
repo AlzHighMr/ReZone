@@ -1,0 +1,130 @@
+local max, min = math.max, math.min
+
+local PATH = rezone_mcm.path("rz_ball") .. "/zombie"
+ANOMALY, MEDIUM, ORIGINAL = 0, 1, 2
+
+local ini = ini_file("rezone\\zombies.ltx")
+local function num(s, k, d) return ini:r_float_ex(s, k) or d end
+
+local BODY_K = num("original", "body", 2.8)
+local BODY_SG = num("original", "body_shotgun", 1.75)
+local HEAD_ADD = num("original", "head_add", 1)
+local ACC = { [ANOMALY] = num("accuracy", "anomaly", 2.05), [MEDIUM] = 1, [ORIGINAL] = num("accuracy", "original", 0.45) }
+
+function level()
+	local v = tonumber(rezone_core and rezone_core.get(PATH))
+	return v and ACC[v] and v or MEDIUM
+end
+
+function is_zombie(npc)
+	return character_community(npc) == "zombied"
+end
+
+local imm_cache = {}
+function immunity(npc, key)
+	local sec = SYS_GetParam(0, npc:section(), "immunities_sect") or "stalker_zombied_immunities"
+	local id = sec .. "/" .. key
+	local v = imm_cache[id]
+	if v == nil then
+		v = SYS_GetParam(2, sec, key) or 1
+		imm_cache[id] = v
+	end
+	return v
+end
+
+local cal_cache = {}
+function caliber(sec)
+	local c = cal_cache[sec]
+	if c ~= nil then return c or nil end
+	local k = sec:gsub("^ammo_", ""):gsub("_verybad$", ""):gsub("_bad$", "")
+	while k and not ini:r_float_ex("body_shots", k) do k = k:match("^(.+)_[^_]+$") end
+	if k then
+		c = {
+			body = max(1, ini:r_float_ex("body_shots", k)),
+			head = max(1, num("head_shots", k, 2)),
+			ref = ini:r_string_ex("reference", k),
+			shotgun = k:find("^12x7") ~= nil or k:find("^2[03]") ~= nil,
+		}
+	end
+	cal_cache[sec] = c or false
+	return c
+end
+
+local function guess(ctx, base)
+	local n = clamp(7.5 / max(base * ctx.ammo.hit, 0.01), 3, 24)
+	return { body = n, head = (n > 16 and 3) or (n > 8 and 2) or 1 }
+end
+
+function quality(a, ref)
+	local r = ref and rezone_ballistics.ammo(ref)
+	if not r or r.sec == a.sec then return 1 end
+	local hp = (1 + (a.hp - 1) * 0.35) / (1 + (r.hp - 1) * 0.35)
+	local q = a.hit / max(r.hit, 0.01) * max(1 + 2 * (a.ap - r.ap), 0.5) * hp
+	if a.ap > r.ap then q = max(q, 1 + a.ap - r.ap) end
+	return clamp(q, 0.4, 1.7)
+end
+
+local function weapon_mult(wpn, base)
+	local s = SYS_GetParam(0, wpn:section(), "hit_power")
+	local v = s and tonumber(str_explode(s, ",")[1])
+	return v and v > 0 and clamp(base / v, 0.5, 1.5) or 1
+end
+
+function power(ctx, base, dm, vel)
+	local RB, a = rezone_ballistics, ctx.ammo
+	local c = caliber(a.sec) or guess(ctx, base)
+	local body, head = c.body, c.head
+	if level() == ORIGINAL then
+		body = body * (c.shotgun and BODY_SG or BODY_K)
+		if head > 1 then head = head + HEAD_ADD end
+	end
+	local skull = RB.SKULL[ctx.bone]
+	local p
+	if skull then
+		p = 1 / (head - 0.5)
+	else
+		p = 1 / (body - 0.5)
+		if RB.HEAD[ctx.bone] then
+			p = p * 2
+		elseif RB.is_limb(ctx.bone) then
+			p = p * min(1, RB.bone_mult(ctx.bone, "vanilla"))
+		end
+	end
+	p = p / max(1, SYS_GetParam(2, a.sec, "buck_shot") or 1)
+	p = p * quality(a, c.ref) * weapon_mult(ctx.wpn, base) * dm * vel * clamp(ctx.extra or 1, 0.4, 3)
+	if ctx.force_full then
+		p = skull and max(p, (ctx.npc.health or 1) + 0.5) or p * 2
+	end
+	return p
+end
+
+local TYPE_IMM = { burn = "burn_immunity", chemical_burn = "chemical_burn_immunity", shock = "shock_immunity" }
+function retyped(npc, s_hit)
+	for t, key in pairs(TYPE_IMM) do
+		if s_hit.type == hit[t] then
+			s_hit.power = s_hit.power / clamp(immunity(npc, key), 0.1, 1)
+			return
+		end
+	end
+end
+
+local HOOK = "CAI_Stalker__GetWeaponAccuracy"
+local hooked = false
+local function hook_accuracy()
+	local ns = rawget(_G, "_g")
+	if hooked or type(ns) ~= "table" then return end
+	hooked = true
+	local prev = rawget(ns, HOOK)
+	rawset(ns, HOOK, function(npc, wpn, disp, body, move_type)
+		if prev then disp = prev(npc, wpn, disp, body, move_type) or disp end
+		if npc and is_zombie(npc) then
+			local be = npc:best_enemy()
+			disp = disp * ACC[be and be:id() == AC_ID and level() or ANOMALY]
+		end
+		return disp
+	end)
+end
+
+function on_game_start()
+	RegisterScriptCallback("actor_on_first_update", hook_accuracy)
+end

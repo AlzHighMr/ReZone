@@ -319,8 +319,19 @@ function compute(npc, s_hit, bone_id, human)
 
 	rezone_ammo_fx.pre(ctx)
 
+	local zombie = human and rezone_zombies and rezone_zombies.is_zombie(npc) and rezone_zombies.level()
+	if zombie and zombie > 0 then
+		ctx.mult = bone_mult(bone_id, "vanilla")
+		ctx.pen_mult, ctx.penetrated, ctx.br_stop = 1, false, false
+		s_hit.power = rezone_zombies.power(ctx, base, ctx.no_falloff and 1 or dm, vel)
+		ctx.power = s_hit.power
+		rezone_ammo_fx.post(ctx)
+		rezone_zombies.retyped(npc, s_hit)
+		return ctx
+	end
+
 	local skull = human and SKULL[bone_id]
-	local head_rules = skull and cfg("head_kill") ~= false
+	local head_rules = skull and not zombie and cfg("head_kill") ~= false
 	local armor = ctx.armor
 	if head_rules and armor >= NO_HELMET and face_hit(npc, s_hit, bone_id) then
 		armor = armor * FACE_ARMOR
@@ -359,6 +370,7 @@ function compute(npc, s_hit, bone_id, human)
 	s_hit.power = base * a.hit * (ctx.no_falloff and 1 or dm) * vel * ctx.mult * pm * hp * exo * ctx.extra / max(tough, 0.1)
 	local vp = vanilla_power(a, ctx, base, ctx.no_falloff and 1 or dm, human)
 	if s_hit.power < vp then s_hit.power = vp end
+	if zombie then s_hit.power = s_hit.power * rezone_zombies.immunity(npc, "fire_wound_immunity") end
 	ctx.power = s_hit.power
 
 	rezone_ammo_fx.post(ctx)
