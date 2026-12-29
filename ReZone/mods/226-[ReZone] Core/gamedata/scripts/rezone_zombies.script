@@ -108,6 +108,11 @@ function retyped(npc, s_hit)
 	end
 end
 
+local function keep_spread()
+	local f = game_difficulties and tonumber((game_difficulties.get_game_factor("dispersion_factor"))) or 3
+	return f >= 2.5 and 1 or f >= 1.75 and 1.3 or 1.35
+end
+
 local HOOK = "CAI_Stalker__GetWeaponAccuracy"
 local hooked = false
 local function hook_accuracy()
@@ -119,7 +124,8 @@ local function hook_accuracy()
 		if prev then disp = prev(npc, wpn, disp, body, move_type) or disp end
 		if npc and is_zombie(npc) then
 			local be = npc:best_enemy()
-			disp = disp * ACC[be and be:id() == AC_ID and level() or ANOMALY]
+			local l = be and be:id() == AC_ID and level() or ANOMALY
+			disp = disp * ACC[l] * (l == ANOMALY and 1 or keep_spread())
 		end
 		return disp
 	end)

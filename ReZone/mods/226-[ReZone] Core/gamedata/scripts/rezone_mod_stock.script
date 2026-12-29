@@ -33,6 +33,16 @@ local FOOD = { i_food = true, i_drink = true, i_mutant_cooked = true }
 local REPAIR = { i_repair = true, i_tool = true, i_kit = true }
 local NOT_ATTACH = { bolt = true, bolt_bullet = true }
 
+local SPECIAL = {}
+for _, s in ipairs({
+	"wpn_aek_camo", "wpn_ak103_camo", "wpn_ak12_custom", "wpn_ak74m_beard", "wpn_ak74u_snag", "wpn_ash12",
+	"wpn_cz_805_skull", "wpn_dvl10_m1", "wpn_k98_mod", "wpn_kar98_retrotac", "wpn_ks23_kaban", "wpn_m24",
+	"wpn_m4_skryaga", "wpn_m79", "wpn_mp5_nimble", "wpn_pkm_zulus", "wpn_pl15", "wpn_ppsh41_rednew",
+	"wpn_ppsh_bas_uptacppsh", "wpn_rpk74_16", "wpn_saiga12s_m2", "wpn_scar_siber_m1_black", "wpn_scar_siber_m2", "wpn_shiv",
+	"wpn_sig550_luckygun", "wpn_sr2_veresk_sr2_upkit", "wpn_sv98_custom", "wpn_svds_pmc", "wpn_toz34_mark4", "wpn_toz34_obrez_decor",
+	"wpn_vihr",
+}) do SPECIAL[s] = true end
+
 local group_cache = {}
 
 function group_of(sec)
@@ -97,10 +107,12 @@ local function family(sec)
 end
 
 local function pick_weapons(list, keep, remove)
-	local seen = {}
+	local seen, special = {}, keep > 0
 	for _, it in ipairs(list) do
 		local f = family(it[2])
-		if keep > 0 and not seen[f] then
+		if special and SPECIAL[it[2]] and not seen[f] then
+			seen[f] = true
+		elseif keep > 0 and not seen[f] then
 			seen[f] = true
 			keep = keep - 1
 		else

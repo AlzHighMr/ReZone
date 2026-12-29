@@ -1,0 +1,29 @@
+local REPLACE = {
+	wpn_vepr = "wpn_saiga12s",
+	wpn_vepr_1p29 = "wpn_saiga12s_1p29",
+	wpn_vepr_kobra = "wpn_saiga12s_kobra",
+	wpn_vepr_ps01 = "wpn_saiga12s_ps01",
+}
+
+local function wrap(name)
+	local orig = _G[name]
+	if type(orig) ~= "function" then return end
+	_G[name] = function(section, ...)
+		return orig(section ~= nil and REPLACE[section] or section, ...)
+	end
+end
+
+function char_init(data)
+	local s = data and data.supplies
+	if type(s) ~= "string" or not string.find(s, "wpn_vepr", 1, true) then return end
+	local out = string.gsub(s, "wpn_vepr[%w_]*", REPLACE)
+	data.supplies = out
+end
+
+local patched = false
+function on_game_start()
+	if patched then return end
+	patched = true
+	wrap("alife_create")
+	wrap("alife_create_item")
+end
