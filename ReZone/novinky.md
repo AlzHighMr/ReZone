@@ -47,3 +47,7 @@ Je možné, že je v pohodě dohraješ, ale můžeš narazit i na softlock nebo 
 - **Nové cykly počasí** – ve stylu Oblivion Lost a Global Stalker Weather Rework
 
 ![Screen Space Shaders 24](https://www.youtube.com/watch?v=75cPxMm-YB4)
+
+## Ostatní
+- Makové pole na kraji Kordonu 
+![](https://www.youtube.com/watch?v=7P-lPdRurpk)
