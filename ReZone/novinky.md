@@ -5,33 +5,38 @@ Odkazy: Discord | https://discord.gg/Adws7Y2T8f
 
 DLSS, FSR, trilogie a mnohem více...
 
-## Hlavní
+## Re:Zone launcher
+Všechno kolem modpacku na jednom místě:
+- **Instalace a aktualizace** – stáhne celý modpack a sám ho udržuje aktuální
+- **Volitelné mody** – další mody stáhneš přímo v launcheru
+- **Vzhled hry** – snadno změníš texture pack nebo vegetaci
+- **Modded exes** – aktualizuješ je na pár kliknutí
+- **Rychlý návrat do hry** – pokračuješ rovnou od poslední uložené pozice
+- **Mod Organizer** – pro pokročilé uživatele
 
+![](ReZone/novinky/20261229-162723-snimek-obrazovky-2026-12-29-162634.png)
 
-**6 DLC** (Beta)
-GSC Trilogie
+**Důležité:** Nikdy neměj spuštěný launcher i Mod Organizer 2 zároveň. Mod Organizer 2 by blokoval změny a hra by se špatně synchronizovala.
+
+Launcher můžeš používat i jen na volitelné mody a aktualizace a hru dál spouštět přes klasický Mod Organizer 2 a Anomaly Launcher.
+
+## 6 příběhových DLC
+
+**GSC trilogie** (Beta)
 - Shadow of Chernobyl
 - Clear Sky
 - Call of Pripyat
+
 ![](ReZone/novinky/20261229-160249-snimek-obrazovky-2026-12-29-160229.jpg)
 
-
-Vivient mods trilogie (Alpha verze)
+**Vivient trilogie** (Alpha)
 - Incubator
 - Dreamcatcher
 - Attribute
 
-## Visual
-- Update Screen Space Shaders na verzi 24 (DLSS/FSR)
+## Grafika a počasí
+- **Screen Space Shaders 24** – podpora DLSS a FSR
+- **Atmospherics 2.69** – PBR update
+- **Nové cykly počasí** – ve stylu Oblivion Lost a Global Stalker Weather Rework
 
 ![Screen Space Shaders 24](https://www.youtube.com/watch?v=75cPxMm-YB4)
-
-- Update Atmospherics na 2.69 (PBR update)
-- Nové cykly počasí na styl Oblivion lost a Global Stalker Weather Rework
--
--
--
-**Re:Zone launcher** který zvládne stažení modpacku a automatické aktualizace, možnost stažení dodatečných modů, snadnou změnu texture packu nebo vegetace a nebo třeba updatovat exes či pokračovat v posledním uložené pozici a má mod organizer pro pokročilé uživatele.
-
-**Důležité : **
-Můžete laucher použivat třeba jenom na instalaci volitelných modů a jen udělat update a použivat klasický Mod organizer  2 a Anomaly laucher ale nikdy nesmí být zapnuté obojí najednou jinak se špatně hra synchronizuje díky tomu že ty změny bude blokovat spuštění originalní MO2
