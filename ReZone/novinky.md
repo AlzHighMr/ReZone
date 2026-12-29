@@ -1,7 +1,7 @@
 # Re:Zone 1.1
 Datum: 24.12.2026
 Obrázek: ReZone/background.jpg
-Odkazy: Discord | https://discord.gg/Adws7Y2T8f, Web | https://re-zone.github.io/
+Odkazy: Discord | https://discord.gg/Adws7Y2T8f
 
 DLSS, FSR, trilogie a mnohem více...
 
@@ -15,14 +15,18 @@ GSC Trilogie
 - Call of Pripyat
 ![](ReZone/novinky/20261229-160249-snimek-obrazovky-2026-12-29-160229.jpg)
 
-Vivient mods trilogie
+
+Vivient mods trilogie (Alpha verze)
 - Incubator
 - Dreamcatcher
 - Attribute
 
 ## Visual
 - Update Screen Space Shaders na verzi 24 (DLSS/FSR)
-- Update Atmospherics na 2.69 (hotfix 1)
+
+![Screen Space Shaders 24](https://www.youtube.com/watch?v=75cPxMm-YB4)
+
+- Update Atmospherics na 2.69 (PBR update)
 - Nové cykly počasí na styl Oblivion lost a Global Stalker Weather Rework
 -
 -
