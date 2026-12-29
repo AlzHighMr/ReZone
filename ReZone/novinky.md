@@ -51,11 +51,12 @@ Nová volba při zakládání hry, najdeš ji mezi herními režimy:
 - Kořist je jen ve skrýších, ke kterým máš souřadnice, zato je bohatší
 
 ## Grafika a počasí
-- **Screen Space Shaders 24** – podpora DLSS a FSR
-- **Atmospherics 2.69** – PBR update
 - **Nové cykly počasí** – ve stylu Oblivion Lost a Global Stalker Weather Rework
-- **Makové pole** na kraji Kordonu
+![](ReZone/novinky/20261230-002620-weather.gif)
+Někdy v noci můžete vidět polární záři, padající hvězdy a nebo meteority.
+- **Screen Space Shaders 24** – DLSS a FSR
+- **Atmospherics | PBR Based Weather** – 2.69
 
 ![Screen Space Shaders 24](https://www.youtube.com/watch?v=75cPxMm-YB4)
-
+- **Makové pole** na kraji Kordonu
 ![Makové pole na Kordonu](https://www.youtube.com/watch?v=7P-lPdRurpk)
