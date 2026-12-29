@@ -34,6 +34,13 @@ Launcher můžeš používat i jen na volitelné mody a aktualizace a hru dál s
 - Dreamcatcher
 - Attribute
 
+**Proč alpha verze?**
+Přednost měla původní GSC trilogie, takže jsem zatím neměl čas Vivient příběhy celé dohrát. Každý z nich jsem hrál asi hodinu a bez problémů.
+
+Je možné, že je v pohodě dohraješ, ale můžeš narazit i na softlock nebo crash. V tom případě stačí poslat report a daný quest se opraví.
+
+![](ReZone/novinky/20261229-172119-snimek-obrazovky-2026-12-29-172023.png)
+
 ## Grafika a počasí
 - **Screen Space Shaders 24** – podpora DLSS a FSR
 - **Atmospherics 2.69** – PBR update
