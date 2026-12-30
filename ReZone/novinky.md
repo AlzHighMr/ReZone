@@ -43,11 +43,11 @@ Nový rok 2027 je tu a jak jinak ho začít než updatem 1.1! Všem přeju hodn�
 - **Nová balistika:** třídy brnění a munice BR1–BR6, NPC mají pancíř podle toho, co nosí
 - **Pokles střely (bullet drop):** každá ráže má vlastní rychlost a pokles
 - **Radiace:** ubírá výdrž i zdraví, už ji nejde ignorovat
-- **Ozbrojení zombíci:** vydrží víc a znovu představují hrozbu
 - **Obchodníci:** zboží se liší podle frakce a pověsti, někteří mají vlastní zbraně
 - **Transmutace artefaktů:** vylepšování artefaktů u vědců a obchodníků
 - **Nová dílna:** výroba, opravy a vylepšení na jednom místě
 - **Re:Zone MCM:** všechna důležitá nastavení pohromadě
+A spoustu menších změn.. 
 
 ## Hrát jako GAMMA
 Nová volba při zakládání hry, najdeš ji mezi herními režimy:
@@ -56,7 +56,7 @@ Nová volba při zakládání hry, najdeš ji mezi herními režimy:
 
 ## Grafika a počasí
 - **Nové cykly počasí** ve stylu Oblivion Lost a Global Stalker Weather Rework
-- **Noční obloha:** občas zahlédneš polární záři, padající hvězdy, nebo dokonce meteority
+- **Noční obloha:** občas zahlédneš polární záři, padající hvězdy, nebo meteority
 - **Atmospherics | PBR Based Weather** ve verzi 2.69
 
 ![Nové cykly počasí](ReZone/novinky/20261230-002620-weather.gif)
@@ -89,13 +89,13 @@ Příklad: v Clear Sky se můžeš ve frakční válce přidat k banditům. Ani 
 **Něco se rozbilo?** Stačí to nahlásit. Opraví se to, načteš save před začátkem té mise a odehraješ ji znovu. Proto je to beta.
 
 ## CO-OP v trilogii
-Zatím ho nikdo netestoval. Trilogie má ale patche pro xrRazom, takže by to teoreticky mohlo fungovat, když se budete pořád držet spolu. Tedy ne tak, že jeden dojde na místo questu, kde začne cutscéna, a druhý si mezitím u Fouska kupuje jeho čaj.
+Zatím ho nikdo netestoval. Trilogie má ale patche pro xrRazom, takže by to teoreticky mohlo fungovat, když se budete pořád držet spolu. Tedy ne tak, že jeden dojde na místo questu, kde začne cutscéna, a druhý si mezitím u Fouska kupuje čaj.
 
 ## Obtížnost a vybavení v trilogii
-- **Je to o příběhu**, ne o grindu a syslení vybavení. Režim Hrát jako GAMMA si k tomu zapnout můžeš, ale na vlastní zodpovědnost.
+- **Je to spíš o příběhu**, ne o grindu a syslení vybavení. Režim Hrát jako GAMMA si k tomu zapnout můžeš, ale na vlastní zodpovědnost.
 - **Lokace mimo daný příběh** jsou uzavřené
-- **Vybavení se mezi příběhy nepřenáší**, protože pokaždé hraješ za jiného hrdinu. Možná o tom později popřemýšlím, ale spíš bych to nechal takhle.
-- **Skrýše z originálů:** přenesených je asi 80 % skrytých předmětů a skrýší, které si můžeš koupit od obchodníků. Takže ano, znak Monolitu zase skrývá své tajemství.
+- **Vybavení se mezi příběhy nepřenáší**, protože pokaždé hraješ za jiného hrdinu. Možná o tom později popřemýšlím, ale radši bych to nechal takhle.
+- **Skrýše z originálů:** přenesených je asi 80 % skrytých předmětů a skrýší, které si můžeš koupit od obchodníků. Takže znak Monolitu zase skrývá své tajemství.
 
 ## Poděkování
-Velké díky patří hlavně **Ketaminovi** za pomoc, nápady, testování a za to, že mi svojí aktivitou připomínal, že bych to mohl už dodělat. :D
+Velké díky patří hlavně **Ketaminovi** za pomoc, nápady, testování a za to, že mi svojí aktivitou připomínal, že bych to mohl už dodělat.
