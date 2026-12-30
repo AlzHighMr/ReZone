@@ -17,6 +17,9 @@ Atmosféru statického osvětlení bohužel nejde přenést 1:1. Pokud jsi půvo
 
 Port celé trilogie do Anomaly si taky vyžádal dost izolepy, odříkání, přemlouvání, občasného nucení, Claude tokenů a spoustu mozkových buněk.
 
+## Poděkování
+Velké díky patří hlavně **Ketaminovi** za pomoc, nápady, testování a za to, že mi svojí aktivitou připomínal, že bych to mohl už dodělat.
+
 ## Přecházíš z verze 1.0?
 **Je potřeba čistá reinstalace a nová hra.** Staré uložené pozice nebudou fungovat.
 
@@ -97,6 +100,3 @@ Zatím ho nikdo netestoval. Trilogie má ale patche pro xrRazom, takže by to te
 - **Lokace mimo daný příběh** jsou uzavřené
 - **Vybavení se mezi příběhy nepřenáší**, protože pokaždé hraješ za jiného hrdinu. Možná o tom později popřemýšlím, ale radši bych to nechal takhle.
 - **Skrýše z originálů:** přenesených je asi 80 % skrytých předmětů a skrýší, které si můžeš koupit od obchodníků. Takže znak Monolitu zase skrývá své tajemství.
-
-## Poděkování
-Velké díky patří hlavně **Ketaminovi** za pomoc, nápady, testování a za to, že mi svojí aktivitou připomínal, že bych to mohl už dodělat.
