@@ -6,7 +6,16 @@ Odkazy: Discord | https://discord.gg/Adws7Y2T8f
 **DLSS, FSR, dvě trilogie a mnohem víc…**
 Vlastní launcher, 6 příběhových DLC, nová balistika, optimalizace, přepracované brnění a obchodníci, lepší grafika a počasí a jednodušší nastavení, ve kterém si každý najde to svoje.
 
-Nový rok 2027 je tu a jak jinak ho začít než updatem 1.1! Všem přeju hodně zdraví, štěstí a pohody, ať se vám splní všechna přání.
+**Nový rok 2027 je tu a jak jinak ho začít než updatem 1.1! Všem přeju hodně zdraví, štěstí a pohody, ať se vám splní všechna přání.**
+
+## Slovo vývojáře
+Tenhle update vznikal poslední 3–4 měsíce. Hlavním cílem bylo vrátit do Anomaly to, co dělá Stalkera Stalkerem, a proto byla jasná volba přinést do ní původní trilogii od GSC Game World.
+
+Stalker totiž není jen o přežití a cestě na sever k Plniči přání. Survival jen dává všemu ostatnímu smysl.
+
+Atmosféru statického osvětlení bohužel nejde přenést 1:1. Pokud jsi původní sérii nikdy nehrál, na 100 % ti doporučuju si ten masterpiece zahrát. Ukrajinci ho kdysi v továrně Rostok vytvořili pomocí izolepy a velkého snu. :)
+
+Port celé trilogie do Anomaly si taky vyžádal dost izolepy, odříkání, přemlouvání, občasného nucení, Claude tokenů a spoustu mozkových buněk.
 
 ## Přecházíš z verze 1.0?
 **Je potřeba čistá reinstalace a nová hra.** Staré uložené pozice nebudou fungovat.
@@ -47,7 +56,7 @@ Nový rok 2027 je tu a jak jinak ho začít než updatem 1.1! Všem přeju hodn�
 - **Transmutace artefaktů:** vylepšování artefaktů u vědců a obchodníků
 - **Nová dílna:** výroba, opravy a vylepšení na jednom místě
 - **Re:Zone MCM:** všechna důležitá nastavení pohromadě
-A spoustu menších změn.. 
+A spoustu menších změn..
 
 ## Hrát jako GAMMA
 Nová volba při zakládání hry, najdeš ji mezi herními režimy:
@@ -69,14 +78,6 @@ Nová volba při zakládání hry, najdeš ji mezi herními režimy:
 
 ![Makové pole na Kordonu](https://www.youtube.com/watch?v=7P-lPdRurpk)
 
-## Slovo vývojáře
-Tenhle update vznikal poslední 3–4 měsíce. Hlavním cílem bylo vrátit do Anomaly to, co dělá Stalkera Stalkerem, a proto byla jasná volba přinést do ní původní trilogii od GSC Game World.
-
-Stalker totiž není jen o přežití a cestě na sever k Plniči přání. Survival jen dává všemu ostatnímu smysl.
-
-Atmosféru statického osvětlení bohužel nejde přenést 1:1. Pokud jsi původní sérii nikdy nehrál, na 100 % ti doporučuju si ten masterpiece zahrát. Ukrajinci ho kdysi v továrně Rostok vytvořili pomocí izolepy a velkého snu. :)
-
-Port celé trilogie do Anomaly si taky vyžádal dost izolepy, odříkání, přemlouvání, občasného nucení, Claude tokenů a spoustu mozkových buněk.
 
 ## Co čekat od GSC trilogie
 - **Občasné glitche:** některý quest nebo scéna nemusí proběhnout správně
