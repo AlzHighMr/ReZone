@@ -57,6 +57,10 @@ function make_drop_table()
 		return
 	end
 
+	for k in pairs(drop_table) do
+		if not ini_sys:section_exist(k) then drop_table[k] = nil end
+	end
+
 	for k,v in pairs(drop_table) do
 		if string.find(v,',') then
 			local ret = split_tonumber(v)

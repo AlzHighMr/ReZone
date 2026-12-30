@@ -42,6 +42,14 @@ function fallback(prefix)
 	return alt or nil
 end
 
+function diag_state()
+	local swaps = {}
+	for prefix, alt in pairs(alt_cache) do
+		if alt then swaps[#swaps + 1] = prefix .. " -> " .. alt end
+	end
+	return { swaps = swaps }
+end
+
 local function hook()
 	local _, S = pcall(function() return sound_theme end)
 	if not (S and type(S.init_npc_sound) == "function") or rawget(S, "__rz_voice_fb") then return end

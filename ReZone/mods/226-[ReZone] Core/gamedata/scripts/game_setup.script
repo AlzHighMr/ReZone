@@ -95,7 +95,7 @@ function init_settings()
 		m = ini_dyn:line_count(id) or 0
 		for ii=0,m-1 do
 			result, name, info	= ini_dyn:r_line_ex(id,ii,"","")
-			if name and info then
+			if name and info and ini_sys:section_exist(name) then
 				for j=1,tonumber(info) do
 					local size = #itm_list[id] + 1
 					itm_list[id][size] = name
