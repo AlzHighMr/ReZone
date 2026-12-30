@@ -2,6 +2,7 @@
 Id: re-zone-verze-1-1
 Odkazy: Discord | https://discord.gg/Adws7Y2T8f
 
+(AI translate)
 **DLSS, FSR, two trilogies and a whole lot more…**
 A launcher of its own, 6 story DLCs, new ballistics, optimisation, reworked armour and traders, better graphics and weather, and simpler settings where everyone can find what suits them.
 
