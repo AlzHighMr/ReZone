@@ -212,6 +212,9 @@ local function rz_env(fn, orig)
 end
 
 local function rz_lid(gv)
+	if gv == nil then
+		return game_graph():vertex(gv):level_id()
+	end
 	local l = gv_lid[gv]
 	if l == nil then
 		l = game_graph():vertex(gv):level_id()
