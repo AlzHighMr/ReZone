@@ -43,6 +43,7 @@
       "category": "Visual",
       "priority": 207,
       "description": "3D textura masky, kterou máš zrovna na sobě.\n\nPoznámka: Pokud ti vadí, můžeš tento addon bezpečně vypnout.",
+      "description_en": "A 3D texture of the mask you are currently wearing.\n\nNote: If it bothers you, you can safely turn this addon off.",
       "after": "[================Optionals================]_separator",
       "image": "https://i.postimg.cc/3JNR0Lt2/Snimek-obrazovky-2026-12-04-211339.png"
     },
@@ -53,7 +54,8 @@
       "category": "Hardcore",
       "bundle": "Body Health System",
       "priority": 9,
-      "description": "Zdraví po částech těla jako v Escape from Tarkov. Zranění hlavy, trupu, rukou a nohou má vlastní následky: zlomeniny, krvácení, pomalejší pohyb nebo horší míření. Léčí se cíleně – obvazy, dlahy, chirurgická sada – s animacemi léčení.\n\nBalíček zapne Body Health System Reworked, EFT Medical - Animations Pack a Activated Charcoal. Zver HUD se při zapnutí vypne (Body Health System má vlastní ukazatel zdraví).\n\nPozor: nejlépe zapnout na začátku nové hry."
+      "description": "Zdraví po částech těla jako v Escape from Tarkov. Zranění hlavy, trupu, rukou a nohou má vlastní následky: zlomeniny, krvácení, pomalejší pohyb nebo horší míření. Léčí se cíleně – obvazy, dlahy, chirurgická sada – s animacemi léčení.\n\nBalíček zapne Body Health System Reworked, EFT Medical - Animations Pack a Activated Charcoal. Zver HUD se při zapnutí vypne (Body Health System má vlastní ukazatel zdraví).\n\nPozor: nejlépe zapnout na začátku nové hry.",
+      "description_en": "Limb-based health like in Escape from Tarkov. Injuries to the head, torso, arms and legs have consequences of their own: fractures, bleeding, slower movement or worse aim. You treat each part separately – bandages, splints, a surgical kit – with healing animations.\n\nThe package turns on Body Health System Reworked, EFT Medical - Animations Pack and Activated Charcoal. Zver HUD is turned off when you enable it (Body Health System has its own health indicator).\n\nWarning: best enabled at the start of a new game."
     },
     {
       "name": "183-[xcvb] Body Health System Reworked",
@@ -82,7 +84,8 @@
       "category": "Hardcore",
       "bundle": "Magazines Redux",
       "priority": 65,
-      "description": "Skutečné zásobníky: munici musíš do zásobníků nabít, nosíš je ve vestě a nabíjíš zásobník, ne volné náboje. Prázdné zásobníky se plní v inventáři.\n\nBalíček zapne Magazines Redux a AmmoCheck Redux (kontrola, kolik nábojů zbývá v zásobníku).\n\nPozor: zapnout nebo vypnout jen na začátku nové hry – rozehraný save se může rozbít."
+      "description": "Skutečné zásobníky: munici musíš do zásobníků nabít, nosíš je ve vestě a nabíjíš zásobník, ne volné náboje. Prázdné zásobníky se plní v inventáři.\n\nBalíček zapne Magazines Redux a AmmoCheck Redux (kontrola, kolik nábojů zbývá v zásobníku).\n\nPozor: zapnout nebo vypnout jen na začátku nové hry – rozehraný save se může rozbít.",
+      "description_en": "Real magazines: you have to load ammunition into magazines, carry them in your vest and reload a magazine rather than loose rounds. Empty magazines are filled in the inventory.\n\nThe package turns on Magazines Redux and AmmoCheck Redux (checks how many rounds are left in the magazine).\n\nWarning: turn it on or off only at the start of a new game – a save in progress may break."
     },
     {
       "name": "66-[Priler] AmmoCheck Redux",
@@ -100,24 +103,29 @@
       "category": "Hardcore",
       "priority": 208,
       "description": "Realističtější systém prohledávání těl inspirovaný hrou Escape from Tarkov. Předměty se při prohledávání odhalují postupně pomocí animovaných ikon a siluet. Doba hledání závisí také na hodnosti nepřítele, takže zkušenější stalkery prohledáš déle.\n\nAddon nabízí rozsáhlé možnosti nastavení a experimentální podporu skrýší a kontejnerů.",
+      "description_en": "A more realistic way of searching bodies, inspired by Escape from Tarkov. Items are revealed gradually while you search, with animated icons and silhouettes. The search time also depends on the enemy's rank, so experienced stalkers take longer to search.\n\nThe addon offers extensive settings and experimental support for stashes and containers.",
       "image": "https://media.moddb.com/images/downloads/1/302/301472/Sequence01-Copy02-ezgif-com-crop.gif"
     },
     {
       "name": "244-[r1sk4fun] Progressive Economy (Inflace)",
       "title": "Progressive Economy (Inflace)",
+      "title_en": "Progressive Economy (Inflation)",
       "author": "r1sk4fun",
       "category": "Gameplay",
       "priority": 218,
-      "description": "Každý týden zvýší ceny o procento nastavené v MCM a vytváří tak inflaci ve stylu Dead Air."
+      "description": "Každý týden zvýší ceny o procento nastavené v MCM a vytváří tak inflaci ve stylu Dead Air.",
+      "description_en": "Raises prices every week by the percentage set in MCM, creating Dead Air-style inflation."
     },
     {
       "name": "247-[G_FLAT] Msv over Radiation Icon",
       "title": "mSv nad ikonou radiace",
+      "title_en": "mSv above the Radiation Icon",
       "author": "G_FLAT",
       "link": "https://discord.com/channels/912320241713958912/1335706892193763369",
       "category": "HUD a rozhraní",
       "priority": 215,
-      "description": "Ukazuje číselnou hodnotu radiace (mSv) nad ikonou radiace, takže nemusíš vytahovat Geigerův počítač."
+      "description": "Ukazuje číselnou hodnotu radiace (mSv) nad ikonou radiace, takže nemusíš vytahovat Geigerův počítač.",
+      "description_en": "Shows the radiation value (mSv) above the radiation icon, so you don't have to take out the Geiger counter."
     },
     {
       "name": "209-[SkyKi,Bert] Animated Magazine Loading",
@@ -127,6 +135,7 @@
       "category": "Hardcore",
       "priority": 209,
       "description": "Přidává animace nabíjení a vyprazdňování zásobníků mimo inventář, díky čemuž je manipulace s municí realističtější. Zásobníky lze plnit ručně v inventáři nebo pomocí klávesové zkratky, přičemž lze vybrat i konkrétní typ munice.\n\nAddon je stále ve vývoji a některé modely a animace zatím chybí.\n\nPoznámka: Hra může občas spadnout.",
+      "description_en": "Adds animations for loading and unloading magazines outside the inventory, which makes handling ammunition more realistic. Magazines can be filled manually in the inventory or with a hotkey, and you can also choose a specific ammo type.\n\nThe addon is still in development and some models and animations are missing.\n\nNote: The game may crash now and then.",
       "image": "https://media.moddb.com/images/downloads/1/313/312140/AML.gif",
       "needs": [
         "Magazines Redux"
@@ -139,6 +148,7 @@
       "category": "Zbraně",
       "priority": 164,
       "description": "Přepracovaný model zbraně MP5 s novými animacemi nabíjení a vyprazdňování zásobníků a 3DSS.",
+      "description_en": "A reworked MP5 model with new animations for loading and unloading magazines, and 3DSS.",
       "images": [
         "https://media.discordapp.net/attachments/1499407668366807102/1499416922691862692/Screenshot_2026-04-30_102613.png?ex=6ade11d4&is=6adcc054&hm=a38c02fc3e9230046519d08c0ac9656f27cc186eaf9ee7fa6da75b5646e32bb1&=&format=webp&quality=lossless&width=1536&height=864"
       ],
@@ -152,6 +162,7 @@
       "bundle": "Modular Attachment System",
       "priority": 164,
       "description": "Modulární systém příslušenství zbraní. Balíček tří modů, které se zapínají společně a v tomto pořadí: Modular Attachment System » MAS BaS » Pizza's Ultimate Sight Selection.",
+      "description_en": "A modular weapon attachment system. A package of three mods that are enabled together and in this order: Modular Attachment System » MAS BaS » Pizza's Ultimate Sight Selection.",
       "image": "https://media.moddb.com/images/downloads/1/288/287005/untitled.gif",
       "link": "https://www.moddb.com/addons/modular-attachment-system",
       "after": "[Kmack and Bert] MP5 Remodel + Reanimation"
@@ -179,6 +190,7 @@
       "title": "Stalker Trilogy",
       "priority": 241,
       "description": "(BETA)\nCelá trilogie S.T.A.L.K.E.R. do Anomaly \n- Shadow of Chernobyl\n- Clear Sky\n- Call of Pripyat. \nHlavní dějové linie, postavy a úkoly původních her zasazené do otevřené Zóny Anomaly. \n\nSoC a CS byl dohrán až do konce ale v CS se netestovali ještě věci jako co když se hráč přidá k banditům ve válce frakcí. \n\n\n",
+      "description_en": "(BETA)\nThe complete S.T.A.L.K.E.R. trilogy in Anomaly\n- Shadow of Chernobyl\n- Clear Sky\n- Call of Pripyat\nThe main storylines, characters and quests of the original games set in Anomaly's open Zone.\n\nSoC and CS have been played through to the end, but in CS some things haven't been tested yet, such as joining the bandits in the faction war.",
       "author": "GSC",
       "category": "DLC (Beta)",
       "group": "Trilogie",
@@ -201,6 +213,7 @@
       "version": "1",
       "url": "https://drive.google.com/file/d/1s15gkBUvxdrwCGfXaTlN71AcrCHVUdbn/view?usp=sharing",
       "description": "Přepracované textury prostředí v rozlišení 1K - ostřejší a detailnější svět při malé zátěži grafické karty.",
+      "description_en": "Reworked environment textures in 1K – a sharper, more detailed world with little load on the graphics card.",
       "group": "IXR",
       "author": "diolator",
       "link": "https://www.moddb.com/mods/stalker-anomaly/addons/ixrtr",
@@ -216,6 +229,7 @@
       "image": "https://media.moddb.com/images/downloads/1/209/208861/modpreview.png",
       "link": "https://www.moddb.com/mods/stalker-anomaly/addons/dick",
       "description": "Přidává zhruba 3 500 nových modelů NPC ve stylu původní hry pro všech 12 frakcí i zombifikované stalkery. Obsahuje také vlastní skupiny s vlastní výbavou, obchodníky, nové textury a vylepšené verze některých původních modelů. Nepřidává obleky.\n\nPoznámka: Není určený pro HD modely. Doporučena nová hra (není nutná). Ze skupiny NPC Models může být zapnutý jen jeden.",
+      "description_en": "Adds roughly 3,500 new NPC models in the style of the original game for all 12 factions and zombified stalkers. It also contains its own squads with their own gear, traders, new textures and improved versions of some original models. It doesn't add outfits.\n\nNote: Not intended for HD models. A new game is recommended (not required). Only one mod from the NPC Models group can be enabled.",
       "section": "== NPC Models ==",
       "after": "211-[Isthar] Old Dog Sleeves Hand Pack",
       "priority": 212
@@ -223,12 +237,14 @@
     {
       "name": "GFY 1.06 DXML",
       "title": "GFY Anomaly (S.T.A.L.K.E.R. 2 NPC modely)",
+      "title_en": "GFY Anomaly (S.T.A.L.K.E.R. 2 NPC models)",
       "author": "Nestandart_5443",
       "category": "NPC Models",
       "group": "NPC Models",
       "image": "https://media.moddb.com/cache/images/mods/1/62/61560/thumb_620x2000/jwdIUae6W4U.jpg",
       "link": "https://www.moddb.com/mods/gfya-by-nestandart-5443",
       "description": "NPC modely ve stylu S.T.A.L.K.E.R. 2: nahrazuje téměř všechny modely NPC, technici a medici na základnách mají vlastní vzhled. Většina mutantů je ze S2 a přibývá nový mutant - jelen. Dále nové modely obleků a helem na zemi, HUD ruce, ikony frakcí a některé menší předměty (detektory, šrouby).\n\nPoznámka: Nejde dohromady s DUX's Innumerable a podobnými mody. Ze skupiny NPC Models může být zapnutý jen jeden.\n\nPři zapnutí se vypne Old Dog Sleeves Hand Pack (vlastní ruce), po vypnutí se zase zapne.",
+      "description_en": "NPC models in the style of S.T.A.L.K.E.R. 2: replaces almost all NPC models, and technicians and medics at the bases have a look of their own. Most mutants come from S2 and there is a new mutant – a deer. Also new models of outfits and helmets on the ground, HUD hands, faction icons and some smaller items (detectors, bolts).\n\nNote: Doesn't work together with DUX's Innumerable and similar mods. Only one mod from the NPC Models group can be enabled.\n\nEnabling it turns off Old Dog Sleeves Hand Pack (it has its own hands); disabling it turns that back on.",
       "disables": [
         "[Isthar] Old Dog Sleeves Hand Pack"
       ],
@@ -239,6 +255,7 @@
     {
       "name": "BTTRDAR.17",
       "title": "Back to the Roots (BTTR) – NPC modely a obleky",
+      "title_en": "Back to the Roots (BTTR) – NPC models and outfits",
       "author": "DAR213",
       "category": "NPC Models",
       "group": "NPC Models",
@@ -246,6 +263,7 @@
       "link": "https://www.moddb.com/mods/stalker-anomaly/addons/back-to-the-roots-npc-and-player-models-armors-reworked",
       "url": "https://drive.google.com/file/d/1WdFTwKY3o-3J7zeqW5GyVlp7bO_DF2Df",
       "description": "NPC modely, obleky a helmy předělané do atmosféry původní trilogie. Nahrazuje modely NPC – přes 12 000 modelů pro všech 13 skupin: Samotáři (přes 2 000), Povinnost, Armáda, Jasná obloha, Svoboda, Bandité, Ekologové, Žoldáci, Renegáti, Monolit, Hřích, UNISG i zombie. Předělává všechny obleky a helmy, ke každému obleku přidává model hráče, nové ikony a názvy a žoldácký oblek SKAT. Mění také ochranu a výdrž obleků, nabídku obchodníků a startovní výbavu.\n\nPoznámka: Vyžaduje novou hru. Autor ho označuje za experimentální, hra může občas spadnout.",
+      "description_en": "NPC models, outfits and helmets reworked to match the atmosphere of the original trilogy. Replaces NPC models – over 12,000 models for all 13 groups: Loners (over 2,000), Duty, Military, Clear Sky, Freedom, Bandits, Ecologists, Mercenaries, Renegades, Monolith, Sin, UNISG and zombies. It reworks all outfits and helmets, adds a player model for every outfit, new icons and names, and a mercenary SKAT suit. It also changes the protection and durability of outfits, the traders' stock and the starting gear.\n\nNote: Requires a new game. The author describes it as experimental, the game may crash now and then.",
       "size_text": "683 MB",
       "section": "== NPC Models ==",
       "after": "211-[Isthar] Old Dog Sleeves Hand Pack",
@@ -261,6 +279,7 @@
       "group": "Teren",
       "image": "https://media.moddb.com/images/downloads/1/262/261741/ss_computador_06-25-24_00-15-12.jpg",
       "description": "Textury terénu ve stylu Misery - špinavější a pochmurnější hlína, tráva, bláto a kamení. Mod má instalátor s volbami (FOMOD) a vyžaduje Screen Space Shaders. Terén má vždy přednost před texture packy i vegetací.",
+      "description_en": "Terrain textures in the style of Misery – dirtier and gloomier soil, grass, mud and stones. The mod has an installer with options (FOMOD) and requires Screen Space Shaders. Terrain always takes priority over texture packs and vegetation.",
       "file": "MBTT_2.8_fomod.rar",
       "priority": 276,
       "size": 687976465
@@ -275,6 +294,7 @@
       "group": "Teren",
       "image": "https://media.moddb.com/images/downloads/1/280/279094/ss_computador_10-20-24_22-34-29.jpg",
       "description": "Varianta MBTT laděná do „shnilého léta“ - vybledlá, nažloutlá tráva a vyprahlá zem. Instalátor s volbami (FOMOD). Terén má vždy přednost před texture packy i vegetací.",
+      "description_en": "A variant of MBTT tuned to a “rotten summer” – faded, yellowish grass and parched soil. Installer with options (FOMOD). Terrain always takes priority over texture packs and vegetation.",
       "file": "MBTT-RS_1.1_fomod.rar",
       "priority": 276,
       "size": 773241198
@@ -282,6 +302,7 @@
     {
       "name": "[FabioConte] Terrain Renovation Project (Léto)",
       "title": "Terrain Renovation Project - Léto",
+      "title_en": "Terrain Renovation Project - Summer",
       "author": "FabioConte",
       "link": "https://www.moddb.com/mods/stalker-anomaly/addons/terrain-renovation-summer",
       "url": "https://www.moddb.com/mods/stalker-anomaly/addons/terrain-renovation-summer",
@@ -289,6 +310,7 @@
       "group": "Teren",
       "image": "https://media.moddb.com/images/downloads/1/294/293701/Terrain_Renovation_Project.3.png",
       "description": "Kompletně nové letní textury terénu ve vysokém rozlišení - sytě zelená tráva, detailní cesty a kameny. Jen DX11; po zapnutí smaž shader cache.",
+      "description_en": "Completely new high-resolution summer terrain textures – lush green grass, detailed roads and stones. DX11 only; delete the shader cache after enabling it.",
       "file": "Terrain_Renovation_Project.7z",
       "priority": 276,
       "size": 378973318
@@ -296,6 +318,7 @@
     {
       "name": "[FabioConte] Terrain Renovation Project (Podzim)",
       "title": "Terrain Renovation Project - Podzim",
+      "title_en": "Terrain Renovation Project - Autumn",
       "author": "FabioConte",
       "link": "https://www.moddb.com/mods/stalker-anomaly/addons/terrain-renovation-fall",
       "url": "https://www.moddb.com/mods/stalker-anomaly/addons/terrain-renovation-fall",
@@ -303,6 +326,7 @@
       "group": "Teren",
       "image": "https://media.moddb.com/images/downloads/1/299/298809/ss_player_10-28-25_17-26-36_l01.1.png",
       "description": "Podzimní verze Terrain Renovation Project - zlatavá a rezavá tráva, listí a blátivé cesty. Jen DX11; po zapnutí smaž shader cache.",
+      "description_en": "The autumn version of Terrain Renovation Project – golden and rusty grass, leaves and muddy roads. DX11 only; delete the shader cache after enabling it.",
       "file": "Terrain_Renovation_Project_FALL.2.7z",
       "priority": 276,
       "size": 514736142
@@ -317,6 +341,7 @@
       "group": "Teren",
       "image": "https://media.moddb.com/images/downloads/1/294/293939/5.png",
       "description": "Přepracované textury terénu všech map v 2K/4K/8K s realistickou hlínou, trávou a štěrkem. Instalátor s volbami (FOMOD), vyžaduje Screen Space Shaders.",
+      "description_en": "Reworked terrain textures for all maps in 2K/4K/8K with realistic soil, grass and gravel. Installer with options (FOMOD), requires Screen Space Shaders.",
       "file": "Terrain_Textures_Redone.1.7z",
       "priority": 276,
       "size": 585154722
@@ -331,7 +356,8 @@
       "priority": 275,
       "category": "Textury",
       "image": "https://media.moddb.com/images/downloads/1/297/296461/Screenshot_2025-09-06_152437.jpg",
-      "description": "Ponurý, zrezivělý a zatuchlý vzhled celé Zóny - přepracované textury budov, terénu i objektů. Vyžaduje Screen Space Shaders a Enhanced Shaders."
+      "description": "Ponurý, zrezivělý a zatuchlý vzhled celé Zóny - přepracované textury budov, terénu i objektů. Vyžaduje Screen Space Shaders a Enhanced Shaders.",
+      "description_en": "A gloomy, rusty and musty look for the whole Zone – reworked textures of buildings, terrain and objects. Requires Screen Space Shaders and Enhanced Shaders."
     },
     {
       "name": "[Paul8558] Anomaly Texture Overhaul 5 (4k)",
@@ -343,6 +369,7 @@
       "group": "ATO",
       "image": "https://media.moddb.com/images/downloads/1/287/286936/anomalydx11avx.exe_Screenshot_20.png",
       "description": "Největší texture overhaul pro Anomaly v rozlišení 4K - budovy, terén, vozidla i předměty. Stažení 4,6 GB, po instalaci cca 16 GB; doporučeno 8 GB VRAM a víc.",
+      "description_en": "The biggest texture overhaul for Anomaly in 4K – buildings, terrain, vehicles and items. 4.6 GB download, about 16 GB after installation; 8 GB of VRAM or more recommended.",
       "file": "ATO_5.7z",
       "priority": 275,
       "size": 4900089399
@@ -358,7 +385,8 @@
       "group": "ATO",
       "image": "https://media.moddb.com/images/downloads/1/287/286936/anomalydx11avx.exe_Screenshot_20.png",
       "priority": 275,
-      "description": "ATO 5 zmenšený na 2K - skoro stejný vzhled jako 4K při mnohem menší zátěži VRAM a disku. Vhodné pro karty se 4-6 GB VRAM."
+      "description": "ATO 5 zmenšený na 2K - skoro stejný vzhled jako 4K při mnohem menší zátěži VRAM a disku. Vhodné pro karty se 4-6 GB VRAM.",
+      "description_en": "ATO 5 scaled down to 2K – almost the same look as 4K with far less load on VRAM and disk space. Suitable for cards with 4–6 GB of VRAM."
     },
     {
       "name": "[Raph55] ATO 4 2k Overhaul",
@@ -370,6 +398,7 @@
       "group": "ATO",
       "image": "https://media.moddb.com/images/downloads/1/281/280291/Screenshot_128.png",
       "description": "Starší ATO 4 převedený do 2K - lehčí texture pack pro slabší sestavy.",
+      "description_en": "The older ATO 4 converted to 2K – a lighter texture pack for weaker PCs.",
       "file": "ATO_4_2k_Overhaul.rar",
       "priority": 275,
       "size": 1793060342
@@ -384,6 +413,7 @@
       "group": "IXR",
       "image": "https://media.moddb.com/images/downloads/1/294/293850/S.T.A.L.K.E.R._Anomaly_23.07.20.jpg",
       "description": "Plná verze IXR Texture Rework - přepracované textury prostředí ve vysokém rozlišení, věrné původnímu stylu hry.",
+      "description_en": "The full version of IXR Texture Rework – reworked high-resolution environment textures, true to the original style of the game.",
       "file": "IXRTR.1.zip",
       "priority": 275,
       "size": 3573462577
@@ -391,6 +421,7 @@
     {
       "name": "[FabioConte] Project INVERNO",
       "title": "Project: INVERNO (zima)",
+      "title_en": "Project: INVERNO (winter)",
       "author": "FabioConte",
       "link": "https://www.moddb.com/mods/stalker-anomaly/addons/inverno-fx",
       "url": "https://www.moddb.com/mods/stalker-anomaly/addons/inverno-fx",
@@ -400,6 +431,7 @@
       "size": 4476508054,
       "priority": 277,
       "description": "Kompletní zima do Zóny: sněžení a vánice, namrzající obrazovka, omrzliny a teplota vzduchu na HUD. Obleky, helmy i kůže mutantů v batohu hřejí různě, voda a pivo v batohu zamrzají a rozmrazíš je u ohně. Ohně, bunkry a hřejivé nápoje omrzlinám brání; vše jde vypnout nebo doladit v MCM.\n\nStáhne se, až si ho v sekci Vegetace zaškrtneš. Jde zapnout k jakékoli trávě.\n\nINSTALACE:\n1. Stahuje se z ModDB (4,2 GB). Když ModDB launcheru stažení nepovolí, launcher otevře stránku - stáhni Project_INVERNO_1.09.11.7z do Stažených souborů a zaškrtni ho znovu, launcher si soubor najde sám.\n2. Vyžaduje modded exes a DX11 (na DX8 chybí sněhová vrstva terénu). Doporučené Screen Space Shaders.\n3. NENÍ kompatibilní s jinými mody na počasí - při zapnuté zimě je vypni.\n4. Starou verzi INVERNO před aktualizací smaž (launcher to udělá sám).\n5. Po instalaci smaž shader cache (Nastavení » OVĚŘIT SOUBORY » Smazat shader cache).\n6. Problémy s mlhou: vypni v nastavení dynamickou mlhu.\n\nDoporučené nastavení konzole od autora: r2_sun_lumscale 2, r2_sun_lumscale_hemi 1, r2_sun_lumscale_amb 1.85, r2_tonemap on, r2_tonemap_adaptation 3, r2_tonemap_amount 0.7, r2_tonemap_lowlum 0.5, r2_tonemap_middlegray 1.2.",
+      "description_en": "A complete winter for the Zone: snowfall and blizzards, a frosting screen, frostbite and the air temperature on the HUD. Outfits, helmets and mutant hides in your backpack keep you warm to different degrees; water and beer in the backpack freeze and you thaw them by a fire. Fires, bunkers and warming drinks prevent frostbite; everything can be turned off or fine-tuned in MCM.\n\nIt is downloaded only when you tick it in the Vegetation section. It can be enabled with any grass.\n\nINSTALLATION:\n1. Downloaded from ModDB (4.2 GB). If ModDB doesn't let the launcher download it, the launcher opens the page – download Project_INVERNO_1.09.11.7z to your Downloads folder and tick it again, the launcher finds the file by itself.\n2. Requires modded exes and DX11 (on DX8 the terrain's snow layer is missing). Screen Space Shaders recommended.\n3. NOT compatible with other weather mods – turn them off while winter is on.\n4. Delete the old version of INVERNO before updating (the launcher does it by itself).\n5. After installing, delete the shader cache (Settings » VERIFY FILES » Delete shader cache).\n6. Problems with fog: turn off dynamic fog in the settings.\n\nConsole settings recommended by the author: r2_sun_lumscale 2, r2_sun_lumscale_hemi 1, r2_sun_lumscale_amb 1.85, r2_tonemap on, r2_tonemap_adaptation 3, r2_tonemap_amount 0.7, r2_tonemap_lowlum 0.5, r2_tonemap_middlegray 1.2.",
       "hidden": true,
       "section": "Don't Move (High Priority)"
     },
@@ -413,6 +445,7 @@
       "priority": 210,
       "image": "https://raw.githubusercontent.com/sulikz/st-wearable-devices/main/fomod/images/06.%20SECTION%20B.3%20-%20PROMIN%20UI.png",
       "description": "Nositelná elektronika na předloktí: látkový návlek (bracer) s úchyty, na který si připneš zařízení. Vojenský tablet Promin hlídá zdraví a s rozšiřujícími moduly umí GPS a mapy Zóny, chytré hodinky Vektor mají navigaci k bodům a kompas, k tomu Ulmanovy hodinky z Metra a chemická světla. Zařízení mají vlastní rozhraní, baterie a animace, dají se vyrobit a najít u mrtvých. Příručka autorů: https://www.figma.com/deck/4DU6ARNuRGBRN4s1Zjt77S\n\nStahuje se přímo z oficiálního GitHubu autorů (nejnovější release, aktualizace hlídá launcher sám), instalátor projde launcher automaticky.\n\nPo instalaci SMAŽ SHADER CACHE.\nAddon je dělaný hlavně pro GAMMA - v ReZone jde o zkušební zařazení.\nMáš-li zapnuté GFY (NPC Models) a v exoskeletu vidíš „plovoucí“ rozhraní, nainstaluj addon v MO2 ručně s volbou „Disable Exo UI Screen“.",
+      "description_en": "Wearable electronics on your forearm: a cloth sleeve (bracer) with mounts for your devices. The Promin military tablet monitors your health and, with expansion modules, handles GPS and maps of the Zone; the Vektor smartwatch has waypoint navigation and a compass; there are also Ulman's watch from Metro and chemlights. The devices have their own interface, batteries and animations, and can be crafted or found on bodies. The authors' guide: https://www.figma.com/deck/4DU6ARNuRGBRN4s1Zjt77S\n\nDownloaded directly from the authors' official GitHub (the latest release, the launcher watches for updates by itself); the launcher goes through the installer automatically.\n\nAfter installing, DELETE THE SHADER CACHE.\nThe addon is made mainly for GAMMA – in ReZone it is included on a trial basis.\nIf you have GFY (NPC Models) enabled and see a “floating” interface in an exoskeleton, install the addon manually in MO2 with the option “Disable Exo UI Screen”.",
       "images": [
         "https://raw.githubusercontent.com/sulikz/st-wearable-devices/main/fomod/images/wd_ahhh.png"
       ],
@@ -431,7 +464,8 @@
       "image": "https://media.moddb.com/images/downloads/1/278/277700/ut.png",
       "file": "GT_urban_tactics.3.zip",
       "size": 9787214,
-      "description": "Taktické vybavení: kouřové granáty (M18, RGD-2), které opravdu blokují výhled stalkerům i mutantům, světlice do granátometů (VG-40OP, M662) na osvětlení noci, nástražné dráty (jdou zneškodnit a sebrat, vyrobit v kategorii munice) a silnější demoliční nálož. Ukazatel dráhy hodu granátu (vypnutelný v MCM). Vše prodávají obchodníci a přežije uložení i přechod mezi mapami.\n\nVyžaduje modded exes a MCM. Světlice svítí jen na DX9 a výš."
+      "description": "Taktické vybavení: kouřové granáty (M18, RGD-2), které opravdu blokují výhled stalkerům i mutantům, světlice do granátometů (VG-40OP, M662) na osvětlení noci, nástražné dráty (jdou zneškodnit a sebrat, vyrobit v kategorii munice) a silnější demoliční nálož. Ukazatel dráhy hodu granátu (vypnutelný v MCM). Vše prodávají obchodníci a přežije uložení i přechod mezi mapami.\n\nVyžaduje modded exes a MCM. Světlice svítí jen na DX9 a výš.",
+      "description_en": "Tactical equipment: smoke grenades (M18, RGD-2) that really block the view of stalkers and mutants, flares for grenade launchers (VG-40OP, M662) to light up the night, tripwires (they can be disarmed and picked up, or crafted in the ammunition category) and a stronger demolition charge. A grenade trajectory indicator (can be turned off in MCM). Traders sell everything and it survives saving and moving between maps.\n\nRequires modded exes and MCM. Flares give light only on DX9 and higher."
     },
     {
       "name": "[S.e.m.i.t.o.n.e.] Arrival - Anomalies",
@@ -445,6 +479,7 @@
       "file": "Arrival.10_-_ARG.7z",
       "size": 257616223,
       "description": "Kompletně přepracované anomálie: nový vzhled, zvuky a chování, nové (i skryté) anomálie, přes 700 částicových efektů, poletující semínka a listí, rozšířená encyklopedie anomálií.\n\nPOZOR - VÝKON: jeden z nejnáročnějších addonů vůbec - hodně částic a jednovláknový engine umí na slabších PC výrazně srazit FPS. Když se hra seká, nastav v MCM Anomaly Zone Radius na 130 a Minimum Distance Between Anomalies na 25, nebo addon vypni.\n\nInstalace: vyžaduje modded exes; launcher ho dá v load orderu úplně dolů (nejvyšší priorita). Pokud máš Dynamic Anomalies Overhaul, nejdřív v jeho MCM odstraň staré anomálie, ulož hru a DAO vypni. Doporučená nová hra nebo čistá pozice.",
+      "description_en": "Completely reworked anomalies: a new look, sounds and behaviour, new (and hidden) anomalies, over 700 particle effects, drifting seeds and leaves, and an extended anomaly encyclopedia.\n\nWARNING - PERFORMANCE: one of the most demanding addons of all – lots of particles and a single-threaded engine can cut the FPS noticeably on weaker PCs. If the game stutters, set Anomaly Zone Radius to 130 and Minimum Distance Between Anomalies to 25 in MCM, or turn the addon off.\n\nInstallation: requires modded exes; the launcher puts it at the very bottom of the load order (highest priority). If you have Dynamic Anomalies Overhaul, first remove the old anomalies in its MCM, save the game and turn DAO off. A new game or a clean save is recommended.",
       "requires": [
         "[Joker1661] Arrival - Anomaly Update Dispatcher Optimization"
       ]
@@ -457,11 +492,13 @@
       "url": "https://drive.google.com/file/d/1LW96KgBnGYtIUJxmJNSdNSthtERgIRjo",
       "version": "1.2.0",
       "description": "Optimalizace Arrivalu: odstraňuje stuttery (kousání) a pomáhá zachránit pár snímků (FPS). Instaluje a zapíná se automaticky spolu s Arrival - Anomalies, v load orderu hned pod ním (přepisuje ho).",
+      "description_en": "An optimisation of Arrival: removes stutters and helps save a few frames (FPS). It is installed and enabled automatically together with Arrival - Anomalies, right below it in the load order (it overwrites it).",
       "hidden": true
     },
     {
       "name": "[Pipisto667] Stalkers voices from build",
       "title": "Hlasy stalkerů z buildů",
+      "title_en": "Stalker voices from the builds",
       "author": "Pipisto667",
       "link": "https://www.moddb.com/mods/stalker-anomaly/addons/stalkers-voices-from-build-for-anomaly-153",
       "url": "https://www.moddb.com/mods/stalker-anomaly/addons/stalkers-voices-from-build-for-anomaly-153",
@@ -470,7 +507,8 @@
       "image": "https://media.moddb.com/images/downloads/1/319/318022/1.jpg",
       "file": "Build-like_NPCs_voice.7z",
       "size": 222407424,
-      "description": "Nahradí hlasy stalkerů všech frakcí hlášky z vývojového buildu 2205 - syrovější, „buildová“ atmosféra. NPC mluví častěji (pokřiky, „sklop zbraň“) a původní hlášky se už nemíchají s buildovými. Patří na konec load orderu (launcher ho tam dá sám)."
+      "description": "Nahradí hlasy stalkerů všech frakcí hlášky z vývojového buildu 2205 - syrovější, „buildová“ atmosféra. NPC mluví častěji (pokřiky, „sklop zbraň“) a původní hlášky se už nemíchají s buildovými. Patří na konec load orderu (launcher ho tam dá sám).",
+      "description_en": "Replaces the voices of stalkers of all factions with lines from development build 2205 – a rawer, “build” atmosphere. NPCs talk more often (shouts, “lower your weapon”) and the original lines no longer mix with the build ones. It belongs at the end of the load order (the launcher puts it there by itself)."
     },
     {
       "name": "[Flooduh] W.P.O. Overhaul",
@@ -479,7 +517,8 @@
       "link": "https://www.moddb.com/mods/stalker-anomaly/addons/weapon-parts-overhaul-overhauled",
       "category": "Zbraně",
       "image": "https://media.moddb.com/images/downloads/1/316/315615/IntrolMDB.gif",
-      "description": "Rozšíření Weapon Parts Overhaul (WPO je potřeba): opotřebení dílů zbraní podle karbonu, tření a tepla, ikona mazání na HUD, diagnostika zbraně klávesou L, stav dílů slovně, závady v inventáři a čištění/mazání jedním klikem. Modulární závady (zasekávání závěru, ztráta tlaku plynu, selhání spouště), přehřívání hlavně s kouřem a tetelením vzduchu, zvuky opotřebované zbraně. Volba Standard / Advanced opotřebení, Cinematic režim jen s efekty a od 1.07 limit opravitelnosti dílů. Vše nastavitelné v MCM."
+      "description": "Rozšíření Weapon Parts Overhaul (WPO je potřeba): opotřebení dílů zbraní podle karbonu, tření a tepla, ikona mazání na HUD, diagnostika zbraně klávesou L, stav dílů slovně, závady v inventáři a čištění/mazání jedním klikem. Modulární závady (zasekávání závěru, ztráta tlaku plynu, selhání spouště), přehřívání hlavně s kouřem a tetelením vzduchu, zvuky opotřebované zbraně. Volba Standard / Advanced opotřebení, Cinematic režim jen s efekty a od 1.07 limit opravitelnosti dílů. Vše nastavitelné v MCM.",
+      "description_en": "An extension of Weapon Parts Overhaul (WPO is required): weapon parts wear down through carbon, friction and heat, a lubrication icon on the HUD, weapon diagnostics with the L key, part condition in words, faults in the inventory and one-click cleaning/lubrication. Modular faults (bolt jams, loss of gas pressure, trigger failure), barrel overheating with smoke and heat haze, and sounds of a worn weapon. A choice of Standard / Advanced wear, a Cinematic mode with effects only and, since 1.07, a limit on how far parts can be repaired. Everything can be set in MCM."
     },
     {
       "name": "PanceRide",
@@ -489,6 +528,7 @@
       "url": "https://www.moddb.com/mods/stalker-anomaly/addons/grass-and-trees-by-panceride-v10",
       "image": "https://media.moddb.com/images/members/5/4594/4593768/profile/S.t.a.l.k.e.r._-_Anomaly_Screens.33.jpg",
       "description": "Nové textury trávy, stromů a keřů v celé Zóně. Každá lokace vypadá jinak a čím hlouběji do Zóny, tím je tráva sušší; kůra stromů z ATO s ladícími větvemi, přepracovaný Rudý les. Na výkon skoro nemá vliv.\n\nV load orderu musí být za SSS a ATO (vyšší priorita). \nDoporučené hodnoty v konzoli: \nr__detail_density 0.28\nr__detail_radius 210\nr__detail_height 0.8\n\nStahuje se z ModDB. Když ModDB launcheru stažení nepovolí, launcher otevře stránku – stáhni archiv do Stažených souborů a zaškrtni mod znovu.",
+      "description_en": "New textures of grass, trees and bushes across the Zone. Every location looks different, and the deeper into the Zone, the drier the grass; tree bark from ATO with matching branches and a reworked Red Forest. It has almost no effect on performance.\n\nIn the load order it must come after SSS and ATO (higher priority).\nRecommended console values:\nr__detail_density 0.28\nr__detail_radius 210\nr__detail_height 0.8\n\nDownloaded from ModDB. If ModDB doesn't let the launcher download it, the launcher opens the page – download the archive to your Downloads folder and tick the mod again.",
       "priority": 273,
       "category": "Vegetace",
       "group": "Vegetace",
@@ -502,6 +542,7 @@
       "link": "https://www.moddb.com/mods/stalker-anomaly/addons/grass-and-trees-by-panceride-autumn-edition-v1",
       "url": "https://www.moddb.com/mods/stalker-anomaly/addons/grass-and-trees-by-panceride-autumn-edition-v1",
       "description": "Podzimní edice trávy a stromů od PanceRide, autora letní verze: Zóna v podzimních barvách. Ve vegetaci jde mít zapnutou jen jednu možnost, takže letní a podzimní verze se navzájem vypínají.\n\nStahuje se z ModDB. Když ModDB launcheru stažení nepovolí, launcher otevře stránku – stáhni archiv do Stažených souborů a zaškrtni mod znovu.",
+      "description_en": "The autumn edition of the grass and trees by PanceRide, the author of the summer version: the Zone in autumn colours. Only one vegetation option can be enabled, so the summer and autumn versions turn each other off.\n\nDownloaded from ModDB. If ModDB doesn't let the launcher download it, the launcher opens the page – download the archive to your Downloads folder and tick the mod again.",
       "priority": 273,
       "category": "Vegetace",
       "group": "Vegetace",
@@ -514,6 +555,7 @@
       "link": "https://www.moddb.com/mods/stalker-anomaly/addons/gardener-of-the-zone",
       "image": "https://i.imgur.com/6YrilEW.jpg",
       "description": "Přepracovaná tráva, stromy a keře na většině map ve stylu Misery - pochmurnější, odumřelá vegetace, na jihu Zóny realističtější. Podporuje i mapy Anthology. Textury trávy nejsou ve 2K, takže výkon téměř nezatíží.\n\nDoporučené hodnoty v konzoli (víc vypadá chaoticky): \nr__detail_density 0.46\nr__detail_height 1.2\nr__detail_radius 130.\nHodí se k MBTT, ATO a Screen Space Shaders.",
+      "description_en": "Reworked grass, trees and bushes on most maps in the style of Misery – gloomier, dying vegetation, more realistic in the south of the Zone. It also supports the Anthology maps. The grass textures aren't in 2K, so it hardly affects performance.\n\nRecommended console values (higher ones look chaotic):\nr__detail_density 0.46\nr__detail_height 1.2\nr__detail_radius 130\nIt goes well with MBTT, ATO and Screen Space Shaders.",
       "priority": 273,
       "category": "Vegetace",
       "group": "Vegetace",
@@ -537,6 +579,7 @@
         "Vasgen Grizzly CCon Patch"
       ],
       "description": "Grizzly's Grass Tweaks - úprava trávy a vegetace postavená na C-Con, jarní varianta.\n\nINSTALACE: stahuje se z ModDB, launcher sám otevře instalátor (FOMOD) a ty si vybereš dle preference. \nSpolu s ním se stáhne a zapne Vasgen Grizzly CCon Patch a dá se v load orderu hned pod něj. \nKdyž ModDB launcheru stažení nepovolí, otevře se stránka - stáhni archiv do Stažených souborů a zaškrtni mod znovu.\nKdyž instalátor nejde projít automaticky, archiv se uloží do Mod Organizeru 2 (záložka Downloads) k ruční instalaci.",
+      "description_en": "Grizzly's Grass Tweaks – a grass and vegetation tweak built on C-Con, spring variant.\n\nINSTALLATION: downloaded from ModDB, the launcher opens the installer (FOMOD) and you choose what you prefer.\nVasgen Grizzly CCon Patch is downloaded and enabled together with it and goes right below it in the load order.\nIf ModDB doesn't let the launcher download it, the page opens – download the archive to your Downloads folder and tick the mod again.\nIf the installer can't be processed automatically, the archive is saved to Mod Organizer 2 (Downloads tab) for manual installation.",
       "file": "GrizzConv3.7z",
       "image": "https://media.moddb.com/images/downloads/1/318/317864/GrizzCon.png",
       "section": "Don't Move (High Priority)"
@@ -557,6 +600,7 @@
         "Vasgen CCon Patch"
       ],
       "description": "C Consciousness Grass & Trees - nové textury stromů a přepracovaná tráva (textury, modely i rozmístění) na většině map\nTextury v 8K (stažení 3,3 GB). \nDoporučené Screen Space Shaders s TAA.\nV nastavení hry vypni Detail Bump.\nDo konzole zadej: \nr__detail_density 0.30\nr__detail_height 0.9\nr__detail_radius 110 \nvid_restart\n\nINSTALACE: stahuje se z ModDB, launcher sám otevře instalátor (FOMOD) a ty si vybereš dle preference. \nSpolu s ním se stáhne a zapne Vasgen CCon Patch a dá se v load orderu hned pod něj. \nKdyž ModDB launcheru stažení nepovolí, otevře se stránka - stáhni archiv do Stažených souborů a zaškrtni mod znovu.\nKdyž instalátor nejde projít automaticky, archiv se uloží do Mod Organizeru 2 (záložka Downloads) k ruční instalaci.",
+      "description_en": "C Consciousness Grass & Trees – new tree textures and reworked grass (textures, models and placement) on most maps.\n8K textures (3.3 GB download).\nScreen Space Shaders with TAA recommended.\nTurn off Detail Bump in the game settings.\nEnter in the console:\nr__detail_density 0.30\nr__detail_height 0.9\nr__detail_radius 110\nvid_restart\n\nINSTALLATION: downloaded from ModDB, the launcher opens the installer (FOMOD) and you choose what you prefer.\nVasgen CCon Patch is downloaded and enabled together with it and goes right below it in the load order.\nIf ModDB doesn't let the launcher download it, the page opens – download the archive to your Downloads folder and tick the mod again.\nIf the installer can't be processed automatically, the archive is saved to Mod Organizer 2 (Downloads tab) for manual installation.",
       "section": "Don't Move (High Priority)"
     },
     {
@@ -565,6 +609,7 @@
       "author": "Vasgen",
       "hidden": true,
       "description": "Patch pro C-Con Grass & Trees v ReZone. Stahuje a zapíná se automaticky spolu s C-Con, v load orderu hned pod ním.",
+      "description_en": "A patch for C-Con Grass & Trees in ReZone. It is downloaded and enabled automatically together with C-Con, right below it in the load order.",
       "url": "https://drive.google.com/drive/folders/1TTd7I_jjS7gcdf2DUM_Y2pBgCErrsrUo?usp=drive_link",
       "priority": 274,
       "section": "Don't Move (High Priority)"
@@ -575,6 +620,7 @@
       "author": "Vasgen",
       "hidden": true,
       "description": "Patch pro Grizzly's Grass Tweaks (C-Con) v ReZone. Stahuje a zapíná se automaticky spolu s ním, v load orderu hned pod ním.",
+      "description_en": "A patch for Grizzly's Grass Tweaks (C-Con) in ReZone. It is downloaded and enabled automatically together with it, right below it in the load order.",
       "url": "https://drive.google.com/drive/folders/1TTd7I_jjS7gcdf2DUM_Y2pBgCErrsrUo?usp=drive_link",
       "priority": 274,
       "section": "Don't Move (High Priority)"
@@ -585,6 +631,7 @@
       "author": "Vasgen",
       "hidden": true,
       "description": "Patch pro Gardener of the Zone v ReZone. Stahuje a zapíná se jen spolu s Gardener of the Zone, v load orderu hned pod ním.",
+      "description_en": "A patch for Gardener of the Zone in ReZone. It is downloaded and enabled only together with Gardener of the Zone, right below it in the load order.",
       "url": "https://drive.google.com/drive/folders/1TTd7I_jjS7gcdf2DUM_Y2pBgCErrsrUo?usp=drive_link",
       "priority": 274,
       "section": "Don't Move (High Priority)"
@@ -594,6 +641,7 @@
       "title": "Stalker Trilogy Compat Patch",
       "hidden": true,
       "description": "Patch pro Stalker Trilogy co vypíná mody questlines z modů co by dělali problémy.",
+      "description_en": "A patch for the Stalker Trilogy that turns off questline mods which would cause problems.",
       "priority": 242,
       "after": "ReZone Trilogy Assets",
       "url": "https://drive.google.com/file/d/1tRJz_BKL6HrA4sVf25dKkoy6FQFNYjke"
@@ -603,6 +651,7 @@
       "title": "ReZone Trilogy Assets",
       "hidden": true,
       "description": "Assety pro trilogii ",
+      "description_en": "Assets for the trilogy",
       "priority": 240,
       "url": "https://drive.google.com/file/d/1LLjDkQe8X9hY74rbBGE3VTCLw4Suhyjk",
       "mirrors": [
@@ -615,6 +664,7 @@
       "title": "S.T.A.L.K.E.R 2 Ambience Sounds",
       "category": "Audio",
       "description": "Do Anomaly byly přidány nové ambientní zvuky ze S.T.A.L.K.E.R. 2.\nNa různých místech map nyní uslyšíte specifické zvuky, které se přehrávají pouze tehdy, když se nacházíte v jejich blízkosti.\nNapříklad žáby v okolí jezer a bažin, kovové konstrukce reagující na vítr v průmyslových oblastech, zvuky hangárů, výrazné kovové zvuky v okolí vraků vlaků a mnoho dalšího.\n\nNově také budou objekty reagovat na déšť! Staré vraky aut, kovové přístřešky nebo dřevěné domy nyní vydávají charakteristické zvuky během deště.\n\nNový systém pokrývá následující oblasti map:\n\n• Průmyslové oblasti.\n• Strojní a výrobní dvory.\n• Jezera a rybníky.\n• Jeskyně a ruiny.\n• Dřevěné domy.\n• Přístřešky a boudy.\n• Věže a průmyslová zařízení.\n• Vrakoviště vlaků.\n• Mosty.\n\n* Zvuky deště se nově liší také podle jeho intenzity.\n\n• Slabý déšť.\n• Středně silný déšť.\n• Silný déšť / bouřka.",
+      "description_en": "Adds new ambient sounds from S.T.A.L.K.E.R. 2 to Anomaly.\nYou now hear specific sounds at various places on the maps, played only when you are close to them.\nFor example frogs around lakes and swamps, metal structures reacting to the wind in industrial areas, hangar sounds, distinctive metallic sounds around train wrecks and much more.\n\nObjects now react to rain as well! Old car wrecks, metal shelters and wooden houses make characteristic sounds while it rains.\n\nThe new system covers these areas of the maps:\n\n• Industrial areas.\n• Machine and factory yards.\n• Lakes and ponds.\n• Caves and ruins.\n• Wooden houses.\n• Shelters and sheds.\n• Towers and industrial facilities.\n• Train graveyards.\n• Bridges.\n\n* The rain sounds now also differ by intensity.\n\n• Light rain.\n• Medium rain.\n• Heavy rain / thunderstorm.",
       "author": "Aphrodite_child",
       "priority": 231,
       "image": "https://media.moddb.com/images/downloads/1/302/301300/test.png",
@@ -627,6 +677,7 @@
       "category": "DLC (Beta)",
       "group": "Trilogie",
       "description": "(Alpha verze - může fungovat až do konce ale třeba taky ne v připadě záseku v questu nahlásit na discordu.) \n\nTři příběhové mody od Vivient-Mods v Anomaly: Lapač snů, Inkubátor a Atribut.\nKaždý se spouští jako samostatný příběh nové hry. \nV Lapači snů jdeš jako asistent výzkumného ústavu s plukovníkem Gromovem a armádou po artefaktu „Lapač snů“ přes Mrtvé město, Jantar, X-16, Rudý les a Limansk až k ČAES. \nV Inkubátoru hraješ za ekologa v Pripyatu, laboratoři X8 a v Institutu. \nAtribut na Lapače snů navazuje: sekta Proroka, střepy artefaktu a podzemní komplex „Kolajdr“ na 13 nových mapách. \nCelkem 21 nových lokací, nové postavy a hlasy, cutscény a hudba. \nNejde zapnout zároveň se Stalker Trilogy – zapnutím jedné se druhá sama vypne.",
+      "description_en": "(Alpha version – it may work all the way to the end, or it may not. If you get stuck in a quest, report it on Discord.)\n\nThree story mods by Vivient-Mods in Anomaly: Dreamcatcher, Incubator and Attribute.\nEach one starts as a separate new-game story.\nIn Dreamcatcher you are an assistant from a research institute, going with Colonel Gromov and the military after the “Dreamcatcher” artefact through Dead City, Yantar, X-16, the Red Forest and Limansk all the way to the CNPP.\nIn Incubator you play an ecologist in Pripyat, the X8 laboratory and the Institute.\nAttribute follows on from Dreamcatcher: the Prophet's sect, shards of the artefact and the underground “Collider” complex on 13 new maps.\n21 new locations in total, new characters and voices, cutscenes and music.\nIt can't be enabled together with the Stalker Trilogy – enabling one turns the other off.",
       "author": "VivientTeam",
       "image": "https://media.moddb.com/images/groups/1/38/37135/logo_black_01.jpg",
       "url": "https://drive.google.com/drive/folders/1NfdrKhMALHM-zQhptCEbzTOfjBRTvLXX?usp=drive_link",
@@ -658,6 +709,7 @@
       "category": "Hardcore",
       "priority": 211,
       "description": "Kontrola munice jako ve FUSION: při kontrole zásobníku se místo přesného čísla na chvíli ukáže ukazatel, podle kterého jen odhadneš, kolik nábojů ti zbývá. Musíš si tak sám hlídat, kolik jsi vystřílel.",
+      "description_en": "Ammo checking like in FUSION: when you check the magazine, an indicator appears for a moment instead of the exact number, so you only estimate how many rounds are left. You have to keep track of how much you have fired yourself.",
       "link": "https://github.com/Verdatim25/Immersive-Ammo-Check/releases",
       "url": "https://github.com/Verdatim25/Immersive-Ammo-Check/archive/refs/tags/immersive-ammo-check-v1.2.zip",
       "needs": [
@@ -683,6 +735,7 @@
       "title": "Ketamin HUD",
       "category": "HUD a rozhraní",
       "description": "Kompletní předělávka HUDu a rozhraní. \nVe vzhledu jsou různé pruhy zdraví, výdrže a psi, náboje s režimy střelby a ikony stavů.\nKompas ukazuje úkoly, nepřátele, neprohledaná těla a místa v okolí. \nK tomu si můžeš zapnout řadu moderních vychytávek: oznámení úkolů, seznam sebraných věcí a značky zadavatelů úkolů.\nNechybí ani upravené kolečko rychlých akcí a další.",
+      "description_en": "A complete overhaul of the HUD and interface.\nThe look includes different bars for health, stamina and psi, ammunition with fire modes and status icons.\nThe compass shows quests, enemies, unsearched bodies and places nearby.\nOn top of that you can turn on a number of modern features: quest notifications, a list of picked-up items and quest giver markers.\nThere is also a modified quick action wheel and more.",
       "author": "Ketamin",
       "image": "https://i.postimg.cc/1zSRnxcY/Re-Zone-HUD-launcher-(1).jpg",
       "url": "https://drive.google.com/file/d/1p4BjtNoMkLWpWmJLC0bVcJD4n9gxmoz1",
