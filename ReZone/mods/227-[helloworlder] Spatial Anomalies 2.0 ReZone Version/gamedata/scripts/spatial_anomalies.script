@@ -1,0 +1,591 @@
+--[[ =========================================================================================
+	Spatial Anomalies 2.1 (DLTX / DXML)
+	Prostorove anomalie (teleporty a prostorove bubliny) pro S.T.A.L.K.E.R. Anomaly 1.5.2.
+	Puvodni addon: helloworlder (Spatial anomalies 1.0.2). Prepsano od zakladu.
+
+	Jak to funguje
+	  * Vsechny anomalie a cilove body jsou v configs\plugins\spatial_anomalies\anomalies.ltx
+	    (rozsiritelne pres DLTX: mod_anomalies_<cokoli>.ltx ve stejne slozce).
+	  * Skript kazdych "check_interval" ms porovna pozici hrace s anomaliemi aktualni mapy.
+	    Kdyz hrac stoji v polomeru anomalie "delay" ms, prenese se na cil podle kompasu:
+	        target_0 = bez kompasu, target_1 = kompas v kontejneru, target_2 = kompas na pasu.
+	  * Zadne space_restrictory, zadna prepsana logika vanilly (sr_teleport zustava puvodni).
+	  * Viditelne zony (zone_teleport_chaes / zone_spatial_bubble) se spawnou jednou;
+	    jejich id se uklada do savu, chybejici se dospawnuji, odebrane z configu se smazou.
+	  * Prechod na jinou mapu: ChangeLevel s lvid/gvid ciloveho bodu; smer pohledu
+	    a efekty se nastavi po nacteni mapy.
+	  * Prechod ze stare verze 1.0.2: jeji restriktory a zony se pri prvnim nacteni smazou.
+========================================================================================= ]]
+
+local CFG_FILE = "plugins\\spatial_anomalies\\anomalies.ltx"
+local SAVE_KEY = "spatial_anomalies"
+local MODES    = 2       -- target_0 .. target_2
+
+local S          = {}    -- nastaveni ze sekce [settings]
+local anomalies  = {}    -- jmeno -> definice anomalie
+local level_list = {}    -- anomalie aktualni mapy (pole)
+local ini        = nil
+
+local state = {
+	zones    = {},       -- jmeno anomalie -> id viditelne zony
+	pending  = nil,      -- cilovy bod po prechodu mapy (smer pohledu + efekty)
+	migrated = false,    -- uklid po verzi 1.0.2 uz probehl
+}
+
+local rt = {             -- runtime (neuklada se)
+	next_check   = 0,
+	armed        = false, -- hrac musi nejdriv stat mimo vsechny anomalie
+	cooldown     = 0,
+	inside       = nil,   -- jmeno anomalie, ve ktere hrac stoji
+	inside_since = 0,
+	particles    = {},    -- jmeno -> particles_object
+	next_fx      = 0,
+	dbg_n        = 0,
+}
+
+------------------------------------------------------------------------------------- filtry (2.1)
+-- Jine skripty mohou anomalie docasne vypnout: spatial_anomalies.add_filter("jmeno", function(a) return true end)
+-- (true = anomalie se nespousti a jeji viditelna zona se odebere). Napr. ReZone Trilogy: v pribehu SoC / CS / CoP
+-- se na levelech pribehu vypnou anomalie, ktere v originalu nebyly nebo prekryvaji teleporty pribehu.
+local filters = {}
+function add_filter(id, fn) if type(fn) == "function" then filters[id] = fn end end
+function remove_filter(id) filters[id] = nil end
+local function blocked(a)
+	for id, fn in pairs(filters) do
+		local ok, r = pcall(fn, a)
+		if ok and r then return true, id end
+	end
+	return false
+end
+
+------------------------------------------------------------------------------------- pomocne
+local function log(fmt, ...)
+	local ok, s = pcall(string.format, fmt, ...)
+	printf("[spatial_anomalies] %s", ok and s or fmt)
+end
+
+local function dbg(fmt, ...)
+	if S.debug then log(fmt, ...) end
+end
+
+local function trim(s)
+	return (string.gsub(s or "", "^%s*(.-)%s*$", "%1"))
+end
+
+local function split(s, sep)
+	local t = {}
+	for part in string.gmatch(s or "", "[^" .. (sep or ",") .. "]+") do
+		part = trim(part)
+		if part ~= "" then t[#t + 1] = part end
+	end
+	return t
+end
+
+local function read(sec, key, def)
+	if not (ini:section_exist(sec) and ini:line_exist(sec, key)) then return def end
+	local v = ini:r_string_ex(sec, key)
+	if v == nil then return def end
+	v = trim((string.gsub(v, ";.*$", "")))
+	if v == "" then return def end
+	return v
+end
+
+local function read_num(sec, key, def)
+	return tonumber(read(sec, key)) or def
+end
+
+local function read_bool(sec, key, def)
+	local v = read(sec, key)
+	if v == nil then return def end
+	v = string.lower(v)
+	return v == "true" or v == "1" or v == "on" or v == "yes"
+end
+
+local function read_vec(sec, key)
+	local p = split(read(sec, key), ",")
+	local x, y, z = tonumber(p[1]), tonumber(p[2]), tonumber(p[3])
+	if not (x and y and z) then return nil end
+	return vector():set(x, y, z)
+end
+
+local function fmt_vec(v)
+	return string.format("%.3f,%.3f,%.3f", v.x, v.y, v.z)
+end
+
+------------------------------------------------------------------------------------- config
+local function load_settings()
+	S.enabled        = read_bool("settings", "enabled", true)
+	S.uninstall      = read_bool("settings", "uninstall", false)
+	S.check_interval = read_num("settings", "check_interval", 100)
+	S.delay          = read_num("settings", "delay", 200)
+	S.cooldown       = read_num("settings", "cooldown", 3000)
+	S.effect_ppe     = read("settings", "effect_ppe")
+	S.effect_sound   = read("settings", "effect_sound")
+	S.debug          = read_bool("settings", "debug", false)
+	S.debug_key      = read("settings", "debug_key")
+	S.debug_point_key = read("settings", "debug_point_key")
+
+	S.compass = {}
+	for _, sec in ipairs(split(read("settings", "compass", "af_compass"))) do S.compass[sec] = 2 end
+	for _, sec in ipairs(split(read("settings", "compass_shielded", ""))) do S.compass[sec] = 1 end
+end
+
+-- "jmeno:vaha, jmeno2:vaha2" -> { {name=, w=}, ... }
+local function parse_targets(str)
+	local list = {}
+	for _, entry in ipairs(split(str, ",")) do
+		local name, w = string.match(entry, "^([^:]+):?(.*)$")
+		name = trim(name)
+		if name ~= "" then list[#list + 1] = { name = name, w = tonumber(w) or 1 } end
+	end
+	return #list > 0 and list or nil
+end
+
+local function load_anomaly(name)
+	if not ini:section_exist(name) then
+		log("! anomalie [%s] je v [anomaly_list], ale sekce neexistuje", name)
+		return nil
+	end
+	local a = {
+		name     = name,
+		level    = read(name, "level"),
+		type     = read(name, "type", "bubble"),
+		pos      = read_vec(name, "pos"),
+		lvid     = read_num(name, "lvid"),
+		gvid     = read_num(name, "gvid"),
+		radius   = read_num(name, "radius", 3),
+		delay    = read_num(name, "delay", S.delay),
+		visual   = read(name, "visual"),
+		particle = read(name, "particle"),
+		look     = read_vec(name, "look"),
+		targets  = {},
+	}
+	if not (a.level and a.pos) then
+		log("! anomalie [%s]: chybi level nebo pos - preskakuji", name)
+		return nil
+	end
+	if a.visual and not ini_sys:section_exist(a.visual) then
+		log("! anomalie [%s]: visual '%s' neexistuje v system.ltx - bez zony", name, a.visual)
+		a.visual = nil
+	end
+	for m = 0, MODES do
+		a.targets[m] = parse_targets(read(name, "target_" .. m))
+	end
+	if not a.targets[0] then
+		log("! anomalie [%s]: chybi target_0 - preskakuji", name)
+		return nil
+	end
+	return a
+end
+
+local function load_config()
+	ini = ini_file(CFG_FILE)
+	if not (ini and ini:section_exist("settings")) then
+		log("! nelze nacist %s", CFG_FILE)
+		ini = nil
+		return false
+	end
+	load_settings()
+	empty_table(anomalies)
+	local n = ini:line_count("anomaly_list")
+	for i = 0, n - 1 do
+		local _, key = ini:r_line("anomaly_list", i, "", "")
+		key = trim(key)
+		if key ~= "" and not anomalies[key] then
+			local a = load_anomaly(key)
+			if a then anomalies[key] = a end
+		end
+	end
+	return true
+end
+
+-- cilovy bod (cache neni potreba - cte se jen pri teleportu)
+local function load_point(name)
+	if not ini:section_exist(name) then return nil end
+	local p = {
+		name  = name,
+		level = read(name, "level"),
+		pos   = read_vec(name, "pos"),
+		dir   = read_vec(name, "dir"),
+		lvid  = read_num(name, "lvid"),
+		gvid  = read_num(name, "gvid"),
+	}
+	if not (p.level and p.pos) then
+		log("! bod [%s]: chybi level nebo pos", name)
+		return nil
+	end
+	if p.level ~= level.name() and not (p.lvid and p.gvid) then
+		log("! bod [%s] je na jine mape (%s) a nema lvid/gvid", name, p.level)
+		return nil
+	end
+	return p
+end
+
+-- jmeno bodu nebo skupiny -> bod (skupina = nahodny clen, i vnorene)
+local function resolve(name, depth)
+	depth = depth or 0
+	if depth > 5 or not ini:section_exist(name) then return nil end
+	local members = read(name, "points")
+	if not members then return load_point(name) end
+	local list = split(members, ",")
+	while #list > 0 do
+		local i = math.random(#list)
+		local p = resolve(list[i], depth + 1)
+		if p then return p end
+		table.remove(list, i)
+	end
+	return nil
+end
+
+-- vazeny nahodny vyber; neplatne cile se zahodi a vybira se znovu
+local function pick_point(list)
+	local pool = {}
+	for _, t in ipairs(list or {}) do pool[#pool + 1] = t end
+	while #pool > 0 do
+		local total = 0
+		for _, t in ipairs(pool) do total = total + t.w end
+		local r, idx = math.random() * total, #pool
+		for i, t in ipairs(pool) do
+			r = r - t.w
+			if r <= 0 then idx = i break end
+		end
+		local p = resolve(pool[idx].name)
+		if p then return p end
+		dbg("cil '%s' je neplatny nebo prazdny", pool[idx].name)
+		table.remove(pool, idx)
+	end
+	return nil
+end
+
+------------------------------------------------------------------------------------- kompas
+-- 0 = bez kompasu, 1 = kompas v kontejneru na pasu, 2 = kompas primo na pasu
+local function compass_mode()
+	local mode = 0
+	local actor = db.actor
+	for i = 0, actor:belt_count() - 1 do
+		local item = actor:item_on_belt(i)
+		local m = item and S.compass[item:section()]
+		if m and m > mode then mode = m end
+	end
+	return mode
+end
+
+------------------------------------------------------------------------------------- efekty
+local function play_effects()
+	if S.effect_ppe then
+		level.add_pp_effector(S.effect_ppe, 2006, false)
+	end
+	if S.effect_sound then
+		local snd = sound_object(S.effect_sound)
+		if snd then snd:play_no_feedback(db.actor, sound_object.s2d, 0, vector(), 1.0, 1.0) end
+	end
+end
+
+local function look_at(dir)
+	if dir and (dir.x ~= 0 or dir.z ~= 0) then
+		db.actor:set_actor_direction(-dir:getH())
+	end
+end
+
+------------------------------------------------------------------------------------- teleport
+local function teleport(a)
+	local mode = compass_mode()
+	local list = a.targets[mode] or a.targets[0]
+	local p = pick_point(list)
+	if not p and mode ~= 0 then p = pick_point(a.targets[0]) end
+	if not p then
+		log("! anomalie [%s]: zadny platny cil (rezim kompasu %d)", a.name, mode)
+		return false
+	end
+	dbg("[%s] rezim %d -> [%s] (%s)", a.name, mode, p.name, p.level)
+
+	if p.level == level.name() then
+		db.actor:set_actor_position(p.pos)
+		look_at(p.dir)
+		play_effects()
+		return true
+	end
+
+	-- jina mapa: smer pohledu a efekty se nastavi po nacteni (state.pending -> save)
+	state.pending = p.name
+	play_effects()
+	ChangeLevel(p.pos, p.lvid, p.gvid, VEC_ZERO)   -- prechod probehne okamzite
+	return true
+end
+
+local function finish_level_change()
+	local name = state.pending
+	state.pending = nil
+	if not name then return end
+	local p = ini and load_point(name)
+	if p and p.level == level.name() then
+		look_at(p.dir)
+		play_effects()
+	end
+end
+
+------------------------------------------------------------------------------------- zony
+local function release(id)
+	local se = id and alife_object(id)
+	if se then alife():release(se, true) end
+end
+
+local function zone_ok(a, id)
+	local se = id and alife_object(id)
+	return se and se:section_name() == a.visual and se.position:distance_to(a.pos) < 1
+end
+
+local function spawn_zone(a)
+	local lvid, gvid = a.lvid, a.gvid
+	if not (lvid and gvid) then
+		if a.level ~= level.name() then return nil end   -- dospawnuje se, az tam hrac prijde
+		lvid = level.vertex_id(a.pos)
+		gvid = db.actor:game_vertex_id()
+	end
+	local se = alife():create(a.visual, a.pos, lvid, gvid)
+	if not se then return nil end
+
+	local data = utils_stpk.get_anom_zone_data(se)
+	if data then
+		data.shapes = { { shtype = 0, offset = vector():set(0, 0, 0), center = vector():set(0, 0, 0), radius = a.radius } }
+		utils_stpk.set_anom_zone_data(data, se)
+	end
+	if a.look then   -- natoceni efektu teleportu smerem k cili (jen vizual)
+		local dx, dy, dz = a.look.x - a.pos.x, a.look.y - a.pos.y, a.look.z - a.pos.z
+		local h = math.sqrt(dx * dx + dz * dz)
+		pcall(function() se.angle = vector():set(math.atan2(dy, h), -math.atan2(dx, dz), 0) end)
+	end
+	return se.id
+end
+
+local function sync_zones()
+	-- zony anomalii, ktere uz v configu nejsou (nebo nemaji visual)
+	for name, id in pairs(state.zones) do
+		local a = anomalies[name]
+		if not (a and a.visual) then
+			release(id)
+			state.zones[name] = nil
+			dbg("zona [%s] odebrana", name)
+		end
+	end
+	-- zony vypnutych anomalii (filtry) se odeberou, po vypnuti filtru se znovu spawnou
+	for name, a in pairs(anomalies) do
+		if a.visual and state.zones[name] and blocked(a) then
+			release(state.zones[name])
+			state.zones[name] = nil
+			dbg("zona [%s] odebrana (filtr)", name)
+		end
+	end
+	-- chybejici / zmenene zony
+	for name, a in pairs(anomalies) do
+		if a.visual and not blocked(a) then
+			local id = state.zones[name]
+			if not zone_ok(a, id) then
+				if id and alife_object(id) and alife_object(id):section_name() == a.visual then release(id) end
+				state.zones[name] = spawn_zone(a)
+				dbg("zona [%s] spawnuta: %s", name, tostring(state.zones[name]))
+			end
+		end
+	end
+end
+
+local function remove_all_zones()
+	for name, id in pairs(state.zones) do release(id) end
+	empty_table(state.zones)
+	log("odinstalace: vsechny zony addonu smazany - uloz hru a addon vypni")
+end
+
+------------------------------------------------------------------------------------- uklid po 1.0.2
+local OLD_INFOS = { "teleports_created", "direction_adjustment_required", "actor_in_super_bubble" }
+local OLD_ZONES = { zone_teleport_chaes = true, zone_spatial_bubble = true }
+
+local function migrate_old()
+	if state.migrated then return end
+	state.migrated = true
+	local old = has_alife_info("teleports_created")
+	for i = 1, 8 do old = old or has_alife_info("actor_in_teleport_n" .. i) end
+	if not old then return end
+
+	local ours = {}
+	for _, id in pairs(state.zones) do ours[id] = true end
+	local zones, srs = 0, 0
+	local sim = alife()
+	for id = 1, 65534 do
+		local se = sim:object(id)
+		if se and not ours[id] then
+			local sec = se:section_name()
+			if OLD_ZONES[sec] then
+				sim:release(se, true)
+				zones = zones + 1
+			elseif sec == "space_restrictor" then
+				local ok, data = pcall(utils_stpk.get_space_restrictor_data, se)
+				if ok and data and data.custom_data and string.find(data.custom_data, "custom_srs_logic", 1, true) then
+					sim:release(se, true)
+					srs = srs + 1
+				end
+			end
+		end
+	end
+	for _, info in ipairs(OLD_INFOS) do disable_info(info) end
+	for i = 1, 8 do disable_info("actor_in_teleport_n" .. i) end
+	log("uklid po verzi 1.0.2: smazano %d restriktoru a %d zon", srs, zones)
+end
+
+------------------------------------------------------------------------------------- castice
+local function start_particles()
+	empty_table(rt.particles)
+	for _, a in ipairs(level_list) do
+		if a.particle then
+			local ok, ps = pcall(particles_object, a.particle)
+			if ok and ps then
+				ps:play_at_pos(a.pos)
+				rt.particles[a.name] = { ps = ps, pos = a.pos }
+			end
+		end
+	end
+end
+
+local function keep_particles()
+	for _, p in pairs(rt.particles) do
+		if not p.ps:playing() then p.ps:play_at_pos(p.pos) end
+	end
+end
+
+local function stop_particles()
+	for _, p in pairs(rt.particles) do
+		if p.ps:playing() then p.ps:stop() end
+	end
+	empty_table(rt.particles)
+end
+
+------------------------------------------------------------------------------------- update
+local function find_inside(pos)
+	for _, a in ipairs(level_list) do
+		if pos:distance_to(a.pos) <= a.radius then return a end
+	end
+	return nil
+end
+
+local function can_teleport()
+	local actor = db.actor
+	return actor:alive() and not actor:is_talking()
+end
+
+local function actor_on_update()
+	local now = time_global()
+	if now < rt.next_check then return end
+	rt.next_check = now + S.check_interval
+
+	if now > rt.next_fx then
+		rt.next_fx = now + 2000
+		keep_particles()
+	end
+
+	local a = find_inside(db.actor:position())
+	if not a then
+		rt.armed, rt.inside = true, nil
+		return
+	end
+	if not rt.armed or now < rt.cooldown then return end
+
+	if rt.inside ~= a.name then
+		rt.inside, rt.inside_since = a.name, now
+		dbg("hrac vstoupil do [%s]", a.name)
+	end
+	if now - rt.inside_since < a.delay or not can_teleport() then return end
+
+	rt.armed, rt.inside = false, nil
+	rt.cooldown = now + S.cooldown
+	local ok, err = pcall(teleport, a)
+	if not ok then log("! chyba teleportu [%s]: %s", a.name, tostring(err)) end
+end
+
+------------------------------------------------------------------------------------- debug: nova anomalie
+local function show(text)
+	log("\n%s", text)
+	if news_manager and news_manager.send_tip then
+		news_manager.send_tip(db.actor, text, nil, nil, 15000)
+	end
+end
+
+local function dump_anomaly()
+	rt.dbg_n = rt.dbg_n + 1
+	local actor, lv = db.actor, level.name()
+	local name = string.format("sa_my_%s_%d", lv, rt.dbg_n)
+	show(string.format(
+		"![anomaly_list]\n%s\n\n[%s]\nlevel    = %s\ntype     = bubble\npos      = %s\nlvid     = %d\ngvid     = %d\nradius   = 3\nvisual   = zone_spatial_bubble\ntarget_0 = sp_%s_super",
+		name, name, lv, fmt_vec(actor:position()), actor:level_vertex_id(), actor:game_vertex_id(), lv))
+end
+
+local function dump_point()
+	rt.dbg_n = rt.dbg_n + 1
+	local actor, lv = db.actor, level.name()
+	show(string.format("[sp_my_%s_%d]\nlevel = %s\npos   = %s\ndir   = %s\nlvid  = %d\ngvid  = %d",
+		lv, rt.dbg_n, lv, fmt_vec(actor:position()), fmt_vec(device().cam_dir), actor:level_vertex_id(), actor:game_vertex_id()))
+end
+
+local function on_key_press(key)
+	if not S.debug then return end
+	if S.debug_key and key == DIK_keys[S.debug_key] then dump_anomaly() end
+	if S.debug_point_key and key == DIK_keys[S.debug_point_key] then dump_point() end
+end
+
+------------------------------------------------------------------------------------- start / save
+local function actor_on_first_update()
+	if not load_config() then return end
+	if S.uninstall then
+		remove_all_zones()
+		return
+	end
+	migrate_old()
+	if not S.enabled then return end
+
+	local lv = level.name()
+	empty_table(level_list)
+	local nblk = 0
+	for _, a in pairs(anomalies) do
+		if a.level == lv then
+			local b, by = blocked(a)
+			if b then nblk = nblk + 1; dbg("anomalie [%s] vypnuta filtrem %s", a.name, tostring(by))
+			else level_list[#level_list + 1] = a end
+		end
+	end
+	if nblk > 0 then log("na teto mape vypnuto filtrem %d anomalii", nblk) end
+	local ok, err = pcall(sync_zones)
+	if not ok then log("! spawn zon: %s", tostring(err)) end
+	start_particles()
+	finish_level_change()
+
+	rt.armed = find_inside(db.actor:position()) == nil   -- po nacteni ve zone se nic nespusti
+	rt.cooldown = time_global() + S.cooldown
+	RegisterScriptCallback("actor_on_update", actor_on_update)
+	RegisterScriptCallback("on_key_press", on_key_press)
+	log("nacteno %d anomalii, na teto mape %d", size_table(anomalies), #level_list)
+end
+
+local function save_state(m_data)
+	m_data[SAVE_KEY] = { zones = state.zones, pending = state.pending, migrated = state.migrated }
+end
+
+local function load_state(m_data)
+	local d = m_data[SAVE_KEY]
+	if type(d) ~= "table" then return end
+	state.zones    = type(d.zones) == "table" and d.zones or {}
+	state.pending  = d.pending
+	state.migrated = d.migrated and true or false
+end
+
+local function on_before_level_changing()
+	stop_particles()
+end
+
+function on_game_start()
+	RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
+	RegisterScriptCallback("save_state", save_state)
+	RegisterScriptCallback("load_state", load_state)
+	RegisterScriptCallback("on_before_level_changing", on_before_level_changing)
+end
+
+-- pro jine skripty / debug konzoli
+function get_anomalies() return anomalies end
+function reload() return actor_on_first_update() end

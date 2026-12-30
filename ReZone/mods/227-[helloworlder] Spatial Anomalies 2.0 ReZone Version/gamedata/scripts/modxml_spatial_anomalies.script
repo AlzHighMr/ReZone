@@ -1,0 +1,47 @@
+-- Spatial Anomalies 2.0: Noe (Zaton) - dialog o kompasu pres DXML, bez prepisu vanilla XML.
+-- Dialog se prida do gameplay\dialogs_zaton.xml a Noemu (zat_b18_noah) do character_desc_zaton.xml.
+
+local DIALOG = [[
+<dialog id="spatial_ask_about_compass">
+	<has_info>task_1_noah_done</has_info>
+	<has_info>task_2_noah_done</has_info>
+	<dont_has_info>noah_gave_compass</dont_has_info>
+	<phrase_list>
+		<phrase id="0"><text>st_spatial_compass_0</text><next>1</next></phrase>
+		<phrase id="1"><text>st_spatial_compass_1</text><next>2</next></phrase>
+		<phrase id="2"><text>st_spatial_compass_2</text><next>3</next></phrase>
+		<phrase id="3">
+			<text>st_spatial_compass_3</text>
+			<action>dialogs_zaton.give_compass_to_actor</action>
+			<give_info>noah_gave_compass</give_info>
+		</phrase>
+	</phrase_list>
+</dialog>
+]]
+
+local function add_dialog(xml_obj)
+	if #xml_obj:query("dialog[id=spatial_ask_about_compass]") > 0 then return end
+	xml_obj:insertFromXMLString(DIALOG, xml_obj:getRoot())
+end
+
+local function add_to_noah(xml_obj)
+	local res = xml_obj:query("specific_character[id=zat_b18_noah]")
+	local noah = res and res[1]
+	if not noah then return end
+	for _, el in ipairs(noah.kids or {}) do
+		if xml_obj:isElement(el) and xml_obj:getElementName(el) == "actor_dialog"
+			and xml_obj:getText(el) == "spatial_ask_about_compass" then return end
+	end
+	xml_obj:insertFromXMLString("<actor_dialog>spatial_ask_about_compass</actor_dialog>", noah, #(noah.kids or {}))
+end
+
+function on_xml_read()
+	RegisterScriptCallback("on_xml_read", function(xml_file_name, xml_obj)
+		local f = string.lower(xml_file_name)
+		local fn = (f == [[gameplay\dialogs_zaton.xml]] and add_dialog)
+			or (f == [[gameplay\character_desc_zaton.xml]] and add_to_noah)
+		if not fn then return end
+		local ok, err = pcall(fn, xml_obj)
+		if not ok then printf("[spatial_anomalies] ! DXML %s: %s", xml_file_name, tostring(err)) end
+	end)
+end
