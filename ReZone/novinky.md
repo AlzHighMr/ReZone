@@ -6,7 +6,8 @@ Odkazy: Discord | https://discord.gg/Adws7Y2T8f
 **DLSS, FSR, dvě trilogie a mnohem víc…**
 Vlastní launcher, 6 příběhových DLC, nová balistika, optimalizace, přepracované brnění a obchodníci, lepší grafika a počasí a jednodušší nastavení, ve kterém si každý najde to svoje.
 
-**Nový rok 2027 je tu a jak jinak ho začít než updatem 1.1! Všem přeju hodně zdraví, štěstí a pohody, ať se vám splní všechna přání.**
+**Nový rok 2027 je tu a jak jinak ho začít než updatem 1.1!** 
+**Všem přeju hodně zdraví, štěstí a pohody, ať se vám splní všechna přání.**
 
 ## Slovo vývojáře
 Tenhle update vznikal poslední 3–4 měsíce. Hlavním cílem bylo vrátit do Anomaly to, co dělá Stalkera Stalkerem, a proto byla jasná volba přinést do ní původní trilogii od GSC Game World.
