@@ -131,6 +131,15 @@ local function hook_accuracy()
 	end)
 end
 
+local NPC_K = max(1, num("npc", "damage", 1.2))
+local function npc_on_before_hit(npc, s_hit, bone_id, flags)
+	if NPC_K == 1 or s_hit.type ~= hit.fire_wound or not (s_hit.power > 0 and s_hit.power < 50) then return end
+	if flags and flags.ret_value == false or not is_zombie(npc) then return end
+	local who = s_hit.draftsman
+	if who and who:id() ~= AC_ID and IsStalker(who) then s_hit.power = s_hit.power * NPC_K end
+end
+
 function on_game_start()
+	RegisterScriptCallback("npc_on_before_hit", npc_on_before_hit)
 	RegisterScriptCallback("actor_on_first_update", hook_accuracy)
 end
