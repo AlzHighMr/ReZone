@@ -26,7 +26,7 @@ function mcm_value(var)
 	local c = axr_main and axr_main.config
 	local v = c and c:r_value("mcm", key, VARS[var])
 	if v ~= nil then return v end
-	if ui_mcm and ui_mcm.get then
+	if level and level.present and level.present() and ui_mcm and ui_mcm.get then
 		local ok, r = pcall(ui_mcm.get, key)
 		if ok and r ~= nil then return r end
 	end
