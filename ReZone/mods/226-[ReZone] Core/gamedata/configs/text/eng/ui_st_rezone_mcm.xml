@@ -835,7 +835,7 @@
 		<text>Enable mutant attack strength</text>
 	</string>
 	<string id="ui_mcm_rz_mutdmg_enabled_desc">
-		<text>Off = mutant attacks follow Player damage only.</text>
+		<text>Off = mutant attacks follow Player damage only. The psi attack of a controller kills in 8 hits on easy, 5 on medium and 3 on hard, psi protection raises the number.</text>
 	</string>
 	<string id="ui_mcm_rz_mutdmg_all">
 		<text>All mutants</text>
@@ -1474,7 +1474,7 @@
 		<text>Armed zombie strength</text>
 	</string>
 	<string id="ui_mcm_rz_ball_zombie_desc">
-		<text>How much armed zombies withstand and how they aim. Anomaly = weak and barely hit anything. Medium (default) = body shots: 22 with 9x18, 20 with 9x19, 15 with 5.45, 13 with 5.56, fewer with bigger calibers, 1 to 4 shots to the head. SoC / CS = almost three times as many body shots and better aim, so go for the head. Applies only to your bullets and to zombies shooting at you, fights between NPCs do not change. Needs ReZone ballistics enabled. Shot counts by caliber are in configs\rezone\zombies.ltx.</text>
+		<text>How much armed zombies withstand and how they aim. Anomaly = weak and barely hit anything. Medium (default) = body shots: 10 with 9x18, 9 with 9x19, 7 with 5.45, 6 with 5.56, 5 with 7.62x39, fewer with bigger calibers, 1 to 4 shots to the head. SoC / CS = about six times as many body shots and better aim, so go for the head. Applies only to your bullets and to zombies shooting at you, fights between NPCs do not change. Needs ReZone ballistics enabled. Shot counts by caliber are in configs\rezone\zombies.ltx.</text>
 	</string>
 	<string id="ui_mcm_lst_rz_ball_zmb_anomaly">
 		<text>Anomaly</text>

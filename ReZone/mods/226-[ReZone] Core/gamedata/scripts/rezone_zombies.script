@@ -6,8 +6,8 @@ ANOMALY, MEDIUM, ORIGINAL = 0, 1, 2
 local ini = ini_file("rezone\\zombies.ltx")
 local function num(s, k, d) return ini:r_float_ex(s, k) or d end
 
-local BODY_K = num("original", "body", 2.8)
-local BODY_SG = num("original", "body_shotgun", 1.75)
+local BODY_K = num("original", "body", 6.15)
+local BODY_SG = num("original", "body_shotgun", 3.5)
 local HEAD_ADD = num("original", "head_add", 1)
 local ACC = { [ANOMALY] = num("accuracy", "anomaly", 2.05), [MEDIUM] = 1, [ORIGINAL] = num("accuracy", "original", 0.45) }
 
@@ -51,8 +51,8 @@ function caliber(sec)
 end
 
 local function guess(ctx, base)
-	local n = clamp(7.5 / max(base * ctx.ammo.hit, 0.01), 3, 24)
-	return { body = n, head = (n > 16 and 3) or (n > 8 and 2) or 1 }
+	local n = clamp(3.4 / max(base * ctx.ammo.hit, 0.01), 2, 10)
+	return { body = n, head = (n > 8 and 3) or (n > 4.4 and 2) or 1 }
 end
 
 function quality(a, ref)

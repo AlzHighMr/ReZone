@@ -57,6 +57,36 @@ local function after_calcs(shit, target, bone_id)
 	actor_on_before_hit(shit, bone_id)
 end
 
+local PSI_HITS = { [0] = 8, 5, 3, 3 }
+local PSI_BREAK, PSI_REGEN = 20000, 0.0005
+local psi_k = 1
+local psi = nil
+
+function psi_share(prot)
+	local n = PSI_HITS[level.get_game_difficulty()] or 5
+	return psi_k / (n - 0.5) * (1 - clamp(prot, 0, 1))
+end
+
+local function hook_psi()
+	local M = arszi_psy
+	if type(M) ~= "table" or rawget(M, "__rz_psi_hits") then return end
+	if not (M.get_controller_tube_damage and M.get_telepatic_protection_total and M.get_psy_health and M.set_psy_health) then return end
+	M.__rz_psi_hits = true
+	M.get_controller_tube_damage = function()
+		local now, gt = time_global(), game.get_game_time()
+		local hp = M.get_psy_health() or 1
+		if psi and now >= psi.t and now - psi.t < PSI_BREAK and hp > psi.hp then
+			hp = math.max(psi.hp, hp - gt:diffSec(psi.gt) * PSI_REGEN)
+			M.set_psy_health(hp)
+		end
+		local prot = M.get_telepatic_protection_total()
+		local d = psi_share(prot)
+		psi = { t = now, gt = gt, hp = hp - d }
+		core.dbg("kontroler: psi zasah %.3f, ochrana %.2f, psi zdravi %.2f -> %.2f", d, prot, hp, hp - d)
+		return d + prot
+	end
+end
+
 local cb_name = nil
 local function set_registered(on)
 	local want = on and (((tonumber(rawget(_G, "MODDED_EXES_VERSION")) or 0) >= 20230805) and "on_before_hit_after_calcs" or "actor_on_before_hit") or nil
@@ -77,6 +107,7 @@ function load()
 		local m = (tonumber(g(s)) or 1) * all
 		if math.abs(m - 1) > EPS then by_species[s] = m; any = true end
 	end
+	psi_k = g("enabled") == true and tonumber(g("controller")) or 1
 	set_registered(g("enabled") == true and any)
 end
 
@@ -87,4 +118,6 @@ function on_game_start()
 	end
 	core.on_change(load)
 	load()
+	hook_psi()
+	RegisterScriptCallback("actor_on_first_update", function() psi = nil end)
 end
