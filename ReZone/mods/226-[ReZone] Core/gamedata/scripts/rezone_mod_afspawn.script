@@ -19,7 +19,10 @@ PRESETS = {
 PRESET_NAMES = { "vanilla", "cop", "trilogy", "hardcore" }
 PRESET_DEFAULT = 2
 
-local cfg = { on = false, chance = 1, surge = 1.2, psi = 0.7, w = RARITY[DEFAULT] }
+FIRST = { "anomaly", "story", "always" }
+FIRST_DEFAULT = 2
+
+local cfg = { on = false, chance = 1, surge = 1.2, psi = 0.7, w = RARITY[DEFAULT], first = FIRST_DEFAULT }
 
 local function tier_weight(group)
 	local t = group and group:match("_(%a+)$")
@@ -47,6 +50,87 @@ local function storm_mult()
 	return 1
 end
 
+local groups
+local function group_items(name)
+	if not groups then
+		groups = {}
+		local ini = ini_file("items\\settings\\artefacts.ltx")
+		for i = 0, ini:line_count("artefact_groups") - 1 do
+			local _, id = ini:r_line_ex("artefact_groups", i, "", "")
+			if id and ini:section_exist(id) then
+				local t = {}
+				for j = 0, ini:line_count(id) - 1 do
+					local _, sec = ini:r_line_ex(id, j, "", "")
+					if sec and ini_sys:section_exist(sec) then t[#t + 1] = sec end
+				end
+				groups[id] = t
+			end
+		end
+	end
+	return groups[name]
+end
+
+local function is_named(name)
+	return type(name) == "string" and not group_items(name) and ini_sys:section_exist(name)
+end
+
+local function create(zone, sec)
+	local way
+	for _ = 1, 8 do
+		local w = zone:get_artefact_path()
+		if w and level.patrol_path_exists(w) then way = w break end
+	end
+	if not way then
+		core.log("artefakty: %s nema cestu pro artefakt %s", zone.object:name(), sec)
+		return
+	end
+	local path = patrol(way)
+	local idx = math.random(0, path:count() - 1)
+	local pos = path:point(idx)
+	pos.y = pos.y + 1
+	local se = alife_create_item(sec, { pos, zone.object:level_vertex_id(), zone.object:game_vertex_id() })
+	if not se then return end
+	local M = bind_anomaly_zone
+	M.artefact_ways_by_id[se.id] = way
+	M.artefact_points_by_id[se.id] = idx
+	M.parent_zones_by_artefact_id[se.id] = zone
+	zone.artefact_ways_by_id[se.id] = way
+	zone.artefact_points_by_id[se.id] = idx
+	zone.spawned_count = zone.spawned_count + 1
+	core.log("artefakty: %s -> %s", zone.object:name(), sec)
+	return se
+end
+
+local function pick_named(zone, layer, list)
+	local w = zone.artefacts_coeff_table and zone.artefacts_coeff_table[layer] or {}
+	local total = 0
+	for i = 1, #list do total = total + (tonumber(w[i]) or 1) end
+	local r = math.random() * total
+	for i = 1, #list do
+		r = r - (tonumber(w[i]) or 1)
+		if r <= 0 then return list[i] end
+	end
+	return list[#list]
+end
+
+local function spawn_named(zone, layer, list)
+	local chance = (game_difficulties.get_eco_factor("arty_chance") or 0.25) * 100
+	if game_achievements.has_achievement("geologist") then chance = chance + 5 end
+	chance = chance * (cfg.on and (zone.rz_storm or 1) * cfg.chance or zone.s_chance or 1)
+	if math.random(1, 100) > chance then return end
+	local name = pick_named(zone, layer, list)
+	local t = group_items(name)
+	if t then name = t[math.random(#t)] end
+	if name and ini_sys:section_exist(name) then create(zone, name) end
+end
+
+local function has_named(list)
+	for i = 1, #list do
+		if is_named(list[i]) then return true end
+	end
+	return false
+end
+
 local patched = false
 local function patch()
 	if patched then return end
@@ -65,12 +149,27 @@ local function patch()
 
 	local orig_spawn = cls.spawn_artefact_randomly
 	cls.spawn_artefact_randomly = function(self, ...)
-		if not cfg.on or self.forced_spawn or self.forced_spawn_override then
-			return orig_spawn(self, ...)
-		end
 		local layer = self.cur_layer
+		if self.forced_spawn_override then
+			if not is_named(self.forced_artefact) then return orig_spawn(self, ...) end
+			self.forced_spawn_override = false
+			create(self, self.forced_artefact)
+			return
+		end
+		if self.forced_spawn then
+			local start = self.start_artefacts_table and self.start_artefacts_table[layer]
+			local name = start and start[#start]
+			if name and not is_named(name) then return orig_spawn(self, ...) end
+			self.forced_spawn = false
+			if name then
+				create(self, name)
+				return
+			end
+		end
 		local list = self.artefacts_table and self.artefacts_table[layer]
-		if not (list and #list > 0) then return orig_spawn(self, ...) end
+		if not (list and #list > 0) then return end
+		if has_named(list) then return spawn_named(self, layer, list) end
+		if not cfg.on then return orig_spawn(self, ...) end
 		local sc = self.s_chance or 1
 		self.artefacts_table[layer] = { pick_group(list) }
 		self.s_chance = (self.rz_storm or 1) * cfg.chance
@@ -83,18 +182,67 @@ local function patch()
 	core.log("artefakty v anomaliich: patch nasazen")
 end
 
+local function client()
+	local ok, r = pcall(function() return trilogy_coop.has_xrr() and trilogy_coop.is_client() end)
+	return ok and r == true
+end
+
+local seed_t, seed_end = 0, 0
+local function seed()
+	local st = alife_storage_manager.get_state()
+	local lv = level.name()
+	local done = st.rz_af_first or {}
+	if done[lv] then return true end
+	if cfg.first ~= 3 and not rezone_economy.story_mode() then return false end
+	done[lv] = true
+	st.rz_af_first = done
+	local zones, before, after = 0, 0, 0
+	for _, z in pairs(db.anomaly_by_name) do
+		if z.object and z.respawn_tries and z.max_artefacts and not z.turned_off then
+			zones = zones + 1
+			before = before + z.spawned_count
+			z.respawn_artefacts = true
+			local ok, e = pcall(z.refresh, z, "rezone")
+			if not ok then core.warn("artefakty: %s", tostring(e)) end
+			after = after + z.spawned_count
+		end
+	end
+	core.log("artefakty: prvni navsteva %s, poli %d, artefaktu %d -> %d", lv, zones, before, after)
+	return true
+end
+
+local function on_update()
+	local t = time_global()
+	if t < seed_t then return end
+	seed_t = t + 10000
+	if seed_end == 0 then seed_end = t + 300000 end
+	if cfg.first == 1 or client() or t > seed_end or seed() then core.toggle_cb("actor_on_update", on_update, false) end
+end
+
+function diag_state()
+	local st = alife_storage_manager.get_state()
+	local zones, count = 0, 0
+	for _, z in pairs(db.anomaly_by_name or {}) do
+		zones = zones + 1
+		count = count + (z.spawned_count or 0)
+	end
+	return { first = cfg.first, seeded = st.rz_af_first and st.rz_af_first[level.name()] == true, zones = zones, count = count }
+end
+
 function load()
 	local g = core.page(PAGE)
+	cfg.first = tonumber(g("first")) or FIRST_DEFAULT
 	cfg.on = g("enabled") == true
 	cfg.chance = tonumber(g("chance")) or 1
 	cfg.surge = tonumber(g("surge")) or 1.2
 	cfg.psi = tonumber(g("psi")) or 0.7
 	cfg.w = RARITY[tonumber(g("rarity")) or DEFAULT] or RARITY[DEFAULT]
-	if cfg.on then patch() end
+	patch()
 	core.log("artefakty v anomaliich: %s", cfg.on and "zapnuto" or "vypnuto")
 end
 
 function on_game_start()
 	core.on_change(load)
 	load()
+	core.toggle_cb("actor_on_update", on_update, true)
 end

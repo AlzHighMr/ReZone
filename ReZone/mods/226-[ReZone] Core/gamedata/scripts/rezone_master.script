@@ -16,7 +16,7 @@ local MAP = {
 
 	[1] = { ball = 0, pdmg = 1, loot = 2, efth = 5, afsp = 2, rl = true,
 	        tough = 1.0, mut = 1.0, mutdmg = 0.85, vis = { 0.5, 0.5, 0.15 },
-	        wear = 0.25, pl_wear = 0.6, parts_loot = 1.25, dis_yield = 0.6, wpn = 0.5,
+	        wear = 0.5, pl_wear = 0.6, parts_loot = 1.25, dis_yield = 0.6, wpn = 1.0,
 	        stock = false, buy = 40, punish = 0.75, risk = 0.75 },
 
 	[2] = { ball = 1, pdmg = 3, loot = 1, efth = 2, afsp = 1, rl = false,
@@ -496,10 +496,53 @@ local function update_aim()
 	st.rz_aim_2825 = true
 end
 
+local WEAR_DONE = "rz_wear_2834"
+local WEAR_OLD = { ["rz_combat/rz_wpnwear/wpn"] = 0.5, ["rz_combat/rz_wpnwear/parts"] = 0.5, ["rz_combat/rz_ball/wear"] = 0.25 }
+local function update_wear()
+	local c = cfg()
+	if not c or tonumber((c:r_value("rezone_internal", WEAR_DONE, 2, 0))) == 1 then return end
+	local _, e = base_get()
+	local seen, all, hit = false, true, {}
+	for k, v in pairs(WEAR_OLD) do
+		local cur = current(full_path(k))
+		if cur ~= nil then seen = true end
+		if same(cur, v) then hit[#hit + 1] = k else all = false end
+	end
+	if not seen then return end
+	if e == 1 or (not e and all) then
+		local p = build(1)
+		for _, k in ipairs(hit) do pcall(ui_mcm.set, full_path(k), p[k]) end
+	end
+	c:w_value("rezone_internal", WEAR_DONE, 1)
+	c:save()
+	rezone_core.reload()
+end
+
+local DEG_OLD = { { 0.67, 0.75 }, { 0.9, 1 } }
+local function update_degradation()
+	local st = alife_storage_manager and alife_storage_manager.get_state()
+	if not st or st.rz_deg_2834 then return end
+	local t = st.diff_eco
+	if type(t) == "table" and tonumber(t.weapon_degradation) then
+		for _, o in ipairs(DEG_OLD) do
+			if same(tonumber(t.weapon_degradation), o[1]) then
+				t.weapon_degradation = o[2]
+				local d = game_difficulties
+				d.setup_eco_factors(diff_type(t) or 2)
+				d.set_weapon_degradation()
+				break
+			end
+		end
+	end
+	st.rz_deg_2834 = true
+end
+
 local function on_first_update()
 	pcall(update_aim)
+	pcall(update_degradation)
 	pcall(link_new_game)
 	pcall(update_radiation)
+	pcall(update_wear)
 	pcall(watch_difficulty)
 	busy = false
 	on_option_change()

@@ -1,4 +1,4 @@
-VERSION = "2.8.33"
+VERSION = "2.8.35"
 
 ROOT = "rezone"
 TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_other"
@@ -266,6 +266,8 @@ local function gp_afspawn()
 	local content, rar = {}, {}
 	for i = 1, #A.PRESET_NAMES do content[#content + 1] = { i, "rz_afsp_p_" .. A.PRESET_NAMES[i] } end
 	for i = 1, #A.NAMES do rar[#rar + 1] = { i, "rz_afsp_r_" .. A.NAMES[i] } end
+	local first = {}
+	for i = 1, #A.FIRST do first[#first + 1] = { i, "rz_afsp_f_" .. A.FIRST[i] } end
 	return page("rz_afsp", {
 		slide("ui_mcm_rz_afsp_title"),
 		line("l1"),
@@ -276,6 +278,7 @@ local function gp_afspawn()
 		track("surge", d.surge, 0, 3, 0.05, "rz_afsp_surge"),
 		track("psi", d.psi, 0, 3, 0.05, "rz_afsp_psi"),
 		{ id = "rarity", type = "list", val = 2, def = d.rarity, content = rar, hint = "rz_afsp_rarity" },
+		{ id = "first", type = "list", val = 2, def = A.FIRST_DEFAULT, content = first, hint = "rz_afsp_first" },
 		line("l3"),
 		desc("n", "ui_mcm_rz_afsp_note", CLR_IMP),
 	})

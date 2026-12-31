@@ -63,19 +63,22 @@ end
 
 local function on_fired(obj, wpn)
 	if not (obj and obj:id() == AC_ID and wpn and before_id and wpn:id() == before_id) then return end
-	before_id = nil
 	local cur = wpn:condition()
-	local lost = before_cond - cur
+	local prev = before_cond
+	local lost = prev - cur
+	before_cond = cur
 	if lost > 0.2 then return end
 	local new
 	if lost > 0 then
-		new = math.min(before_cond, cur + lost * (1 - wpn_mult()))
+		new = math.min(prev, cur + lost * (1 - wpn_mult()))
 	else
 		local d = shot_dec(wpn)
 		if d <= 0 then return end
 		new = cur + d * (1 - wpn_mult())
 	end
-	wpn:set_condition(math.max(0, math.min(1, new)))
+	new = math.max(0, math.min(1, new))
+	wpn:set_condition(new)
+	before_cond = new
 end
 
 function load()
