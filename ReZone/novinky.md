@@ -6,7 +6,7 @@ Odkazy: Discord | https://discord.gg/Adws7Y2T8f
 **DLSS, FSR, dvě trilogie a mnohem víc…**
 Vlastní launcher, 6 příběhových DLC, nová balistika, optimalizace, přepracované brnění a obchodníci, lepší grafika a počasí a jednodušší nastavení, ve kterém si každý najde to svoje.
 
-**Nový rok 2027 je tu a jak jinak ho začít než updatem 1.1!** 
+**Nový rok 2027 je tu a jak jinak ho začít než updatem 1.1!**
 **Všem přeju hodně zdraví, štěstí a pohody, ať se vám splní všechna přání.**
 
 ## Slovo vývojáře
@@ -60,6 +60,7 @@ Velké díky patří hlavně **Ketaminovi** za pomoc, nápady, testování a za 
 - **Transmutace artefaktů:** vylepšování artefaktů u vědců a obchodníků
 - **Nová dílna:** výroba, opravy a vylepšení na jednom místě
 - **Re:Zone MCM:** všechna důležitá nastavení pohromadě
+- **Clear Sky Smart Covers:** Npc se schovávají za překážky a lehají si při střelbě na dálku 
 A spoustu menších změn..
 
 ## Hrát jako GAMMA
@@ -97,7 +98,7 @@ Příklad: v Clear Sky se můžeš ve frakční válce přidat k banditům. Ani 
 Zatím ho nikdo netestoval. Trilogie má ale patche pro xrRazom, takže by to teoreticky mohlo fungovat, když se budete pořád držet spolu. Tedy ne tak, že jeden dojde na místo questu, kde začne cutscéna, a druhý si mezitím u Fouska kupuje čaj.
 
 ## Obtížnost a vybavení v trilogii
-- **Je to spíš o příběhu**, ne o grindu a syslení vybavení. Režim Hrát jako GAMMA si k tomu zapnout můžeš, ale na vlastní zodpovědnost.
+- **Je to spíš storymode**, ne grind a syslení vybavení. Režim Hrát jako GAMMA si k tomu zapnout můžeš, ale na vlastní zodpovědnost.
 - **Lokace mimo daný příběh** jsou uzavřené
 - **Vybavení se mezi příběhy nepřenáší**, protože pokaždé hraješ za jiného hrdinu. Možná o tom později popřemýšlím, ale radši bych to nechal takhle.
 - **Skrýše z originálů:** přenesených je asi 80 % skrytých předmětů a skrýší, které si můžeš koupit od obchodníků. Takže znak Monolitu zase skrývá své tajemství.
