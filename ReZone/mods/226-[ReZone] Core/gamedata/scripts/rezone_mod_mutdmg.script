@@ -5,6 +5,43 @@ local EPS = 0.0001
 local by_species = {}
 local registered = false
 
+local SMALL = { tushkano = true, rat = true, rs_krisa = true }
+local PASS, PASS_PROT, BONE_K = 0.35, 0.9, 0.75
+local GD = { [0] = "novice", "stalker", "veteran", "master" }
+local bite = nil
+
+local function remember(shit, bone_id, flags)
+	bite = nil
+	if not (shit and shit.type == hit.wound and (shit.power or 0) > 0) then return end
+	local who = shit.draftsman
+	if not (who and IsMonster(who)) then return end
+	local s = core.species_of(who)
+	if s and SMALL[s] then bite = { p = shit.power, id = who:id(), t = time_global() } end
+end
+
+local function least(raw)
+	local a = db.actor
+	local o = a and a:item_in_slot(7)
+	local prot = o and ini_sys:r_float_ex(o:section(), "wound_protection") or 0
+	local sec = "actor_immunities_gd_" .. (GD[level.get_game_difficulty()] or "stalker")
+	local imm = ini_sys:r_float_ex(sec, "wound_immunity") or 0.93
+	return raw * BONE_K * imm * PASS * (1 - PASS_PROT * clamp(prot, 0, 1))
+end
+
+function small_bite(shit, target)
+	local b = bite
+	if not b then return end
+	if not (shit and target and target:id() == AC_ID) then return end
+	bite = nil
+	local who = shit.draftsman
+	if b.t ~= time_global() or shit.type ~= hit.wound or not (who and who:id() == b.id) then return end
+	local f = least(b.p)
+	if shit.power < f then
+		core.dbg("maly mutant: kousnuti %.3f pres oblek %.4f -> %.4f", b.p, shit.power, f)
+		shit.power = f
+	end
+end
+
 local function actor_on_before_hit(shit, bone_id, flags)
 	if not (shit and shit.power and shit.power > 0) then return end
 	local who = shit.draftsman
@@ -16,6 +53,7 @@ end
 
 local function after_calcs(shit, target, bone_id)
 	if not (target and target:id() == AC_ID) then return end
+	small_bite(shit, target)
 	actor_on_before_hit(shit, bone_id)
 end
 
@@ -43,6 +81,10 @@ function load()
 end
 
 function on_game_start()
+	if (tonumber(rawget(_G, "MODDED_EXES_VERSION")) or 0) >= 20230805 then
+		RegisterScriptCallback("actor_on_before_hit", remember)
+		RegisterScriptCallback("on_before_hit_after_calcs", small_bite)
+	end
 	core.on_change(load)
 	load()
 end

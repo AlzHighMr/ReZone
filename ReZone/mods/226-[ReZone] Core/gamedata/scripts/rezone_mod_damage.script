@@ -59,6 +59,7 @@ local function settle()
 end
 
 local function after_calcs(shit, target, bone_id)
+	if rezone_mod_mutdmg and rezone_mod_mutdmg.small_bite then rezone_mod_mutdmg.small_bite(shit, target) end
 	if not (shit and target and shit.power > 0) or target:id() ~= AC_ID then return end
 	local m = by_type[shit.type]
 	if not m then return end

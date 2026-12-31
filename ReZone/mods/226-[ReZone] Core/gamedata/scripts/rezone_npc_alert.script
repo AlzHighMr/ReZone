@@ -81,11 +81,56 @@ local function npc_on_update(npc)
 	end
 end
 
+local seats = {}
 local function npc_on_net_destroy(npc)
 	next_check[npc:id()] = nil
+	seats[npc:id()] = nil
+end
+
+local SEATS = { animpoint_sit_normal = true, animpoint_sit_high = true, animpoint_sit_low = true }
+local seat_t = 0
+
+local function check_seat(id)
+	local st = db.storage[id]
+	local obj = st and st.object
+	local ap = st and st.active_scheme == "animpoint" and st.animpoint and st.animpoint.animpoint
+	local sm = st and st.state_mgr
+	if not (obj and ap and sm and ap.started and ap.position and ap.smart_direction and obj:alive()) then return end
+	local state = state_lib.states[sm.target_state]
+	local as = state and state.animstate
+	local cur = sm.animstate and sm.animstate.states
+	if not (as and SEATS[as] and cur and cur.current_state == as and cur.target_state == as) then return end
+	local d, s = obj:direction(), ap.smart_direction
+	local r = seats[id]
+	if d.x * s.x + d.z * s.z <= 0.3 or obj:position():distance_to_sqr(ap.position) >= 4 or obj:is_talking() then
+		if r then r.seen = 0 end
+		return
+	end
+	if not r then
+		r = { seen = 0, fixed = 0 }
+		seats[id] = r
+	end
+	r.seen = r.seen + 1
+	if r.seen < 2 or r.fixed >= 3 then return end
+	r.seen = 0
+	r.fixed = r.fixed + 1
+	sm.animation:set_state(nil, true)
+	sm.animstate:set_state(nil, true)
+	sm.animation_position = ap.position
+	sm.animation_direction = s
+	sm.animation_direction_applied = nil
+	rezone_core.dbg("%s sedel obracene, posazen znovu", obj:name())
+end
+
+local function seats_update()
+	local t = time_global()
+	if t < seat_t then return end
+	seat_t = t + 3000
+	for _, id in ipairs(db.OnlineStalkers or {}) do pcall(check_seat, id) end
 end
 
 function on_game_start()
+	RegisterScriptCallback("actor_on_update", seats_update)
 	RegisterScriptCallback("npc_on_hit_callback", npc_on_hit_callback)
 	RegisterScriptCallback("npc_on_update", npc_on_update)
 	RegisterScriptCallback("npc_on_net_destroy", npc_on_net_destroy)

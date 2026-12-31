@@ -5,25 +5,144 @@ local REPLACE = {
 	wpn_vepr_ps01 = "wpn_saiga12s_ps01",
 }
 
-local function wrap(name)
+local NPC = {
+	wpn_l85 = "wpn_l85_m1",
+	wpn_l85_alt = "wpn_l85_m1",
+	wpn_l85_custom = "wpn_l85_m1",
+	wpn_l85_modern = "wpn_l85_m1",
+	wpn_l85a2 = "wpn_l85_m2",
+	wpn_l85a2_alt = "wpn_l85_m2",
+	wpn_l85a2_custom = "wpn_l85_m2",
+	wpn_l85a2_modern = "wpn_l85_m2",
+	wpn_ak12 = "wpn_ak12_bas",
+	wpn_aps = "wpn_aps_bas",
+	wpn_aug = "wpn_aug_a1_bas",
+	wpn_aug_a3 = "wpn_aug_a3_bas",
+	wpn_pkm = "wpn_pkm_siber",
+	wpn_ppsh41 = "wpn_ppsh_bas",
+	wpn_scar = "wpn_scar_siber",
+	wpn_sig550 = "wpn_sig550_siber",
+	wpn_sig552 = "wpn_sig552_siber",
+}
+
+local known = {}
+local function find_npc_version(sec)
+	local new = NPC[sec]
+	if new then return ini_sys:section_exist(new) and new or nil end
+	local base = ini_sys:section_exist(sec) and ini_sys:r_string_ex(sec, "parent_section")
+	new = base and base ~= sec and NPC[base]
+	if not new or string.sub(sec, 1, #base + 1) ~= base .. "_" then return end
+	local rest = string.sub(sec, #base + 2)
+	local scopes = "," .. string.gsub(ini_sys:r_string_ex(base, "scopes") or "", "%s", "") .. ","
+	if not string.find(scopes, "," .. rest .. ",", 1, true) then return end
+	if ini_sys:section_exist(new .. "_" .. rest) then return new .. "_" .. rest end
+	return ini_sys:section_exist(new) and new or nil
+end
+
+function npc_version(sec)
+	if type(sec) ~= "string" or string.sub(sec, 1, 4) ~= "wpn_" then return end
+	local v = known[sec]
+	if v == nil then
+		local ok, r = pcall(find_npc_version, sec)
+		v = ok and r or false
+		known[sec] = v
+	end
+	return v or nil
+end
+
+local function is_npc(o)
+	if type(o) ~= "userdata" then return false end
+	local ok, r = pcall(function()
+		local id = o.id
+		if type(id) ~= "number" then id = o:id() end
+		return id ~= AC_ID and IsStalker(nil, o:clsid())
+	end)
+	return ok and r == true
+end
+
+local function wrap(name, npc)
 	local orig = _G[name]
 	if type(orig) ~= "function" then return end
 	_G[name] = function(section, ...)
-		return orig(section ~= nil and REPLACE[section] or section, ...)
+		section = section ~= nil and REPLACE[section] or section
+		if npc then
+			local v = npc_version(section)
+			if v and is_npc((...)) then section = v end
+		end
+		return orig(section, ...)
 	end
 end
 
-function char_init(data)
+function char_init(data, character_id)
 	local s = data and data.supplies
-	if type(s) ~= "string" or not string.find(s, "wpn_vepr", 1, true) then return end
-	local out = string.gsub(s, "wpn_vepr[%w_]*", REPLACE)
-	data.supplies = out
+	if type(s) ~= "string" or not string.find(s, "wpn_", 1, true) then return end
+	local actor = type(character_id) == "string" and string.find(character_id, "^actor")
+	data.supplies = (string.gsub(s, "wpn_[%w_%-]+", function(w)
+		w = REPLACE[w] or w
+		return not actor and npc_version(w) or w
+	end))
+end
+
+local STEP = 300
+local scan, left, clean = nil, 0, false
+
+local function swap(se)
+	local new = npc_version(se:section_name())
+	if not new or se.parent_id == 65535 or se.parent_id == AC_ID then return end
+	local who = alife_object(se.parent_id)
+	if not (who and IsStalker(nil, who:clsid()) and who:alive()) then return end
+	if level.object_by_id(who.id) or get_object_story_id(se.id) then
+		left = left + 1
+		return
+	end
+	local old = utils_stpk.get_weapon_data(se)
+	local id, sec = se.id, se:section_name()
+	local n = alife_create_item(new, who)
+	if not n then return end
+	local d = utils_stpk.get_weapon_data(n)
+	if d and old and old.condition then
+		d.condition = old.condition
+		utils_stpk.set_weapon_data(d, n)
+	end
+	alife_release_id(id)
+	rezone_core.dbg("zbran NPC %s: %s -> %s", who:name(), sec, new)
+end
+
+local function scan_update()
+	if not scan then return end
+	for _ = 1, STEP do
+		if scan >= 65535 then
+			scan, clean = nil, left == 0
+			UnregisterScriptCallback("actor_on_update", scan_update)
+			return
+		end
+		local se = alife_object(scan)
+		scan = scan + 1
+		if se then pcall(swap, se) end
+	end
+end
+
+local function first_update()
+	if clean or scan or rezone_core.peer() then return end
+	scan, left = 1, 0
+	RegisterScriptCallback("actor_on_update", scan_update)
+end
+
+local function save_state(m)
+	m.rz_npc_guns_clean = clean or nil
+end
+
+local function load_state(m)
+	clean = m.rz_npc_guns_clean == true
 end
 
 local patched = false
 function on_game_start()
+	RegisterScriptCallback("actor_on_first_update", first_update)
+	RegisterScriptCallback("save_state", save_state)
+	RegisterScriptCallback("load_state", load_state)
 	if patched then return end
 	patched = true
 	wrap("alife_create")
-	wrap("alife_create_item")
+	wrap("alife_create_item", true)
 end
