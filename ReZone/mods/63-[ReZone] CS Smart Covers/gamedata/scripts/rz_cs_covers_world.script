@@ -133,7 +133,7 @@ function cover_jobs(smart)
 
 	local own = {}
 	for name, sc in pairs(se_smart_cover.registered_smartcovers) do
-		if type(name) == "string" and not name:find("^smart_cover%d+$") and sc.position and sc.m_game_vertex_id
+		if type(name) == "string" and (not name:find("^smart_cover%d+$") or has_story_id(sc.id)) and sc.position and sc.m_game_vertex_id
 			and gg:vertex(sc.m_game_vertex_id):level_id() == lvl
 			and sc.position:distance_to_sqr(smart.position) <= (JOB_R + OWN_GAP) * (JOB_R + OWN_GAP) then
 			own[#own + 1] = sc.position
@@ -145,7 +145,7 @@ function cover_jobs(smart)
 		return false
 	end
 	for name, sc in pairs(se_smart_cover.registered_smartcovers) do
-		if type(name) == "string" and name:find("^smart_cover%d+$") and sc.position and sc.m_game_vertex_id
+		if type(name) == "string" and name:find("^smart_cover%d+$") and not has_story_id(sc.id) and sc.position and sc.m_game_vertex_id
 			and (claimed[name] == nil or claimed[name] == sid)
 			and gg:vertex(sc.m_game_vertex_id):level_id() == lvl and not by_own(sc.position) then
 			local d = sc.position:distance_to_sqr(smart.position)
