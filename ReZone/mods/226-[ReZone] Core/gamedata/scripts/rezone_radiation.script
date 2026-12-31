@@ -28,11 +28,11 @@ for i, n in ipairs(NAMES) do
 	}
 end
 
-local mult = 1
+local mult, decay = 1, 1
 local lvl = LEVELS[0]
 local blur = true
-local base_v
-local last_t, next_t, groan_t, log_t = 0, 0, 0, 0
+local base_v, heal_v
+local last_t, last_d, next_t, groan_t, log_t = 0, 0, 0, 0, 0
 
 local function health_v()
 	if not base_v then
@@ -40,6 +40,15 @@ local function health_v()
 		if base_v <= 0 then base_v = 0.0018 end
 	end
 	return base_v
+end
+
+local function natural_v()
+	if not heal_v then heal_v = tonumber((SYS_GetParam(2, "actor_condition", "radiation_v", 0))) or 0 end
+	return heal_v
+end
+
+function decay_back(k, tf)
+	return (1 - k) * natural_v() * min(tf, 1000)
 end
 
 local function part(dose, from)
@@ -97,6 +106,8 @@ local function update()
 	if t < next_t then return end
 	local a = db.actor
 	local r = a and a:alive() and a.radiation or 0
+	if r > 0 and decay ~= 1 then a:change_radiation(decay_back(decay, level.get_time_factor() or 6) * min(0.5, (t - last_d) / 1000)) end
+	last_d = t
 	if r <= 0 or get_console_cmd(1, "g_god") or a:is_talking() or (busy() and not Check_UI()) then
 		if r <= 0 then groan_t = 0 end
 		last_t, next_t = t, t + IDLE
@@ -135,11 +146,13 @@ end
 function load()
 	local g = core.page(PAGE)
 	mult = tonumber((g("radiation"))) or 1
+	decay = tonumber((g("rad_decay"))) or 1
 	lvl = LEVELS[tonumber((g("rad_sick"))) or NORMAL] or LEVELS[NORMAL]
 	blur = core.page(FX_PAGE)("rad") ~= true
 	pcall(function() if ui_options.get("video/player/radiation_effect") == false then blur = false end end)
 	last_t = time_global()
-	core.toggle_cb("actor_on_update", update, g("enabled") ~= false and (not lvl.off or math.abs(mult - 1) > EPS))
+	last_d = last_t
+	core.toggle_cb("actor_on_update", update, g("enabled") ~= false and (not lvl.off or math.abs(mult - 1) > EPS or math.abs(decay - 1) > EPS))
 end
 
 function on_game_start()

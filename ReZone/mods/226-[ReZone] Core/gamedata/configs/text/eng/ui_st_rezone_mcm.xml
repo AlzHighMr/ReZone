@@ -1131,6 +1131,12 @@
 	<string id="ui_mcm_rz_hit_rad_gain_desc">
 		<text>How fast you gain radiation from radioactive places and anomalies. 1 = by difficulty: Easy 20 % slower than Anomaly, Medium and Hard like Anomaly.</text>
 	</string>
+	<string id="ui_mcm_rz_hit_rad_decay">
+		<text>Radiation - natural decay</text>
+	</string>
+	<string id="ui_mcm_rz_hit_rad_decay_desc">
+		<text>How fast radiation goes away on its own, without medicine. 1 = like Anomaly (about 14 per minute at time factor 6), 0.5 = twice as slow, 0 = never goes away by itself. Set by difficulty: Easy 0.5, Medium 0.35, Hard 0.25. Medicine, water, tea and vodka remove radiation as before.</text>
+	</string>
 	<string id="ui_mcm_rz_rad_sick">
 		<text>Radiation - symptoms</text>
 	</string>

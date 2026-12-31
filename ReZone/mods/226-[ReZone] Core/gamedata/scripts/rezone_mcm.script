@@ -1,4 +1,4 @@
-VERSION = "2.8.36"
+VERSION = "2.8.37"
 
 ROOT = "rezone"
 TAB_MAIN, TAB_ECO, TAB_COMBAT, TAB_WORLD, TAB_OT = "rz_main", "rz_econ", "rz_combat", "rz_world", "rz_other"
@@ -367,6 +367,7 @@ local function hp_damage()
 		gr[#gr + 1] = track(k, def, 0, 3, 0.05, "rz_hit_" .. k)
 		if k == "radiation" then
 			gr[#gr + 1] = track("rad_gain", 1, 0, 3, 0.05, "rz_hit_rad_gain")
+			gr[#gr + 1] = track("rad_decay", pr.PRESETS[pr.DEFAULT].rad_decay, 0, 2, 0.05, "rz_hit_rad_decay")
 			gr[#gr + 1] = { id = "rad_sick", type = "list", val = 2, def = pr.PRESETS[pr.DEFAULT].rad_sick, hint = "rz_rad_sick",
 				content = { { 0, "rz_rad_sick_off" }, { 1, "rz_rad_sick_mild" }, { 2, "rz_rad_sick_normal" }, { 3, "rz_rad_sick_strong" } } }
 		end

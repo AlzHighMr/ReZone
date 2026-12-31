@@ -1131,6 +1131,12 @@
 	<string id="ui_mcm_rz_hit_rad_gain_desc">
 		<text>Jak rychle radiaci nabíráš z radioaktivních míst a anomálií. 1 = podle obtížnosti: Lehká o 20 % pomaleji než Anomaly, Støední a Tìžká jako Anomaly.</text>
 	</string>
+	<string id="ui_mcm_rz_hit_rad_decay">
+		<text>Radiace – samovolné mizení</text>
+	</string>
+	<string id="ui_mcm_rz_hit_rad_decay_desc">
+		<text>Jak rychle radiace mizí sama od sebe, bez lékù. 1 = jako Anomaly (asi 14 za minutu pøi èase 6×), 0.5 = dvakrát pomaleji, 0 = sama nezmizí nikdy. Nastaví se podle obtížnosti: Lehká 0.5, Støední 0.35, Tìžká 0.25. Léky, voda, èaj a vodka radiaci ubírají poøád stejnì.</text>
+	</string>
 	<string id="ui_mcm_rz_rad_sick">
 		<text>Radiace – pøíznaky</text>
 	</string>

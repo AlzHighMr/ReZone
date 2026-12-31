@@ -476,6 +476,13 @@ local function update_radiation()
 	rezone_core.reload()
 end
 
+local function update_rad_decay()
+	local p, k = profile(), "rz_resist/rz_pdmg/rad_decay"
+	if not (p and has(full_path(k))) or rezone_core.mcm_raw(full_path(k)) ~= nil then return end
+	pcall(ui_mcm.set, full_path(k), p[k])
+	rezone_core.reload()
+end
+
 local AIM_OLD = { { 2.2, 2.6, 1.7, 2 }, { 2, 2, 1.3, 1.5 } }
 local function update_aim()
 	local st = alife_storage_manager and alife_storage_manager.get_state()
@@ -542,6 +549,7 @@ local function on_first_update()
 	pcall(update_degradation)
 	pcall(link_new_game)
 	pcall(update_radiation)
+	pcall(update_rad_decay)
 	pcall(update_wear)
 	pcall(watch_difficulty)
 	busy = false
