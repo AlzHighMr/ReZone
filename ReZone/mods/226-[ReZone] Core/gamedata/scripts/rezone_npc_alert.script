@@ -87,7 +87,35 @@ local function npc_on_net_destroy(npc)
 	seats[npc:id()] = nil
 end
 
-local SEATS = { animpoint_sit_normal = true, animpoint_sit_high = true, animpoint_sit_low = true }
+local SEATS = {
+	animpoint_sit_normal = { -1, 0.5 }, animpoint_sit_high = { -1, 0.5 }, animpoint_sit_low = { -1, 0.5 },
+	animpoint_sit_normal_weapon = { -1, 0.5 }, animpoint_sit_high_weapon = { -1, 0.5 }, animpoint_sit_low_weapon = { -1, 0.5 },
+	animpoint_stay_wall = { -1, 0.2 }, animpoint_stay_wall_weapon = { -1, 0.2 },
+}
+
+local function seated(sm)
+	local cur = sm and sm.animstate and sm.animstate.states
+	return cur and cur.current_state and SEATS[cur.current_state]
+end
+
+local function hook_seat_pose()
+	local cls = state_mgr_animation and state_mgr_animation.animation
+	if not cls or type(cls.add_anim) ~= "function" or rawget(state_mgr_animation, "__rz_seat") then return end
+	rawset(state_mgr_animation, "__rz_seat", true)
+	local orig = cls.add_anim
+	cls.add_anim = function(self, anm, state)
+		local sm = self.mgr
+		local p, s = sm.animation_position, sm.animation_direction
+		local seat = p and s and not sm.animation_direction_applied and seated(sm)
+		if not seat then return orig(self, anm, state) end
+		sm.animation_position = vector():set(p.x + s.x * seat[2], p.y, p.z + s.z * seat[2])
+		sm.animation_direction = vector():set(s.x * seat[1], s.y, s.z * seat[1])
+		local ok, err = pcall(orig, self, anm, state)
+		sm.animation_position, sm.animation_direction = p, s
+		if not ok then rezone_core.warn("sezeni: %s", tostring(err)) end
+	end
+end
+
 local seat_t = 0
 
 local function check_seat(id)
@@ -102,24 +130,19 @@ local function check_seat(id)
 	if not (as and SEATS[as] and cur and cur.current_state == as and cur.target_state == as) then return end
 	local d, s = obj:direction(), ap.smart_direction
 	local r = seats[id]
-	if d.x * s.x + d.z * s.z <= 0.3 or obj:position():distance_to_sqr(ap.position) >= 4 or obj:is_talking() then
+	if d.x * s.x + d.z * s.z <= 0.3 or sm.animation_direction_applied ~= true or obj:position():distance_to_sqr(ap.position) >= 4 or obj:is_talking() then
 		if r then r.seen = 0 end
 		return
 	end
 	if not r then
-		r = { seen = 0, fixed = 0 }
+		r = { seen = 0 }
 		seats[id] = r
 	end
 	r.seen = r.seen + 1
-	if r.seen < 2 or r.fixed >= 3 then return end
+	if r.seen < 2 then return end
 	r.seen = 0
-	r.fixed = r.fixed + 1
-	sm.animation:set_state(nil, true)
-	sm.animstate:set_state(nil, true)
-	sm.animation_position = ap.position
-	sm.animation_direction = s
 	sm.animation_direction_applied = nil
-	rezone_core.dbg("%s sedel obracene, posazen znovu", obj:name())
+	rezone_core.dbg("%s sedel obracene, otocen", obj:name())
 end
 
 local function seats_update()
@@ -129,7 +152,52 @@ local function seats_update()
 	for _, id in ipairs(db.OnlineStalkers or {}) do pcall(check_seat, id) end
 end
 
+local RELOAD_KEYS = { "snd_reload", "snd_reload_empty", "snd_reload_misfire" }
+local NPC_RELOAD = "rezone\\npc\\npc_reload_%d, 1.0, 0"
+local function split_reload_sounds()
+	if not (ini_sys and ini_sys.set_readonly and ini_sys.w_string and ini_sys.set_override_names) then return end
+	local list = {}
+	ini_sys:section_for_each(function(sec)
+		local cls = ini_sys:r_string_ex(sec, "class")
+		if cls and string.find(cls, "^WP_") and ini_sys:line_exist(sec, "snd_reload") and not ini_sys:line_exist(sec, "snd_reload_actor") then
+			list[#list + 1] = sec
+		end
+		return false
+	end)
+	if #list == 0 then return end
+	ini_sys:set_readonly(false)
+	ini_sys:set_override_names(true)
+	local ok, err = pcall(function()
+		for _, sec in ipairs(list) do
+			for _, key in ipairs(RELOAD_KEYS) do
+				if not ini_sys:line_exist(sec, key .. "_actor") then
+					for i = 0, 9 do
+						local n = i == 0 and "" or tostring(i)
+						if not ini_sys:line_exist(sec, key .. n) then break end
+						local v = ini_sys:r_string_ex(sec, key .. n)
+						if v and v ~= "" then
+							ini_sys:w_string(sec, key .. "_actor" .. n, v, "")
+							ini_sys:w_string(sec, key .. n, string.format(NPC_RELOAD, i % 3 + 1), "")
+						end
+					end
+					for i = 1, 2 do
+						if ini_sys:line_exist(sec, key) and not ini_sys:line_exist(sec, key .. i) then
+							ini_sys:w_string(sec, key .. i, string.format(NPC_RELOAD, i + 1), "")
+						end
+					end
+				end
+			end
+		end
+	end)
+	ini_sys:set_override_names(false)
+	ini_sys:set_readonly(true)
+	if not ok then rezone_core.warn("zvuky prebijeni NPC: %s", tostring(err)) end
+	rezone_core.log("zvuky prebijeni NPC oddeleny od hrace: %d zbrani", #list)
+end
+
 function on_game_start()
+	split_reload_sounds()
+	hook_seat_pose()
 	RegisterScriptCallback("actor_on_update", seats_update)
 	RegisterScriptCallback("npc_on_hit_callback", npc_on_hit_callback)
 	RegisterScriptCallback("npc_on_update", npc_on_update)

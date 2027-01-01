@@ -3,6 +3,8 @@ local PATH = rezone_mcm.path("rz_ball") .. "/wear"
 local CLASSES = { EQU_STLK = true, E_STLK = true, EQU_HLMET = true, E_HLMET = true }
 local KEYS = { "burn_immunity", "strike_immunity", "shock_immunity", "wound_immunity", "radiation_immunity",
 	"telepatic_immunity", "chemical_burn_immunity", "explosion_immunity", "fire_wound_immunity" }
+local ELEMENT = { burn_immunity = 0.35, chemical_burn_immunity = 0.35, shock_immunity = 0.35 }
+local FRAME = 1000 / 60
 local MARK_SEC, MARK_KEY = "actor_condition", "rz_wear_mult"
 
 local warned = false
@@ -30,8 +32,8 @@ local function collect()
 end
 
 local function apply(mult)
-	local cur = ini_sys:section_exist(MARK_SEC) and tonumber(ini_sys:r_string_ex(MARK_SEC, MARK_KEY)) or 1
-	if math.abs(cur - mult) < 0.0001 then return end
+	local cur = ini_sys:section_exist(MARK_SEC) and tonumber(ini_sys:r_string_ex(MARK_SEC, MARK_KEY))
+	if cur and math.abs(cur - mult) < 0.0001 then return end
 	if not can_write() then
 		if not warned then core.warn("opotrebeni: tato verze exe neumi menit hodnoty za behu (chybi modded exes)") end
 		warned = true
@@ -50,7 +52,7 @@ local function apply(mult)
 						orig = tonumber(ini_sys:r_string_ex(sec, k)) or 0
 						ini_sys:w_string(sec, okey, tostring(orig), "")
 					end
-					ini_sys:w_string(sec, k, string.format("%.6f", orig * mult), "")
+					ini_sys:w_string(sec, k, string.format("%.6f", orig * mult * (ELEMENT[k] or 1)), "")
 					n = n + 1
 				end
 			end
@@ -69,7 +71,28 @@ function load()
 	apply(m)
 end
 
+local frame_zone = {}
+local function per_frame_power(sec)
+	local v = frame_zone[sec]
+	if v == nil then
+		v = ini_sys:r_bool_ex(sec, "use_secondary_hit") and ini_sys:r_float_ex(sec, "secondary_hit_power") or false
+		frame_zone[sec] = v
+	end
+	return v
+end
+
+local function actor_on_before_hit(s_hit)
+	local p = s_hit and s_hit.power or 0
+	if p <= 0 or p > 0.05 then return end
+	local who = s_hit.draftsman
+	local lim = who and who:id() ~= AC_ID and per_frame_power(who:section())
+	if not lim or p > lim + 0.0001 then return end
+	local dt = device().time_delta
+	if dt and dt < FRAME then s_hit.power = p * dt / FRAME end
+end
+
 function on_game_start()
+	RegisterScriptCallback("actor_on_before_hit", actor_on_before_hit)
 	core.on_change(load)
 	load()
 end
