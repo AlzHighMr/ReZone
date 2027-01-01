@@ -50,7 +50,7 @@ Velké díky patří hlavně **Ketaminovi** za pomoc, nápady, testování a za 
 
 ![](ReZone/novinky/20261229-172119-snimek-obrazovky-2026-12-29-172023.png)
 
-**Proč alpha?** Přednost dostala GSC trilogie, takže Vivient příběhy zatím nemám celé dohrané. Každý jsem hrál asi hodinu bez problémů. Pokud narazíš na softlock nebo crash, pošli report a quest opravím.
+**Proč alpha?** Přednost dostala GSC trilogie, takže Vivient příběhy zatím nemám celé dohrané. Každý jsem hrál asi hodinu bez problémů. Pokud narazíš na softlock nebo crash, pošli report a quest opravím. Je to dostupné viceméně jen pro odvážné zatím co by si chtěli zahrát něco nového. 
 
 ## Hratelnost
 - **Nová balistika:** třídy brnění a munice BR1–BR6, NPC mají pancíř podle toho, co nosí
@@ -60,9 +60,11 @@ Velké díky patří hlavně **Ketaminovi** za pomoc, nápady, testování a za 
 - **Transmutace artefaktů:** vylepšování artefaktů u vědců a obchodníků
 - **Nová dílna:** výroba, opravy a vylepšení na jednom místě
 - **Re:Zone MCM:** všechna důležitá nastavení pohromadě
-- **Clear Sky Smart Covers:** Npc se schovávají za překážky a lehají si při střelbě na dálku 
-A spoustu menších změn..
+- **Clear Sky Smart Covers:** Npc se schovávají za překážky a lehají si při střelbě na dálku
+- **Přehlednější crafting menu** 
 
+![](ReZone/novinky/20270101-144343-snimek-obrazovky-2027-01-01-144206.png)
+A spoustu menších změn..
 ## Hrát jako GAMMA
 Nová volba při zakládání hry, najdeš ji mezi herními režimy:
 - Obchodníci neprodávají ani nevykupují zbraně, obleky a helmy
