@@ -2204,7 +2204,8 @@
         rezone/rz_combat/rz_ball/parts_loot = 1.25
         rezone/rz_combat/rz_ball/pl_wear = 0.6
         rezone/rz_combat/rz_ball/preset  = 0
-        rezone/rz_combat/rz_ball/wear    = 0.25
+        rezone/rz_combat/rz_ball/wear    = 0.5
+        rezone/rz_combat/rz_ball/zombie  = 1
         rezone/rz_combat/rz_mutdmg/all   = 0.85
         rezone/rz_combat/rz_mutdmg/bloodsucker = 1
         rezone/rz_combat/rz_mutdmg/boar  = 1
@@ -2254,8 +2255,8 @@
         rezone/rz_combat/rz_vision/st_danger = 0.5
         rezone/rz_combat/rz_vision/st_free = 0.5
         rezone/rz_combat/rz_wpnwear/enabled = true
-        rezone/rz_combat/rz_wpnwear/parts = 0.5
-        rezone/rz_combat/rz_wpnwear/wpn  = 0.5
+        rezone/rz_combat/rz_wpnwear/parts = 1
+        rezone/rz_combat/rz_wpnwear/wpn  = 1
         rezone/rz_econ/rz_af/efth_heal   = true
         rezone/rz_econ/rz_af/efth_heal_mult = 1
         rezone/rz_econ/rz_af/electro_fx  = true
@@ -2389,7 +2390,7 @@
         rezone/rz_other/rz_hud/enabled   = true
         rezone/rz_other/rz_menu/mcm_cats = true
         rezone/rz_other/rz_pda/corpses   = true
-        rezone/rz_other/rz_pda/corpses_keep = false
+        rezone/rz_other/rz_pda/corpses_keep = true
         rezone/rz_other/rz_pda/news_style = 1
         rezone/rz_resist/rz_muthp/all    = 1
         rezone/rz_resist/rz_muthp/bloodsucker = 1
@@ -2442,7 +2443,9 @@
         rezone/rz_resist/rz_pdmg/fire_wound = 0.4
         rezone/rz_resist/rz_pdmg/light_burn = 0.75
         rezone/rz_resist/rz_pdmg/preset  = 1
+        rezone/rz_resist/rz_pdmg/rad_decay = 0.5
         rezone/rz_resist/rz_pdmg/rad_gain = 1
+        rezone/rz_resist/rz_pdmg/rad_sick = 1
         rezone/rz_resist/rz_pdmg/radiation = 0.75
         rezone/rz_resist/rz_pdmg/shock   = 0.75
         rezone/rz_resist/rz_pdmg/strike  = 0.75
@@ -2460,6 +2463,7 @@
         rezone/rz_resist/rz_sthp/st_veteran = 1
         rezone/rz_world/rz_afsp/chance   = 1
         rezone/rz_world/rz_afsp/enabled  = true
+        rezone/rz_world/rz_afsp/first    = 2
         rezone/rz_world/rz_afsp/preset   = 2
         rezone/rz_world/rz_afsp/psi      = 0.7
         rezone/rz_world/rz_afsp/rarity   = 2
@@ -2653,8 +2657,8 @@
         seamless_sort/siss_loot/body_mode = sort
         seamless_sort/siss_perf/osc_guard = true
         seamless_sort/siss_perf/osc_limit = 8
-        session_id                       = 152
-        session_start                    = 1798048895000
+        session_id                       = 153
+        session_start                    = 1798809651000
         slotControl/ballisticMessage     = true
         slotControl/ballisticRepair      = false
         slotControl/debug                = false
@@ -2703,13 +2707,13 @@
         ssfx_module/ao/quality_mcm       = 4
         ssfx_module/ao/radius_mcm        = 1
         ssfx_module/ao/res_mcm           = 0.9
-        ssfx_module/florafixes/grass_specular_mcm = 0.2
-        ssfx_module/florafixes/grass_specular_wet_mcm = 0.8
+        ssfx_module/florafixes/grass_specular_mcm = 0.1
+        ssfx_module/florafixes/grass_specular_wet_mcm = 0.6
         ssfx_module/florafixes/sss_color_mcm = 0
         ssfx_module/florafixes/sss_int_mcm = 1
-        ssfx_module/florafixes/trees_specular_mcm = 0.2
-        ssfx_module/florafixes/trees_specular_wet_mcm = 0.8
-        ssfx_module/fog/density_mcm      = 1.3
+        ssfx_module/florafixes/trees_specular_mcm = 0.15
+        ssfx_module/florafixes/trees_specular_wet_mcm = 0.6
+        ssfx_module/fog/density_mcm      = 1.5
         ssfx_module/fog/height_mcm       = 20
         ssfx_module/fog/scattering_mcm   = 0.6
         ssfx_module/fog/suncolor_mcm     = 0.03
@@ -2772,7 +2776,7 @@
         ssfx_module/ssfx_pp/ssfx_motionblur/hudonly_mcm = false
         ssfx_module/ssfx_pp/ssfx_motionblur/intensity_mcm = 0
         ssfx_module/ssfx_pp/ssfx_motionblur/quality_mcm = 6
-        ssfx_module/ssfx_pp/ssfx_taa/enabled_mcm = true
+        ssfx_module/ssfx_pp/ssfx_taa/enabled_mcm = false
         ssfx_module/ssfx_pp/ssfx_taa/jitter_mcm = 0.3
         ssfx_module/ssfx_pp/ssfx_taa/sharpness_mcm = 0.7
         ssfx_module/ssfx_rain_module/ssfx_rain_footsteps/jump_vol_mcm = 0.7
@@ -2805,8 +2809,8 @@
         ssfx_module/ssfx_rain_module/ssfx_rain_main/width_mcm = 0.06
         ssfx_module/ssfx_wetness/ssfx_gloss/auto_gloss_max_mcm = 1
         ssfx_module/ssfx_wetness/ssfx_gloss/auto_gloss_mcm = true
-        ssfx_module/ssfx_wetness/ssfx_gloss/max_gloss_mcm = 0.76
-        ssfx_module/ssfx_wetness/ssfx_gloss/min_gloss_mcm = 0.35
+        ssfx_module/ssfx_wetness/ssfx_gloss/max_gloss_mcm = 0.7
+        ssfx_module/ssfx_wetness/ssfx_gloss/min_gloss_mcm = 0.3
         ssfx_module/ssfx_wetness/ssfx_gloss/specular_color_mcm = 0
         ssfx_module/ssfx_wetness/ssfx_gloss/specular_int_mcm = 1
         ssfx_module/ssfx_wetness/ssfx_wet_surf/buildup_speed_mcm = 1.4
@@ -2847,7 +2851,7 @@
         ssfx_module/upscalers/automipmap_mcm = true
         ssfx_module/upscalers/dlsspreset_mcm = 0
         ssfx_module/upscalers/resolution_mcm = 1
-        ssfx_module/upscalers/sharpness_mcm = 0.8
+        ssfx_module/upscalers/sharpness_mcm = 0.4
         ssfx_module/upscalers/upscaler_mcm = 3
         ssfx_module/water/blur_mcm       = 0.35
         ssfx_module/water/blur_pattern_mcm = 1
@@ -3231,7 +3235,7 @@
         scroll                           = 0
  
 [modded_exes]
-        version                          = 20261219
+        version                          = 20261226
  
 [options]
         alife/dynamic_news/bounty_news   = true
@@ -3270,7 +3274,7 @@
         alife/event/psi_storm_task       = true
         alife/event/psi_storm_warning    = siren
         alife/general/alife_mutant_pop   = 0.75
-        alife/general/alife_stalker_pop  = 0.75
+        alife/general/alife_stalker_pop  = 1
         alife/general/dynamic_anomalies  =
         alife/general/dynamic_relations  = false
         alife/general/excl_dist          = 100
@@ -4542,12 +4546,12 @@
         video/basic/rz_sssu_automipmap   = true
         video/basic/rz_sssu_dlsspreset   = 0
         video/basic/rz_sssu_resolution   = 1
-        video/basic/rz_sssu_sharpness    = 0.8
+        video/basic/rz_sssu_sharpness    = 0.4
         video/basic/rz_sssu_upscaler     = 3
         video/hud/autohide_stamina_bar   = false
         video/hud/show_crosshair         = false
         video/hud/show_enemy_health      = false
-        video/hud/show_minimap           = false
+        video/hud/show_minimap           = true
         video/hud/show_slots             = true
         video/hud/show_tracers           = false
         video/night/brightness           = slight
@@ -4594,6 +4598,8 @@
         rz_master_applied                = 1
         rz_master_base_e                 = 1
         rz_master_base_g                 = 1
+        rz_rad_2818                      = 1
+        rz_wear_2834                     = 1
  
 [rezone_menu]
         mm_bg_video                      = stalker2
@@ -4613,26 +4619,26 @@
         last                             = soc
  
 [ui_debug_launcher\uidebug_itemspawn\d14_input]
-        input1                           = prt_o_ballistic_7
-        input10                          = wpn_fnc
-        input11                          = wpn_fnc_marksman
-        input12                          = wpn_fnc_para
-        input13                          = specter
-        input14                          = acog
-        input15                          = leupold
-        input16                          = af_medusa
-        input17                          = wpn_mossberg590
-        input18                          = wpn_spas12
-        input19                          = device_torch_dummy
-        input2                           = medium_repair_kit
-        input20                          = device_torch_nv_3
-        input3                           = light_repair_kit
-        input4                           = helmet_repair_kit
-        input5                           = wpn_bm16_full
-        input6                           = exoseva_outfit
-        input7                           = batteries_exo
-        input8                           = exo_power_supply_proto
-        input9                           = ecolog_exoseva_outfit
+        input1                           = medium_repair_kit
+        input10                          = wpn_fnc_marksman
+        input11                          = wpn_fnc_para
+        input12                          = specter
+        input13                          = acog
+        input14                          = leupold
+        input15                          = af_medusa
+        input16                          = wpn_mossberg590
+        input17                          = wpn_spas12
+        input18                          = device_torch_dummy
+        input19                          = device_torch_nv_3
+        input2                           = light_repair_kit
+        input20                          = wpn_bm16
+        input3                           = helmet_repair_kit
+        input4                           = wpn_bm16_full
+        input5                           = exoseva_outfit
+        input6                           = batteries_exo
+        input7                           = exo_power_supply_proto
+        input8                           = ecolog_exoseva_outfit
+        input9                           = wpn_fnc
  
 [ui_debug_launcher\uidebug_objspawn\d13_input]
         input1                           = letalka_weak

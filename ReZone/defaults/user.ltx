@@ -157,6 +157,7 @@ freelook_cam_limit 1.5708
 freelook_while_reloading 1
 fun_allowed 0
 g_3d_pda on
+g_actor_camera_collision_mode 0
 g_ai_unlimited_ammo 1
 g_aimpos off
 g_aimpos_zoom off
@@ -164,6 +165,12 @@ g_always_active off
 g_auto_reload 0
 g_autopickup on
 g_backrun on
+g_cam_anchored_sweep_margin 0.02
+g_cam_anchored_sweep_min_mass 20.
+g_cam_anchored_sweep_recover_speed 12.
+g_cam_pushout_margin 0.02
+g_cam_pushout_min_mass 20.
+g_cam_pushout_recover_speed 12.
 g_clamp_actor_camera_collision 0
 g_crosshair_camera_far on
 g_crosshair_camera_far_color (255, 255, 255, 255)
@@ -384,6 +391,7 @@ r2_aa_kernel 0.5
 r2_aa_weight (0.250000, 0.250000, 0.000000)
 r2_allow_r1_lights off
 r2_detail_bump off
+r2_detail_instancing_buffer_size 8192
 r2_dof -1.000000,0.000000,800.000000
 r2_dof_enable on
 r2_dof_radius 0.25
@@ -479,6 +487,7 @@ r2_water_reflections on
 r2_zfill off
 r2_zfill_depth 0.25
 r2em 0.
+r3_depth_clip 1
 r3_dynamic_wet_surfaces off
 r3_dynamic_wet_surfaces_far 30.
 r3_dynamic_wet_surfaces_near 70.
@@ -655,24 +664,24 @@ snd_efx_environment_change_time 1.66
 snd_efx_reverb_overwrite 1
 snd_efx_reverb_overwrite_air_absorption_gain_hf 0.9943
 snd_efx_reverb_overwrite_decay_hf_limit 0
-snd_efx_reverb_overwrite_decay_hf_ratio 0.67801
-snd_efx_reverb_overwrite_decay_lf_ratio 1.25545
-snd_efx_reverb_overwrite_decay_time 1.42392
-snd_efx_reverb_overwrite_density 0.49388
-snd_efx_reverb_overwrite_diffusion 0.85342
-snd_efx_reverb_overwrite_echo_depth 0.05632
-snd_efx_reverb_overwrite_echo_time 0.14848
-snd_efx_reverb_overwrite_gain 0.24931
-snd_efx_reverb_overwrite_gain_hf 0.63904
-snd_efx_reverb_overwrite_gain_lf 0.40323
-snd_efx_reverb_overwrite_hf_reference 3955.18677
-snd_efx_reverb_overwrite_late_reverb_delay 0.02153
-snd_efx_reverb_overwrite_late_reverb_gain 1.66325
-snd_efx_reverb_overwrite_lf_reference 344.99072
+snd_efx_reverb_overwrite_decay_hf_ratio 0.69269
+snd_efx_reverb_overwrite_decay_lf_ratio 1.24055
+snd_efx_reverb_overwrite_decay_time 1.82807
+snd_efx_reverb_overwrite_density 0.56681
+snd_efx_reverb_overwrite_diffusion 0.86171
+snd_efx_reverb_overwrite_echo_depth 0.05122
+snd_efx_reverb_overwrite_echo_time 0.18204
+snd_efx_reverb_overwrite_gain 0.20206
+snd_efx_reverb_overwrite_gain_hf 0.58122
+snd_efx_reverb_overwrite_gain_lf 0.36675
+snd_efx_reverb_overwrite_hf_reference 4122.15869
+snd_efx_reverb_overwrite_late_reverb_delay 0.01982
+snd_efx_reverb_overwrite_late_reverb_gain 1.43166
+snd_efx_reverb_overwrite_lf_reference 330.35489
 snd_efx_reverb_overwrite_modulation_depth 0.
 snd_efx_reverb_overwrite_modulation_time 0.25
-snd_efx_reverb_overwrite_reflections_delay 0.00974
-snd_efx_reverb_overwrite_reflections_gain 0.56352
+snd_efx_reverb_overwrite_reflections_delay 0.01541
+snd_efx_reverb_overwrite_reflections_gain 0.31765
 snd_efx_reverb_overwrite_room_rolloff_factor 0.
 snd_max_ai_distance_multiplier 1.
 snd_max_distance_multiplier 1.
@@ -695,15 +704,15 @@ ssfx_dev_1 (0.000000, 0.000000, 0.000000, 0.000000)
 ssfx_dev_2 (0.000000, 0.000000, 0.000000, 0.000000)
 ssfx_dev_3 (0.000000, 0.000000, 0.000000, 0.000000)
 ssfx_dlss_preset default
-ssfx_florafixes_1 (0.200000, 0.800000, 0.200000, 0.800000)
+ssfx_florafixes_1 (0.100000, 0.600000, 0.150000, 0.600000)
 ssfx_florafixes_2 (1.000000, 0.000000, 0.000000, 0.000000)
 ssfx_floravariation (0.000000, 0.000000, 0.000000, 0.000000)
 ssfx_flowmap_setup (0.000720, -0.000720, 0.497000, 0.501000)
-ssfx_fog (20.000000, 1.300000, 0.030000, 0.000000)
+ssfx_fog (20.000000, 1.500000, 0.030000, 0.000000)
 ssfx_fog_scattering 0.6
-ssfx_gloss_factor 0.336
+ssfx_gloss_factor 0.288
 ssfx_gloss_method 1
-ssfx_gloss_minmax (0.350000, 0.760000, 0.000000)
+ssfx_gloss_minmax (0.300000, 0.700000, 0.000000)
 ssfx_grass_interactive (1.000000, 5.000000, 970.000000, 1.000000)
 ssfx_grass_shadows (0.000000, 0.350000, 30.000000, 0.000000)
 ssfx_hud_drops_1 (0.000000, 0.000000, 30.000000, 0.050000)
@@ -736,17 +745,17 @@ ssfx_ssr_2 (1.000000, 1.000000, 0.100000, 0.100000)
 ssfx_ssr_quality 0
 ssfx_sss (1.000000, 1.000000, 0.000000, 1.000000)
 ssfx_sss_quality (12.000000, 4.000000, 1.000000, 1.000000)
-ssfx_taa (1.000000, 0.300000, 0.700000, 0.000000)
+ssfx_taa (0.000000, 0.300000, 0.700000, 0.000000)
 ssfx_terrain_grass_align 1
 ssfx_terrain_grass_slope 1.
-ssfx_terrain_offset (0.000000, 0.000000, 0.000000, 0.000000)
+ssfx_terrain_offset (-0.130000, -0.050000, -0.130000, 0.000000)
 ssfx_terrain_pom (12.000000, 20.000000, 0.020000, 0.900000)
 ssfx_terrain_pom_refine 1
 ssfx_terrain_quality (8.000000, 0.000000, 0.000000, 0.000000)
 ssfx_upscaler fsr
 ssfx_upscaler_automipmap 1
 ssfx_upscaler_resolution dlaa/nativeaa
-ssfx_upscaler_sharp 0.8
+ssfx_upscaler_sharp 0.4
 ssfx_volumetric (0.000000, 0.500000, 3.000000, 0.070000)
 ssfx_water (2.000000, 0.350000, 1.000000, 0.500000)
 ssfx_water_quality (1.000000, 2.000000, 0.000000)
