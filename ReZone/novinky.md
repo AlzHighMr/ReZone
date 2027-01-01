@@ -96,11 +96,11 @@ Příklad: v Clear Sky se můžeš ve frakční válce přidat k banditům. Ani 
 
 **Něco se rozbilo?** Stačí to nahlásit. Opraví se to, načteš save před začátkem té mise a odehraješ ji znovu. Proto je to beta.
 
-## CO-OP v trilogii
-Zatím ho nikdo netestoval. Trilogie má ale patche pro xrRazom, takže by to teoreticky mohlo fungovat, když se budete pořád držet spolu. Tedy ne tak, že jeden dojde na místo questu, kde začne cutscéna, a druhý si mezitím u Fouska kupuje čaj.
+## Kooperace v DLCčkách
+Zatím ho nikdo netestoval. Trilogie má ale patche pro xrRazom takže by to teoreticky mohlo fungovat ale priorita je hra jednoho hráče.
 
 ## Obtížnost a vybavení v trilogii
-- **Je to spíš storymode**, ne grind a syslení vybavení. Režim Hrát jako GAMMA si k tomu zapnout můžeš, ale na vlastní zodpovědnost.
-- **Lokace mimo daný příběh** jsou uzavřené
+- **Je to spíš storymode** než grind a syslení vybavení jak v klasickém Anomaly. Režim Hrát jako GAMMA si k tomu zapnout můžeš, ale na vlastní zodpovědnost.
+- Lokace mimo daný příběh jsou aktualně uzavřené
 - **Vybavení se mezi příběhy nepřenáší**, protože pokaždé hraješ za jiného hrdinu. Možná o tom později popřemýšlím, ale radši bych to nechal takhle.
-- **Skrýše z originálů:** přenesených je asi 80 % skrytých předmětů a skrýší, které si můžeš koupit od obchodníků. Takže znak Monolitu zase skrývá své tajemství.
+- **Skrýše z originálů:** přenesených je asi 80 % skrytých předmětů a skrýší, které si můžeš koupit od obchodníků. Takže znak Monolitu zase skrývá své tajemství. Platí i všechna videa a návody na youtube co byli k originalum a skrýše mají stejná místa jen je víc nahodný sortiment.
